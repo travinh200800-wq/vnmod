@@ -1,0 +1,6 @@
+{
+  "multipart": [
+    { "apply": { "model": "vnmod:block/plate_empty" } },
+    { "when": { "filled": "true" }, "apply": { "model": "vnmod:block/plate_sunflower_seeds" } }
+  ]
+}

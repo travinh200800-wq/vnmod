@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:light_blue_dye",
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "W": "minecraft:water_bucket"
+  },
+  "pattern": [
+    "GBG",
+    "GWG",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vnmod:water_jug_20l"
+  }
+}

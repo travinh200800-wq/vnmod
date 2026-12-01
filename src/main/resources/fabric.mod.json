@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "vnmod",
+	"version": "${version}",
+	"name": "Vietnam Mod",
+	"description": "A multi-loader mod bringing Vietnamese tea stalls, rustic tobacco, and daily life into Minecraft.",
+	"authors": [
+		"CONDOI"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/vnmod/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"${fabric_entrypoint}"
+		],
+		"client": [
+			"${fabric_entrypoint}"
+		]
+	},
+	"mixins": [
+		"vnmod.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=${java_version}",
+		"fabric-api": "*"
+	}
+}

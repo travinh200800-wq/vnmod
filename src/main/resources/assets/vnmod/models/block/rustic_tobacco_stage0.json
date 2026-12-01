@@ -1,0 +1,62 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/rustic_tobacco_leaf",
+    "stem": "vnmod:block/tobacco_stem",
+    "leaf": "vnmod:block/rustic_tobacco_leaf"
+  },
+  "elements": [
+    {
+      "from": [7.2, 0, 7.2],
+      "to": [8.8, 3.5, 8.8],
+      "faces": {
+        "north": { "uv": [4, 10, 12, 16], "texture": "#stem" },
+        "east":  { "uv": [4, 10, 12, 16], "texture": "#stem" },
+        "south": { "uv": [4, 10, 12, 16], "texture": "#stem" },
+        "west":  { "uv": [4, 10, 12, 16], "texture": "#stem" },
+        "up":    { "uv": [4, 4, 12, 12], "texture": "#stem" }
+      }
+    },
+    {
+      "from": [5.0, 2.2, 8],
+      "to": [11.0, 2.2, 13.0],
+      "shade": false,
+      "rotation": { "origin": [8, 2.2, 8], "axis": "x", "angle": -22.5 },
+      "faces": {
+        "up":   { "uv": [0, 0, 16, 16], "texture": "#leaf" },
+        "down": { "uv": [0, 0, 16, 16], "rotation": 180, "texture": "#leaf" }
+      }
+    },
+    {
+      "from": [5.0, 2.2, 3.0],
+      "to": [11.0, 2.2, 8],
+      "shade": false,
+      "rotation": { "origin": [8, 2.2, 8], "axis": "x", "angle": 22.5 },
+      "faces": {
+        "up":   { "uv": [0, 0, 16, 16], "rotation": 180, "texture": "#leaf" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#leaf" }
+      }
+    },
+    {
+      "from": [8, 2.8, 5.0],
+      "to": [13.0, 2.8, 11.0],
+      "shade": false,
+      "rotation": { "origin": [8, 2.8, 8], "axis": "z", "angle": 22.5 },
+      "faces": {
+        "up":   { "uv": [0, 0, 16, 16], "rotation": 270, "texture": "#leaf" },
+        "down": { "uv": [0, 0, 16, 16], "rotation": 270, "texture": "#leaf" }
+      }
+    },
+    {
+      "from": [3.0, 2.8, 5.0],
+      "to": [8, 2.8, 11.0],
+      "shade": false,
+      "rotation": { "origin": [8, 2.8, 8], "axis": "z", "angle": -22.5 },
+      "faces": {
+        "up":   { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#leaf" },
+        "down": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#leaf" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+    "type":  "minecraft:smoking",
+    "category":  "misc",
+    "cookingtime":  100,
+    "experience":  0.1,
+    "ingredient":  {
+                       "item":  "vnmod:fresh_tobacco_leaf"
+                   },
+    "result":  {
+                   "id":  "vnmod:dried_tobacco_leaf"
+               }
+}

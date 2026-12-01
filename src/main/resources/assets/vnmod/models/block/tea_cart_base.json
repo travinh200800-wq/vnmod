@@ -1,0 +1,463 @@
+{
+  "credit": "VN Mod - Xe day tra da via he",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "cart": "vnmod:block/tea_cart_inox",
+    "stove": "vnmod:block/coal_stove",
+    "particle": "vnmod:block/tea_cart_inox"
+  },
+  "elements": [
+    {
+      "name": "banh_truoc_trai",
+      "from": [-5.2, 0.0, 1.5],
+      "to": [-2.0, 3.2, 2.7],
+      "faces": {
+        "north": { "uv": [8, 8, 12, 12], "texture": "#cart" },
+        "south": { "uv": [8, 8, 12, 12], "texture": "#cart" },
+        "east":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "west":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "up":    { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "down":  { "uv": [12, 8, 16, 12], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "banh_sau_trai",
+      "from": [-5.2, 0.0, 13.3],
+      "to": [-2.0, 3.2, 14.5],
+      "faces": {
+        "north": { "uv": [8, 8, 12, 12], "texture": "#cart" },
+        "south": { "uv": [8, 8, 12, 12], "texture": "#cart" },
+        "east":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "west":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "up":    { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "down":  { "uv": [12, 8, 16, 12], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "banh_truoc_phai",
+      "from": [18.0, 0.0, 1.5],
+      "to": [21.2, 3.2, 2.7],
+      "faces": {
+        "north": { "uv": [8, 8, 12, 12], "texture": "#cart" },
+        "south": { "uv": [8, 8, 12, 12], "texture": "#cart" },
+        "east":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "west":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "up":    { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "down":  { "uv": [12, 8, 16, 12], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "banh_sau_phai",
+      "from": [18.0, 0.0, 13.3],
+      "to": [21.2, 3.2, 14.5],
+      "faces": {
+        "north": { "uv": [8, 8, 12, 12], "texture": "#cart" },
+        "south": { "uv": [8, 8, 12, 12], "texture": "#cart" },
+        "east":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "west":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "up":    { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "down":  { "uv": [12, 8, 16, 12], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "truc_banh_trai",
+      "from": [-4.0, 1.3, 2.7],
+      "to": [-3.2, 2.1, 13.3],
+      "faces": {
+        "east": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "west": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "up":   { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "down": { "uv": [8, 12, 16, 14], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "truc_banh_phai",
+      "from": [19.2, 1.3, 2.7],
+      "to": [20.0, 2.1, 13.3],
+      "faces": {
+        "east": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "west": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "up":   { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "down": { "uv": [8, 12, 16, 14], "texture": "#cart" }
+      }
+    },
+
+    {
+      "name": "chan_tb",
+      "from": [-5.5, 2.4, 1.5],
+      "to": [-4.5, 14.2, 2.5],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "south": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 12, 10, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "chan_tn",
+      "from": [-5.5, 2.4, 13.5],
+      "to": [-4.5, 14.2, 14.5],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "south": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 12, 10, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "chan_db",
+      "from": [20.5, 2.4, 1.5],
+      "to": [21.5, 14.2, 2.5],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "south": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 12, 10, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "chan_dn",
+      "from": [20.5, 2.4, 13.5],
+      "to": [21.5, 14.2, 14.5],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "south": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 12, 10, 16], "texture": "#cart" }
+      }
+    },
+
+    {
+      "name": "ke_gam_inox",
+      "from": [-5.2, 4.5, 1.8],
+      "to": [21.2, 5.3, 14.2],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 1], "texture": "#cart" },
+        "east":  { "uv": [0, 0, 8, 1], "texture": "#cart" },
+        "south": { "uv": [0, 0, 8, 1], "texture": "#cart" },
+        "west":  { "uv": [0, 0, 8, 1], "texture": "#cart" },
+        "up":    { "uv": [0, 0, 8, 8], "texture": "#cart" },
+        "down":  { "uv": [0, 0, 8, 8], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "bien_hieu_mat_truoc",
+      "from": [-4.5, 5.3, 1.6],
+      "to": [20.5, 14.0, 2.1],
+      "faces": {
+        "north": { "uv": [8, 0, 16, 8], "texture": "#cart" },
+        "south": { "uv": [0, 0, 8, 8], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "vach_hong_trai",
+      "from": [-5.4, 5.3, 2.5],
+      "to": [-4.9, 14.0, 13.5],
+      "faces": {
+        "east": { "uv": [0, 0, 8, 8], "texture": "#cart" },
+        "west": { "uv": [0, 0, 8, 8], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "vach_hong_phai",
+      "from": [20.9, 5.3, 2.5],
+      "to": [21.4, 14.0, 13.5],
+      "faces": {
+        "east": { "uv": [0, 0, 8, 8], "texture": "#cart" },
+        "west": { "uv": [0, 0, 8, 8], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "mat_ban_inox",
+      "from": [-6.0, 14.0, 1.0],
+      "to": [22.0, 15.0, 15.0],
+      "faces": {
+        "north": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "east":  { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "south": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "west":  { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "up":    { "uv": [0, 0, 8, 8], "texture": "#cart" },
+        "down":  { "uv": [0, 0, 8, 8], "texture": "#cart" }
+      }
+    },
+
+    {
+      "name": "tay_day_bac",
+      "from": [22.0, 14.3, 2.5],
+      "to": [24.6, 15.0, 3.2],
+      "faces": {
+        "north": { "uv": [8, 12, 12, 14], "texture": "#cart" },
+        "south": { "uv": [8, 12, 12, 14], "texture": "#cart" },
+        "up":    { "uv": [8, 12, 12, 14], "texture": "#cart" },
+        "down":  { "uv": [8, 12, 12, 14], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "tay_day_nam",
+      "from": [22.0, 14.3, 12.8],
+      "to": [24.6, 15.0, 13.5],
+      "faces": {
+        "north": { "uv": [8, 12, 12, 14], "texture": "#cart" },
+        "south": { "uv": [8, 12, 12, 14], "texture": "#cart" },
+        "up":    { "uv": [8, 12, 12, 14], "texture": "#cart" },
+        "down":  { "uv": [8, 12, 12, 14], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "tay_day_ngang",
+      "from": [24.0, 14.2, 2.4],
+      "to": [24.9, 15.1, 13.6],
+      "faces": {
+        "north": { "uv": [12, 8, 16, 10], "texture": "#cart" },
+        "south": { "uv": [12, 8, 16, 10], "texture": "#cart" },
+        "east":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "west":  { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "up":    { "uv": [12, 8, 16, 12], "texture": "#cart" },
+        "down":  { "uv": [12, 8, 16, 12], "texture": "#cart" }
+      }
+    },
+
+    {
+      "name": "khay_lot_bep",
+      "from": [-4.4, 15.0, 4.6],
+      "to": [2.4, 15.3, 11.4],
+      "faces": {
+        "north": { "uv": [8, 14, 16, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 14, 16, 16], "texture": "#cart" },
+        "south": { "uv": [8, 14, 16, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 14, 16, 16], "texture": "#cart" },
+        "up":    { "uv": [8, 14, 16, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "vo_bep_than",
+      "from": [-3.8, 15.3, 5.2],
+      "to": [1.8, 19.0, 10.8],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 8], "texture": "#stove" },
+        "east":  { "uv": [8, 0, 16, 8], "texture": "#stove" },
+        "south": { "uv": [0, 0, 8, 8], "texture": "#stove" },
+        "west":  { "uv": [8, 0, 16, 8], "texture": "#stove" },
+        "up":    { "uv": [8, 0, 16, 2], "texture": "#stove" }
+      }
+    },
+    {
+      "name": "quai_bep_trai",
+      "from": [-4.2, 17.5, 7.2],
+      "to": [-3.8, 18.2, 8.8],
+      "faces": {
+        "north": { "uv": [8, 14, 12, 16], "texture": "#cart" },
+        "south": { "uv": [8, 14, 12, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 14, 12, 16], "texture": "#cart" },
+        "up":    { "uv": [8, 14, 12, 16], "texture": "#cart" },
+        "down":  { "uv": [8, 14, 12, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "quai_bep_phai",
+      "from": [1.8, 17.5, 7.2],
+      "to": [2.2, 18.2, 8.8],
+      "faces": {
+        "north": { "uv": [8, 14, 12, 16], "texture": "#cart" },
+        "south": { "uv": [8, 14, 12, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 14, 12, 16], "texture": "#cart" },
+        "up":    { "uv": [8, 14, 12, 16], "texture": "#cart" },
+        "down":  { "uv": [8, 14, 12, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "kieng_tb",
+      "from": [-3.2, 19.0, 5.8],
+      "to": [-2.3, 19.35, 6.7],
+      "faces": {
+        "north": { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "east":  { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "south": { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "west":  { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "up":    { "uv": [12, 8, 14, 10], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "kieng_db",
+      "from": [0.3, 19.0, 5.8],
+      "to": [1.2, 19.35, 6.7],
+      "faces": {
+        "north": { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "east":  { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "south": { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "west":  { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "up":    { "uv": [12, 8, 14, 10], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "kieng_tn",
+      "from": [-3.2, 19.0, 9.3],
+      "to": [-2.3, 19.35, 10.2],
+      "faces": {
+        "north": { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "east":  { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "south": { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "west":  { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "up":    { "uv": [12, 8, 14, 10], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "kieng_dn",
+      "from": [0.3, 19.0, 9.3],
+      "to": [1.2, 19.35, 10.2],
+      "faces": {
+        "north": { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "east":  { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "south": { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "west":  { "uv": [12, 8, 14, 10], "texture": "#cart" },
+        "up":    { "uv": [12, 8, 14, 10], "texture": "#cart" }
+      }
+    },
+
+    {
+      "name": "cot_kinh_tb",
+      "from": [5.0, 15.0, 1.5],
+      "to": [5.6, 26.5, 2.1],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "south": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 12, 10, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "cot_kinh_db",
+      "from": [20.4, 15.0, 1.5],
+      "to": [21.0, 26.5, 2.1],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "south": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 12, 10, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "cot_kinh_tn",
+      "from": [5.0, 15.0, 7.9],
+      "to": [5.6, 26.5, 8.5],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "south": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 12, 10, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "cot_kinh_dn",
+      "from": [20.4, 15.0, 7.9],
+      "to": [21.0, 26.5, 8.5],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "east":  { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "south": { "uv": [8, 12, 10, 16], "texture": "#cart" },
+        "west":  { "uv": [8, 12, 10, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "khung_noc_bac",
+      "from": [5.6, 25.9, 1.5],
+      "to": [20.4, 26.5, 2.1],
+      "faces": {
+        "north": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "south": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "up":    { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "down":  { "uv": [8, 12, 16, 14], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "khung_noc_nam",
+      "from": [5.6, 25.9, 7.9],
+      "to": [20.4, 26.5, 8.5],
+      "faces": {
+        "north": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "south": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "up":    { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "down":  { "uv": [8, 12, 16, 14], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "khung_noc_tay",
+      "from": [5.0, 25.9, 2.1],
+      "to": [5.6, 26.5, 7.9],
+      "faces": {
+        "east": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "west": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "up":   { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "down": { "uv": [8, 12, 16, 14], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "khung_noc_dong",
+      "from": [20.4, 25.9, 2.1],
+      "to": [21.0, 26.5, 7.9],
+      "faces": {
+        "east": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "west": { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "up":   { "uv": [8, 12, 16, 14], "texture": "#cart" },
+        "down": { "uv": [8, 12, 16, 14], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "kinh_truoc",
+      "from": [5.6, 15.0, 1.65],
+      "to": [20.4, 25.9, 1.9],
+      "faces": {
+        "north": { "uv": [0, 8, 8, 16], "texture": "#cart" },
+        "south": { "uv": [0, 8, 8, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "kinh_trai",
+      "from": [5.15, 15.0, 2.1],
+      "to": [5.4, 25.9, 7.9],
+      "faces": {
+        "east": { "uv": [0, 8, 8, 16], "texture": "#cart" },
+        "west": { "uv": [0, 8, 8, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "kinh_phai",
+      "from": [20.6, 15.0, 2.1],
+      "to": [20.85, 25.9, 7.9],
+      "faces": {
+        "east": { "uv": [0, 8, 8, 16], "texture": "#cart" },
+        "west": { "uv": [0, 8, 8, 16], "texture": "#cart" }
+      }
+    },
+    {
+      "name": "kinh_noc",
+      "from": [5.6, 26.1, 2.1],
+      "to": [20.4, 26.35, 7.9],
+      "faces": {
+        "up":   { "uv": [0, 8, 8, 16], "texture": "#cart" },
+        "down": { "uv": [0, 8, 8, 16], "texture": "#cart" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [65, 45, 0],
+      "translation": [-1, 1.5, 0],
+      "scale": [0.24, 0.24, 0.24]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 135, 0],
+      "translation": [0, 1.5, 0],
+      "scale": [0.26, 0.26, 0.26]
+    },
+    "ground": {
+      "translation": [0, 2.0, 0],
+      "scale": [0.2, 0.2, 0.2]
+    },
+    "gui": {
+      "rotation": [28, 145, 0],
+      "translation": [0.5, -1.8, 0],
+      "scale": [0.38, 0.38, 0.38]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:coal",
+    "F": "minecraft:flint",
+    "G": "minecraft:glass_pane",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "NF ",
+    "GCG",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "vnmod:gas_lighter"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,part=left":  { "model": "vnmod:block/plastic_table_left_red" },
+    "facing=north,part=right": { "model": "vnmod:block/plastic_table_right_red" },
+    "facing=east,part=left":   { "model": "vnmod:block/plastic_table_left_red", "y": 90 },
+    "facing=east,part=right":  { "model": "vnmod:block/plastic_table_right_red", "y": 90 },
+    "facing=south,part=left":  { "model": "vnmod:block/plastic_table_left_red", "y": 180 },
+    "facing=south,part=right": { "model": "vnmod:block/plastic_table_right_red", "y": 180 },
+    "facing=west,part=left":   { "model": "vnmod:block/plastic_table_left_red", "y": 270 },
+    "facing=west,part=right":  { "model": "vnmod:block/plastic_table_right_red", "y": 270 }
+  }
+}

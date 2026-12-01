@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>VNMod Batch Test Report</title>
+<style>
+  body { font-family: system-ui, Segoe UI, sans-serif; background:#0f172a; color:#e2e8f0; margin:24px; }
+  h1 { margin:0 0 8px; }
+  .stats { margin-bottom:16px; font-size:15px; color:#cbd5e1; }
+  .controls { display:flex; gap:8px; margin-bottom:14px; }
+  button { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:6px 12px; border-radius:6px; cursor:pointer; }
+  button:hover { background:#334155; }
+  table { width:100%; border-collapse:collapse; background:#1e293b; border-radius:8px; overflow:hidden; }
+  th, td { padding:10px 12px; border-bottom:1px solid #334155; text-align:left; font-size:13px; }
+  th { background:#0b1220; color:#94a3b8; }
+  .badge { padding:2px 8px; border-radius:999px; font-weight:700; font-size:12px; }
+  .pass { background:#14532d; color:#86efac; }
+  .fail { background:#7f1d1d; color:#fca5a5; }
+  code { color:#93c5fd; font-size:11px; }
+</style>
+</head>
+<body>
+<h1>VNMod Multi-Loader Batch Test Report</h1>
+<div class="stats">Thoi gian: 2026-11-30 12:03:26 | <b>9 PASS</b> / <b>0 FAIL</b> (Tong 9)</div>
+<div class="controls">
+  <button onclick="filterRows('ALL','ALL')">Tat ca (9)</button>
+  <button onclick="filterRows('FAIL','ALL')">Chi FAIL (0)</button>
+  <button onclick="filterRows('PASS','ALL')">Chi PASS (9)</button>
+  <button onclick="filterRows('ALL','fabric')">Fabric</button>
+  <button onclick="filterRows('ALL','neoforge')">NeoForge</button>
+  <button onclick="filterRows('ALL','forge')">Forge</button>
+</div>
+<table>
+  <thead><tr><th>Target</th><th>Ket qua</th><th>Thoi gian</th><th>Chi tiet</th><th>Log</th></tr></thead>
+  <tbody><tr data-status='PASS' data-loader='fabric'><td><b>1.21.11-fabric</b></td><td><span class='badge pass'>PASS</span></td><td>48.7s</td><td>Khoi dong + nap mod + tao world + datapack OK</td><td><code>C:\Users\CONDOI\AppData\Local\vnmod-batch-tester\servers\1.21.11-fabric\logs\latest.log</code></td></tr>
+<tr data-status='PASS' data-loader='forge'><td><b>1.21.11-forge</b></td><td><span class='badge pass'>PASS</span></td><td>53.3s</td><td>Khoi dong + nap mod + tao world + datapack OK</td><td><code>C:\Users\CONDOI\AppData\Local\vnmod-batch-tester\servers\1.21.11-forge\logs\latest.log</code></td></tr>
+<tr data-status='PASS' data-loader='neoforge'><td><b>1.21.11-neoforge</b></td><td><span class='badge pass'>PASS</span></td><td>49.2s</td><td>Khoi dong + nap mod + tao world + datapack OK</td><td><code>C:\Users\CONDOI\AppData\Local\vnmod-batch-tester\servers\1.21.11-neoforge\logs\latest.log</code></td></tr>
+<tr data-status='PASS' data-loader='fabric'><td><b>1.21.1-fabric</b></td><td><span class='badge pass'>PASS</span></td><td>110.9s</td><td>Khoi dong + nap mod + tao world + datapack OK</td><td><code>C:\Users\CONDOI\AppData\Local\vnmod-batch-tester\servers\1.21.1-fabric\logs\latest.log</code></td></tr>
+<tr data-status='PASS' data-loader='forge'><td><b>1.21.1-forge</b></td><td><span class='badge pass'>PASS</span></td><td>58.9s</td><td>Khoi dong + nap mod + tao world + datapack OK</td><td><code>C:\Users\CONDOI\AppData\Local\vnmod-batch-tester\servers\1.21.1-forge\logs\latest.log</code></td></tr>
+<tr data-status='PASS' data-loader='neoforge'><td><b>1.21.1-neoforge</b></td><td><span class='badge pass'>PASS</span></td><td>144.9s</td><td>Khoi dong + nap mod + tao world + datapack OK</td><td><code>C:\Users\CONDOI\AppData\Local\vnmod-batch-tester\servers\1.21.1-neoforge\logs\latest.log</code></td></tr>
+<tr data-status='PASS' data-loader='fabric'><td><b>26.3-fabric</b></td><td><span class='badge pass'>PASS</span></td><td>53.4s</td><td>Khoi dong + nap mod + tao world + datapack OK</td><td><code>C:\Users\CONDOI\AppData\Local\vnmod-batch-tester\servers\26.3-fabric\logs\latest.log</code></td></tr>
+<tr data-status='PASS' data-loader='forge'><td><b>26.3-forge</b></td><td><span class='badge pass'>PASS</span></td><td>41.6s</td><td>Khoi dong + nap mod + tao world + datapack OK</td><td><code>C:\Users\CONDOI\AppData\Local\vnmod-batch-tester\servers\26.3-forge\logs\latest.log</code></td></tr>
+<tr data-status='PASS' data-loader='neoforge'><td><b>26.3-neoforge</b></td><td><span class='badge pass'>PASS</span></td><td>35s</td><td>Khoi dong + nap mod + tao world + datapack OK</td><td><code>C:\Users\CONDOI\AppData\Local\vnmod-batch-tester\servers\26.3-neoforge\logs\latest.log</code></td></tr></tbody>
+</table>
+<script>
+function filterRows(status, loader) {
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const okS = status === 'ALL' || tr.dataset.status === status;
+    const okL = loader === 'ALL' || tr.dataset.loader === loader;
+    tr.style.display = (okS && okL) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "equipment",
+    "key":  {
+                "B":  {
+                          "item":  "minecraft:bamboo"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "pattern":  [
+                    " B",
+                    "IB",
+                    " B"
+                ],
+    "result":  {
+                   "count":  1,
+                   "id":  "vnmod:bamboo_pipe"
+               }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#vnmod:wild_crop_biomes",
+  "features": [
+    "vnmod:patch_wild_tobacco",
+    "vnmod:patch_wild_rustic_tobacco",
+    "vnmod:patch_wild_tea_bush"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,47 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "vnmod:block/glass_cup_empty"
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:block_state",
+        "block_state_property": "ice_uses",
+        "cases": [
+          {
+            "when": ["1", "2", "3"],
+            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_ice" }
+          }
+        ],
+        "fallback": { "type": "minecraft:empty" }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:block_state",
+        "block_state_property": "liquid",
+        "cases": [
+          {
+            "when": "water",
+            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_liquid_sugar" }
+          },
+          {
+            "when": "sugar",
+            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_liquid_sugar" }
+          },
+          {
+            "when": "tea",
+            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_liquid_tea" }
+          },
+          {
+            "when": "sweet_tea",
+            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_liquid_sweet_tea" }
+          }
+        ],
+        "fallback": { "type": "minecraft:empty" }
+      }
+    ]
+  }
+}

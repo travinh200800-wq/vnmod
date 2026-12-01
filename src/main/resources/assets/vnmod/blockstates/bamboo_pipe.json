@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "vnmod:block/bamboo_pipe" },
+    "facing=east":  { "model": "vnmod:block/bamboo_pipe", "y": 90 },
+    "facing=south": { "model": "vnmod:block/bamboo_pipe", "y": 180 },
+    "facing=west":  { "model": "vnmod:block/bamboo_pipe", "y": 270 }
+  }
+}

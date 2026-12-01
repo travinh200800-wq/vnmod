@@ -1,0 +1,12 @@
+{
+    "gives":  {
+                  "id":  "vnmod:rustic_tobacco_pouch"
+              },
+    "max_uses":  8,
+    "reputation_discount":  0.05,
+    "wants":  {
+                  "id":  "minecraft:emerald",
+                  "count":  3
+              },
+    "xp":  15
+}

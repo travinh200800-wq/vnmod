@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " S ",
+    "P P",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vnmod:rustic_tobacco_pouch"
+  }
+}

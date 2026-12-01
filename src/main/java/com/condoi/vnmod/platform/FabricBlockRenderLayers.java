@@ -1,0 +1,72 @@
+//? if fabric && >=26.1 {
+package com.condoi.vnmod.platform;
+
+/**
+ * MC 26.1+ automatically derives block chunk transparency from model textures.
+ */
+public final class FabricBlockRenderLayers {
+	private FabricBlockRenderLayers() {
+	}
+
+	public static void register() {
+	}
+}
+//?} else if fabric && >=1.21.6 && <26.1 {
+/*package com.condoi.vnmod.platform;
+
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+
+public final class FabricBlockRenderLayers {
+	private FabricBlockRenderLayers() {
+	}
+
+	public static void register() {
+		BlockRenderLayerMap.putBlocks(
+				ChunkSectionLayer.TRANSLUCENT,
+				TeaSetFeature.GLASS_CUP,
+				TeaSetFeature.WATER_JUG_20L,
+				TeaSetFeature.TEA_CART
+		);
+		BlockRenderLayerMap.putBlocks(
+				ChunkSectionLayer.CUTOUT,
+				TeaSetFeature.TEA_BUSH,
+				TobaccoFeature.TOBACCO_CROP,
+				TobaccoFeature.RUSTIC_TOBACCO_CROP,
+				TeaSetFeature.PLASTIC_STOOL_RED,
+				TeaSetFeature.PLASTIC_TABLE_RED
+		);
+	}
+}
+*///?} else if fabric && <1.21.6 {
+/*package com.condoi.vnmod.platform;
+
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.minecraft.client.renderer.RenderType;
+
+public final class FabricBlockRenderLayers {
+	private FabricBlockRenderLayers() {
+	}
+
+	public static void register() {
+		BlockRenderLayerMap.INSTANCE.putBlocks(
+				RenderType.translucent(),
+				TeaSetFeature.GLASS_CUP,
+				TeaSetFeature.WATER_JUG_20L,
+				TeaSetFeature.TEA_CART
+		);
+		BlockRenderLayerMap.INSTANCE.putBlocks(
+				RenderType.cutout(),
+				TeaSetFeature.TEA_BUSH,
+				TobaccoFeature.TOBACCO_CROP,
+				TobaccoFeature.RUSTIC_TOBACCO_CROP,
+				TeaSetFeature.PLASTIC_STOOL_RED,
+				TeaSetFeature.PLASTIC_TABLE_RED
+		);
+	}
+}
+*///?}

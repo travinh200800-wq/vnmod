@@ -1,0 +1,62 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/tobacco_leaf_young",
+    "stem": "vnmod:block/tobacco_stem",
+    "leaf_young": "vnmod:block/tobacco_leaf_young"
+  },
+  "elements": [
+    {
+      "from": [7.5, 0, 7.5],
+      "to": [8.5, 4.5, 8.5],
+      "faces": {
+        "north": { "uv": [4, 10, 12, 16], "texture": "#stem" },
+        "east": { "uv": [4, 10, 12, 16], "texture": "#stem" },
+        "south": { "uv": [4, 10, 12, 16], "texture": "#stem" },
+        "west": { "uv": [4, 10, 12, 16], "texture": "#stem" },
+        "up": { "uv": [4, 4, 12, 12], "texture": "#stem" }
+      }
+    },
+    {
+      "from": [5.5, 2.5, 8],
+      "to": [10.5, 2.5, 13.5],
+      "shade": false,
+      "rotation": { "origin": [8, 2.5, 8], "axis": "x", "angle": -22.5 },
+      "faces": {
+        "up": { "uv": [0, 0, 16, 16], "texture": "#leaf_young" },
+        "down": { "uv": [0, 0, 16, 16], "rotation": 180, "texture": "#leaf_young" }
+      }
+    },
+    {
+      "from": [5.5, 2.5, 2.5],
+      "to": [10.5, 2.5, 8],
+      "shade": false,
+      "rotation": { "origin": [8, 2.5, 8], "axis": "x", "angle": 22.5 },
+      "faces": {
+        "up": { "uv": [0, 0, 16, 16], "rotation": 180, "texture": "#leaf_young" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#leaf_young" }
+      }
+    },
+    {
+      "from": [8, 3.5, 5.5],
+      "to": [13.5, 3.5, 10.5],
+      "shade": false,
+      "rotation": { "origin": [8, 3.5, 8], "axis": "z", "angle": 22.5 },
+      "faces": {
+        "up": { "uv": [0, 0, 16, 16], "rotation": 270, "texture": "#leaf_young" },
+        "down": { "uv": [0, 0, 16, 16], "rotation": 270, "texture": "#leaf_young" }
+      }
+    },
+    {
+      "from": [2.5, 3.5, 5.5],
+      "to": [8, 3.5, 10.5],
+      "shade": false,
+      "rotation": { "origin": [8, 3.5, 8], "axis": "z", "angle": -22.5 },
+      "faces": {
+        "up": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#leaf_young" },
+        "down": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#leaf_young" }
+      }
+    }
+  ]
+}

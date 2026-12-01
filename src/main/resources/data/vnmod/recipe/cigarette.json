@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:dried_tobacco_leaf",
+    "minecraft:paper"
+  ],
+  "result": {
+    "count": 2,
+    "id": "vnmod:cigarette"
+  }
+}

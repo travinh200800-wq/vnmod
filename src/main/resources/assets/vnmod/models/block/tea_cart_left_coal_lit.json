@@ -1,0 +1,80 @@
+{
+    "textures":  {
+                     "stove":  "vnmod:block/coal_stove",
+                     "particle":  "vnmod:block/coal_stove"
+                 },
+    "elements":  [
+                     {
+                         "from":  [
+                                      3.1,
+                                      18.8,
+                                      5.6
+                                  ],
+                         "to":  [
+                                    7.9,
+                                    19.1,
+                                    10.4
+                                ],
+                         "shade":  false,
+                         "faces":  {
+                                       "up":  {
+                                                  "uv":  [
+                                                             8,
+                                                             8,
+                                                             16,
+                                                             16
+                                                         ],
+                                                  "texture":  "#stove"
+                                              }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      4.7,
+                                      15.6,
+                                      5.15
+                                  ],
+                         "to":  [
+                                    6.3,
+                                    16.5,
+                                    5.18
+                                ],
+                         "shade":  false,
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                10,
+                                                                10,
+                                                                14,
+                                                                14
+                                                            ],
+                                                     "texture":  "#stove"
+                                                 }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      4.7,
+                                      15.6,
+                                      10.82
+                                  ],
+                         "to":  [
+                                    6.3,
+                                    16.5,
+                                    10.85
+                                ],
+                         "shade":  false,
+                         "faces":  {
+                                       "south":  {
+                                                     "uv":  [
+                                                                10,
+                                                                10,
+                                                                14,
+                                                                14
+                                                            ],
+                                                     "texture":  "#stove"
+                                                 }
+                                   }
+                     }
+                 ]
+}

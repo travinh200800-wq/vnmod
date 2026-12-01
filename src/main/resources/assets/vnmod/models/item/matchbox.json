@@ -1,0 +1,28 @@
+{
+  "credit": "VN Mod - Bao diem Thong Nhat",
+  "textures": {
+    "match": "vnmod:item/matchbox",
+    "particle": "vnmod:item/matchbox"
+  },
+  "elements": [
+    {
+      "name": "vo_bao_diem",
+      "from": [5.8, 0.0, 4.6],
+      "to": [10.2, 1.8, 11.4],
+      "faces": {
+        "up":    { "uv": [0, 0, 10, 14], "texture": "#match" },
+        "down":  { "uv": [0, 0, 10, 14], "texture": "#match" },
+        "east":  { "uv": [10, 0, 16, 14], "rotation": 90, "texture": "#match" },
+        "west":  { "uv": [10, 0, 16, 14], "rotation": 90, "texture": "#match" },
+        "north": { "uv": [0, 14, 10, 16], "texture": "#match" },
+        "south": { "uv": [0, 14, 10, 16], "texture": "#match" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": { "rotation": [65, 30, 0], "translation": [0, 2.8, 3.2], "scale": [0.7, 0.7, 0.7] },
+    "firstperson_righthand": { "rotation": [15, 135, 0], "translation": [0, 5.5, 0], "scale": [0.8, 0.8, 0.8] },
+    "ground": { "translation": [0, 2.5, 0], "scale": [0.6, 0.6, 0.6] },
+    "gui": { "rotation": [45, 135, 0], "translation": [0, 7.2, 0], "scale": [1.6, 1.6, 1.6] }
+  }
+}

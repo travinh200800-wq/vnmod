@@ -1,0 +1,21 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "misc",
+    "key":  {
+                "B":  {
+                          "item":  "minecraft:bamboo"
+                      },
+                "S":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "pattern":  [
+                    "BSB",
+                    "SBS",
+                    "BSB"
+                ],
+    "result":  {
+                   "count":  1,
+                   "id":  "vnmod:drying_tray"
+               }
+}

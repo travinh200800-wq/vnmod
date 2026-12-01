@@ -1,0 +1,6 @@
+{
+  "parent": "vnmod:block/drying_layer_tl",
+  "textures": {
+    "fill": "vnmod:block/drying_dried"
+  }
+}

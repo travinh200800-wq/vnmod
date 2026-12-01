@@ -1,0 +1,7 @@
+{
+  "parent": "vnmod:block/plastic_table_base",
+  "textures": {
+    "side": "vnmod:block/plastic_table_red_side",
+    "top": "vnmod:block/plastic_table_red_top"
+  }
+}

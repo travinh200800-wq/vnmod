@@ -1,0 +1,65 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/tea_bush_leaves",
+    "stem": "vnmod:block/tea_stem",
+    "leaves": "vnmod:block/tea_bush_leaves",
+    "shoots": "vnmod:block/tea_shoots_cross"
+  },
+  "elements": [
+    {
+      "from": [6.8, 0, 6.8],
+      "to": [9.2, 4.0, 9.2],
+      "faces": {
+        "north": { "uv": [2, 4, 14, 16], "texture": "#stem" },
+        "east":  { "uv": [2, 4, 14, 16], "texture": "#stem" },
+        "south": { "uv": [2, 4, 14, 16], "texture": "#stem" },
+        "west":  { "uv": [2, 4, 14, 16], "texture": "#stem" }
+      }
+    },
+    {
+      "from": [2.5, 2.5, 2.5],
+      "to": [13.5, 10.5, 13.5],
+      "faces": {
+        "north": { "uv": [0, 2, 16, 14], "texture": "#leaves" },
+        "east":  { "uv": [0, 2, 16, 14], "texture": "#leaves" },
+        "south": { "uv": [0, 2, 16, 14], "texture": "#leaves" },
+        "west":  { "uv": [0, 2, 16, 14], "texture": "#leaves" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#leaves" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#leaves" }
+      }
+    },
+    {
+      "from": [4.0, 10.5, 4.0],
+      "to": [12.0, 12.2, 12.0],
+      "faces": {
+        "north": { "uv": [2, 0, 14, 3], "texture": "#leaves" },
+        "east":  { "uv": [2, 0, 14, 3], "texture": "#leaves" },
+        "south": { "uv": [2, 0, 14, 3], "texture": "#leaves" },
+        "west":  { "uv": [2, 0, 14, 3], "texture": "#leaves" },
+        "up":    { "uv": [2, 2, 14, 14], "texture": "#leaves" }
+      }
+    },
+    {
+      "from": [3, 9.5, 8],
+      "to": [13, 13.5, 8],
+      "shade": false,
+      "rotation": { "origin": [8, 11.5, 8], "axis": "y", "angle": 45 },
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#shoots" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#shoots" }
+      }
+    },
+    {
+      "from": [3, 9.5, 8],
+      "to": [13, 13.5, 8],
+      "shade": false,
+      "rotation": { "origin": [8, 11.5, 8], "axis": "y", "angle": -45 },
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#shoots" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#shoots" }
+      }
+    }
+  ]
+}

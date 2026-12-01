@@ -1,0 +1,23 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "building",
+    "key":  {
+                "P":  {
+                          "tag":  "minecraft:planks"
+                      },
+                "R":  {
+                          "item":  "minecraft:red_dye"
+                      },
+                "S":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "pattern":  [
+                    "PRP",
+                    "S S"
+                ],
+    "result":  {
+                   "count":  2,
+                   "id":  "vnmod:plastic_stool_red"
+               }
+}

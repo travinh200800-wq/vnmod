@@ -1,0 +1,24 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "misc",
+    "key":  {
+                "D":  {
+                          "item":  "vnmod:dried_tobacco_leaf"
+                      },
+                "F":  {
+                          "item":  "minecraft:sweet_berries"
+                      },
+                "P":  {
+                          "item":  "minecraft:paper"
+                      }
+            },
+    "pattern":  [
+                    "DDD",
+                    "DFD",
+                    "PPP"
+                ],
+    "result":  {
+                   "count":  1,
+                   "id":  "vnmod:pack_berry"
+               }
+}

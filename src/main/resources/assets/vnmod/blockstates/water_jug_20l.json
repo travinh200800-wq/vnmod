@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "vnmod:block/water_jug_20l" },
+    "facing=east":  { "model": "vnmod:block/water_jug_20l", "y": 90 },
+    "facing=south": { "model": "vnmod:block/water_jug_20l", "y": 180 },
+    "facing=west":  { "model": "vnmod:block/water_jug_20l", "y": 270 }
+  }
+}

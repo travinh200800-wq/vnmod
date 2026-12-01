@@ -1,0 +1,95 @@
+{
+  "credit": "VN Mod - Phich nuoc Rang Dong",
+  "textures": {
+    "flask": "vnmod:block/thermos_flask",
+    "particle": "vnmod:block/thermos_flask"
+  },
+  "elements": [
+    {
+      "name": "de_nhua",
+      "from": [5.1, 0.0, 5.1],
+      "to": [10.9, 1.0, 10.9],
+      "faces": {
+        "north": { "uv": [8, 12, 16, 14], "texture": "#flask" },
+        "east":  { "uv": [8, 12, 16, 14], "texture": "#flask" },
+        "south": { "uv": [8, 12, 16, 14], "texture": "#flask" },
+        "west":  { "uv": [8, 12, 16, 14], "texture": "#flask" },
+        "down":  { "uv": [8, 12, 16, 16], "texture": "#flask" }
+      }
+    },
+    {
+      "name": "than_phich",
+      "from": [5.3, 1.0, 5.3],
+      "to": [10.7, 10.2, 10.7],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 12], "texture": "#flask" },
+        "east":  { "uv": [8, 0, 16, 12], "texture": "#flask" },
+        "south": { "uv": [8, 0, 16, 12], "texture": "#flask" },
+        "west":  { "uv": [8, 0, 16, 12], "texture": "#flask" }
+      }
+    },
+    {
+      "name": "vai_phich",
+      "from": [5.6, 10.2, 5.6],
+      "to": [10.4, 11.8, 10.4],
+      "faces": {
+        "north": { "uv": [0, 12, 8, 14], "texture": "#flask" },
+        "east":  { "uv": [0, 12, 8, 14], "texture": "#flask" },
+        "south": { "uv": [0, 12, 8, 14], "texture": "#flask" },
+        "west":  { "uv": [0, 12, 8, 14], "texture": "#flask" },
+        "up":    { "uv": [0, 12, 8, 14], "texture": "#flask" }
+      }
+    },
+    {
+      "name": "nap_phich",
+      "from": [6.3, 11.8, 6.3],
+      "to": [9.7, 13.6, 9.7],
+      "faces": {
+        "north": { "uv": [0, 14, 8, 16], "texture": "#flask" },
+        "east":  { "uv": [0, 14, 8, 16], "texture": "#flask" },
+        "south": { "uv": [0, 14, 8, 16], "texture": "#flask" },
+        "west":  { "uv": [0, 14, 8, 16], "texture": "#flask" },
+        "up":    { "uv": [8, 14, 16, 16], "texture": "#flask" }
+      }
+    },
+    {
+      "name": "quai_tren",
+      "from": [7.5, 9.6, 10.4],
+      "to": [8.5, 10.6, 12.6],
+      "faces": {
+        "east":  { "uv": [8, 12, 12, 14], "texture": "#flask" },
+        "west":  { "uv": [8, 12, 12, 14], "texture": "#flask" },
+        "up":    { "uv": [8, 12, 12, 14], "texture": "#flask" },
+        "down":  { "uv": [8, 12, 12, 14], "texture": "#flask" }
+      }
+    },
+    {
+      "name": "quai_doc",
+      "from": [7.5, 3.0, 11.7],
+      "to": [8.5, 10.6, 12.6],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 16], "texture": "#flask" },
+        "south": { "uv": [8, 12, 10, 16], "texture": "#flask" },
+        "east":  { "uv": [8, 12, 10, 16], "texture": "#flask" },
+        "west":  { "uv": [8, 12, 10, 16], "texture": "#flask" }
+      }
+    },
+    {
+      "name": "quai_duoi",
+      "from": [7.5, 3.0, 10.7],
+      "to": [8.5, 3.9, 11.7],
+      "faces": {
+        "east": { "uv": [8, 12, 12, 14], "texture": "#flask" },
+        "west": { "uv": [8, 12, 12, 14], "texture": "#flask" },
+        "up":   { "uv": [8, 12, 12, 14], "texture": "#flask" },
+        "down": { "uv": [8, 12, 12, 14], "texture": "#flask" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": { "rotation": [65, 180, 0], "translation": [0, 1.5, 1.5], "scale": [0.55, 0.55, 0.55] },
+    "firstperson_righthand": { "rotation": [0, 140, 0], "translation": [0, 2.5, 0], "scale": [0.6, 0.6, 0.6] },
+    "ground": { "translation": [0, 2.0, 0], "scale": [0.45, 0.45, 0.45] },
+    "gui": { "rotation": [25, 135, 0], "translation": [0, 1.0, 0], "scale": [0.95, 0.95, 0.95] }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:planks",
+    "B": "minecraft:book",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "B I",
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vnmod:trading_counter"
+  }
+}

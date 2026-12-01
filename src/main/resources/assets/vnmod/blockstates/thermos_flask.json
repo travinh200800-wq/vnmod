@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "vnmod:block/thermos_flask" },
+    "facing=east":  { "model": "vnmod:block/thermos_flask", "y": 90 },
+    "facing=south": { "model": "vnmod:block/thermos_flask", "y": 180 },
+    "facing=west":  { "model": "vnmod:block/thermos_flask", "y": 270 }
+  }
+}

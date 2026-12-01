@@ -1,0 +1,1 @@
+{ "parent": "vnmod:item/cigarette_base", "textures": { "cig": "vnmod:item/cigarette_berry" } }

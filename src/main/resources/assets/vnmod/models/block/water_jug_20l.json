@@ -1,0 +1,111 @@
+{
+  "credit": "VN Mod - Binh nuoc loc 20L up nguoc",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "jug": "vnmod:block/water_jug_20l",
+    "particle": "vnmod:block/water_jug_20l"
+  },
+  "elements": [
+    {
+      "name": "chan_de_nhua_trang",
+      "from": [4.0, 0.0, 4.0],
+      "to": [12.0, 4.5, 12.0],
+      "faces": {
+        "north": { "uv": [0, 8, 8, 12], "texture": "#jug" },
+        "east":  { "uv": [0, 8, 8, 12], "texture": "#jug" },
+        "south": { "uv": [0, 8, 8, 12], "texture": "#jug" },
+        "west":  { "uv": [0, 8, 8, 12], "texture": "#jug" },
+        "up":    { "uv": [0, 12, 8, 16], "texture": "#jug" },
+        "down":  { "uv": [0, 12, 8, 16], "texture": "#jug" }
+      }
+    },
+    {
+      "name": "voi_nuoc_than",
+      "from": [7.3, 1.8, 2.5],
+      "to": [8.7, 3.0, 4.0],
+      "faces": {
+        "north": { "uv": [8, 12, 10, 14], "texture": "#jug" },
+        "east":  { "uv": [8, 12, 10, 14], "texture": "#jug" },
+        "west":  { "uv": [8, 12, 10, 14], "texture": "#jug" },
+        "up":    { "uv": [8, 12, 10, 14], "texture": "#jug" },
+        "down":  { "uv": [8, 12, 10, 14], "texture": "#jug" }
+      }
+    },
+    {
+      "name": "can_gat_voi",
+      "from": [7.5, 3.0, 2.2],
+      "to": [8.5, 3.8, 3.2],
+      "faces": {
+        "north": { "uv": [10, 12, 12, 14], "texture": "#jug" },
+        "east":  { "uv": [10, 12, 12, 14], "texture": "#jug" },
+        "south": { "uv": [10, 12, 12, 14], "texture": "#jug" },
+        "west":  { "uv": [10, 12, 12, 14], "texture": "#jug" },
+        "up":    { "uv": [10, 12, 12, 14], "texture": "#jug" }
+      }
+    },
+    {
+      "name": "co_binh_up_nguoc",
+      "from": [6.3, 4.5, 6.3],
+      "to": [9.7, 6.5, 9.7],
+      "faces": {
+        "north": { "uv": [8, 8, 16, 10], "texture": "#jug" },
+        "east":  { "uv": [8, 8, 16, 10], "texture": "#jug" },
+        "south": { "uv": [8, 8, 16, 10], "texture": "#jug" },
+        "west":  { "uv": [8, 8, 16, 10], "texture": "#jug" }
+      }
+    },
+    {
+      "name": "vai_binh_duoi",
+      "from": [4.5, 6.5, 4.5],
+      "to": [11.5, 8.5, 11.5],
+      "faces": {
+        "north": { "uv": [8, 0, 16, 2], "texture": "#jug" },
+        "east":  { "uv": [8, 0, 16, 2], "texture": "#jug" },
+        "south": { "uv": [8, 0, 16, 2], "texture": "#jug" },
+        "west":  { "uv": [8, 0, 16, 2], "texture": "#jug" },
+        "down":  { "uv": [8, 14, 16, 16], "texture": "#jug" }
+      }
+    },
+    {
+      "name": "khoi_nuoc_ben_trong",
+      "from": [3.9, 8.6, 3.9],
+      "to": [12.1, 19.5, 12.1],
+      "faces": {
+        "north": { "uv": [12, 12, 16, 16], "texture": "#jug" },
+        "east":  { "uv": [12, 12, 16, 16], "texture": "#jug" },
+        "south": { "uv": [12, 12, 16, 16], "texture": "#jug" },
+        "west":  { "uv": [12, 12, 16, 16], "texture": "#jug" },
+        "up":    { "uv": [12, 12, 16, 16], "texture": "#jug" }
+      }
+    },
+    {
+      "name": "than_binh_xanh_20l",
+      "from": [3.5, 8.5, 3.5],
+      "to": [12.5, 22.0, 12.5],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 8], "texture": "#jug" },
+        "east":  { "uv": [8, 0, 16, 8], "texture": "#jug" },
+        "south": { "uv": [8, 0, 16, 8], "texture": "#jug" },
+        "west":  { "uv": [8, 0, 16, 8], "texture": "#jug" }
+      }
+    },
+    {
+      "name": "day_binh_tren_cung",
+      "from": [4.0, 22.0, 4.0],
+      "to": [12.0, 23.5, 12.0],
+      "faces": {
+        "north": { "uv": [8, 10, 16, 12], "texture": "#jug" },
+        "east":  { "uv": [8, 10, 16, 12], "texture": "#jug" },
+        "south": { "uv": [8, 10, 16, 12], "texture": "#jug" },
+        "west":  { "uv": [8, 10, 16, 12], "texture": "#jug" },
+        "up":    { "uv": [8, 14, 16, 16], "texture": "#jug" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": { "rotation": [65, 180, 0], "translation": [0, 1.5, 0], "scale": [0.42, 0.42, 0.42] },
+    "firstperson_righthand": { "rotation": [0, 145, 0], "translation": [0, 1.5, 0], "scale": [0.45, 0.45, 0.45] },
+    "ground": { "translation": [0, 2.0, 0], "scale": [0.35, 0.35, 0.35] },
+    "gui": { "rotation": [25, 135, 0], "translation": [0, -1.2, 0], "scale": [0.58, 0.58, 0.58] }
+  }
+}

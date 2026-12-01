@@ -1,0 +1,63 @@
+plugins {
+    id("net.fabricmc.fabric-loom")
+}
+
+val mcVersion = property("minecraft_version").toString()
+val modVersion = rootProject.property("mod_version").toString()
+val loaderVersion = property("loader_version").toString()
+val fabricApiVersion = property("fabric_api_version").toString()
+val javaVer = property("java_version").toString().toInt()
+
+group = rootProject.property("mod_group").toString()
+version = "$modVersion+$mcVersion-fabric"
+
+base {
+    archivesName = "vnmod"
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:$mcVersion")
+    implementation("net.fabricmc:fabric-loader:$loaderVersion")
+    implementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
+}
+
+loom {
+    mods {
+        register("vnmod") {
+            sourceSet(sourceSets.main.get())
+        }
+    }
+}
+
+tasks.processResources {
+    val replaceProps = mapOf(
+        "version" to project.version.toString(),
+        "minecraft_version" to project.property("minecraft_version").toString(),
+        "loader_version" to project.property("loader_version").toString(),
+        "java_version" to project.property("java_version").toString(),
+        "fabric_entrypoint" to "com.condoi.vnmod.platform.FabricModEntrypoint"
+    )
+    exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "data/vnmod/neoforge/**", "data/vnmod/forge/**")
+    inputs.properties(replaceProps)
+
+    filesMatching(listOf("fabric.mod.json", "vnmod.mixins.json")) {
+        expand(replaceProps)
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(javaVer)
+    options.encoding = "UTF-8"
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+tasks.register<Copy>("buildAndCollect") {
+    group = "build"
+    from(tasks.jar.map { it.archiveFile })
+    into(rootProject.layout.buildDirectory.dir("libs"))
+    dependsOn(tasks.build)
+}

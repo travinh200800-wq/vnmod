@@ -1,0 +1,930 @@
+package com.condoi.vnmod.feature.teaset.blockentity;
+
+import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.core.util.ItemContainerHelper;
+import com.condoi.vnmod.feature.teaset.TeaEffects;
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.teaset.TeaStallRegistry;
+import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
+import com.condoi.vnmod.feature.teaset.block.TeaCartBlock;
+import com.condoi.vnmod.feature.teaset.block.TeaCartBlock.TeapotState;
+import com.condoi.vnmod.feature.teaset.item.AluminumTeapotItem;
+import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
+import com.condoi.vnmod.feature.teaset.item.TeacupItem;
+import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
+import com.condoi.vnmod.feature.tobacco.blockentity.TobaccoJarBlockEntity;
+import com.condoi.vnmod.feature.tobacco.item.CigaretteItem;
+import com.condoi.vnmod.feature.tobacco.item.CigarettePackItem;
+import com.condoi.vnmod.feature.tobacco.item.RusticTobaccoPouchItem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+//? if >=1.21.5 {
+import net.minecraft.core.component.DataComponentGetter;
+//?}
+//? if >=1.21.6 {
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+//?}
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
+//? if >=1.21.9 {
+import net.minecraft.world.entity.ContainerUser;
+//?}
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ShulkerBoxMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * BlockEntity for the sidewalk iced-tea cart (xe đẩy trà đá) storing attached counter items
+ * plus a built-in 27-slot Shulker-like storage chest that preserves its items when broken.
+ */
+public class TeaCartBlockEntity extends BlockEntity implements Container, MenuProvider {
+	public static final int CHEST_SLOTS = 27;
+	public static final int MAX_CUPS = 4;
+
+	private static final int TEAPOT_SLOT = 0;
+	private static final int TEA_BOX_SLOT = 1;
+	private static final int TRAY_SLOT = 2;
+	private static final int FIRST_CUP_SLOT = 3;
+	private static final int ATTACHMENT_SLOTS = 3 + MAX_CUPS;
+	private static final String TAG_ATTACHMENTS = "Attachments";
+	private static final String TAG_BREWING_TEA = "BrewingTea";
+	private static final String TAG_BREW_PROGRESS = "BrewProgress";
+	private static final String TAG_PLAYER_OWNED = "PlayerOwned";
+	private static final String TAG_CUPS_SOLD = "CupsSold";
+	private static final String TAG_EMERALDS_EARNED = "EmeraldsEarned";
+
+	private final NonNullList<ItemStack> chestItems = NonNullList.withSize(CHEST_SLOTS, ItemStack.EMPTY);
+	private final NonNullList<ItemStack> attachments = NonNullList.withSize(ATTACHMENT_SLOTS, ItemStack.EMPTY);
+	private final TeaTrayStorage cupStorage = new TeaTrayStorage(attachments, TEAPOT_SLOT, FIRST_CUP_SLOT, MAX_CUPS);
+	private boolean brewingTea = false;
+	private int brewProgress = 0;
+	private boolean playerOwned = false;
+	private int totalCupsSold = 0;
+	private int totalEmeraldsEarned = 0;
+
+	public TeaCartBlockEntity(BlockPos pos, BlockState state) {
+		super(TeaSetFeature.TEA_CART_BE, pos, state);
+	}
+
+	public TeaTrayStorage getCupStorage() {
+		return cupStorage;
+	}
+
+	public boolean hasTeapot() {
+		return cupStorage.hasTeapot();
+	}
+
+	public boolean hasWaterInTeapot() {
+		return hasTeapot() && AluminumTeapotItem.hasWater(attachments.get(TEAPOT_SLOT));
+	}
+
+	public boolean hasBoilingWaterInTeapot() {
+		return hasTeapot() && AluminumTeapotItem.hasBoilingWater(attachments.get(TEAPOT_SLOT));
+	}
+
+	public boolean isHeatingWater() {
+		return hasWaterInTeapot() && !hasBoilingWaterInTeapot() && !brewingTea && !hasBrewedTea() && brewProgress > 0;
+	}
+
+	public int getTeapotServings() {
+		return cupStorage.getTeapotServings();
+	}
+
+	public boolean hasBrewedTea() {
+		return cupStorage.hasBrewedTea();
+	}
+
+	public boolean hasTeaBox() {
+		return !attachments.get(TEA_BOX_SLOT).isEmpty();
+	}
+
+	public boolean hasTray() {
+		return !attachments.get(TRAY_SLOT).isEmpty();
+	}
+
+	public boolean hasAnyCup() {
+		return cupStorage.getCupCount() > 0;
+	}
+
+	public boolean hasAnyEmptyCup() {
+		return cupStorage.hasAnyEmptyCup();
+	}
+
+	public boolean hasAnyFilledCup() {
+		return cupStorage.hasAnyFilledCup();
+	}
+
+	public boolean tryPlaceTeapot(ItemStack source, boolean consume) {
+		if (cupStorage.tryPlaceTeapot(source, consume)) {
+			syncCartState();
+			return true;
+		}
+		return false;
+	}
+
+	public boolean tryFillTeapotWater() {
+		if (!hasTeapot() || hasWaterInTeapot() || hasBoilingWaterInTeapot() || hasBrewedTea()) {
+			return false;
+		}
+		AluminumTeapotItem.setHasWater(attachments.get(TEAPOT_SLOT), true);
+		brewProgress = 0;
+		syncCartState();
+		return true;
+	}
+
+	public boolean tryFillTeapotBoilingWater() {
+		if (!hasTeapot() || hasWaterInTeapot() || hasBoilingWaterInTeapot() || hasBrewedTea()) {
+			return false;
+		}
+		AluminumTeapotItem.setHasBoilingWater(attachments.get(TEAPOT_SLOT), true);
+		brewingTea = false;
+		brewProgress = 0;
+		syncCartState();
+		return true;
+	}
+
+	public boolean tryDrainBoilingWaterToThermos() {
+		if (!hasBoilingWaterInTeapot()) {
+			return false;
+		}
+		AluminumTeapotItem.setHasBoilingWater(attachments.get(TEAPOT_SLOT), false);
+		brewingTea = false;
+		brewProgress = 0;
+		syncCartState();
+		return true;
+	}
+
+	public boolean isBrewingTea() {
+		return brewingTea;
+	}
+
+	public int getBrewPercent() {
+		return Math.min(100, Math.round(brewProgress * 100.0f / AluminumTeapotItem.BREW_TIME_TICKS));
+	}
+
+	public boolean startBrewingTeapot() {
+		if (!hasTeapot() || !hasWaterInTeapot() || hasBrewedTea() || brewingTea) {
+			return false;
+		}
+		brewingTea = true;
+		syncCartState();
+		return true;
+	}
+
+	public static void serverTick(Level level, BlockPos pos, BlockState state, TeaCartBlockEntity cart) {
+		if (level instanceof ServerLevel serverLevel && level.getGameTime() % 20 == 0) {
+			TeaStallRegistry.trackCart(serverLevel, pos);
+		}
+		if (!cart.hasTeapot()) {
+			if (cart.brewingTea || cart.brewProgress > 0) {
+				cart.brewingTea = false;
+				cart.brewProgress = 0;
+				cart.syncCartState();
+			}
+			return;
+		}
+		if (cart.hasBrewedTea() || (!cart.brewingTea && !cart.hasWaterInTeapot())) {
+			return;
+		}
+		if (!state.getValue(TeaCartBlock.LIT)) {
+			return;
+		}
+
+		cart.brewProgress++;
+		if (cart.brewProgress % 20 == 0 && cart.brewProgress < AluminumTeapotItem.BREW_TIME_TICKS) {
+			level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 0.3f, 1.15f);
+			if (level instanceof ServerLevel serverLevel) {
+				TeaEffects.emitBrewSteam(serverLevel,
+						TeaCartBlock.getStoveParticlePos(pos, state.getValue(TeaCartBlock.FACING)).add(0.0, 0.25, 0.0));
+			}
+			cart.setChanged();
+		}
+
+		if (cart.brewProgress >= AluminumTeapotItem.BREW_TIME_TICKS) {
+			if (cart.brewingTea) {
+				cart.brewingTea = false;
+				cart.brewProgress = 0;
+				cart.tryBrewTeapot();
+			} else {
+				cart.brewProgress = 0;
+				AluminumTeapotItem.setHasBoilingWater(cart.attachments.get(TEAPOT_SLOT), true);
+				cart.syncCartState();
+			}
+			level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.85f, 1.15f);
+			if (level instanceof ServerLevel serverLevel) {
+				TeaEffects.emitBrewSteam(serverLevel,
+						TeaCartBlock.getStoveParticlePos(pos, state.getValue(TeaCartBlock.FACING)).add(0.0, 0.3, 0.0));
+			}
+		}
+	}
+
+	public boolean tryBrewTeapot() {
+		if (!hasTeapot() || (!hasWaterInTeapot() && !hasBoilingWaterInTeapot()) || hasBrewedTea()) {
+			return false;
+		}
+		brewingTea = false;
+		brewProgress = 0;
+		ItemStack pot = attachments.get(TEAPOT_SLOT);
+		AluminumTeapotItem.setHasWater(pot, false);
+		AluminumTeapotItem.setHasBoilingWater(pot, false);
+		AluminumTeapotItem.setServings(pot, AluminumTeapotItem.MAX_SERVINGS);
+		syncCartState();
+		return true;
+	}
+
+	public boolean consumeTeapotServing() {
+		int servings = getTeapotServings();
+		if (servings <= 0) {
+			return false;
+		}
+		AluminumTeapotItem.setServings(attachments.get(TEAPOT_SLOT), servings - 1);
+		syncCartState();
+		return true;
+	}
+
+	public ItemStack tryTakeTeapot() {
+		ItemStack pot = cupStorage.tryTakeTeapot();
+		if (!pot.isEmpty()) {
+			brewingTea = false;
+			brewProgress = 0;
+			syncCartState();
+		}
+		return pot;
+	}
+
+	public boolean tryPlaceCup(ItemStack source, boolean consume) {
+		if (cupStorage.tryPlaceCup(source, consume)) {
+			syncCartState();
+			return true;
+		}
+		return false;
+	}
+
+	public boolean tryMixGlass(
+			Level level,
+			BlockPos pos,
+			Player player,
+			net.minecraft.world.InteractionHand hand,
+			ItemStack ingredient
+	) {
+		if (cupStorage.tryMixGlassIngredient(level, pos, player, hand, ingredient)) {
+			syncCartState();
+			return true;
+		}
+		return false;
+	}
+
+	public boolean tryPourCups() {
+		if (cupStorage.tryPourCups()) {
+			syncCartState();
+			return true;
+		}
+		return false;
+	}
+
+	public ItemStack tryTakeFilledCup() {
+		ItemStack cup = cupStorage.tryTakeFilledCup();
+		if (!cup.isEmpty()) {
+			syncCartState();
+		}
+		return cup;
+	}
+
+	public TeaTrayStorage.ServedCup tryServeCustomerCup() {
+		TeaTrayStorage.ServedCup served = cupStorage.tryServeCustomerCup();
+		if (served != null) {
+			syncCartState();
+		}
+		return served;
+	}
+
+	public boolean tryReturnEmptyCup(ItemStack emptyCup) {
+		if (cupStorage.tryReturnEmptyCup(emptyCup)) {
+			syncCartState();
+			return true;
+		}
+		return false;
+	}
+
+	public ItemStack tryTakeCup() {
+		ItemStack cup = cupStorage.tryTakeCup();
+		if (!cup.isEmpty()) {
+			syncCartState();
+		}
+		return cup;
+	}
+
+	public boolean tryPlaceTeaBox(ItemStack source, boolean consume) {
+		if (hasTeaBox() || source.isEmpty()) {
+			return false;
+		}
+		attachments.set(TEA_BOX_SLOT, source.copyWithCount(1));
+		if (consume) {
+			source.shrink(1);
+		}
+		syncCartState();
+		return true;
+	}
+
+	public int getTeaBoxTotalCount() {
+		if (!hasTeaBox()) {
+			return 0;
+		}
+		return com.condoi.vnmod.core.ModRegistry.nonEmptyItems(attachments.get(TEA_BOX_SLOT)
+				.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY))
+				.mapToInt(ItemStack::getCount)
+				.sum();
+	}
+
+	public int tryInsertTeaLeavesIntoBox(ItemStack source, boolean consume) {
+		if (!hasTeaBox() || source.isEmpty()) {
+			return 0;
+		}
+		ItemStack box = attachments.get(TEA_BOX_SLOT);
+		NonNullList<ItemStack> boxItems = readBoxItems(box);
+		int inserted = TeaBoxBlockEntity.insertLeaves(boxItems, source, consume);
+		if (inserted > 0) {
+			writeBoxItems(box, boxItems);
+			syncCartState();
+		}
+		return inserted;
+	}
+
+	public ItemStack tryTakeTeaLeafStackFromBox() {
+		if (!hasTeaBox()) {
+			return ItemStack.EMPTY;
+		}
+		ItemStack box = attachments.get(TEA_BOX_SLOT);
+		NonNullList<ItemStack> boxItems = readBoxItems(box);
+		ItemStack taken = TeaBoxBlockEntity.takeLeafStack(boxItems);
+		if (!taken.isEmpty()) {
+			writeBoxItems(box, boxItems);
+			syncCartState();
+		}
+		return taken;
+	}
+
+	public ItemStack tryTakeTeaBox() {
+		ItemStack box = attachments.get(TEA_BOX_SLOT);
+		if (box.isEmpty()) {
+			return ItemStack.EMPTY;
+		}
+		attachments.set(TEA_BOX_SLOT, ItemStack.EMPTY);
+		syncCartState();
+		return box;
+	}
+
+	public boolean tryPlaceTray(ItemStack source, boolean consume) {
+		if (hasTray() || source.isEmpty()) {
+			return false;
+		}
+		attachments.set(TRAY_SLOT, source.copyWithCount(1));
+		if (consume) {
+			source.shrink(1);
+		}
+		syncCartState();
+		return true;
+	}
+
+	public ItemStack tryTakeTray() {
+		ItemStack tray = attachments.get(TRAY_SLOT);
+		if (tray.isEmpty()) {
+			return ItemStack.EMPTY;
+		}
+		attachments.set(TRAY_SLOT, ItemStack.EMPTY);
+		syncCartState();
+		return tray;
+	}
+
+	private static NonNullList<ItemStack> readBoxItems(ItemStack box) {
+		NonNullList<ItemStack> boxItems = NonNullList.withSize(TeaBoxBlockEntity.MAX_STACKS, ItemStack.EMPTY);
+		box.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(boxItems);
+		return boxItems;
+	}
+
+	private static void writeBoxItems(ItemStack box, NonNullList<ItemStack> boxItems) {
+		if (TeaBoxBlockEntity.countLeaves(boxItems) == 0) {
+			box.remove(DataComponents.CONTAINER);
+		} else {
+			box.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(boxItems));
+		}
+	}
+
+	public ItemStack toDropStack() {
+		ItemStack stack = new ItemStack(TeaSetFeature.TEA_CART);
+		if (!isEmpty()) {
+			stack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(chestItems));
+		}
+		return stack;
+	}
+
+	private void syncCartState() {
+		setChanged();
+		if (level != null && !level.isClientSide()) {
+			BlockState current = getBlockState();
+			if (current.getBlock() instanceof TeaCartBlock) {
+				TeapotState teapotState = !hasTeapot()
+						? TeapotState.NONE
+						: (hasBrewedTea() ? TeapotState.FILLED : TeapotState.EMPTY);
+				BlockState updated = current
+						.setValue(TeaCartBlock.TEAPOT, teapotState)
+						.setValue(TeaCartBlock.HAS_TEA_BOX, hasTeaBox())
+						.setValue(TeaCartBlock.HAS_TRAY, hasTray());
+				level.setBlock(worldPosition, updated, Block.UPDATE_ALL);
+				level.sendBlockUpdated(worldPosition, updated, updated, Block.UPDATE_ALL);
+
+				BlockPos rightPos = TeaCartBlock.getOtherHalfPos(worldPosition, current);
+				BlockState rightState = level.getBlockState(rightPos);
+				if (rightState.is(TeaSetFeature.TEA_CART)
+						&& rightState.getValue(TeaCartBlock.PART) == TeaCartBlock.CartPart.RIGHT) {
+					BlockState updatedRight = rightState
+							.setValue(TeaCartBlock.LIT, updated.getValue(TeaCartBlock.LIT))
+							.setValue(TeaCartBlock.TEAPOT, teapotState)
+							.setValue(TeaCartBlock.HAS_TEA_BOX, hasTeaBox())
+							.setValue(TeaCartBlock.HAS_TRAY, hasTray());
+					level.setBlock(rightPos, updatedRight, Block.UPDATE_ALL);
+				}
+			}
+		}
+	}
+
+	// ---- 27-slot Shulker-like Container & MenuProvider ----
+
+	@Override
+	public int getContainerSize() {
+		return CHEST_SLOTS;
+	}
+
+	@Override
+	public boolean isEmpty() {
+		for (ItemStack stack : chestItems) {
+			if (!stack.isEmpty()) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	@Override
+	public ItemStack getItem(int slot) {
+		return chestItems.get(slot);
+	}
+
+	@Override
+	public ItemStack removeItem(int slot, int amount) {
+		ItemStack removed = ContainerHelper.removeItem(chestItems, slot, amount);
+		if (!removed.isEmpty()) {
+			setChanged();
+		}
+		return removed;
+	}
+
+	@Override
+	public ItemStack removeItemNoUpdate(int slot) {
+		return ContainerHelper.takeItem(chestItems, slot);
+	}
+
+	@Override
+	public void setItem(int slot, ItemStack stack) {
+		chestItems.set(slot, stack);
+		stack.limitSize(getMaxStackSize(stack));
+		setChanged();
+	}
+
+	@Override
+	public boolean stillValid(Player player) {
+		return Container.stillValidBlockEntity(this, player);
+	}
+
+	@Override
+	public boolean canPlaceItem(int slot, ItemStack stack) {
+		return stack.getItem().canFitInsideContainerItems();
+	}
+
+	@Override
+	public void clearContent() {
+		chestItems.clear();
+		setChanged();
+	}
+
+	//? if >=1.21.9 {
+	@Override
+	public void stopOpen(ContainerUser user) {
+		if (level != null && !level.isClientSide() && !user.getLivingEntity().isSpectator()) {
+			level.playSound(null, worldPosition, SoundEvents.SHULKER_BOX_CLOSE, SoundSource.BLOCKS,
+					0.6f, level.getRandom().nextFloat() * 0.1f + 0.9f);
+		}
+	}
+	//?} else {
+	/*@Override
+	public void stopOpen(Player user) {
+		if (level != null && !level.isClientSide() && !user.isSpectator()) {
+			level.playSound(null, worldPosition, SoundEvents.SHULKER_BOX_CLOSE, SoundSource.BLOCKS,
+					0.6f, level.getRandom().nextFloat() * 0.1f + 0.9f);
+		}
+	}
+	*///?}
+
+	@Override
+	public Component getDisplayName() {
+		return Component.translatable("container.vnmod.tea_cart");
+	}
+
+	@Override
+	public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+		return new ShulkerBoxMenu(containerId, playerInventory, this);
+	}
+
+	// ---- NBT & DataComponents Persistence ----
+
+	public boolean isPlayerOwned() {
+		return playerOwned;
+	}
+
+	public void markPlayerOwned() {
+		if (!playerOwned) {
+			playerOwned = true;
+			setChanged();
+		}
+	}
+
+	public int getTotalCupsSold() {
+		return totalCupsSold;
+	}
+
+	public int getTotalEmeraldsEarned() {
+		return totalEmeraldsEarned;
+	}
+
+	public boolean canServeVillagerCustomer() {
+		return hasBrewedTea() || hasAnyFilledCup();
+	}
+
+	public record CigaretteSale(ItemStack cigaretteStack, int priceEmeralds) {
+	}
+
+	public static int getDrinkPrice(ItemStack cup) {
+		if (cup.isEmpty()) {
+			return 0;
+		}
+		if (cup.is(TeaSetFeature.GLASS_CUP.asItem())) {
+			return switch (GlassCupItem.getLiquid(cup)) {
+				case SWEET_TEA -> 3;
+				case TEA -> 2;
+				case WATER, SUGAR -> 1;
+				case NONE -> 0;
+			};
+		}
+		return 1;
+	}
+
+	public static int getCigarettePrice(net.minecraft.world.item.Item cig) {
+		if (cig == TobaccoFeature.CIGARETTE_BLACK || cig == TobaccoFeature.CIGARETTE_BERRY) {
+			return 3;
+		}
+		if (cig == TobaccoFeature.CIGARETTE_MENTHOL) {
+			return 2;
+		}
+		return 1;
+	}
+
+	/**
+	 * Draws 1 pre-made drink (iced tea, sweet iced tea, filtered water, or filled hot teacup)
+	 * from the Tea Cart's 27-slot chest for a waiting customer.
+	 */
+	public ItemStack drawPreparedDrinkFromChest() {
+		for (int i = 0; i < CHEST_SLOTS; i++) {
+			ItemStack stack = chestItems.get(i);
+			if (stack.isEmpty()) {
+				continue;
+			}
+			if (stack.is(TeaSetFeature.GLASS_CUP.asItem()) && GlassCupItem.isDrinkable(stack)) {
+				ItemStack one = GlassCupItem.createStack(GlassCupItem.getIceUses(stack), GlassCupItem.getLiquid(stack));
+				stack.shrink(1);
+				if (stack.isEmpty()) {
+					chestItems.set(i, ItemStack.EMPTY);
+				}
+				setChanged();
+				return one;
+			}
+			if (stack.is(TeaSetFeature.TEACUP.asItem()) && TeacupItem.isFilled(stack)) {
+				ItemStack one = TeacupItem.createFilledCup();
+				stack.shrink(1);
+				if (stack.isEmpty()) {
+					chestItems.set(i, ItemStack.EMPTY);
+				}
+				setChanged();
+				return one;
+			}
+		}
+		return ItemStack.EMPTY;
+	}
+
+	/**
+	 * Stores an empty returned glass/cup back into the Tea Cart's 27-slot chest (or tray showcase if space).
+	 */
+	public boolean returnEmptyCupToChest(ItemStack emptyCup) {
+		if (emptyCup.isEmpty()) {
+			return false;
+		}
+		for (int i = 0; i < CHEST_SLOTS; i++) {
+			ItemStack slot = chestItems.get(i);
+			if (ItemStack.isSameItemSameComponents(slot, emptyCup) && slot.getCount() < slot.getMaxStackSize()) {
+				slot.grow(1);
+				setChanged();
+				return true;
+			}
+		}
+		for (int i = 0; i < CHEST_SLOTS; i++) {
+			if (chestItems.get(i).isEmpty()) {
+				chestItems.set(i, emptyCup.copyWithCount(1));
+				setChanged();
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Draws 1 cigarette (either loose or from a cigarette pack) out of the Tea Cart's 27-slot chest.
+	 */
+	public CigaretteSale drawCigaretteFromChest() {
+		for (int i = 0; i < CHEST_SLOTS; i++) {
+			ItemStack stack = chestItems.get(i);
+			if (stack.isEmpty()) {
+				continue;
+			}
+			if (stack.getItem() instanceof CigaretteItem cigItem) {
+				ItemStack one = stack.copyWithCount(1);
+				stack.shrink(1);
+				if (stack.isEmpty()) {
+					chestItems.set(i, ItemStack.EMPTY);
+				}
+				setChanged();
+				return new CigaretteSale(one, getCigarettePrice(cigItem));
+			}
+			if (stack.getItem() instanceof CigarettePackItem packItem) {
+				int maxDamage = stack.getMaxDamage();
+				int nextDamage = stack.getDamageValue() + 1;
+				ItemStack cig = new ItemStack(packItem.getCigaretteItem());
+				if (nextDamage >= maxDamage) {
+					chestItems.set(i, ItemStack.EMPTY);
+				} else {
+					stack.setDamageValue(nextDamage);
+				}
+				setChanged();
+				return new CigaretteSale(cig, getCigarettePrice(cig.getItem()));
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Draws 1 pinch of rustic tobacco (Thuốc Lào) from the Tea Cart's 27-slot chest:
+	 * loose shredded leaf, inside a Rustic Tobacco Pouch, or inside a stored Tobacco Jar.
+	 */
+	public boolean drawRusticTobaccoFromChest() {
+		for (int i = 0; i < CHEST_SLOTS; i++) {
+			ItemStack stack = chestItems.get(i);
+			if (stack.isEmpty()) {
+				continue;
+			}
+			if (stack.is(TobaccoFeature.RUSTIC_TOBACCO_SHREDDED)) {
+				stack.shrink(1);
+				if (stack.isEmpty()) {
+					chestItems.set(i, ItemStack.EMPTY);
+				}
+				setChanged();
+				return true;
+			}
+			if (stack.getItem() instanceof RusticTobaccoPouchItem) {
+				int stored = RusticTobaccoPouchItem.getStored(stack);
+				if (stored > 0) {
+					RusticTobaccoPouchItem.setStored(stack, stored - 1);
+					setChanged();
+					return true;
+				}
+			}
+			if (stack.is(TobaccoFeature.TOBACCO_JAR)) {
+				NonNullList<ItemStack> jarItems = NonNullList.withSize(TobaccoJarBlockEntity.MAX_STACKS, ItemStack.EMPTY);
+				stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(jarItems);
+				if (ItemContainerHelper.takeUpTo(jarItems, 1) > 0) {
+					if (ItemContainerHelper.countItems(jarItems) == 0) {
+						stack.remove(DataComponents.CONTAINER);
+					} else {
+						stack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(jarItems));
+					}
+					setChanged();
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Deposits Emerald revenue into the Tea Cart's 27-slot chest (or drops on top if completely full).
+	 */
+	public void depositSaleRevenue(ServerLevel level, BlockPos cartPos, int emeralds, int saleCount) {
+		if (emeralds <= 0) {
+			return;
+		}
+		insertEmeraldRevenue(level, cartPos, emeralds);
+		recordSaleStats(emeralds, saleCount);
+		level.playSound(null, cartPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.55f, 1.25f);
+		level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+				cartPos.getX() + 0.5, cartPos.getY() + 1.4, cartPos.getZ() + 0.5,
+				5, 0.35, 0.25, 0.35, 0.02);
+	}
+
+	public void recordSaleStats(int emeralds, int saleCount) {
+		totalCupsSold += Math.max(1, saleCount);
+		totalEmeraldsEarned += Math.max(0, emeralds);
+		setChanged();
+	}
+
+	public int serveVillagerCustomer(ServerLevel level, BlockPos cartPos, PlateBlockEntity snackPlate) {
+		return serveVillagerCustomer(level, cartPos, snackPlate, null);
+	}
+
+	/**
+	 * Legacy fallback server helper for non-tray customer payment.
+	 */
+	public int serveVillagerCustomer(
+			ServerLevel level,
+			BlockPos cartPos,
+			PlateBlockEntity snackPlate,
+			PlasticTableBlockEntity snackTable
+	) {
+		if (!playerOwned || !canServeVillagerCustomer()) {
+			return 0;
+		}
+		boolean served = consumeTeapotServing();
+		if (!served && cupStorage.consumeAnyFilledCup()) {
+			served = true;
+			syncCartState();
+		}
+		if (!served) {
+			return 0;
+		}
+
+		int emeralds = 1;
+		boolean ateSeed = (snackPlate != null && !snackPlate.isEmpty() && snackPlate.tryEatOne())
+				|| (snackTable != null && snackTable.hasPlateSeeds() && snackTable.tryEatOnePlateSeed());
+		if (ateSeed) {
+			emeralds++;
+		}
+
+		depositSaleRevenue(level, cartPos, emeralds, 1);
+		return emeralds;
+	}
+
+	private void insertEmeraldRevenue(ServerLevel level, BlockPos cartPos, int count) {
+		int remaining = count;
+		for (int i = 0; i < CHEST_SLOTS && remaining > 0; i++) {
+			ItemStack slotStack = chestItems.get(i);
+			if (slotStack.is(Items.EMERALD) && slotStack.getCount() < slotStack.getMaxStackSize()) {
+				int add = Math.min(remaining, slotStack.getMaxStackSize() - slotStack.getCount());
+				slotStack.grow(add);
+				remaining -= add;
+			}
+		}
+		for (int i = 0; i < CHEST_SLOTS && remaining > 0; i++) {
+			if (chestItems.get(i).isEmpty()) {
+				int add = Math.min(remaining, 64);
+				chestItems.set(i, new ItemStack(Items.EMERALD, add));
+				remaining -= add;
+			}
+		}
+		if (remaining > 0) {
+			Containers.dropItemStack(level, cartPos.getX() + 0.5, cartPos.getY() + 1.15, cartPos.getZ() + 0.5,
+					new ItemStack(Items.EMERALD, remaining));
+		}
+	}
+
+	//? if >=1.21.6 {
+	@Override
+	protected void loadAdditional(ValueInput input) {
+		super.loadAdditional(input);
+		chestItems.clear();
+		ContainerHelper.loadAllItems(input, chestItems);
+		attachments.clear();
+		ContainerHelper.loadAllItems(input.childOrEmpty(TAG_ATTACHMENTS), attachments);
+		brewingTea = input.getBooleanOr(TAG_BREWING_TEA, false);
+		brewProgress = input.getIntOr(TAG_BREW_PROGRESS, 0);
+		playerOwned = input.getBooleanOr(TAG_PLAYER_OWNED, false);
+		totalCupsSold = input.getIntOr(TAG_CUPS_SOLD, 0);
+		totalEmeraldsEarned = input.getIntOr(TAG_EMERALDS_EARNED, 0);
+	}
+
+	@Override
+	protected void saveAdditional(ValueOutput output) {
+		super.saveAdditional(output);
+		ContainerHelper.saveAllItems(output, chestItems);
+		ContainerHelper.saveAllItems(output.child(TAG_ATTACHMENTS), attachments);
+		output.putBoolean(TAG_BREWING_TEA, brewingTea);
+		output.putInt(TAG_BREW_PROGRESS, brewProgress);
+		output.putBoolean(TAG_PLAYER_OWNED, playerOwned);
+		output.putInt(TAG_CUPS_SOLD, totalCupsSold);
+		output.putInt(TAG_EMERALDS_EARNED, totalEmeraldsEarned);
+	}
+	//?} else {
+	/*@Override
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		chestItems.clear();
+		ContainerHelper.loadAllItems(tag, chestItems, registries);
+		attachments.clear();
+		if (tag.contains(TAG_ATTACHMENTS)) {
+			ContainerHelper.loadAllItems(ModRegistry.getCompound(tag, TAG_ATTACHMENTS), attachments, registries);
+		}
+		brewingTea = ModRegistry.getBool(tag, TAG_BREWING_TEA, false);
+		brewProgress = ModRegistry.getInt(tag, TAG_BREW_PROGRESS, 0);
+		playerOwned = ModRegistry.getBool(tag, TAG_PLAYER_OWNED, false);
+		totalCupsSold = ModRegistry.getInt(tag, TAG_CUPS_SOLD, 0);
+		totalEmeraldsEarned = ModRegistry.getInt(tag, TAG_EMERALDS_EARNED, 0);
+	}
+
+	@Override
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		ContainerHelper.saveAllItems(tag, chestItems, registries);
+		CompoundTag attTag = new CompoundTag();
+		ContainerHelper.saveAllItems(attTag, attachments, registries);
+		tag.put(TAG_ATTACHMENTS, attTag);
+		tag.putBoolean(TAG_BREWING_TEA, brewingTea);
+		tag.putInt(TAG_BREW_PROGRESS, brewProgress);
+		tag.putBoolean(TAG_PLAYER_OWNED, playerOwned);
+		tag.putInt(TAG_CUPS_SOLD, totalCupsSold);
+		tag.putInt(TAG_EMERALDS_EARNED, totalEmeraldsEarned);
+	}
+	*///?}
+
+	//? if >=1.21.5 {
+	@Override
+	protected void applyImplicitComponents(DataComponentGetter components) {
+		super.applyImplicitComponents(components);
+		chestItems.clear();
+		components.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(chestItems);
+	}
+	//?} else {
+	/*@Override
+	protected void applyImplicitComponents(BlockEntity.DataComponentInput components) {
+		super.applyImplicitComponents(components);
+		chestItems.clear();
+		components.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(chestItems);
+	}
+	*///?}
+
+	@Override
+	protected void collectImplicitComponents(DataComponentMap.Builder builder) {
+		super.collectImplicitComponents(builder);
+		if (!isEmpty()) {
+			builder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(chestItems));
+		}
+	}
+
+	//? if >=1.21.5 {
+	@Override
+	//?}
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		// Only drop counter attachments; chestItems stay preserved inside the dropped cart item
+		if (level != null) {
+			TeaStallRegistry.untrackCart(level, pos);
+			Containers.dropContents(level, pos, attachments);
+		}
+	}
+
+	@Override
+	public Packet<ClientGamePacketListener> getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this);
+	}
+
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return saveCustomOnly(registries);
+	}
+}

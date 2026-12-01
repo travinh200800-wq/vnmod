@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[51,)"
+license="All-Rights-Reserved"
+
+[[mods]]
+modId="vnmod"
+version="${version}"
+displayName="Vietnam Mod"
+authors="CONDOI"
+description='''
+A multi-loader mod bringing Vietnamese tea stalls, rustic tobacco, and daily life into Minecraft.
+'''
+
+[[dependencies.vnmod]]
+modId="forge"
+mandatory=true
+versionRange="${forge_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.vnmod]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"

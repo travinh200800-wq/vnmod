@@ -1,0 +1,58 @@
+{
+  "multipart": [
+    { "when": { "part": "left",  "facing": "north" }, "apply": { "model": "vnmod:block/tea_cart_left_base" } },
+    { "when": { "part": "left",  "facing": "east" },  "apply": { "model": "vnmod:block/tea_cart_left_base", "y": 90 } },
+    { "when": { "part": "left",  "facing": "south" }, "apply": { "model": "vnmod:block/tea_cart_left_base", "y": 180 } },
+    { "when": { "part": "left",  "facing": "west" },  "apply": { "model": "vnmod:block/tea_cart_left_base", "y": 270 } },
+
+    { "when": { "part": "right", "facing": "north" }, "apply": { "model": "vnmod:block/tea_cart_right_base" } },
+    { "when": { "part": "right", "facing": "east" },  "apply": { "model": "vnmod:block/tea_cart_right_base", "y": 90 } },
+    { "when": { "part": "right", "facing": "south" }, "apply": { "model": "vnmod:block/tea_cart_right_base", "y": 180 } },
+    { "when": { "part": "right", "facing": "west" },  "apply": { "model": "vnmod:block/tea_cart_right_base", "y": 270 } },
+
+    { "when": { "part": "left",  "facing": "north", "lit": "false" }, "apply": { "model": "vnmod:block/tea_cart_left_coal_unlit" } },
+    { "when": { "part": "left",  "facing": "east",  "lit": "false" }, "apply": { "model": "vnmod:block/tea_cart_left_coal_unlit", "y": 90 } },
+    { "when": { "part": "left",  "facing": "south", "lit": "false" }, "apply": { "model": "vnmod:block/tea_cart_left_coal_unlit", "y": 180 } },
+    { "when": { "part": "left",  "facing": "west",  "lit": "false" }, "apply": { "model": "vnmod:block/tea_cart_left_coal_unlit", "y": 270 } },
+
+    { "when": { "part": "left",  "facing": "north", "lit": "true" },  "apply": { "model": "vnmod:block/tea_cart_left_coal_lit" } },
+    { "when": { "part": "left",  "facing": "east",  "lit": "true" },  "apply": { "model": "vnmod:block/tea_cart_left_coal_lit", "y": 90 } },
+    { "when": { "part": "left",  "facing": "south", "lit": "true" },  "apply": { "model": "vnmod:block/tea_cart_left_coal_lit", "y": 180 } },
+    { "when": { "part": "left",  "facing": "west",  "lit": "true" },  "apply": { "model": "vnmod:block/tea_cart_left_coal_lit", "y": 270 } },
+
+    { "when": { "part": "left",  "facing": "north", "teapot": "empty|filled" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_body" } },
+    { "when": { "part": "left",  "facing": "east",  "teapot": "empty|filled" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_body", "y": 90 } },
+    { "when": { "part": "left",  "facing": "south", "teapot": "empty|filled" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_body", "y": 180 } },
+    { "when": { "part": "left",  "facing": "west",  "teapot": "empty|filled" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_body", "y": 270 } },
+
+    { "when": { "part": "left",  "facing": "north", "teapot": "empty" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_lid_closed" } },
+    { "when": { "part": "left",  "facing": "east",  "teapot": "empty" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_lid_closed", "y": 90 } },
+    { "when": { "part": "left",  "facing": "south", "teapot": "empty" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_lid_closed", "y": 180 } },
+    { "when": { "part": "left",  "facing": "west",  "teapot": "empty" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_lid_closed", "y": 270 } },
+
+    { "when": { "part": "left",  "facing": "north", "teapot": "filled" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_lid_open" } },
+    { "when": { "part": "left",  "facing": "east",  "teapot": "filled" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_lid_open", "y": 90 } },
+    { "when": { "part": "left",  "facing": "south", "teapot": "filled" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_lid_open", "y": 180 } },
+    { "when": { "part": "left",  "facing": "west",  "teapot": "filled" }, "apply": { "model": "vnmod:block/tea_cart_left_teapot_lid_open", "y": 270 } },
+
+    { "when": { "part": "left",  "facing": "north", "has_tea_box": "true" }, "apply": { "model": "vnmod:block/tea_cart_left_tea_box" } },
+    { "when": { "part": "left",  "facing": "east",  "has_tea_box": "true" }, "apply": { "model": "vnmod:block/tea_cart_left_tea_box", "y": 90 } },
+    { "when": { "part": "left",  "facing": "south", "has_tea_box": "true" }, "apply": { "model": "vnmod:block/tea_cart_left_tea_box", "y": 180 } },
+    { "when": { "part": "left",  "facing": "west",  "has_tea_box": "true" }, "apply": { "model": "vnmod:block/tea_cart_left_tea_box", "y": 270 } },
+
+    { "when": { "part": "right", "facing": "north", "has_tea_box": "true" }, "apply": { "model": "vnmod:block/tea_cart_right_tea_box" } },
+    { "when": { "part": "right", "facing": "east",  "has_tea_box": "true" }, "apply": { "model": "vnmod:block/tea_cart_right_tea_box", "y": 90 } },
+    { "when": { "part": "right", "facing": "south", "has_tea_box": "true" }, "apply": { "model": "vnmod:block/tea_cart_right_tea_box", "y": 180 } },
+    { "when": { "part": "right", "facing": "west",  "has_tea_box": "true" }, "apply": { "model": "vnmod:block/tea_cart_right_tea_box", "y": 270 } },
+
+    { "when": { "part": "left",  "facing": "north", "has_tray": "true" }, "apply": { "model": "vnmod:block/tea_cart_left_tray" } },
+    { "when": { "part": "left",  "facing": "east",  "has_tray": "true" }, "apply": { "model": "vnmod:block/tea_cart_left_tray", "y": 90 } },
+    { "when": { "part": "left",  "facing": "south", "has_tray": "true" }, "apply": { "model": "vnmod:block/tea_cart_left_tray", "y": 180 } },
+    { "when": { "part": "left",  "facing": "west",  "has_tray": "true" }, "apply": { "model": "vnmod:block/tea_cart_left_tray", "y": 270 } },
+
+    { "when": { "part": "right", "facing": "north", "has_tray": "true" }, "apply": { "model": "vnmod:block/tea_cart_right_tray" } },
+    { "when": { "part": "right", "facing": "east",  "has_tray": "true" }, "apply": { "model": "vnmod:block/tea_cart_right_tray", "y": 90 } },
+    { "when": { "part": "right", "facing": "south", "has_tray": "true" }, "apply": { "model": "vnmod:block/tea_cart_right_tray", "y": 180 } },
+    { "when": { "part": "right", "facing": "west",  "has_tray": "true" }, "apply": { "model": "vnmod:block/tea_cart_right_tray", "y": 270 } }
+  ]
+}

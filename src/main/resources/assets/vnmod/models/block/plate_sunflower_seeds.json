@@ -1,0 +1,32 @@
+{
+  "textures": {
+    "plate": "vnmod:block/plate",
+    "particle": "vnmod:block/plate"
+  },
+  "elements": [
+    {
+      "name": "u_hat_duoi",
+      "from": [5.4, 0.4, 5.4],
+      "to": [10.6, 1.3, 10.6],
+      "faces": {
+        "north": { "uv": [8, 0, 16, 2], "texture": "#plate" },
+        "east":  { "uv": [8, 0, 16, 2], "texture": "#plate" },
+        "south": { "uv": [8, 0, 16, 2], "texture": "#plate" },
+        "west":  { "uv": [8, 0, 16, 2], "texture": "#plate" },
+        "up":    { "uv": [8, 0, 16, 8], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "u_hat_dinh",
+      "from": [6.3, 1.3, 6.3],
+      "to": [9.7, 1.9, 9.7],
+      "faces": {
+        "north": { "uv": [9, 1, 15, 3], "texture": "#plate" },
+        "east":  { "uv": [9, 1, 15, 3], "texture": "#plate" },
+        "south": { "uv": [9, 1, 15, 3], "texture": "#plate" },
+        "west":  { "uv": [9, 1, 15, 3], "texture": "#plate" },
+        "up":    { "uv": [9, 1, 15, 7], "texture": "#plate" }
+      }
+    }
+  ]
+}

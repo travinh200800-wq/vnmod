@@ -1,0 +1,62 @@
+{
+  "credit": "VN Mod - Bat lua ga nhua trong",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "lighter": "vnmod:item/gas_lighter",
+    "particle": "vnmod:item/gas_lighter"
+  },
+  "elements": [
+    {
+      "name": "ong_ga_ben_trong",
+      "from": [7.7, 3.6, 7.7],
+      "to": [8.3, 8.8, 8.3],
+      "faces": {
+        "north": { "uv": [12, 8, 14, 16], "texture": "#lighter" },
+        "east":  { "uv": [12, 8, 14, 16], "texture": "#lighter" },
+        "south": { "uv": [12, 8, 14, 16], "texture": "#lighter" },
+        "west":  { "uv": [12, 8, 14, 16], "texture": "#lighter" }
+      }
+    },
+    {
+      "name": "than_nhua_trong",
+      "from": [6.8, 3.2, 7.25],
+      "to": [9.2, 9.0, 8.75],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 12], "texture": "#lighter" },
+        "south": { "uv": [0, 0, 8, 12], "texture": "#lighter" },
+        "east":  { "uv": [8, 0, 12, 12], "texture": "#lighter" },
+        "west":  { "uv": [8, 0, 12, 12], "texture": "#lighter" },
+        "down":  { "uv": [0, 12, 8, 16], "texture": "#lighter" }
+      }
+    },
+    {
+      "name": "chup_inox",
+      "from": [6.75, 9.0, 7.2],
+      "to": [8.45, 11.2, 8.8],
+      "faces": {
+        "north": { "uv": [8, 12, 12, 16], "texture": "#lighter" },
+        "south": { "uv": [8, 12, 12, 16], "texture": "#lighter" },
+        "east":  { "uv": [8, 12, 12, 16], "texture": "#lighter" },
+        "west":  { "uv": [8, 12, 12, 16], "texture": "#lighter" },
+        "up":    { "uv": [12, 0, 16, 4], "texture": "#lighter" }
+      }
+    },
+    {
+      "name": "nut_bam_do",
+      "from": [8.45, 9.0, 7.35],
+      "to": [9.35, 10.3, 8.65],
+      "faces": {
+        "north": { "uv": [12, 4, 16, 8], "texture": "#lighter" },
+        "south": { "uv": [12, 4, 16, 8], "texture": "#lighter" },
+        "east":  { "uv": [12, 4, 16, 8], "texture": "#lighter" },
+        "up":    { "uv": [12, 4, 16, 8], "texture": "#lighter" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": { "rotation": [15, 90, 0], "translation": [0, 1.5, 1.2], "scale": [0.65, 0.65, 0.65] },
+    "firstperson_righthand": { "rotation": [0, 110, 0], "translation": [0, 3.0, 0], "scale": [0.75, 0.75, 0.75] },
+    "ground": { "rotation": [90, 0, 0], "translation": [0, 1.0, 0], "scale": [0.6, 0.6, 0.6] },
+    "gui": { "rotation": [25, 145, 0], "translation": [0, 1.5, 0], "scale": [1.5, 1.5, 1.5] }
+  }
+}

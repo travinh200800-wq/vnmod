@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sunflower",
+    "minecraft:sunflower"
+  ],
+  "result": {
+    "count": 64,
+    "id": "vnmod:fresh_sunflower_seeds"
+  }
+}

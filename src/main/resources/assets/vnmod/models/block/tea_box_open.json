@@ -1,0 +1,171 @@
+{
+  "credit": "VN Mod - Hop thiec dung tra (Mo nap lo che kho)",
+  "textures": {
+    "box": "vnmod:block/tea_box",
+    "particle": "vnmod:block/tea_box"
+  },
+  "elements": [
+    {
+      "name": "de_vien_vang",
+      "from": [5.45, 0.0, 5.45],
+      "to": [10.55, 0.45, 10.55],
+      "faces": {
+        "north": { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "east":  { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "south": { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "west":  { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "up":    { "uv": [8, 8, 16, 10], "texture": "#box" },
+        "down":  { "uv": [12, 10, 16, 16], "texture": "#box" }
+      }
+    },
+    {
+      "name": "than_hop_duoi",
+      "from": [5.6, 0.45, 5.6],
+      "to": [10.4, 5.6, 10.4],
+      "faces": {
+        "north": { "uv": [0, 0.6, 8, 8], "texture": "#box" },
+        "east":  { "uv": [8, 0.6, 16, 8], "texture": "#box" },
+        "south": { "uv": [8, 0.6, 16, 8], "texture": "#box" },
+        "west":  { "uv": [8, 0.6, 16, 8], "texture": "#box" },
+        "up":    { "uv": [6, 10, 12, 16], "texture": "#box" }
+      }
+    },
+    {
+      "name": "che_kho_ben_trong",
+      "from": [6.3, 5.6, 6.3],
+      "to": [9.7, 5.95, 9.7],
+      "faces": {
+        "north": { "uv": [6, 10, 12, 11.5], "texture": "#box" },
+        "east":  { "uv": [6, 10, 12, 11.5], "texture": "#box" },
+        "south": { "uv": [6, 10, 12, 11.5], "texture": "#box" },
+        "west":  { "uv": [6, 10, 12, 11.5], "texture": "#box" },
+        "up":    { "uv": [6, 10, 12, 16], "texture": "#box" }
+      }
+    },
+    {
+      "name": "vanh_tren_bac",
+      "from": [5.6, 5.6, 5.6],
+      "to": [10.4, 6.0, 5.95],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 0.6], "texture": "#box" },
+        "east":  { "uv": [8, 0, 8.6, 0.6], "texture": "#box" },
+        "south": { "uv": [12, 10, 16, 11], "texture": "#box" },
+        "west":  { "uv": [8, 0, 8.6, 0.6], "texture": "#box" },
+        "up":    { "uv": [8, 8, 16, 9], "texture": "#box" }
+      }
+    },
+    {
+      "name": "vanh_tren_nam",
+      "from": [5.6, 5.6, 10.05],
+      "to": [10.4, 6.0, 10.4],
+      "faces": {
+        "north": { "uv": [12, 10, 16, 11], "texture": "#box" },
+        "east":  { "uv": [8, 0, 8.6, 0.6], "texture": "#box" },
+        "south": { "uv": [8, 0, 16, 0.6], "texture": "#box" },
+        "west":  { "uv": [8, 0, 8.6, 0.6], "texture": "#box" },
+        "up":    { "uv": [8, 8, 16, 9], "texture": "#box" }
+      }
+    },
+    {
+      "name": "vanh_tren_tay",
+      "from": [5.6, 5.6, 5.95],
+      "to": [5.95, 6.0, 10.05],
+      "faces": {
+        "east": { "uv": [12, 10, 16, 11], "texture": "#box" },
+        "west": { "uv": [8.6, 0, 15.4, 0.6], "texture": "#box" },
+        "up":   { "uv": [8, 8, 16, 9], "texture": "#box" }
+      }
+    },
+    {
+      "name": "vanh_tren_dong",
+      "from": [10.05, 5.6, 5.95],
+      "to": [10.4, 6.0, 10.05],
+      "faces": {
+        "east": { "uv": [8.6, 0, 15.4, 0.6], "texture": "#box" },
+        "west": { "uv": [12, 10, 16, 11], "texture": "#box" },
+        "up":   { "uv": [8, 8, 16, 9], "texture": "#box" }
+      }
+    },
+    {
+      "name": "co_hop_bac",
+      "from": [5.75, 6.0, 5.75],
+      "to": [10.25, 6.45, 6.05],
+      "faces": {
+        "north": { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "east":  { "uv": [8, 8, 9, 9.5], "texture": "#box" },
+        "south": { "uv": [12, 10, 16, 12], "texture": "#box" },
+        "west":  { "uv": [8, 8, 9, 9.5], "texture": "#box" },
+        "up":    { "uv": [8, 8, 16, 9], "texture": "#box" }
+      }
+    },
+    {
+      "name": "co_hop_nam",
+      "from": [5.75, 6.0, 9.95],
+      "to": [10.25, 6.45, 10.25],
+      "faces": {
+        "north": { "uv": [12, 10, 16, 12], "texture": "#box" },
+        "east":  { "uv": [8, 8, 9, 9.5], "texture": "#box" },
+        "south": { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "west":  { "uv": [8, 8, 9, 9.5], "texture": "#box" },
+        "up":    { "uv": [8, 8, 16, 9], "texture": "#box" }
+      }
+    },
+    {
+      "name": "co_hop_tay",
+      "from": [5.75, 6.0, 6.05],
+      "to": [6.05, 6.45, 9.95],
+      "faces": {
+        "east": { "uv": [12, 10, 16, 12], "texture": "#box" },
+        "west": { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "up":   { "uv": [8, 8, 16, 9], "texture": "#box" }
+      }
+    },
+    {
+      "name": "co_hop_dong",
+      "from": [9.95, 6.0, 6.05],
+      "to": [10.25, 6.45, 9.95],
+      "faces": {
+        "east": { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "west": { "uv": [12, 10, 16, 12], "texture": "#box" },
+        "up":   { "uv": [8, 8, 16, 9], "texture": "#box" }
+      }
+    },
+    {
+      "name": "nap_mo_vien",
+      "from": [10.8, 0.0, 6.0],
+      "to": [16.0, 1.1, 11.2],
+      "faces": {
+        "north": { "uv": [0, 8, 8, 10], "texture": "#box" },
+        "east":  { "uv": [0, 8, 8, 10], "texture": "#box" },
+        "south": { "uv": [0, 8, 8, 10], "texture": "#box" },
+        "west":  { "uv": [0, 8, 8, 10], "texture": "#box" },
+        "up":    { "uv": [0, 10, 6, 16], "texture": "#box" },
+        "down":  { "uv": [12, 10, 16, 16], "texture": "#box" }
+      }
+    },
+    {
+      "name": "nap_mo_noi",
+      "from": [11.2, 1.1, 6.4],
+      "to": [15.6, 1.4, 10.8],
+      "faces": {
+        "north": { "uv": [8, 8, 16, 9], "texture": "#box" },
+        "east":  { "uv": [8, 8, 16, 9], "texture": "#box" },
+        "south": { "uv": [8, 8, 16, 9], "texture": "#box" },
+        "west":  { "uv": [8, 8, 16, 9], "texture": "#box" },
+        "up":    { "uv": [0, 10, 6, 16], "texture": "#box" }
+      }
+    },
+    {
+      "name": "nap_mo_num",
+      "from": [12.8, 1.4, 8.0],
+      "to": [14.0, 1.95, 9.2],
+      "faces": {
+        "north": { "uv": [8, 8, 12, 10], "texture": "#box" },
+        "east":  { "uv": [8, 8, 12, 10], "texture": "#box" },
+        "south": { "uv": [8, 8, 12, 10], "texture": "#box" },
+        "west":  { "uv": [8, 8, 12, 10], "texture": "#box" },
+        "up":    { "uv": [12, 8, 16, 10], "texture": "#box" }
+      }
+    }
+  ]
+}

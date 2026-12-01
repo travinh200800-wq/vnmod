@@ -1,0 +1,1 @@
+{ "parent": "vnmod:item/cigarette_pack_base", "textures": { "pack": "vnmod:item/pack_red" } }

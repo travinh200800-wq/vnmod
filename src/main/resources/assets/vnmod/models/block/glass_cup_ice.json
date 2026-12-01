@@ -1,0 +1,49 @@
+{
+  "parent": "vnmod:block/glass_cup_display",
+  "render_type": "minecraft:translucent",
+  "textures": { "cup": "vnmod:block/glass_cup", "particle": "vnmod:block/glass_cup" },
+  "elements": [
+    {
+      "name": "da_vien_1",
+      "from": [6.7, 0.85, 6.7],
+      "to": [8.1, 2.25, 8.1],
+      "rotation": { "origin": [7.4, 1.5, 7.4], "axis": "y", "angle": 22.5 },
+      "faces": {
+        "north": { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "east":  { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "south": { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "west":  { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "up":    { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "down":  { "uv": [8, 0, 12, 4], "texture": "#cup" }
+      }
+    },
+    {
+      "name": "da_vien_2",
+      "from": [7.8, 1.2, 7.7],
+      "to": [9.2, 2.6, 9.1],
+      "rotation": { "origin": [8.5, 1.9, 8.4], "axis": "x", "angle": 22.5 },
+      "faces": {
+        "north": { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "east":  { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "south": { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "west":  { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "up":    { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "down":  { "uv": [8, 0, 12, 4], "texture": "#cup" }
+      }
+    },
+    {
+      "name": "da_vien_3",
+      "from": [6.9, 2.3, 7.4],
+      "to": [8.4, 3.7, 8.9],
+      "rotation": { "origin": [7.6, 3.0, 8.1], "axis": "z", "angle": -22.5 },
+      "faces": {
+        "north": { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "east":  { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "south": { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "west":  { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "up":    { "uv": [8, 0, 12, 4], "texture": "#cup" },
+        "down":  { "uv": [8, 0, 12, 4], "texture": "#cup" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "IGI",
+    "I I",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vnmod:tea_box"
+  }
+}

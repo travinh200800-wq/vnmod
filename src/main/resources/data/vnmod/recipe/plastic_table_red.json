@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "R": "minecraft:red_dye",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "PPP",
+    "SRS",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vnmod:plastic_table_red"
+  }
+}

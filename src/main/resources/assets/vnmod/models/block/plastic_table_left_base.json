@@ -1,0 +1,774 @@
+{
+    "credit":  "VN Mod - Ban nhua do 2 block (Nua trai)",
+    "render_type":  "minecraft:cutout",
+    "textures":  {
+                     "particle":  "#top"
+                 },
+    "elements":  [
+                     {
+                         "name":  "mat_ban",
+                         "from":  [
+                                      1,
+                                      15,
+                                      -1.5
+                                  ],
+                         "to":  [
+                                    16,
+                                    16,
+                                    17.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                2
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                2
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               16,
+                                                               2
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             0,
+                                                             0,
+                                                             16,
+                                                             16
+                                                         ],
+                                                  "texture":  "#top"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               16,
+                                                               16
+                                                           ],
+                                                    "texture":  "#top"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bo_duoi_mat",
+                         "from":  [
+                                      1.2999999999999998,
+                                      14.5,
+                                      -1.2
+                                  ],
+                         "to":  [
+                                    16,
+                                    15,
+                                    17.2
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                16,
+                                                                7
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                16,
+                                                                7
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               16,
+                                                               7
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               1,
+                                                               1,
+                                                               15,
+                                                               15
+                                                           ],
+                                                    "texture":  "#top"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "chan_tb",
+                         "from":  [
+                                      1.7000000000000002,
+                                      0,
+                                      -0.8
+                                  ],
+                         "to":  [
+                                    3.2,
+                                    14.5,
+                                    0.7
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                10,
+                                                                4,
+                                                                16
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               4,
+                                                               10,
+                                                               8,
+                                                               16
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                4,
+                                                                10,
+                                                                8,
+                                                                16
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               10,
+                                                               4,
+                                                               16
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               14,
+                                                               4,
+                                                               16
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "chan_tn",
+                         "from":  [
+                                      1.7000000000000002,
+                                      0,
+                                      15.3
+                                  ],
+                         "to":  [
+                                    3.2,
+                                    14.5,
+                                    16.8
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                4,
+                                                                10,
+                                                                8,
+                                                                16
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               4,
+                                                               10,
+                                                               8,
+                                                               16
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                10,
+                                                                4,
+                                                                16
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               10,
+                                                               4,
+                                                               16
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               14,
+                                                               4,
+                                                               16
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "yem_bac",
+                         "from":  [
+                                      3.2,
+                                      12.6,
+                                      -0.8
+                                  ],
+                         "to":  [
+                                    16,
+                                    14.5,
+                                    0
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                2,
+                                                                16,
+                                                                6
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                16,
+                                                                10
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               16,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "yem_nam",
+                         "from":  [
+                                      3.2,
+                                      12.6,
+                                      16
+                                  ],
+                         "to":  [
+                                    16,
+                                    14.5,
+                                    16.8
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                16,
+                                                                10
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                2,
+                                                                16,
+                                                                6
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               16,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "yem_tay",
+                         "from":  [
+                                      1.7000000000000002,
+                                      12.6,
+                                      0.7
+                                  ],
+                         "to":  [
+                                    2.5,
+                                    14.5,
+                                    15.3
+                                ],
+                         "faces":  {
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               16,
+                                                               10
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               16,
+                                                               10
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               16,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "luon_tb_bac_1",
+                         "from":  [
+                                      3.2,
+                                      11.2,
+                                      -0.8
+                                  ],
+                         "to":  [
+                                    4.6,
+                                    12.6,
+                                    0
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                3,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                3,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               3,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "luon_tb_bac_2",
+                         "from":  [
+                                      3.2,
+                                      9.6,
+                                      -0.8
+                                  ],
+                         "to":  [
+                                    3.9000000000000004,
+                                    11.2,
+                                    0
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                2,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                2,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "luon_tn_nam_1",
+                         "from":  [
+                                      3.2,
+                                      11.2,
+                                      16
+                                  ],
+                         "to":  [
+                                    4.6,
+                                    12.6,
+                                    16.8
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                3,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                3,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               3,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "luon_tn_nam_2",
+                         "from":  [
+                                      3.2,
+                                      9.6,
+                                      16
+                                  ],
+                         "to":  [
+                                    3.9000000000000004,
+                                    11.2,
+                                    16.8
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                2,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                2,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "luon_tb_tay_1",
+                         "from":  [
+                                      1.7000000000000002,
+                                      11.2,
+                                      0.7
+                                  ],
+                         "to":  [
+                                    2.5,
+                                    12.6,
+                                    2
+                                ],
+                         "faces":  {
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               3,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                2,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               3,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               3,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "luon_tb_tay_2",
+                         "from":  [
+                                      1.7000000000000002,
+                                      9.6,
+                                      0.7
+                                  ],
+                         "to":  [
+                                    2.5,
+                                    11.2,
+                                    1.3
+                                ],
+                         "faces":  {
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                2,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "luon_tn_tay_1",
+                         "from":  [
+                                      1.7000000000000002,
+                                      11.2,
+                                      14
+                                  ],
+                         "to":  [
+                                    2.5,
+                                    12.6,
+                                    15.3
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                2,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               3,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               3,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               3,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "luon_tn_tay_2",
+                         "from":  [
+                                      1.7000000000000002,
+                                      9.6,
+                                      14.7
+                                  ],
+                         "to":  [
+                                    2.5,
+                                    11.2,
+                                    15.3
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                6,
+                                                                2,
+                                                                9
+                                                            ],
+                                                     "texture":  "#side"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               6,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               2,
+                                                               9
+                                                           ],
+                                                    "texture":  "#side"
+                                                }
+                                   }
+                     }
+                 ]
+}

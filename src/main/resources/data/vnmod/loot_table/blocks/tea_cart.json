@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "vnmod:tea_cart",
+            "state": {
+              "part": "left"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:custom_name",
+              "minecraft:container"
+            ],
+            "source": "block_entity"
+          },
+          "name": "vnmod:tea_cart"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vnmod:blocks/tea_cart"
+}

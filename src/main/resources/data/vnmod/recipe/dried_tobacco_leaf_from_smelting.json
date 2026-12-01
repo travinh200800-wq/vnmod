@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "vnmod:fresh_tobacco_leaf",
+  "result": {
+    "id": "vnmod:dried_tobacco_leaf"
+  }
+}

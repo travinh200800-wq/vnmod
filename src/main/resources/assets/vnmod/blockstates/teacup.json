@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "filled=false": { "model": "vnmod:block/teacup_empty" },
+    "filled=true":  { "model": "vnmod:block/teacup" }
+  }
+}

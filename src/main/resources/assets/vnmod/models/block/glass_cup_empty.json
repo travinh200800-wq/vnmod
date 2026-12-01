@@ -1,0 +1,68 @@
+{
+  "credit": "VN Mod - Coc thuy tinh khia via he",
+  "parent": "vnmod:block/glass_cup_display",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "cup": "vnmod:block/glass_cup",
+    "particle": "vnmod:block/glass_cup"
+  },
+  "elements": [
+    {
+      "name": "de_coc_day",
+      "from": [6.3, 0.0, 6.3],
+      "to": [9.7, 0.8, 9.7],
+      "faces": {
+        "north": { "uv": [0, 6, 8, 8], "texture": "#cup" },
+        "east":  { "uv": [0, 6, 8, 8], "texture": "#cup" },
+        "south": { "uv": [0, 6, 8, 8], "texture": "#cup" },
+        "west":  { "uv": [0, 6, 8, 8], "texture": "#cup" },
+        "up":    { "uv": [0, 8, 8, 16], "texture": "#cup" },
+        "down":  { "uv": [0, 8, 8, 16], "texture": "#cup" }
+      }
+    },
+    {
+      "name": "thanh_bac",
+      "from": [6.2, 0.8, 6.2],
+      "to": [9.8, 4.4, 6.55],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 6], "texture": "#cup" },
+        "south": { "uv": [0, 0, 8, 6], "texture": "#cup" },
+        "east":  { "uv": [0, 0, 1, 6], "texture": "#cup" },
+        "west":  { "uv": [7, 0, 8, 6], "texture": "#cup" },
+        "up":    { "uv": [0, 0, 8, 1], "texture": "#cup" }
+      }
+    },
+    {
+      "name": "thanh_nam",
+      "from": [6.2, 0.8, 9.45],
+      "to": [9.8, 4.4, 9.8],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 6], "texture": "#cup" },
+        "south": { "uv": [0, 0, 8, 6], "texture": "#cup" },
+        "east":  { "uv": [0, 0, 1, 6], "texture": "#cup" },
+        "west":  { "uv": [7, 0, 8, 6], "texture": "#cup" },
+        "up":    { "uv": [0, 0, 8, 1], "texture": "#cup" }
+      }
+    },
+    {
+      "name": "thanh_tay",
+      "from": [6.2, 0.8, 6.55],
+      "to": [6.55, 4.4, 9.45],
+      "faces": {
+        "east": { "uv": [1, 0, 7, 6], "texture": "#cup" },
+        "west": { "uv": [1, 0, 7, 6], "texture": "#cup" },
+        "up":   { "uv": [1, 0, 7, 1], "texture": "#cup" }
+      }
+    },
+    {
+      "name": "thanh_dong",
+      "from": [9.45, 0.8, 6.55],
+      "to": [9.8, 4.4, 9.45],
+      "faces": {
+        "east": { "uv": [1, 0, 7, 6], "texture": "#cup" },
+        "west": { "uv": [1, 0, 7, 6], "texture": "#cup" },
+        "up":   { "uv": [1, 0, 7, 1], "texture": "#cup" }
+      }
+    }
+  ]
+}

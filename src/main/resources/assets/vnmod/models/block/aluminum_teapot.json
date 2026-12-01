@@ -1,0 +1,178 @@
+{
+  "credit": "VN Mod - Am nhom pha tra",
+  "textures": {
+    "pot": "vnmod:block/aluminum_teapot",
+    "particle": "vnmod:block/aluminum_teapot"
+  },
+  "elements": [
+    {
+      "name": "de_am",
+      "from": [6.2, 0.0, 6.2],
+      "to": [9.8, 0.5, 9.8],
+      "faces": {
+        "north": { "uv": [8, 4, 16, 6], "texture": "#pot" },
+        "east":  { "uv": [8, 4, 16, 6], "texture": "#pot" },
+        "south": { "uv": [8, 4, 16, 6], "texture": "#pot" },
+        "west":  { "uv": [8, 4, 16, 6], "texture": "#pot" },
+        "down":  { "uv": [8, 10, 16, 16], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "than_am",
+      "from": [5.8, 0.5, 5.8],
+      "to": [10.2, 3.6, 10.2],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 6], "texture": "#pot" },
+        "east":  { "uv": [0, 0, 8, 6], "texture": "#pot" },
+        "south": { "uv": [0, 0, 8, 6], "texture": "#pot" },
+        "west":  { "uv": [0, 0, 8, 6], "texture": "#pot" },
+        "up":    { "uv": [0, 6, 8, 10], "texture": "#pot" },
+        "down":  { "uv": [8, 10, 16, 16], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "vai_am",
+      "from": [6.2, 3.6, 6.2],
+      "to": [9.8, 4.3, 9.8],
+      "faces": {
+        "north": { "uv": [8, 0, 16, 2], "texture": "#pot" },
+        "east":  { "uv": [8, 0, 16, 2], "texture": "#pot" },
+        "south": { "uv": [8, 0, 16, 2], "texture": "#pot" },
+        "west":  { "uv": [8, 0, 16, 2], "texture": "#pot" },
+        "up":    { "uv": [0, 6, 8, 10], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "nap_am",
+      "from": [6.7, 4.3, 6.7],
+      "to": [9.3, 4.8, 9.3],
+      "faces": {
+        "north": { "uv": [8, 2, 16, 4], "texture": "#pot" },
+        "east":  { "uv": [8, 2, 16, 4], "texture": "#pot" },
+        "south": { "uv": [8, 2, 16, 4], "texture": "#pot" },
+        "west":  { "uv": [8, 2, 16, 4], "texture": "#pot" },
+        "up":    { "uv": [0, 6, 8, 10], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "num_nap",
+      "from": [7.5, 4.8, 7.5],
+      "to": [8.5, 5.5, 8.5],
+      "faces": {
+        "north": { "uv": [0, 10, 4, 13], "texture": "#pot" },
+        "east":  { "uv": [0, 10, 4, 13], "texture": "#pot" },
+        "south": { "uv": [0, 10, 4, 13], "texture": "#pot" },
+        "west":  { "uv": [0, 10, 4, 13], "texture": "#pot" },
+        "up":    { "uv": [4, 10, 8, 13], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "voi_duoi",
+      "from": [7.4, 1.4, 5.0],
+      "to": [8.6, 2.6, 6.2],
+      "rotation": { "origin": [8, 2.0, 5.8], "axis": "x", "angle": 22.5 },
+      "faces": {
+        "north": { "uv": [8, 6, 12, 10], "texture": "#pot" },
+        "east":  { "uv": [8, 6, 12, 10], "texture": "#pot" },
+        "west":  { "uv": [8, 6, 12, 10], "texture": "#pot" },
+        "up":    { "uv": [8, 6, 12, 10], "texture": "#pot" },
+        "down":  { "uv": [8, 6, 12, 10], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "voi_tren",
+      "from": [7.55, 2.2, 4.7],
+      "to": [8.45, 4.3, 5.5],
+      "rotation": { "origin": [8, 2.8, 5.1], "axis": "x", "angle": -22.5 },
+      "faces": {
+        "north": { "uv": [8, 6, 12, 10], "texture": "#pot" },
+        "east":  { "uv": [8, 6, 12, 10], "texture": "#pot" },
+        "south": { "uv": [8, 6, 12, 10], "texture": "#pot" },
+        "west":  { "uv": [8, 6, 12, 10], "texture": "#pot" },
+        "up":    { "uv": [14, 8, 16, 10], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "quai_trai",
+      "from": [5.5, 3.5, 7.65],
+      "to": [6.0, 6.6, 8.35],
+      "faces": {
+        "north": { "uv": [10, 10, 12, 16], "texture": "#pot" },
+        "east":  { "uv": [10, 10, 12, 16], "texture": "#pot" },
+        "south": { "uv": [10, 10, 12, 16], "texture": "#pot" },
+        "west":  { "uv": [10, 10, 12, 16], "texture": "#pot" },
+        "up":    { "uv": [10, 10, 12, 12], "texture": "#pot" },
+        "down":  { "uv": [10, 10, 12, 12], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "quai_phai",
+      "from": [10.0, 3.5, 7.65],
+      "to": [10.5, 6.6, 8.35],
+      "faces": {
+        "north": { "uv": [10, 10, 12, 16], "texture": "#pot" },
+        "east":  { "uv": [10, 10, 12, 16], "texture": "#pot" },
+        "south": { "uv": [10, 10, 12, 16], "texture": "#pot" },
+        "west":  { "uv": [10, 10, 12, 16], "texture": "#pot" },
+        "up":    { "uv": [10, 10, 12, 12], "texture": "#pot" },
+        "down":  { "uv": [10, 10, 12, 12], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "quai_ngang_trai",
+      "from": [5.8, 6.4, 7.65],
+      "to": [6.7, 6.9, 8.35],
+      "faces": {
+        "north": { "uv": [10, 10, 14, 12], "texture": "#pot" },
+        "south": { "uv": [10, 10, 14, 12], "texture": "#pot" },
+        "up":    { "uv": [10, 10, 14, 12], "texture": "#pot" },
+        "down":  { "uv": [10, 10, 14, 12], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "quai_ngang_phai",
+      "from": [9.3, 6.4, 7.65],
+      "to": [10.2, 6.9, 8.35],
+      "faces": {
+        "north": { "uv": [10, 10, 14, 12], "texture": "#pot" },
+        "south": { "uv": [10, 10, 14, 12], "texture": "#pot" },
+        "up":    { "uv": [10, 10, 14, 12], "texture": "#pot" },
+        "down":  { "uv": [10, 10, 14, 12], "texture": "#pot" }
+      }
+    },
+    {
+      "name": "tay_cam_nhua",
+      "from": [6.6, 6.3, 7.55],
+      "to": [9.4, 7.1, 8.45],
+      "faces": {
+        "north": { "uv": [0, 13, 8, 16], "texture": "#pot" },
+        "east":  { "uv": [0, 10, 3, 13], "texture": "#pot" },
+        "south": { "uv": [0, 13, 8, 16], "texture": "#pot" },
+        "west":  { "uv": [0, 10, 3, 13], "texture": "#pot" },
+        "up":    { "uv": [0, 13, 8, 16], "texture": "#pot" },
+        "down":  { "uv": [0, 13, 8, 16], "texture": "#pot" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [65, 180, 0],
+      "translation": [0, 1.5, 3.2],
+      "scale": [0.75, 0.75, 0.75]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 140, 0],
+      "translation": [0, 4.5, 0],
+      "scale": [0.85, 0.85, 0.85]
+    },
+    "ground": {
+      "translation": [0, 3.0, 0],
+      "scale": [0.65, 0.65, 0.65]
+    },
+    "gui": {
+      "rotation": [28, 145, 0],
+      "translation": [0, 4.2, 0],
+      "scale": [1.45, 1.45, 1.45]
+    }
+  }
+}

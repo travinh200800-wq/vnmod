@@ -1,0 +1,110 @@
+{
+    "textures":  {
+                     "tray":  "vnmod:block/tea_tray",
+                     "particle":  "vnmod:block/tea_tray"
+                 },
+    "elements":  [
+                     {
+                         "name":  "mam_duoi_gam_1_right",
+                         "from":  [
+                                      0,
+                                      5.3,
+                                      2.6
+                                  ],
+                         "to":  [
+                                    10,
+                                    6.2,
+                                    13.6
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#tray",
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                12.3077,
+                                                                1.5
+                                                            ]
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               16,
+                                                               1.5
+                                                           ],
+                                                    "texture":  "#tray"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#tray",
+                                                     "uv":  [
+                                                                3.6923,
+                                                                0,
+                                                                16,
+                                                                1.5
+                                                            ]
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#tray",
+                                                  "uv":  [
+                                                             3.6923,
+                                                             0,
+                                                             16,
+                                                             16
+                                                         ]
+                                              }
+                                   }
+                     },
+                     {
+                         "name":  "mam_duoi_gam_2_right",
+                         "from":  [
+                                      0,
+                                      6.2,
+                                      3
+                                  ],
+                         "to":  [
+                                    9.5,
+                                    7,
+                                    13.2
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#tray",
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                12.6667,
+                                                                1.5
+                                                            ]
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               16,
+                                                               1.5
+                                                           ],
+                                                    "texture":  "#tray"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#tray",
+                                                     "uv":  [
+                                                                3.3333,
+                                                                0,
+                                                                16,
+                                                                1.5
+                                                            ]
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#tray",
+                                                  "uv":  [
+                                                             3.3333,
+                                                             0,
+                                                             16,
+                                                             16
+                                                         ]
+                                              }
+                                   }
+                     }
+                 ]
+}

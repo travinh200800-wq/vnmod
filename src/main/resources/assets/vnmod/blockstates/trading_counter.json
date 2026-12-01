@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "vnmod:block/trading_counter" },
+    "facing=east":  { "model": "vnmod:block/trading_counter", "y": 90 },
+    "facing=south": { "model": "vnmod:block/trading_counter", "y": 180 },
+    "facing=west":  { "model": "vnmod:block/trading_counter", "y": 270 }
+  }
+}

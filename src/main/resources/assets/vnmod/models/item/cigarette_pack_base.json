@@ -1,0 +1,70 @@
+{
+  "credit": "VN Mod - Hop thuoc la da dong",
+  "textures": {
+    "particle": "#pack"
+  },
+  "elements": [
+    {
+      "name": "than_hop",
+      "from": [5.0, 0.0, 6.6],
+      "to": [11.0, 6.4, 9.4],
+      "faces": {
+        "north": { "uv": [0, 2.5, 6, 9], "texture": "#pack" },
+        "south": { "uv": [6, 2.5, 12, 9], "texture": "#pack" },
+        "east":  { "uv": [12, 2.5, 15, 9], "texture": "#pack" },
+        "west":  { "uv": [12, 2.5, 15, 9], "texture": "#pack" },
+        "down":  { "uv": [6, 10, 12, 13], "texture": "#pack" }
+      }
+    },
+    {
+      "name": "nap_hop",
+      "from": [4.95, 6.4, 6.55],
+      "to": [11.05, 9.0, 9.45],
+      "faces": {
+        "north": { "uv": [0, 0, 6, 2.5], "texture": "#pack" },
+        "south": { "uv": [6, 0, 12, 2.5], "texture": "#pack" },
+        "east":  { "uv": [12, 0, 15, 2.5], "texture": "#pack" },
+        "west":  { "uv": [12, 0, 15, 2.5], "texture": "#pack" },
+        "up":    { "uv": [0, 10, 6, 13], "texture": "#pack" },
+        "down":  { "uv": [0, 2.2, 6, 2.5], "texture": "#pack" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [65, 30, 0],
+      "translation": [0, 2.5, 1.5],
+      "scale": [0.75, 0.75, 0.75]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [65, 30, 0],
+      "translation": [0, 2.5, 1.5],
+      "scale": [0.75, 0.75, 0.75]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 145, 0],
+      "translation": [0, 3.5, 0],
+      "scale": [0.8, 0.8, 0.8]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 145, 0],
+      "translation": [0, 3.5, 0],
+      "scale": [0.8, 0.8, 0.8]
+    },
+    "ground": {
+      "rotation": [90, 0, 0],
+      "translation": [0, 1, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "gui": {
+      "rotation": [25, 150, 0],
+      "translation": [0, 3.2, 0],
+      "scale": [1.35, 1.35, 1.35]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [1.1, 1.1, 1.1]
+    }
+  }
+}

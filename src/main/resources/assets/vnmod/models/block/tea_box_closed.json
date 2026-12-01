@@ -1,0 +1,107 @@
+{
+  "credit": "VN Mod - Hop thiec dung tra (Dong nap)",
+  "textures": {
+    "box": "vnmod:block/tea_box",
+    "particle": "vnmod:block/tea_box"
+  },
+  "elements": [
+    {
+      "name": "de_vien_vang",
+      "from": [5.45, 0.0, 5.45],
+      "to": [10.55, 0.45, 10.55],
+      "faces": {
+        "north": { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "east":  { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "south": { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "west":  { "uv": [8, 8, 16, 9.5], "texture": "#box" },
+        "up":    { "uv": [8, 8, 16, 10], "texture": "#box" },
+        "down":  { "uv": [12, 10, 16, 16], "texture": "#box" }
+      }
+    },
+    {
+      "name": "than_hop",
+      "from": [5.6, 0.45, 5.6],
+      "to": [10.4, 6.0, 10.4],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 8], "texture": "#box" },
+        "east":  { "uv": [8, 0, 16, 8], "texture": "#box" },
+        "south": { "uv": [8, 0, 16, 8], "texture": "#box" },
+        "west":  { "uv": [8, 0, 16, 8], "texture": "#box" },
+        "up":    { "uv": [12, 10, 16, 16], "texture": "#box" }
+      }
+    },
+    {
+      "name": "nap_vien",
+      "from": [5.4, 5.8, 5.4],
+      "to": [10.6, 6.9, 10.6],
+      "faces": {
+        "north": { "uv": [0, 8, 8, 10], "texture": "#box" },
+        "east":  { "uv": [0, 8, 8, 10], "texture": "#box" },
+        "south": { "uv": [0, 8, 8, 10], "texture": "#box" },
+        "west":  { "uv": [0, 8, 8, 10], "texture": "#box" },
+        "up":    { "uv": [0, 10, 6, 16], "texture": "#box" },
+        "down":  { "uv": [12, 10, 16, 16], "texture": "#box" }
+      }
+    },
+    {
+      "name": "nap_noi",
+      "from": [5.8, 6.9, 5.8],
+      "to": [10.2, 7.2, 10.2],
+      "faces": {
+        "north": { "uv": [8, 8, 16, 9], "texture": "#box" },
+        "east":  { "uv": [8, 8, 16, 9], "texture": "#box" },
+        "south": { "uv": [8, 8, 16, 9], "texture": "#box" },
+        "west":  { "uv": [8, 8, 16, 9], "texture": "#box" },
+        "up":    { "uv": [0, 10, 6, 16], "texture": "#box" }
+      }
+    },
+    {
+      "name": "num_nap",
+      "from": [7.4, 7.2, 7.4],
+      "to": [8.6, 7.75, 8.6],
+      "faces": {
+        "north": { "uv": [8, 8, 12, 10], "texture": "#box" },
+        "east":  { "uv": [8, 8, 12, 10], "texture": "#box" },
+        "south": { "uv": [8, 8, 12, 10], "texture": "#box" },
+        "west":  { "uv": [8, 8, 12, 10], "texture": "#box" },
+        "up":    { "uv": [12, 8, 16, 10], "texture": "#box" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [65, 135, 0],
+      "translation": [0, 2.0, 2.5],
+      "scale": [0.7, 0.7, 0.7]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [65, 135, 0],
+      "translation": [0, 2.0, 2.5],
+      "scale": [0.7, 0.7, 0.7]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 135, 0],
+      "translation": [0, 4.0, 0],
+      "scale": [0.8, 0.8, 0.8]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 135, 0],
+      "translation": [0, 4.0, 0],
+      "scale": [0.8, 0.8, 0.8]
+    },
+    "ground": {
+      "translation": [0, 2.5, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "gui": {
+      "rotation": [30, 135, 0],
+      "translation": [0, 4.2, 0],
+      "scale": [1.45, 1.45, 1.45]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 3.5, 0],
+      "scale": [1.1, 1.1, 1.1]
+    }
+  }
+}

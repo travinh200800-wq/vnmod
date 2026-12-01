@@ -1,0 +1,98 @@
+plugins {
+    id("net.neoforged.moddev")
+}
+
+val mcVersion = property("minecraft_version").toString()
+val modVersion = rootProject.property("mod_version").toString()
+val neoVersion = property("neo_version").toString()
+val mcRange = property("minecraft_version_range").toString()
+val neoRange = property("neo_version_range").toString()
+val javaVer = property("java_version").toString().toInt()
+
+group = rootProject.property("mod_group").toString()
+version = "$modVersion+$mcVersion-neoforge"
+
+base {
+    archivesName = "vnmod"
+}
+
+neoForge {
+    version = neoVersion
+
+    runs {
+        register("client") {
+            client()
+        }
+        register("server") {
+            server()
+            programArgument("--nogui")
+        }
+    }
+
+    mods {
+        register("vnmod") {
+            sourceSet(sourceSets.main.get())
+        }
+    }
+}
+
+val isLegacy = !mcVersion.startsWith("26.")
+val isPre1214 = mcVersion in setOf("1.21", "1.21.1", "1.21.2", "1.21.3")
+val isPre1212 = mcVersion in setOf("1.21", "1.21.1")
+
+if (isLegacy) {
+    sourceSets.main.get().resources.exclude(
+        "data/vnmod/worldgen/feature/**",
+        "data/vnmod/worldgen/placed_feature/**",
+        "data/vnmod/trade_set/**",
+        "data/vnmod/villager_trade/**",
+        "data/vnmod/tags/villager_trade/**"
+    )
+}
+if (isPre1214) {
+    sourceSets.main.get().resources.exclude("assets/vnmod/items/**")
+}
+if (isPre1212) {
+    sourceSets.main.get().resources.exclude("data/vnmod/recipe/**")
+}
+
+tasks.processResources {
+    val replaceProps = mapOf(
+        "version" to project.version.toString(),
+        "minecraft_version_range" to project.property("minecraft_version_range").toString(),
+        "neo_version_range" to project.property("neo_version_range").toString(),
+        "java_version" to project.property("java_version").toString()
+    )
+    exclude("fabric.mod.json", "META-INF/mods.toml", "data/vnmod/forge/**")
+    if (isLegacy) {
+        from(rootProject.file("src/main/resources-legacy"))
+    }
+    if (isPre1214) {
+        from(rootProject.file("src/main/resources-1_21_1"))
+    }
+    if (isPre1212) {
+        from(rootProject.file("src/main/resources-1_21"))
+    }
+    inputs.properties(replaceProps)
+
+    filesMatching(listOf("META-INF/neoforge.mods.toml", "vnmod.mixins.json")) {
+        expand(replaceProps)
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(javaVer)
+    options.encoding = "UTF-8"
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+tasks.register<Copy>("buildAndCollect") {
+    group = "build"
+    from(tasks.jar.map { it.archiveFile })
+    into(rootProject.layout.buildDirectory.dir("libs"))
+    dependsOn(tasks.build)
+}

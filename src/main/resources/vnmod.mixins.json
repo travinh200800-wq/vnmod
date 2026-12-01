@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"package": "com.condoi.vnmod.mixin",
+	"minVersion": "0.8",
+	"compatibilityLevel": "JAVA_${java_version}",
+	"mixins": [
+		"JigsawPlacementPlacerMixin",
+		"JigsawStructureMixin",
+		"ShowTradesToPlayerMixin",
+		"VillagerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

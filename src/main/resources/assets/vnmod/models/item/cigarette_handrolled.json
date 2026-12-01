@@ -1,0 +1,95 @@
+{
+  "credit": "VN Mod - Thuoc van tay (Realistic Smoking Pose)",
+  "textures": {
+    "cig": "vnmod:item/cigarette_handrolled",
+    "particle": "vnmod:item/cigarette_handrolled"
+  },
+  "elements": [
+    {
+      "name": "duoi_ngam",
+      "from": [7.55, 7.55, 10.6],
+      "to": [8.45, 8.45, 13.5],
+      "faces": {
+        "east":  { "uv": [0, 4, 8, 8], "texture": "#cig" },
+        "west":  { "uv": [0, 4, 8, 8], "texture": "#cig" },
+        "up":    { "uv": [0, 4, 8, 8], "rotation": 90, "texture": "#cig" },
+        "down":  { "uv": [0, 4, 8, 8], "rotation": 90, "texture": "#cig" },
+        "south": { "uv": [4, 12, 8, 16], "texture": "#cig" }
+      }
+    },
+    {
+      "name": "than_giua",
+      "from": [7.4, 7.4, 5.6],
+      "to": [8.6, 8.6, 10.6],
+      "faces": {
+        "north": { "uv": [0, 0, 4, 4], "texture": "#cig" },
+        "south": { "uv": [0, 0, 4, 4], "texture": "#cig" },
+        "east":  { "uv": [0, 0, 12, 4], "texture": "#cig" },
+        "west":  { "uv": [0, 0, 12, 4], "texture": "#cig" },
+        "up":    { "uv": [0, 0, 12, 4], "rotation": 90, "texture": "#cig" },
+        "down":  { "uv": [0, 0, 12, 4], "rotation": 90, "texture": "#cig" }
+      }
+    },
+    {
+      "name": "dau_loe",
+      "from": [7.3, 7.3, 2.2],
+      "to": [8.7, 8.7, 5.6],
+      "faces": {
+        "north": { "uv": [0, 12, 4, 16], "texture": "#cig" },
+        "south": { "uv": [0, 0, 4, 4], "texture": "#cig" },
+        "east":  { "uv": [4, 0, 16, 4], "texture": "#cig" },
+        "west":  { "uv": [4, 0, 16, 4], "texture": "#cig" },
+        "up":    { "uv": [4, 0, 16, 4], "rotation": 90, "texture": "#cig" },
+        "down":  { "uv": [4, 0, 16, 4], "rotation": 90, "texture": "#cig" }
+      }
+    },
+    {
+      "name": "soi_thuoc_dau",
+      "from": [7.4, 7.4, 1.5],
+      "to": [8.6, 8.6, 2.2],
+      "faces": {
+        "north": { "uv": [0, 12, 4, 16], "texture": "#cig" },
+        "east":  { "uv": [0, 10, 4, 12], "texture": "#cig" },
+        "west":  { "uv": [0, 10, 4, 12], "texture": "#cig" },
+        "up":    { "uv": [0, 10, 4, 12], "rotation": 90, "texture": "#cig" },
+        "down":  { "uv": [0, 10, 4, 12], "rotation": 90, "texture": "#cig" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [12, -18, 0],
+      "translation": [-1.5, 2.6, 1.8],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [12, -18, 0],
+      "translation": [-1.5, 2.6, 1.8],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "firstperson_righthand": {
+      "rotation": [-8, 32, 8],
+      "translation": [-1.8, 2.8, 0.8],
+      "scale": [0.72, 0.72, 0.72]
+    },
+    "firstperson_lefthand": {
+      "rotation": [-8, 32, 8],
+      "translation": [-1.8, 2.8, 0.8],
+      "scale": [0.72, 0.72, 0.72]
+    },
+    "ground": {
+      "rotation": [0, 0, 90],
+      "translation": [0, 0.5, 0],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "gui": {
+      "rotation": [30, 45, -35],
+      "scale": [1.35, 1.35, 1.35]
+    },
+    "head": {
+      "rotation": [8, -12, 0],
+      "translation": [1.6, -2.0, -7.2],
+      "scale": [0.6, 0.6, 0.6]
+    }
+  }
+}

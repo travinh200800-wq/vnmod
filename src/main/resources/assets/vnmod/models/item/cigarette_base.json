@@ -1,0 +1,91 @@
+{
+  "credit": "VN Mod - Dieu thuoc 3D (Realistic Smoking Pose)",
+  "textures": {
+    "particle": "#cig"
+  },
+  "elements": [
+    {
+      "name": "dau_loc",
+      "from": [7.45, 7.45, 10.2],
+      "to": [8.55, 8.55, 13.5],
+      "faces": {
+        "east":  { "uv": [0, 4, 10, 8], "texture": "#cig" },
+        "west":  { "uv": [0, 4, 10, 8], "texture": "#cig" },
+        "up":    { "uv": [0, 4, 10, 8], "rotation": 90, "texture": "#cig" },
+        "down":  { "uv": [0, 4, 10, 8], "rotation": 90, "texture": "#cig" },
+        "south": { "uv": [4, 12, 8, 16], "texture": "#cig" }
+      }
+    },
+    {
+      "name": "vong_co",
+      "from": [7.43, 7.43, 9.9],
+      "to": [8.57, 8.57, 10.2],
+      "faces": {
+        "east":  { "uv": [0, 8, 4, 10], "texture": "#cig" },
+        "west":  { "uv": [0, 8, 4, 10], "texture": "#cig" },
+        "up":    { "uv": [0, 8, 4, 10], "rotation": 90, "texture": "#cig" },
+        "down":  { "uv": [0, 8, 4, 10], "rotation": 90, "texture": "#cig" }
+      }
+    },
+    {
+      "name": "than_giay",
+      "from": [7.45, 7.45, 2.2],
+      "to": [8.55, 8.55, 9.9],
+      "faces": {
+        "east":  { "uv": [0, 0, 16, 4], "texture": "#cig" },
+        "west":  { "uv": [0, 0, 16, 4], "texture": "#cig" },
+        "up":    { "uv": [0, 0, 16, 4], "rotation": 90, "texture": "#cig" },
+        "down":  { "uv": [0, 0, 16, 4], "rotation": 90, "texture": "#cig" }
+      }
+    },
+    {
+      "name": "dau_thuoc",
+      "from": [7.47, 7.47, 1.5],
+      "to": [8.53, 8.53, 2.2],
+      "faces": {
+        "north": { "uv": [0, 12, 4, 16], "texture": "#cig" },
+        "east":  { "uv": [0, 10, 4, 12], "texture": "#cig" },
+        "west":  { "uv": [0, 10, 4, 12], "texture": "#cig" },
+        "up":    { "uv": [0, 10, 4, 12], "rotation": 90, "texture": "#cig" },
+        "down":  { "uv": [0, 10, 4, 12], "rotation": 90, "texture": "#cig" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [12, -18, 0],
+      "translation": [-1.5, 2.6, 1.8],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [12, -18, 0],
+      "translation": [-1.5, 2.6, 1.8],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "firstperson_righthand": {
+      "rotation": [-8, 32, 8],
+      "translation": [-1.8, 2.8, 0.8],
+      "scale": [0.72, 0.72, 0.72]
+    },
+    "firstperson_lefthand": {
+      "rotation": [-8, 32, 8],
+      "translation": [-1.8, 2.8, 0.8],
+      "scale": [0.72, 0.72, 0.72]
+    },
+    "ground": {
+      "rotation": [0, 0, 90],
+      "translation": [0, 0.5, 0],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "gui": {
+      "rotation": [30, 45, -35],
+      "translation": [0, 0, 0],
+      "scale": [1.35, 1.35, 1.35]
+    },
+    "head": {
+      "rotation": [8, -12, 0],
+      "translation": [1.6, -2.0, -7.2],
+      "scale": [0.6, 0.6, 0.6]
+    }
+  }
+}

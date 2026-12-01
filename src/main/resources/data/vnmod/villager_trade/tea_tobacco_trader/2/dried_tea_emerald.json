@@ -1,0 +1,12 @@
+{
+    "gives":  {
+                  "id":  "minecraft:emerald"
+              },
+    "max_uses":  16,
+    "reputation_discount":  0.05,
+    "wants":  {
+                  "id":  "vnmod:dried_tea_leaves",
+                  "count":  12
+              },
+    "xp":  10
+}

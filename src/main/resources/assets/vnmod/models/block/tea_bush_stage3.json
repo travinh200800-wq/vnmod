@@ -1,0 +1,44 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/tea_bush_leaves",
+    "stem": "vnmod:block/tea_stem",
+    "leaves": "vnmod:block/tea_bush_leaves"
+  },
+  "elements": [
+    {
+      "from": [6.5, 0, 6.5],
+      "to": [9.5, 4.5, 9.5],
+      "faces": {
+        "north": { "uv": [2, 2, 14, 16], "texture": "#stem" },
+        "east":  { "uv": [2, 2, 14, 16], "texture": "#stem" },
+        "south": { "uv": [2, 2, 14, 16], "texture": "#stem" },
+        "west":  { "uv": [2, 2, 14, 16], "texture": "#stem" }
+      }
+    },
+    {
+      "from": [1.0, 2.5, 1.0],
+      "to": [15.0, 12.5, 15.0],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 14], "texture": "#leaves" },
+        "east":  { "uv": [0, 0, 16, 14], "texture": "#leaves" },
+        "south": { "uv": [0, 0, 16, 14], "texture": "#leaves" },
+        "west":  { "uv": [0, 0, 16, 14], "texture": "#leaves" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#leaves" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#leaves" }
+      }
+    },
+    {
+      "from": [2.5, 12.5, 2.5],
+      "to": [13.5, 15.8, 13.5],
+      "faces": {
+        "north": { "uv": [1, 0, 15, 5], "texture": "#leaves" },
+        "east":  { "uv": [1, 0, 15, 5], "texture": "#leaves" },
+        "south": { "uv": [1, 0, 15, 5], "texture": "#leaves" },
+        "west":  { "uv": [1, 0, 15, 5], "texture": "#leaves" },
+        "up":    { "uv": [1, 1, 15, 15], "texture": "#leaves" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:custom_name",
+              "minecraft:custom_data"
+            ],
+            "source": "block_entity"
+          },
+          "name": "vnmod:thermos_flask"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vnmod:blocks/thermos_flask"
+}

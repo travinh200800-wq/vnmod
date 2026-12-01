@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "vnmod:plastic_table_red",
+            "state": {
+              "part": "left"
+            }
+          },
+          "name": "vnmod:plastic_table_red"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vnmod:blocks/plastic_table_red"
+}
