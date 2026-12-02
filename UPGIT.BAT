@@ -29,7 +29,7 @@ if errorlevel 1 goto error
 
 :push
 echo [4/4] Upload to GitHub...
-git.exe push
+git.exe push --force origin main
 if errorlevel 1 goto error
 
 echo.
