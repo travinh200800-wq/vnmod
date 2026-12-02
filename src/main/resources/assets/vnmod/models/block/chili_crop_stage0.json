@@ -1,0 +1,245 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/chili_leaf",
+    "stem": "vnmod:block/chili_stem",
+    "leaf": "vnmod:block/chili_leaf"
+  },
+  "elements": [
+    {
+      "name": "main_stem",
+      "from": [
+        7.5,
+        0,
+        7.5
+      ],
+      "to": [
+        8.5,
+        4.2,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            10,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            4,
+            10,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            4,
+            10,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            4,
+            10,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "from": [
+        5.8,
+        3.0,
+        8.0
+      ],
+      "to": [
+        10.2,
+        3.0,
+        12.6
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          3.0,
+          8.0
+        ],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        5.8,
+        3.0,
+        3.4
+      ],
+      "to": [
+        10.2,
+        3.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          3.0,
+          8.0
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        8.0,
+        3.5,
+        5.8
+      ],
+      "to": [
+        12.6,
+        3.5,
+        10.2
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          3.5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        3.4,
+        3.5,
+        5.8
+      ],
+      "to": [
+        8.0,
+        3.5,
+        10.2
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          3.5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#leaf"
+        }
+      }
+    }
+  ]
+}
