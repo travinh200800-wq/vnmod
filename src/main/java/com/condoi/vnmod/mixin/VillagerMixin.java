@@ -1,6 +1,7 @@
 package com.condoi.vnmod.mixin;
 
 import com.condoi.vnmod.feature.trader.VillagerTeaSocialHandler;
+import com.condoi.vnmod.feature.xiangqi.VillagerXiangqiHandler;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -11,14 +12,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Integrates sidewalk iced-tea social breaks cleanly into villager server AI ticks.
+ * Integrates sidewalk iced-tea social breaks and Xiangqi chess matches into villager server AI ticks.
  */
 @Mixin(Villager.class)
 public abstract class VillagerMixin {
 	//? if >=1.21.2 {
 	@Inject(method = "customServerAiStep", at = @At("TAIL"))
 	private void vnmod$tickTeaSocial(ServerLevel level, CallbackInfo ci) {
-		VillagerTeaSocialHandler.tickVillager((Villager) (Object) this, level);
+		Villager villager = (Villager) (Object) this;
+		VillagerTeaSocialHandler.tickVillager(villager, level);
+		VillagerXiangqiHandler.tickVillager(villager, level);
 	}
 	//?} else {
 	/*@Inject(method = "customServerAiStep", at = @At("TAIL"))
@@ -26,6 +29,7 @@ public abstract class VillagerMixin {
 		Villager villager = (Villager) (Object) this;
 		if (villager.level() instanceof ServerLevel level) {
 			VillagerTeaSocialHandler.tickVillager(villager, level);
+			VillagerXiangqiHandler.tickVillager(villager, level);
 		}
 	}
 	*///?}
@@ -33,12 +37,16 @@ public abstract class VillagerMixin {
 	@Inject(method = "setTradingPlayer", at = @At("HEAD"))
 	private void vnmod$stopTeaWhenTrading(Player player, CallbackInfo ci) {
 		if (player != null) {
-			VillagerTeaSocialHandler.endSession((Villager) (Object) this);
+			Villager villager = (Villager) (Object) this;
+			VillagerTeaSocialHandler.endSession(villager);
+			VillagerXiangqiHandler.endSession(villager);
 		}
 	}
 
 	@Inject(method = "die", at = @At("HEAD"))
 	private void vnmod$cleanupTeaSessionOnDie(DamageSource damageSource, CallbackInfo ci) {
-		VillagerTeaSocialHandler.endSession((Villager) (Object) this);
+		Villager villager = (Villager) (Object) this;
+		VillagerTeaSocialHandler.endSession(villager);
+		VillagerXiangqiHandler.endSession(villager);
 	}
 }

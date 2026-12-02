@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "vnmod:trading_counter"
+    "vnmod:trading_counter",
+    "vnmod:xiangqi_board"
   ]
 }

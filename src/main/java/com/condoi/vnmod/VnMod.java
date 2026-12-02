@@ -7,6 +7,7 @@ import com.condoi.vnmod.core.VnModWorldgen;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
 import com.condoi.vnmod.feature.trader.TraderFeature;
+import com.condoi.vnmod.feature.xiangqi.XiangqiFeature;
 import com.condoi.vnmod.platform.VnModPlatform;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -26,7 +27,8 @@ public final class VnMod {
 	public static final List<ModFeature> FEATURES = List.of(
 			TobaccoFeature.INSTANCE,
 			TeaSetFeature.INSTANCE,
-			TraderFeature.INSTANCE
+			TraderFeature.INSTANCE,
+			XiangqiFeature.INSTANCE
 	);
 
 	public static CreativeModeTab mainCreativeTab;

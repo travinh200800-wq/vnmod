@@ -5,14 +5,16 @@ import com.condoi.vnmod.client.teaset.PlasticTableRenderer;
 import com.condoi.vnmod.client.teaset.PlateRenderer;
 import com.condoi.vnmod.client.teaset.TeaCartRenderer;
 import com.condoi.vnmod.client.teaset.TeaTrayRenderer;
+import com.condoi.vnmod.client.xiangqi.XiangqiBoardRenderer;
 import com.condoi.vnmod.core.ModFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.xiangqi.XiangqiFeature;
 import com.condoi.vnmod.platform.VnModPlatform;
 //? if >=1.21.9 {
 import net.minecraft.client.Minecraft;
 //?} else {
 /*import net.minecraft.client.gui.screens.Screen;
-*///?}
+ *///?}
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 //? if >=1.21.9 {
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -54,6 +56,7 @@ public final class VnModClient {
 		registrar.register(TeaSetFeature.PLATE_BE, PlateRenderer::new);
 		registrar.register(TeaSetFeature.PLASTIC_TABLE_BE, PlasticTableRenderer::new);
 		registrar.register(TeaSetFeature.TEA_CART_BE, TeaCartRenderer::new);
+		registrar.register(XiangqiFeature.XIANGQI_BOARD_BE, XiangqiBoardRenderer::new);
 	}
 
 	public static boolean hasControlDown() {
@@ -61,6 +64,6 @@ public final class VnModClient {
 		return Minecraft.getInstance().hasControlDown();
 		//?} else {
 		/*return Screen.hasControlDown();
-		*///?}
+		 *///?}
 	}
 }

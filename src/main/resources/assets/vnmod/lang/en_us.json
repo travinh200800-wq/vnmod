@@ -2,12 +2,10 @@
   "modmenu.nameTranslation.vnmod": "Vietnam Mod",
   "modmenu.descriptionTranslation.vnmod": "Vietnamese culture mod featuring tobacco, rustic pipe, sidewalk tea stalls, and a vendor tea cart.",
   "itemGroup.vnmod.main": "Vietnam Mod",
-
   "block.vnmod.tobacco_crop": "Tobacco Crop",
   "item.vnmod.tobacco_seeds": "Tobacco Seeds",
   "item.vnmod.fresh_tobacco_leaf": "Fresh Tobacco Leaf",
   "item.vnmod.dried_tobacco_leaf": "Dried Tobacco Leaf",
-
   "block.vnmod.rustic_tobacco_crop": "Rustic Tobacco Crop",
   "item.vnmod.rustic_tobacco_seeds": "Rustic Tobacco Seeds",
   "item.vnmod.fresh_rustic_tobacco_leaf": "Fresh Rustic Tobacco Leaf",
@@ -16,24 +14,20 @@
   "block.vnmod.tobacco_jar": "Ceramic Tobacco Jar",
   "block.vnmod.bamboo_pipe": "Bamboo Water Pipe",
   "item.vnmod.bamboo_pipe": "Bamboo Water Pipe",
-
   "block.vnmod.tea_bush": "Tea Bush",
   "item.vnmod.tea_seeds": "Tea Seeds",
   "item.vnmod.fresh_tea_leaf": "Fresh Tea Leaf",
   "item.vnmod.dried_tea_leaves": "Pinch of Dried Tea Leaves",
-
   "item.vnmod.cigarette": "Hand-Rolled Cigarette",
   "item.vnmod.cigarette_classic": "Classic Cigarette",
   "item.vnmod.cigarette_menthol": "Menthol Cigarette",
   "item.vnmod.cigarette_berry": "Berry Cigarette",
   "item.vnmod.cigarette_black": "Black Cigarette",
-
   "item.vnmod.pack_red": "Red Cigarette Pack",
   "item.vnmod.pack_gold": "Gold Cigarette Pack",
   "item.vnmod.pack_menthol": "Menthol Cigarette Pack",
   "item.vnmod.pack_berry": "Berry Cigarette Pack",
   "item.vnmod.pack_black": "Black Cigarette Pack",
-
   "block.vnmod.plastic_stool_red": "Red Plastic Stool",
   "block.vnmod.plastic_table_red": "Red Plastic Table",
   "block.vnmod.tea_tray": "Aluminum Tea Tray",
@@ -50,26 +44,21 @@
   "item.vnmod.gas_lighter": "Gas Lighter",
   "entity.vnmod.seat": "Seat",
   "container.vnmod.tea_cart": "Tea Cart Storage",
-
   "tooltip.vnmod.cigarette.effect.handrolled": "Hold Right-Click to smoke (Haste & Speed)",
   "tooltip.vnmod.cigarette.effect.classic": "Hold Right-Click to smoke (Haste & Resistance)",
   "tooltip.vnmod.cigarette.effect.menthol": "Hold Right-Click to smoke (Speed II & Jump Boost)",
   "tooltip.vnmod.cigarette.effect.berry": "Hold Right-Click to smoke (Regeneration & Speed)",
   "tooltip.vnmod.cigarette.effect.black": "Hold Right-Click to smoke (Strength, Haste II & Night Vision)",
   "tooltip.vnmod.cigarette.warning": "Requires Gas Lighter or Matchbox to light; smoking too fast causes dizziness",
-
   "tooltip.vnmod.pack.remaining": "Remaining: %s/%s cigarettes",
   "tooltip.vnmod.pack.use": "Right-Click to take 1 cigarette",
-
   "tooltip.vnmod.pouch.stored": "Stored: %s/%s Pinches of Rustic Tobacco",
   "tooltip.vnmod.pouch.guide": "Right-Click to take 1; Shift + Right-Click to pack all from inventory",
   "tooltip.vnmod.pouch.pipe": "Supports inventory drag-packing and direct loading into a Bamboo Pipe",
-
   "message.vnmod.pouch.packed": "Packed +%s Pinches of Rustic Tobacco (%s/%s)",
   "message.vnmod.pouch.taken": "Took 1 Pinch of Rustic Tobacco (Remaining: %s/%s)",
   "message.vnmod.pouch.full": "Rustic tobacco pouch is full (%s/%s)!",
   "message.vnmod.pouch.empty": "Rustic tobacco pouch is empty!",
-
   "tooltip.vnmod.tobacco_jar.stored": "Stored: %s/%s Pinches of Rustic Tobacco (8 stacks)",
   "tooltip.vnmod.tobacco_jar.guide": "Open lid to store/take; Right-Click with Bamboo Pipe to load directly",
   "message.vnmod.tobacco_jar.status": "Tobacco Jar: %s/%s Pinches of Rustic Tobacco",
@@ -78,27 +67,22 @@
   "message.vnmod.tobacco_jar.loaded_pipe": "Loaded bamboo pipe directly from the jar! (Remaining: %s/%s)",
   "message.vnmod.tobacco_jar.full": "Tobacco Jar is full (%s/%s)!",
   "message.vnmod.tobacco_jar.empty": "Tobacco Jar is empty!",
-
   "tooltip.vnmod.bamboo_pipe.water": "Pipe Water: %s/%s puffs",
   "tooltip.vnmod.bamboo_pipe.loaded_yes": "Bowl: Loaded with Rustic Tobacco (Ready)",
   "tooltip.vnmod.bamboo_pipe.loaded_no": "Bowl: Empty (Needs Rustic Tobacco or Pouch)",
   "tooltip.vnmod.bamboo_pipe.guide": "Fill water -> pack Rustic Tobacco -> ignite with Lighter/Matchbox & smoke",
   "tooltip.vnmod.bamboo_pipe.place": "Shift+Right-Click ground/table to place the pipe down",
-
   "message.vnmod.smoking.need_lighter": "You need a Gas Lighter or Matchbox to light this!",
-
   "message.vnmod.bamboo_pipe.refilled": "Refilled bamboo pipe water (%s/%s puffs)",
   "message.vnmod.bamboo_pipe.no_water": "Pipe has no water! Right-click water or hold a Water Bottle in offhand.",
   "message.vnmod.bamboo_pipe.no_tobacco": "No Pinch of Rustic Tobacco (or Pouch) in your inventory!",
   "message.vnmod.bamboo_pipe.loaded": "Packed rustic tobacco into the bowl! Hold Right-Click to smoke.",
   "message.vnmod.bamboo_pipe.loaded_block": "Packed rustic tobacco! Right-Click empty-handed to smoke.",
-
   "tooltip.vnmod.teapot.empty": "Status: Empty",
   "tooltip.vnmod.teapot.has_water": "Status: Cold Water (Place on lit Campfire/Cart to boil)",
   "tooltip.vnmod.teapot.has_boiling_water": "Status: Boiling Water (Instant brew with tea leaves or fill Thermos)",
   "tooltip.vnmod.teapot.brewed": "Status: Brewed Tea (%s/%s cups)",
   "tooltip.vnmod.teapot.guide": "Boil water -> add Tea Leaves (or fill Thermos Flask) -> pour",
-
   "message.vnmod.teapot.water_filled": "Filled teapot with water!",
   "message.vnmod.teapot.already_full": "Teapot already has boiling water or brewed tea!",
   "message.vnmod.teapot.need_water": "Teapot has no water! Scoop water first.",
@@ -109,49 +93,38 @@
   "message.vnmod.teapot.water_boiled": "Water is boiling! Add Dried Tea Leaves to brew instantly or pour into a Thermos.",
   "message.vnmod.teapot.brewed": "Brewed hot tea (%s/%s cups)!",
   "message.vnmod.teapot.instant_brewed": "Instant-brewed hot tea from boiling water (%s/%s cups)!",
-
   "tooltip.vnmod.teacup.empty": "Empty teacup (Place on tray or tea cart to pour)",
   "tooltip.vnmod.teacup.filled": "Hot tea cup (Hold Right-Click to drink & clear dizziness)",
-
   "tooltip.vnmod.tea_box.stored": "Stored: %s/%s Dried Tea Leaves (10 stacks)",
   "tooltip.vnmod.tea_box.guide": "Open lid to store/take stacks; keeps contents when broken",
-
   "message.vnmod.tea_box.status": "Tea Box: %s/%s Dried Tea Leaves",
   "message.vnmod.tea_box.inserted": "Stored +%s Dried Tea Leaves (Total: %s/%s)",
   "message.vnmod.tea_box.taken": "Took %s Dried Tea Leaves (Remaining: %s/%s)",
   "message.vnmod.tea_box.full": "Tea Box is full (%s/%s)!",
   "message.vnmod.tea_box.empty": "Tea Box is empty!",
-
   "tooltip.vnmod.tea_cart.stored": "Storage: %s/%s occupied slots",
   "tooltip.vnmod.tea_cart.guide": "Ctrl + Left-Click cart to open 27-slot storage (keeps items when broken)",
-
   "message.vnmod.tea_cart.stove_lit": "Lit the cart's charcoal stove!",
   "message.vnmod.tea_cart.stove_extinguished": "Extinguished the cart's charcoal stove!",
   "message.vnmod.tea_cart.need_lit": "Light the charcoal stove (Flint & Steel / Matchbox / Lighter / Coal) before brewing tea!",
   "message.vnmod.tea_cart.business_stats": "Tea Stall: %s teapot cups left | Sales: %s (+%s Emeralds)",
-
   "tooltip.vnmod.thermos.charges": "Stored Boiling Water: %s/%s teapots",
   "tooltip.vnmod.thermos.guide": "1 boiled teapot fills 3 quick-brew refills without fire",
   "message.vnmod.thermos.filled": "Filled Rang Dong Thermos Flask (%s/%s teapots)!",
   "message.vnmod.thermos.poured_to_pot": "Poured boiling water into teapot (Thermos left: %s/%s)!",
   "message.vnmod.thermos.empty": "Rang Dong Thermos Flask has no boiling water left!",
-
   "tooltip.vnmod.lighter.uses": "Uses remaining: %s/%s",
   "tooltip.vnmod.matchbox.guide": "Lights Campfires, Candles, TNT, or Tea Cart charcoal stove",
   "tooltip.vnmod.gas_lighter.guide": "Lights Campfires, Candles, TNT, or Tea Cart charcoal stove",
-
   "message.vnmod.drying_tray.placed": "Placed x%s on drying tray (%s%%)",
   "message.vnmod.drying_tray.drying": "Sun-drying: %s%% (%s left)",
   "message.vnmod.drying_tray.need_sun": "Needs open daytime sunlight to dry (%s%%)",
   "message.vnmod.drying_tray.collected": "Collected x%s dried items from drying tray!",
-
   "message.vnmod.plate.added": "Placed on plate: %s/%s roasted sunflower seeds",
   "message.vnmod.plate.full": "Sunflower seed plate is full (%s/%s)!",
   "message.vnmod.plate.snacked": "Snacked 1 roasted sunflower seed (%s/%s left)",
-
   "block.vnmod.trading_counter": "Tea & Tobacco Trading Counter",
   "entity.vnmod.villager.tea_tobacco_trader": "Tea & Tobacco Trader",
-
   "block.vnmod.water_jug_20l": "20L Filtered Water Jug",
   "tooltip.vnmod.water_jug.amount": "Filtered water: %s/%s pours (20L)",
   "tooltip.vnmod.water_jug.guide": "Pour filtered water into Glass Cups or Teapots (refill with Water Bucket/Bottle)",
@@ -159,7 +132,6 @@
   "message.vnmod.water_jug.empty": "20L Water Jug is empty! Refill with a Water Bucket or Bottle.",
   "message.vnmod.water_jug.poured_glass": "Poured filtered water into glass (Jug left: %s/%s pours)",
   "message.vnmod.water_jug.refilled": "Refilled water jug (%s/%s pours)",
-
   "block.vnmod.glass_cup": "Glass Cup",
   "item.vnmod.glass_cup.ice_only": "Glass with Ice",
   "item.vnmod.glass_cup.water": "Glass of Filtered Water",
@@ -181,5 +153,7 @@
   "message.vnmod.glass_cup.already_sweet": "This drink is already sweetened!",
   "message.vnmod.glass_cup.added_sugar": "Added sugar! Pour 1 hot tea serving to make Sweet Iced Tea.",
   "message.vnmod.glass_cup.made_iced_tea": "Mixed refreshing Iced Tea!",
-  "message.vnmod.glass_cup.made_sweet_tea": "Mixed refreshing Sweet Iced Tea!"
+  "message.vnmod.glass_cup.made_sweet_tea": "Mixed refreshing Sweet Iced Tea!",
+  "block.vnmod.xiangqi_board": "Wooden Xiangqi Board",
+  "item.vnmod.xiangqi_board": "Wooden Xiangqi Board"
 }
