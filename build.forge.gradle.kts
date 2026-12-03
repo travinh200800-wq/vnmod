@@ -30,8 +30,28 @@ dependencies {
     implementation(minecraft.dependency("net.minecraftforge:forge:$mcVersion-$forgeVersion"))
 }
 
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.current())
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
 minecraft {
     mappings("official", mcVersion)
+
+    runs {
+        configureEach {
+            workingDir.convention(layout.projectDirectory.dir("run"))
+            systemProperty("forge.logging.console.level", "info")
+        }
+        register("client") {
+            systemProperty("forge.enabledGameTestNamespaces", "vnmod")
+        }
+        register("server") {
+            systemProperty("forge.enabledGameTestNamespaces", "vnmod")
+            args("--nogui")
+        }
+    }
 }
 
 if (isLegacy) {
@@ -89,11 +109,6 @@ tasks.jar {
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(javaVer)
     options.encoding = "UTF-8"
-}
-
-java {
-    sourceCompatibility = JavaVersion.toVersion(javaVer)
-    targetCompatibility = JavaVersion.toVersion(javaVer)
 }
 
 tasks.register<Copy>("buildAndCollect") {

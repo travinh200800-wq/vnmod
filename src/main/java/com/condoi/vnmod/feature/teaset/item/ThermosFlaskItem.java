@@ -144,7 +144,6 @@ public class ThermosFlaskItem extends BlockItem {
 
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		tooltip.accept(Component.translatable("tooltip.vnmod.thermos.charges", getCharges(stack), MAX_CHARGES));
-		tooltip.accept(Component.translatable("tooltip.vnmod.thermos.guide"));
 	}
 
 	public static int getCharges(ItemStack stack) {

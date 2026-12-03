@@ -56,6 +56,5 @@ public class TeaBoxItem extends BlockItem {
 		ItemContainerContents contents = stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
 		int total = com.condoi.vnmod.core.ModRegistry.nonEmptyItems(contents).mapToInt(ItemStack::getCount).sum();
 		tooltip.accept(Component.translatable("tooltip.vnmod.tea_box.stored", total, TeaBoxBlockEntity.MAX_CAPACITY));
-		tooltip.accept(Component.translatable("tooltip.vnmod.tea_box.guide"));
 	}
 }

@@ -18,6 +18,7 @@ final class ForgeClientSupport {
 	static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
 		event.registerEntityRenderer(TeaSetFeature.SEAT_ENTITY, NoopRenderer::new);
 		VnModClient.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
+			ForgeLikeBlockRenderLayers.register();
 	}
 
 	static boolean handleAttackInteraction(InputEvent.InteractionKeyMappingTriggered event, boolean alreadyAttack) {

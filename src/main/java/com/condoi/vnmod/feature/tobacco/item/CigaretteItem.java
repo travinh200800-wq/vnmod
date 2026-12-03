@@ -198,7 +198,6 @@ public class CigaretteItem extends Item {
 
 	private void addTooltipLines(Consumer<Component> tooltip) {
 		tooltip.accept(Component.translatable(profile.effectTooltipKey()));
-		tooltip.accept(Component.translatable("tooltip.vnmod.cigarette.warning"));
 	}
 
 	private static Vec3 getMouthParticleOrigin(LivingEntity entity, double forwardOffset) {

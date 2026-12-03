@@ -118,6 +118,7 @@ public class CookingPotBlockEntity extends BlockEntity {
 				case 2 -> SpiceFeature.BOILED_PURPLE_SWEET_POTATO;
 				case 3 -> SpiceFeature.BOILED_WHITE_SWEET_POTATO;
 				case 4 -> SpiceFeature.BOILED_HONEY_SWEET_POTATO;
+				case 5 -> SpiceFeature.BOILED_CORN;
 				default -> SpiceFeature.BOILED_YELLOW_SWEET_POTATO;
 			};
 			return new ItemStack(item);
@@ -127,6 +128,7 @@ public class CookingPotBlockEntity extends BlockEntity {
 			case 2 -> SpiceFeature.PURPLE_SWEET_POTATO;
 			case 3 -> SpiceFeature.WHITE_SWEET_POTATO;
 			case 4 -> SpiceFeature.HONEY_SWEET_POTATO;
+			case 5 -> SpiceFeature.CORN;
 			default -> SpiceFeature.YELLOW_SWEET_POTATO;
 		};
 		return new ItemStack(raw);
@@ -425,8 +427,9 @@ public class CookingPotBlockEntity extends BlockEntity {
 				if (boilProgress >= WATER_BOIL_TICKS) {
 					boilProgress = 0;
 					boilingWater = true;
-					serverLevel.playSound(null, BlockPos.containing(px, py, pz),
-							SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.75f, 1.25f);
+					BlockPos boilPos = BlockPos.containing(px, py, pz);
+					serverLevel.playSound(null, boilPos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.22f, 1.55f);
+					serverLevel.playSound(null, boilPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.38f, 1.25f);
 					serverLevel.sendParticles(ParticleTypes.CLOUD, px, py + 0.08, pz, 4, 0.10, 0.04, 0.10, 0.02);
 					onMajorChange.run();
 				} else {
@@ -444,13 +447,17 @@ public class CookingPotBlockEntity extends BlockEntity {
 				serverLevel.sendParticles(ParticleTypes.BUBBLE_POP, px, py, pz, 3, 0.14, 0.03, 0.14, 0.01);
 				serverLevel.sendParticles(ParticleTypes.CLOUD, px, py + 0.08, pz, 1, 0.10, 0.05, 0.10, 0.02);
 			}
+			if (serverLevel.getGameTime() % 42L == 0L) {
+				serverLevel.playSound(null, BlockPos.containing(px, py, pz), SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 0.20f, 1.15f);
+			}
 
 			if (boilProgress >= BOIL_TICKS) {
 				cooked = true;
 				boilingWater = false;
 				stage = PotStage.READY;
 				BlockPos soundPos = BlockPos.containing(px, py, pz);
-				serverLevel.playSound(null, soundPos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.9f, 1.15f);
+				serverLevel.playSound(null, soundPos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.28f, 1.45f);
+				serverLevel.playSound(null, soundPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.48f, 1.12f);
 				serverLevel.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, px, py + 0.10, pz, 6, 0.15, 0.08, 0.15, 0.02);
 				onMajorChange.run();
 			} else {

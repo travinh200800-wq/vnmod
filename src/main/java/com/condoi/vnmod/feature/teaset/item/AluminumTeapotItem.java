@@ -235,7 +235,6 @@ public class AluminumTeapotItem extends BlockItem {
 		} else {
 			tooltip.accept(Component.translatable("tooltip.vnmod.teapot.empty"));
 		}
-		tooltip.accept(Component.translatable("tooltip.vnmod.teapot.guide"));
 	}
 
 	public static boolean isCompletelyEmpty(ItemStack stack) {

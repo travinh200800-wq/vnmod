@@ -35,7 +35,7 @@ public final class WildSpiceSpawner {
 			return;
 		}
 
-		int species = random.nextInt(15);
+		int species = random.nextInt(16);
 		BlockState plantState = pickMatureState(species);
 		if (plantState == null) {
 			return;
@@ -114,6 +114,7 @@ public final class WildSpiceSpawner {
 			case 12 -> matureCrop(SpiceFeature.PURPLE_SWEET_POTATO_CROP);
 			case 13 -> matureCrop(SpiceFeature.WHITE_SWEET_POTATO_CROP);
 			case 14 -> matureCrop(SpiceFeature.HONEY_SWEET_POTATO_CROP);
+			case 15 -> matureCrop(SpiceFeature.CORN_CROP);
 			default -> null;
 		};
 	}

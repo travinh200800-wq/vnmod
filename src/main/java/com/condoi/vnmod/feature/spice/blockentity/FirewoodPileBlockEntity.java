@@ -103,6 +103,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 		if (stack.is(SpiceFeature.PURPLE_SWEET_POTATO)) return 2;
 		if (stack.is(SpiceFeature.WHITE_SWEET_POTATO)) return 3;
 		if (stack.is(SpiceFeature.HONEY_SWEET_POTATO)) return 4;
+		if (stack.is(SpiceFeature.CORN)) return 5;
 		return 0;
 	}
 
@@ -154,7 +155,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 
 	public static ItemStack toResultStack(int code, int ticks) {
 		if (ticks >= COOK_BURNT_TICKS) {
-			return new ItemStack(SpiceFeature.BURNT_SWEET_POTATO);
+			return new ItemStack(code == 5 ? SpiceFeature.BURNT_CORN : SpiceFeature.BURNT_SWEET_POTATO);
 		}
 		if (ticks >= COOK_READY_TICKS) {
 			Item roasted = switch (code) {
@@ -162,6 +163,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 				case 2 -> SpiceFeature.ROASTED_PURPLE_SWEET_POTATO;
 				case 3 -> SpiceFeature.ROASTED_WHITE_SWEET_POTATO;
 				case 4 -> SpiceFeature.ROASTED_HONEY_SWEET_POTATO;
+				case 5 -> SpiceFeature.ROASTED_CORN;
 				default -> SpiceFeature.ROASTED_YELLOW_SWEET_POTATO;
 			};
 			return new ItemStack(roasted);
@@ -171,6 +173,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 			case 2 -> SpiceFeature.PURPLE_SWEET_POTATO;
 			case 3 -> SpiceFeature.WHITE_SWEET_POTATO;
 			case 4 -> SpiceFeature.HONEY_SWEET_POTATO;
+			case 5 -> SpiceFeature.CORN;
 			default -> SpiceFeature.YELLOW_SWEET_POTATO;
 		};
 		return new ItemStack(raw);

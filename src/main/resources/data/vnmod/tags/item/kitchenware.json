@@ -4,6 +4,9 @@
     "vnmod:cooking_pot",
     "vnmod:wooden_cutting_board",
     "vnmod:round_wooden_cutting_board",
-    "vnmod:plastic_cutting_board"
+    "vnmod:plastic_cutting_board",
+    "vnmod:small_kitchen_knife",
+    "vnmod:slicing_knife",
+    "vnmod:cleaver_knife"
   ]
 }

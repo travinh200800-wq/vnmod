@@ -52,6 +52,7 @@ public final class FabricBlockRenderLayers {
 				SpiceFeature.PURPLE_SWEET_POTATO_CROP,
 				SpiceFeature.WHITE_SWEET_POTATO_CROP,
 				SpiceFeature.HONEY_SWEET_POTATO_CROP,
+				SpiceFeature.CORN_CROP,
 				SpiceFeature.FIREWOOD_PILE,
 				TeaSetFeature.PLASTIC_STOOL_RED,
 				TeaSetFeature.PLASTIC_TABLE_RED
@@ -99,6 +100,7 @@ public final class FabricBlockRenderLayers {
 				SpiceFeature.PURPLE_SWEET_POTATO_CROP,
 				SpiceFeature.WHITE_SWEET_POTATO_CROP,
 				SpiceFeature.HONEY_SWEET_POTATO_CROP,
+				SpiceFeature.CORN_CROP,
 				SpiceFeature.FIREWOOD_PILE,
 				TeaSetFeature.PLASTIC_STOOL_RED,
 				TeaSetFeature.PLASTIC_TABLE_RED

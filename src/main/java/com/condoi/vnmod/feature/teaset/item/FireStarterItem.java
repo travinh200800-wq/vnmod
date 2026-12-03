@@ -123,7 +123,6 @@ public class FireStarterItem extends FlintAndSteelItem {
 		int max = stack.getMaxDamage();
 		int remaining = Math.max(0, max - stack.getDamageValue());
 		tooltip.accept(Component.translatable("tooltip.vnmod.lighter.uses", remaining, max));
-		tooltip.accept(Component.translatable(guideKey));
 	}
 
 	public static boolean isFireStarter(ItemStack stack) {

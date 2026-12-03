@@ -62,18 +62,10 @@ public class XiangqiBoardItem extends BlockItem {
                 else if (XiangqiPiece.isBlack(p)) black++;
             }
             boolean redTurn = com.condoi.vnmod.core.ModRegistry.getBool(tag, "RedTurn", true);
-            tooltip.accept(Component.literal("§eTrạng thái: §6Đang đánh dở"));
-            tooltip.accept(Component.literal("§cQuân Đỏ: §f" + red + "/16 §8| §7Quân Đen: §f" + black + "/16"));
-            tooltip.accept(Component.literal("§7Lượt hiện tại: " + (redTurn ? "§cĐỏ" : "§fĐen")));
+            tooltip.accept(Component.literal("§cĐỏ: §f" + red + "/16 §8| §7Đen: §f" + black + "/16 §8| " + (redTurn ? "§cLượt Đỏ" : "§fLượt Đen")));
         } else {
-            tooltip.accept(Component.literal("§aTrạng thái: §fBàn cờ mới (32/32 quân)"));
+            tooltip.accept(Component.literal("§aBàn cờ mới (32/32)"));
         }
-
-        // Lore hướng dẫn xuống dòng gọn dễ đọc
-        tooltip.accept(Component.literal("§8────────────────────"));
-        tooltip.accept(Component.literal("§7• Chuột phải vào quân: §fNhấc / đổi quân"));
-        tooltip.accept(Component.literal("§7• Chuột phải ô đích: §fĐi quân / ăn quân"));
-        tooltip.accept(Component.literal("§7• Shift + Chuột phải: §fXếp lại bàn mới"));
     }
 
     public static byte[] getBoardBytes(CompoundTag tag) {

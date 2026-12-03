@@ -275,6 +275,7 @@ public final class ForgeLegacyModEntrypoint implements VnModPlatform {
 		public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
 			event.registerEntityRenderer(TeaSetFeature.SEAT_ENTITY, NoopRenderer::new);
 			VnModClient.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
+			ForgeLikeBlockRenderLayers.register();
 		}
 	}
 

@@ -161,7 +161,6 @@ public class GlassCupItem extends BlockItem {
 		if (iceUses > 0) {
 			tooltip.accept(Component.translatable("tooltip.vnmod.glass_cup.ice_uses", iceUses, GlassCupBlock.MAX_ICE_USES));
 		}
-		tooltip.accept(Component.translatable("tooltip.vnmod.glass_cup.guide"));
 	}
 
 	public static int getIceUses(ItemStack stack) {

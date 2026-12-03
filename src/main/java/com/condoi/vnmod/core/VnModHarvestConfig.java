@@ -94,6 +94,8 @@ public final class VnModHarvestConfig {
 		map.put("purple_sweet_potato_crop", new DropEntry(3, 5, 3, 5, 0.0f));
 		map.put("white_sweet_potato_crop",  new DropEntry(3, 5, 3, 5, 0.0f));
 		map.put("honey_sweet_potato_crop",  new DropEntry(3, 5, 3, 5, 0.0f));
+		// Corn / Maize
+		map.put("corn_crop",                new DropEntry(2, 4, 0.70f));
 		// Tea, Tobacco & Rustic Tobacco
 		map.put("tea_bush",            new DropEntry(4, 7, 0.75f));
 		map.put("tobacco_crop",        new DropEntry(4, 7, 0.75f));

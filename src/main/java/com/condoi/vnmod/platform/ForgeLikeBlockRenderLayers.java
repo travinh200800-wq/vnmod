@@ -1,0 +1,129 @@
+//? if forgelike && >=26.1 {
+/*package com.condoi.vnmod.platform;
+
+public final class ForgeLikeBlockRenderLayers {
+	private ForgeLikeBlockRenderLayers() {
+	}
+
+	public static void register() {
+	}
+}
+*///?} else if forgelike && >=1.21.6 && <26.1 {
+/*package com.condoi.vnmod.platform;
+
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.world.level.block.Block;
+
+public final class ForgeLikeBlockRenderLayers {
+	private ForgeLikeBlockRenderLayers() {
+	}
+
+	@SuppressWarnings("deprecation")
+	public static void register() {
+		Block[] translucent = {
+				TeaSetFeature.GLASS_CUP,
+				TeaSetFeature.WATER_JUG_20L,
+				TeaSetFeature.TEA_CART,
+				SpiceFeature.COOKING_POT
+		};
+		for (Block b : translucent) {
+			if (b != null) {
+				ItemBlockRenderTypes.setRenderLayer(b, ChunkSectionLayer.TRANSLUCENT);
+			}
+		}
+
+		Block[] cutout = {
+				TeaSetFeature.TEA_BUSH,
+				TobaccoFeature.TOBACCO_CROP,
+				TobaccoFeature.RUSTIC_TOBACCO_CROP,
+				SpiceFeature.CHILI_CROP,
+				SpiceFeature.SHALLOT_CROP,
+				SpiceFeature.GARLIC_CROP,
+				SpiceFeature.GINGER_CROP,
+				SpiceFeature.LEMONGRASS_CROP,
+				SpiceFeature.GALANGAL_CROP,
+				SpiceFeature.TURMERIC_CROP,
+				SpiceFeature.CHIVES_CROP,
+				SpiceFeature.LIME_TREE,
+				SpiceFeature.PEPPER_CROP,
+				SpiceFeature.PINK_PEPPER_CROP,
+				SpiceFeature.YELLOW_SWEET_POTATO_CROP,
+				SpiceFeature.PURPLE_SWEET_POTATO_CROP,
+				SpiceFeature.WHITE_SWEET_POTATO_CROP,
+				SpiceFeature.HONEY_SWEET_POTATO_CROP,
+				SpiceFeature.CORN_CROP,
+				SpiceFeature.FIREWOOD_PILE,
+				TeaSetFeature.PLASTIC_STOOL_RED,
+				TeaSetFeature.PLASTIC_TABLE_RED
+		};
+		for (Block b : cutout) {
+			if (b != null) {
+				ItemBlockRenderTypes.setRenderLayer(b, ChunkSectionLayer.CUTOUT);
+			}
+		}
+	}
+}
+*///?} else if forgelike && <1.21.6 {
+/*package com.condoi.vnmod.platform;
+
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.level.block.Block;
+
+public final class ForgeLikeBlockRenderLayers {
+	private ForgeLikeBlockRenderLayers() {
+	}
+
+	@SuppressWarnings("deprecation")
+	public static void register() {
+		Block[] translucent = {
+				TeaSetFeature.GLASS_CUP,
+				TeaSetFeature.WATER_JUG_20L,
+				TeaSetFeature.TEA_CART,
+				SpiceFeature.COOKING_POT
+		};
+		for (Block b : translucent) {
+			if (b != null) {
+				ItemBlockRenderTypes.setRenderLayer(b, RenderType.translucent());
+			}
+		}
+
+		Block[] cutout = {
+				TeaSetFeature.TEA_BUSH,
+				TobaccoFeature.TOBACCO_CROP,
+				TobaccoFeature.RUSTIC_TOBACCO_CROP,
+				SpiceFeature.CHILI_CROP,
+				SpiceFeature.SHALLOT_CROP,
+				SpiceFeature.GARLIC_CROP,
+				SpiceFeature.GINGER_CROP,
+				SpiceFeature.LEMONGRASS_CROP,
+				SpiceFeature.GALANGAL_CROP,
+				SpiceFeature.TURMERIC_CROP,
+				SpiceFeature.CHIVES_CROP,
+				SpiceFeature.LIME_TREE,
+				SpiceFeature.PEPPER_CROP,
+				SpiceFeature.PINK_PEPPER_CROP,
+				SpiceFeature.YELLOW_SWEET_POTATO_CROP,
+				SpiceFeature.PURPLE_SWEET_POTATO_CROP,
+				SpiceFeature.WHITE_SWEET_POTATO_CROP,
+				SpiceFeature.HONEY_SWEET_POTATO_CROP,
+				SpiceFeature.CORN_CROP,
+				SpiceFeature.FIREWOOD_PILE,
+				TeaSetFeature.PLASTIC_STOOL_RED,
+				TeaSetFeature.PLASTIC_TABLE_RED
+		};
+		for (Block b : cutout) {
+			if (b != null) {
+				ItemBlockRenderTypes.setRenderLayer(b, RenderType.cutout());
+			}
+		}
+	}
+}
+*///?}

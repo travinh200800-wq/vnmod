@@ -208,7 +208,6 @@ public class WaterJugItem extends BlockItem {
 
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		tooltip.accept(Component.translatable("tooltip.vnmod.water_jug.amount", getWater(stack), MAX_WATER));
-		tooltip.accept(Component.translatable("tooltip.vnmod.water_jug.guide"));
 	}
 
 	public static int getWater(ItemStack stack) {

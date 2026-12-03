@@ -60,6 +60,5 @@ public class TeaCartItem extends BlockItem {
 			tooltip.accept(Component.translatable("tooltip.vnmod.tea_cart.stored",
 					occupiedSlots, TeaCartBlockEntity.CHEST_SLOTS));
 		}
-		tooltip.accept(Component.translatable("tooltip.vnmod.tea_cart.guide"));
 	}
 }

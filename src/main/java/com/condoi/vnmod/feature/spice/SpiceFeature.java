@@ -13,6 +13,7 @@ import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
 import com.condoi.vnmod.feature.spice.item.CookingPotItem;
+import com.condoi.vnmod.feature.spice.item.KitchenKnifeItem;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
@@ -44,6 +45,7 @@ public final class SpiceFeature implements ModFeature {
 	private static final VoxelShape[] PEPPER_SHAPES = shapes(8.0, 12.0, 16.0, 16.0, 16.0);
 	private static final VoxelShape[] PINK_PEPPER_SHAPES = shapes(5.5, 10.0, 14.0, 16.0, 16.0);
 	private static final VoxelShape[] SWEET_POTATO_SHAPES = shapes(4.0, 6.0, 8.0, 9.5, 11.0);
+	private static final VoxelShape[] CORN_SHAPES = shapes(5, 11, 16, 16, 16);
 
 	private static final VoxelShape[] LIME_TREE_SHAPES = new VoxelShape[]{
 			Block.box(5.0, 0.0, 5.0, 11.0, 5.5, 11.0),
@@ -134,6 +136,14 @@ public final class SpiceFeature implements ModFeature {
 	public static Item BOILED_WHITE_SWEET_POTATO;
 	public static Item BOILED_HONEY_SWEET_POTATO;
 
+	// Vietnamese Corn / Maize (Cây Bắp / Ngô: Sống, Luộc, Nướng, Khét)
+	public static Block CORN_CROP;
+	public static Item CORN_SEEDS;
+	public static Item CORN;
+	public static Item BOILED_CORN;
+	public static Item ROASTED_CORN;
+	public static Item BURNT_CORN;
+
 	// Firewood & Ember Roasting Pile (Đống Củi / Bếp Than Vùi Khoai)
 	public static Block FIREWOOD_PILE;
 	public static BlockEntityType<FirewoodPileBlockEntity> FIREWOOD_PILE_BE;
@@ -148,6 +158,9 @@ public final class SpiceFeature implements ModFeature {
 	public static Item ROUND_WOODEN_CUTTING_BOARD_ITEM;
 	public static Block PLASTIC_CUTTING_BOARD;
 	public static Item PLASTIC_CUTTING_BOARD_ITEM;
+	public static Item SMALL_KITCHEN_KNIFE;
+	public static Item SLICING_KNIFE;
+	public static Item CLEAVER_KNIFE;
 
 
 	private SpiceFeature() {
@@ -283,6 +296,15 @@ public final class SpiceFeature implements ModFeature {
 		BOILED_WHITE_SWEET_POTATO = registerFood("boiled_white_sweet_potato", 9, 0.58f, false);
 		BOILED_HONEY_SWEET_POTATO = registerFood("boiled_honey_sweet_potato", 12, 0.70f, false);
 
+		// 15. Corn / Maize (Cây Bắp / Ngô - luộc nồi hoặc nướng bếp củi!)
+		CORN_CROP = ModRegistry.registerBlock("corn_crop",
+				props -> new VnCropBlock(props, () -> CORN_SEEDS, () -> CORN, CORN_SHAPES), cropProperties());
+		CORN_SEEDS = registerSeed("corn_seeds", CORN_CROP, 0.04f);
+		CORN = registerFood("corn", 3, 0.25f, false);
+		BOILED_CORN = registerFood("boiled_corn", 8, 0.62f, false);
+		ROASTED_CORN = registerFood("roasted_corn", 9, 0.65f, false);
+		BURNT_CORN = registerFood("burnt_corn", 2, 0.15f, false);
+
 		// 13. Kitchen Cookware & Cutting Boards (Nồi, Thớt Gỗ, Thớt Gỗ Tròn & Thớt Nhựa)
 		COOKING_POT = ModRegistry.registerBlock("cooking_pot", CookingPotBlock::new, potProperties());
 		COOKING_POT_ITEM = ModRegistry.registerCustomBlockItem("cooking_pot", props -> new CookingPotItem(COOKING_POT, props));
@@ -298,6 +320,14 @@ public final class SpiceFeature implements ModFeature {
 		PLASTIC_CUTTING_BOARD = ModRegistry.registerBlock("plastic_cutting_board",
 				props -> new CuttingBoardBlock(props, 1.2), plasticBoardProperties());
 		PLASTIC_CUTTING_BOARD_ITEM = ModRegistry.registerBlockItem("plastic_cutting_board", PLASTIC_CUTTING_BOARD, new Item.Properties());
+
+		// Kitchen Knives (Dao Bầu, Dao Thái, Dao Phay)
+		SMALL_KITCHEN_KNIFE = ModRegistry.registerItem("small_kitchen_knife",
+				props -> new KitchenKnifeItem(props.durability(220), 3.5f, 2.2f));
+		SLICING_KNIFE = ModRegistry.registerItem("slicing_knife",
+				props -> new KitchenKnifeItem(props.durability(350), 5.0f, 1.8f));
+		CLEAVER_KNIFE = ModRegistry.registerItem("cleaver_knife",
+				props -> new KitchenKnifeItem(props.durability(480), 6.5f, 1.3f));
 
 	}
 
@@ -427,6 +457,8 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(WHITE_SWEET_POTATO);
 		output.accept(HONEY_SWEET_POTATO);
 		output.accept(SWEET_POTATO_LEAVES);
+		output.accept(CORN_SEEDS);
+		output.accept(CORN);
 	}
 
 	public void appendFoodTabItems(CreativeModeTab.Output output) {
@@ -439,6 +471,9 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(BOILED_PURPLE_SWEET_POTATO);
 		output.accept(BOILED_WHITE_SWEET_POTATO);
 		output.accept(BOILED_HONEY_SWEET_POTATO);
+		output.accept(BOILED_CORN);
+		output.accept(ROASTED_CORN);
+		output.accept(BURNT_CORN);
 	}
 
 	public void appendKitchenwareTabItems(CreativeModeTab.Output output) {
@@ -446,5 +481,8 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(WOODEN_CUTTING_BOARD_ITEM);
 		output.accept(ROUND_WOODEN_CUTTING_BOARD_ITEM);
 		output.accept(PLASTIC_CUTTING_BOARD_ITEM);
+		output.accept(SMALL_KITCHEN_KNIFE);
+		output.accept(SLICING_KNIFE);
+		output.accept(CLEAVER_KNIFE);
 	}
 }

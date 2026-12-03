@@ -7,7 +7,6 @@ import com.condoi.vnmod.feature.teaset.item.ThermosFlaskItem;
 import com.condoi.vnmod.feature.teaset.item.WaterJugItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -41,9 +40,7 @@ import java.util.function.Consumer;
 
 /**
  * Vietnamese Aluminum Cooking Pot (Nồi):
- * Can scoop water directly from water sources, 40L Filtered Water Jug (2 portions),
- * Aluminum Teapot, or Rang Dong Thermos Flask in hand, then be placed on a Campfire,
- * lit Firewood Pile, or Tea Cart charcoal stove while keeping its water inside.
+ * Scoops 1 pot at a time even when holding a stack, keeping filled pots separate from empty ones.
  */
 public class CookingPotItem extends BlockItem {
 	private static final String TAG_WATER = "Water";
@@ -59,7 +56,7 @@ public class CookingPotItem extends BlockItem {
 		Player player = context.getPlayer();
 		ItemStack potStack = context.getItemInHand();
 
-		if (player != null && isEmpty(potStack) && tryRefillFromAimedWater(level, player, potStack)) {
+		if (player != null && isEmpty(potStack) && tryRefillFromAimedWater(level, player, context.getHand(), potStack)) {
 			return InteractionResult.SUCCESS;
 		}
 
@@ -94,7 +91,7 @@ public class CookingPotItem extends BlockItem {
 	private InteractionResult handleUse(Level level, Player player, InteractionHand hand) {
 		ItemStack potStack = player.getItemInHand(hand);
 
-		if (isEmpty(potStack) && tryRefillFromAimedWater(level, player, potStack)) {
+		if (isEmpty(potStack) && tryRefillFromAimedWater(level, player, hand, potStack)) {
 			return InteractionResult.SUCCESS;
 		}
 
@@ -102,7 +99,7 @@ public class CookingPotItem extends BlockItem {
 		ItemStack other = player.getItemInHand(otherHand);
 		boolean consume = !ModRegistry.isCreative(player);
 
-		// Offhand 40L Water Jug -> scoop 2 portions into empty pot
+		// Offhand 40L Water Jug -> scoop 2 portions into 1 pot
 		if (isEmpty(potStack) && other.is(TeaSetFeature.WATER_JUG_20L.asItem())) {
 			if (WaterJugItem.getWater(other) < WaterJugItem.POT_COST) {
 				if (!level.isClientSide()) {
@@ -112,7 +109,7 @@ public class CookingPotItem extends BlockItem {
 				return InteractionResult.FAIL;
 			}
 			if (!level.isClientSide() && (!consume || WaterJugItem.tryConsume(other, WaterJugItem.POT_COST))) {
-				setHasWater(potStack, true);
+				applySinglePotState(player, hand, potStack, true, false, consume);
 				level.playSound(null, player.getX(), player.getY(), player.getZ(),
 						SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.85f, 1.05f);
 				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.water_filled"));
@@ -120,10 +117,10 @@ public class CookingPotItem extends BlockItem {
 			return InteractionResult.SUCCESS;
 		}
 
-		// Offhand Water Bucket -> fill empty pot
+		// Offhand Water Bucket -> fill 1 pot
 		if (isEmpty(potStack) && other.is(Items.WATER_BUCKET)) {
 			if (!level.isClientSide()) {
-				setHasWater(potStack, true);
+				applySinglePotState(player, hand, potStack, true, false, consume);
 				if (consume) {
 					player.setItemInHand(otherHand, new ItemStack(Items.BUCKET));
 				}
@@ -134,12 +131,12 @@ public class CookingPotItem extends BlockItem {
 			return InteractionResult.SUCCESS;
 		}
 
-		// Offhand Thermos Flask <-> held pot (boiling water both ways)
+		// Offhand Thermos Flask <-> held pot
 		if (other.is(TeaSetFeature.THERMOS_FLASK.asItem())) {
 			if (hasBoilingWater(potStack) && ThermosFlaskItem.getCharges(other) < ThermosFlaskItem.MAX_CHARGES) {
 				if (!level.isClientSide()) {
 					ThermosFlaskItem.setCharges(other, ThermosFlaskItem.MAX_CHARGES);
-					setHasBoilingWater(potStack, false);
+					applySinglePotState(player, hand, potStack, false, false, consume);
 					level.playSound(null, player.getX(), player.getY(), player.getZ(),
 							SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.85f, 1.15f);
 					sendActionBar(player, Component.translatable("message.vnmod.thermos.filled",
@@ -149,7 +146,7 @@ public class CookingPotItem extends BlockItem {
 			}
 			if (!hasBoilingWater(potStack) && ThermosFlaskItem.getCharges(other) > 0) {
 				if (!level.isClientSide() && ThermosFlaskItem.tryConsumeOne(other)) {
-					setHasBoilingWater(potStack, true);
+					applySinglePotState(player, hand, potStack, false, true, consume);
 					level.playSound(null, player.getX(), player.getY(), player.getZ(),
 							SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.85f, 1.2f);
 					sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.thermos_poured",
@@ -159,13 +156,13 @@ public class CookingPotItem extends BlockItem {
 			}
 		}
 
-		// Offhand Aluminum Teapot <-> held pot (cold or boiling water both ways)
+		// Offhand Aluminum Teapot <-> held pot
 		if (other.is(TeaSetFeature.ALUMINUM_TEAPOT.asItem())) {
 			if (isEmpty(potStack)) {
 				if (AluminumTeapotItem.hasBoilingWater(other)) {
 					if (!level.isClientSide()) {
 						AluminumTeapotItem.setHasBoilingWater(other, false);
-						setHasBoilingWater(potStack, true);
+						applySinglePotState(player, hand, potStack, false, true, consume);
 						level.playSound(null, player.getX(), player.getY(), player.getZ(),
 								SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.85f, 1.15f);
 						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.boiling_water_filled"));
@@ -175,7 +172,7 @@ public class CookingPotItem extends BlockItem {
 				if (AluminumTeapotItem.hasWater(other)) {
 					if (!level.isClientSide()) {
 						AluminumTeapotItem.setHasWater(other, false);
-						setHasWater(potStack, true);
+						applySinglePotState(player, hand, potStack, true, false, consume);
 						level.playSound(null, player.getX(), player.getY(), player.getZ(),
 								SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.85f, 1.05f);
 						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.water_filled"));
@@ -185,14 +182,13 @@ public class CookingPotItem extends BlockItem {
 			} else if (AluminumTeapotItem.isCompletelyEmpty(other)) {
 				if (!level.isClientSide()) {
 					if (hasBoilingWater(potStack)) {
-						setHasBoilingWater(potStack, false);
 						AluminumTeapotItem.setHasBoilingWater(other, true);
 						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.poured_to_teapot_boiling"));
 					} else {
-						setHasWater(potStack, false);
 						AluminumTeapotItem.setHasWater(other, true);
 						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.poured_to_teapot"));
 					}
+					applySinglePotState(player, hand, potStack, false, false, consume);
 					level.playSound(null, player.getX(), player.getY(), player.getZ(),
 							SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.85f, 1.15f);
 				}
@@ -203,7 +199,7 @@ public class CookingPotItem extends BlockItem {
 		return InteractionResult.PASS;
 	}
 
-	private boolean tryRefillFromAimedWater(Level level, Player player, ItemStack potStack) {
+	private boolean tryRefillFromAimedWater(Level level, Player player, InteractionHand hand, ItemStack potStack) {
 		BlockHitResult fluidHit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
 		if (fluidHit.getType() != HitResult.Type.BLOCK) {
 			return false;
@@ -213,12 +209,47 @@ public class CookingPotItem extends BlockItem {
 			return false;
 		}
 		if (!level.isClientSide()) {
-			setHasWater(potStack, true);
+			applySinglePotState(player, hand, potStack, true, false, !ModRegistry.isCreative(player));
 			level.playSound(null, player.getX(), player.getY(), player.getZ(),
 					SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 0.8f, 1.1f);
 			sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.water_filled"));
 		}
 		return true;
+	}
+
+	/**
+	 * Splits 1 pot out of a stack when filling or emptying so scooping water
+	 * never converts an entire stack of empty pots at once.
+	 */
+	private void applySinglePotState(
+			Player player,
+			InteractionHand hand,
+			ItemStack potStack,
+			boolean water,
+			boolean boiling,
+			boolean consumeFromStack
+	) {
+		ItemStack single = new ItemStack(this, 1);
+		if (boiling) {
+			setHasBoilingWater(single, true);
+		} else if (water) {
+			setHasWater(single, true);
+		}
+
+		if (potStack.getCount() <= 1) {
+			if (!consumeFromStack && (water || boiling)) {
+				// Creative mode holding 1 empty pot -> fill it in hand
+				player.setItemInHand(hand, single);
+			} else if (consumeFromStack || (!water && !boiling)) {
+				player.setItemInHand(hand, single);
+			}
+			return;
+		}
+
+		if (consumeFromStack) {
+			potStack.shrink(1);
+		}
+		ModRegistry.giveItem(player, single);
 	}
 
 	//? if >=1.21.5 {
@@ -252,7 +283,6 @@ public class CookingPotItem extends BlockItem {
 		} else {
 			tooltip.accept(Component.translatable("tooltip.vnmod.cooking_pot.empty"));
 		}
-		tooltip.accept(Component.translatable("tooltip.vnmod.cooking_pot.guide"));
 	}
 
 	public static boolean isEmpty(ItemStack stack) {
@@ -265,6 +295,10 @@ public class CookingPotItem extends BlockItem {
 	}
 
 	public static void setHasWater(ItemStack stack, boolean water) {
+		if (!water && !hasBoilingWater(stack)) {
+			stack.remove(DataComponents.CUSTOM_DATA);
+			return;
+		}
 		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
 			tag.putBoolean(TAG_WATER, water);
 			if (water) {
@@ -279,6 +313,10 @@ public class CookingPotItem extends BlockItem {
 	}
 
 	public static void setHasBoilingWater(ItemStack stack, boolean boiling) {
+		if (!boiling && !hasWater(stack)) {
+			stack.remove(DataComponents.CUSTOM_DATA);
+			return;
+		}
 		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
 			tag.putBoolean(TAG_BOILING, boiling);
 			if (boiling) {

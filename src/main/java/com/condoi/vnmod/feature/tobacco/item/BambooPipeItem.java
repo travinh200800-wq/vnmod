@@ -265,8 +265,6 @@ public class BambooPipeItem extends BlockItem {
 		tooltip.accept(Component.translatable(loaded
 				? "tooltip.vnmod.bamboo_pipe.loaded_yes"
 				: "tooltip.vnmod.bamboo_pipe.loaded_no"));
-		tooltip.accept(Component.translatable("tooltip.vnmod.bamboo_pipe.guide"));
-		tooltip.accept(Component.translatable("tooltip.vnmod.bamboo_pipe.place"));
 	}
 
 	private static boolean hasTobaccoAvailable(Player player, ItemStack preferredStack) {
