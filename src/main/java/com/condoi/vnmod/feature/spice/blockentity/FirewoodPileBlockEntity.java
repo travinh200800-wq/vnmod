@@ -1,0 +1,301 @@
+package com.condoi.vnmod.feature.spice.blockentity;
+
+import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
+import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock.PileStage;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+//? if >=1.21.6 {
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+//?}
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * BlockEntity for Vietnamese Firewood & Ember Sweet Potato Roasting Pile (Đống Củi / Than Vùi Khoai).
+ * - Burns firewood -> glowing hot embers (10s).
+ * - Holds up to 4 sweet potatoes buried in the embers.
+ * - Cook time: 15s (300 ticks) -> Roasted Sweet Potato; >30s (600 ticks) -> Burnt Sweet Potato (Khoai Lang Khét)!
+ */
+public class FirewoodPileBlockEntity extends BlockEntity {
+	public static final int MAX_POTATOES = 4;
+	public static final int BURN_TO_EMBERS_TICKS = 200; // 10 seconds to burn wood into embers
+	public static final int EMBER_DURATION_TICKS = 2400; // 2 minutes of glowing embers
+	public static final int COOK_READY_TICKS = 300; // 15 seconds -> perfectly roasted!
+	public static final int COOK_BURNT_TICKS = 600; // 30 seconds -> left too long -> burnt black!
+
+	// Potato type codes: 0=empty, 1=yellow, 2=purple, 3=white, 4=honey
+	private final int[] potatoTypes = new int[MAX_POTATOES];
+	private final int[] cookTicks = new int[MAX_POTATOES];
+	private int stageTicks = 0;
+
+	public FirewoodPileBlockEntity(BlockPos pos, BlockState state) {
+		super(SpiceFeature.FIREWOOD_PILE_BE, pos, state);
+	}
+
+	public void setStageTicks(int ticks) {
+		this.stageTicks = ticks;
+		setChanged();
+	}
+
+	public void addEmberTicks(int ticks) {
+		this.stageTicks = Math.min(EMBER_DURATION_TICKS * 2, this.stageTicks + ticks);
+		setChanged();
+	}
+
+	public int getPotatoCount() {
+		int c = 0;
+		for (int t : potatoTypes) {
+			if (t > 0) c++;
+		}
+		return c;
+	}
+
+	public boolean hasAnyPotato() {
+		return getPotatoCount() > 0;
+	}
+
+	public boolean hasAnyReady() {
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			if (potatoTypes[i] > 0 && cookTicks[i] >= COOK_READY_TICKS && cookTicks[i] < COOK_BURNT_TICKS) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public boolean hasAnyBurnt() {
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			if (potatoTypes[i] > 0 && cookTicks[i] >= COOK_BURNT_TICKS) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public static int getTypeCode(ItemStack stack) {
+		if (stack.is(SpiceFeature.YELLOW_SWEET_POTATO)) return 1;
+		if (stack.is(SpiceFeature.PURPLE_SWEET_POTATO)) return 2;
+		if (stack.is(SpiceFeature.WHITE_SWEET_POTATO)) return 3;
+		if (stack.is(SpiceFeature.HONEY_SWEET_POTATO)) return 4;
+		return 0;
+	}
+
+	public boolean tryBuryPotato(ItemStack stack) {
+		int code = getTypeCode(stack);
+		if (code == 0) {
+			return false;
+		}
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			if (potatoTypes[i] == 0) {
+				potatoTypes[i] = code;
+				cookTicks[i] = 0;
+				setChanged();
+				sync();
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Pulls out the most-cooked potato first (roasted/burnt before raw).
+	 */
+	public ItemStack tryPullOnePotato() {
+		int bestIdx = -1;
+		int bestTicks = -1;
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			if (potatoTypes[i] > 0 && cookTicks[i] > bestTicks) {
+				bestTicks = cookTicks[i];
+				bestIdx = i;
+			}
+		}
+		if (bestIdx < 0) {
+			return ItemStack.EMPTY;
+		}
+		ItemStack result = toResultStack(potatoTypes[bestIdx], cookTicks[bestIdx]);
+		potatoTypes[bestIdx] = 0;
+		cookTicks[bestIdx] = 0;
+		setChanged();
+		sync();
+		return result;
+	}
+
+	public List<ItemStack> drainAllPotatoes() {
+		List<ItemStack> drops = new ArrayList<>();
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			if (potatoTypes[i] > 0) {
+				drops.add(toResultStack(potatoTypes[i], cookTicks[i]));
+				potatoTypes[i] = 0;
+				cookTicks[i] = 0;
+			}
+		}
+		setChanged();
+		return drops;
+	}
+
+	private static ItemStack toResultStack(int code, int ticks) {
+		if (ticks >= COOK_BURNT_TICKS) {
+			return new ItemStack(SpiceFeature.BURNT_SWEET_POTATO);
+		}
+		if (ticks >= COOK_READY_TICKS) {
+			Item roasted = switch (code) {
+				case 1 -> SpiceFeature.ROASTED_YELLOW_SWEET_POTATO;
+				case 2 -> SpiceFeature.ROASTED_PURPLE_SWEET_POTATO;
+				case 3 -> SpiceFeature.ROASTED_WHITE_SWEET_POTATO;
+				case 4 -> SpiceFeature.ROASTED_HONEY_SWEET_POTATO;
+				default -> SpiceFeature.ROASTED_YELLOW_SWEET_POTATO;
+			};
+			return new ItemStack(roasted);
+		}
+		Item raw = switch (code) {
+			case 1 -> SpiceFeature.YELLOW_SWEET_POTATO;
+			case 2 -> SpiceFeature.PURPLE_SWEET_POTATO;
+			case 3 -> SpiceFeature.WHITE_SWEET_POTATO;
+			case 4 -> SpiceFeature.HONEY_SWEET_POTATO;
+			default -> SpiceFeature.YELLOW_SWEET_POTATO;
+		};
+		return new ItemStack(raw);
+	}
+
+	public static void serverTick(Level level, BlockPos pos, BlockState state, FirewoodPileBlockEntity be) {
+		if (!(level instanceof ServerLevel serverLevel)) {
+			return;
+		}
+		PileStage stage = state.getValue(FirewoodPileBlock.STAGE);
+
+		if (stage == PileStage.BURNING) {
+			be.stageTicks--;
+			be.cookBuriedPotatoes(serverLevel, pos, 1);
+			if (be.stageTicks <= 0) {
+				be.stageTicks = EMBER_DURATION_TICKS;
+				BlockState embers = state.setValue(FirewoodPileBlock.STAGE, PileStage.EMBERS)
+						.setValue(FirewoodPileBlock.HAS_POTATO, be.hasAnyPotato());
+				serverLevel.setBlock(pos, embers, Block.UPDATE_ALL);
+				serverLevel.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.35f, 1.3f);
+			}
+			be.setChanged();
+		} else if (stage == PileStage.EMBERS) {
+			be.stageTicks--;
+			be.cookBuriedPotatoes(serverLevel, pos, 1);
+			if (be.stageTicks <= 0) {
+				BlockState ash = state.setValue(FirewoodPileBlock.STAGE, PileStage.ASH)
+						.setValue(FirewoodPileBlock.HAS_POTATO, be.hasAnyPotato());
+				serverLevel.setBlock(pos, ash, Block.UPDATE_ALL);
+				serverLevel.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 0.9f);
+			}
+			be.setChanged();
+		}
+	}
+
+	private void cookBuriedPotatoes(ServerLevel level, BlockPos pos, int step) {
+		boolean changed = false;
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			if (potatoTypes[i] <= 0) continue;
+			int prev = cookTicks[i];
+			cookTicks[i] = prev + step;
+			changed = true;
+
+			// Cue when perfectly roasted!
+			if (prev < COOK_READY_TICKS && cookTicks[i] >= COOK_READY_TICKS) {
+				level.playSound(null, pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.8f, 1.4f);
+				level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
+						pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5, 5, 0.15, 0.1, 0.15, 0.02);
+				sync();
+			}
+			// Cue when burnt black!
+			if (prev < COOK_BURNT_TICKS && cookTicks[i] >= COOK_BURNT_TICKS) {
+				level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7f, 0.75f);
+				level.sendParticles(ParticleTypes.LARGE_SMOKE,
+						pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5, 10, 0.2, 0.15, 0.2, 0.03);
+				sync();
+			}
+		}
+
+		// Periodic visual smoke cues on server so players notice ready vs burning!
+		if (changed && level.getGameTime() % 18L == 0L) {
+			if (hasAnyBurnt()) {
+				level.sendParticles(ParticleTypes.LARGE_SMOKE,
+						pos.getX() + 0.5, pos.getY() + 0.32, pos.getZ() + 0.5, 2, 0.14, 0.05, 0.14, 0.015);
+			} else if (hasAnyReady()) {
+				level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
+						pos.getX() + 0.5, pos.getY() + 0.32, pos.getZ() + 0.5, 1, 0.12, 0.05, 0.12, 0.015);
+			}
+		}
+	}
+
+	private void sync() {
+		if (level != null && !level.isClientSide()) {
+			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+		}
+	}
+
+	//? if >=1.21.6 {
+	@Override
+	protected void loadAdditional(ValueInput input) {
+		super.loadAdditional(input);
+		stageTicks = input.getIntOr("StageTicks", 0);
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			potatoTypes[i] = input.getIntOr("PType" + i, 0);
+			cookTicks[i] = input.getIntOr("PCook" + i, 0);
+		}
+	}
+
+	@Override
+	protected void saveAdditional(ValueOutput output) {
+		super.saveAdditional(output);
+		output.putInt("StageTicks", stageTicks);
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			output.putInt("PType" + i, potatoTypes[i]);
+			output.putInt("PCook" + i, cookTicks[i]);
+		}
+	}
+	//?} else {
+	/*@Override
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		stageTicks = ModRegistry.getInt(tag, "StageTicks", 0);
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			potatoTypes[i] = ModRegistry.getInt(tag, "PType" + i, 0);
+			cookTicks[i] = ModRegistry.getInt(tag, "PCook" + i, 0);
+		}
+	}
+
+	@Override
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.putInt("StageTicks", stageTicks);
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			tag.putInt("PType" + i, potatoTypes[i]);
+			tag.putInt("PCook" + i, cookTicks[i]);
+		}
+	}
+	*///?}
+
+	@Override
+	public Packet<ClientGamePacketListener> getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this);
+	}
+
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return saveCustomOnly(registries);
+	}
+}

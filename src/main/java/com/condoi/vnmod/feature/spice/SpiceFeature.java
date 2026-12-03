@@ -7,22 +7,27 @@ import com.condoi.vnmod.core.block.LimeTreeBlock;
 import com.condoi.vnmod.core.block.PepperCropBlock;
 import com.condoi.vnmod.core.block.ShallotCropBlock;
 import com.condoi.vnmod.core.block.VnCropBlock;
+import com.condoi.vnmod.feature.spice.block.CookingPotBlock;
 import com.condoi.vnmod.feature.spice.block.CuttingBoardBlock;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
+import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Vietnamese plants, herbs, spices, sweet potatoes, firewood roasting & cutting boards (Thực Vật & Gia Vị).
+ * Vietnamese plants, herbs & spices feature module (Thực Vật & Gia Vị):
+ * Chili, Shallot/Scallion, Garlic, Ginger, Lemongrass, Galangal, Turmeric, Chives,
+ * Lime Tree (with seeds, sapling, fruit, and shearable lime leaves),
+ * and 3 Pepper varieties (Green, Black, Seasoned Mixed).
  */
 public final class SpiceFeature implements ModFeature {
 	public static final SpiceFeature INSTANCE = new SpiceFeature();
@@ -96,7 +101,7 @@ public final class SpiceFeature implements ModFeature {
 	public static Item LIME;
 	public static Item LIME_LEAF;
 
-	// Unified Pepper Vine (Cây Hồ Tiêu: age 4 = tiêu xanh, age 5 = tiêu đỏ, age 6 = tiêu đen)
+	// Unified Pepper Vine (Cây Hồ Tiêu: non = tiêu xanh, chín đỏ = tiêu đỏ, già = tiêu đen)
 	public static Block PEPPER_CROP;
 	public static Item PEPPER_SEEDS;
 	public static Item GREEN_PEPPERCORN;
@@ -108,7 +113,7 @@ public final class SpiceFeature implements ModFeature {
 	public static Item PINK_PEPPER_SEEDS;
 	public static Item PINK_PEPPERCORN;
 
-	// 4 Sweet Potato Varieties + Rau Lang + Roasted & Burnt Sweet Potatoes
+	// 4 Sweet Potato Varieties + Shared Rau Lang (Khoai Lang Vàng, Tím, Trắng, Mật & Rau Lang)
 	public static Block YELLOW_SWEET_POTATO_CROP;
 	public static Item YELLOW_SWEET_POTATO;
 	public static Block PURPLE_SWEET_POTATO_CROP;
@@ -123,18 +128,26 @@ public final class SpiceFeature implements ModFeature {
 	public static Item ROASTED_WHITE_SWEET_POTATO;
 	public static Item ROASTED_HONEY_SWEET_POTATO;
 	public static Item BURNT_SWEET_POTATO;
+	public static Item BOILED_YELLOW_SWEET_POTATO;
+	public static Item BOILED_PURPLE_SWEET_POTATO;
+	public static Item BOILED_WHITE_SWEET_POTATO;
+	public static Item BOILED_HONEY_SWEET_POTATO;
 
 	// Firewood & Ember Roasting Pile (Đống Củi / Bếp Than Vùi Khoai)
 	public static Block FIREWOOD_PILE;
 	public static BlockEntityType<FirewoodPileBlockEntity> FIREWOOD_PILE_BE;
 
-	// Kitchen Cutting Boards (Thớt Gỗ, Thớt Gỗ Tròn & Thớt Nhựa)
+	// Kitchen Cookware & Cutting Boards (Nồi Luộc, Thớt Gỗ, Thớt Gỗ Tròn & Thớt Nhựa)
+	public static Block COOKING_POT;
+	public static Item COOKING_POT_ITEM;
+	public static BlockEntityType<CookingPotBlockEntity> COOKING_POT_BE;
 	public static Block WOODEN_CUTTING_BOARD;
 	public static Item WOODEN_CUTTING_BOARD_ITEM;
 	public static Block ROUND_WOODEN_CUTTING_BOARD;
 	public static Item ROUND_WOODEN_CUTTING_BOARD_ITEM;
 	public static Block PLASTIC_CUTTING_BOARD;
 	public static Item PLASTIC_CUTTING_BOARD_ITEM;
+
 
 	private SpiceFeature() {
 	}
@@ -162,7 +175,7 @@ public final class SpiceFeature implements ModFeature {
 		CHILI_SEEDS = registerSeed("chili_seeds", CHILI_CROP, 0.04f);
 		CHILI_PEPPER = registerFood("chili_pepper", 2, 0.3f, true);
 
-		// 2. Shallot & Scallion (Hành tím & Hành lá)
+		// 2. Shallot & Scallion (Hành tím & Hành lá - thu được cả củ hành lẫn bó hành lá!)
 		SHALLOT_CROP = ModRegistry.registerBlock("shallot_crop",
 				props -> new ShallotCropBlock(props, () -> SHALLOT_SEEDS, () -> SCALLION, () -> SHALLOT, SHALLOT_SHAPES), cropProperties());
 		SHALLOT_SEEDS = registerSeed("shallot_seeds", SHALLOT_CROP, 0.04f);
@@ -206,7 +219,7 @@ public final class SpiceFeature implements ModFeature {
 		CHIVES_SEEDS = registerSeed("chives_seeds", CHIVES_CROP, 0.03f);
 		CHIVES = registerFood("chives", 1, 0.2f, false);
 
-		// 9. Lime Tree (Cây Chanh)
+		// 9. Lime Tree (Cây Chanh - trồng từ hạt giống hoặc cây giống, cắt kéo lấy lá chanh)
 		LIME_TREE = ModRegistry.registerBlock("lime_tree",
 				props -> new LimeTreeBlock(props, () -> LIME_SEEDS, () -> LIME, () -> LIME_LEAF, LIME_TREE_SHAPES), treeProperties());
 		LIME_SEEDS = registerSeed("lime_seeds", LIME_TREE, 0.03f);
@@ -230,13 +243,13 @@ public final class SpiceFeature implements ModFeature {
 		RED_PEPPERCORN = registerFood("red_peppercorn", 1, 0.25f, true);
 		BLACK_PEPPER = registerFood("black_pepper", 1, 0.2f, false);
 
-		// 11. Pink Pepper Shrub (Cây Tiêu Hồng)
+		// 11. Pink Pepper Shrub (Cây Tiêu Hồng - giống cây bụi quả hồng riêng biệt)
 		PINK_PEPPER_CROP = ModRegistry.registerBlock("pink_pepper_crop",
 				props -> new VnCropBlock(props, () -> PINK_PEPPER_SEEDS, () -> PINK_PEPPERCORN, PINK_PEPPER_SHAPES), cropProperties());
 		PINK_PEPPER_SEEDS = registerSeed("pink_pepper_seeds", PINK_PEPPER_CROP, 0.025f);
 		PINK_PEPPERCORN = registerFood("pink_peppercorn", 1, 0.25f, true);
 
-		// 12. Sweet Potatoes (Khoai Lang Vàng, Tím, Trắng, Mật — cây lương thực no cao, trồng từ củ, hái kèm Rau Lang)
+		// 12. Sweet Potatoes (Khoai Lang Vàng, Tím, Trắng, Mật — trồng trực tiếp từ củ, hái kèm Rau Lang!)
 		SWEET_POTATO_LEAVES = registerFood("sweet_potato_leaves", 1, 0.2f, false);
 
 		YELLOW_SWEET_POTATO_CROP = ModRegistry.registerBlock("yellow_sweet_potato_crop",
@@ -264,7 +277,15 @@ public final class SpiceFeature implements ModFeature {
 		FIREWOOD_PILE = ModRegistry.registerBlock("firewood_pile", FirewoodPileBlock::new, firewoodProperties());
 		FIREWOOD_PILE_BE = ModRegistry.registerBlockEntity("firewood_pile", FirewoodPileBlockEntity::new, FIREWOOD_PILE);
 
-		// 13. Kitchen Cutting Boards (Thớt Gỗ, Thớt Gỗ Tròn & Thớt Nhựa)
+		BOILED_YELLOW_SWEET_POTATO = registerFood("boiled_yellow_sweet_potato", 10, 0.62f, false);
+		BOILED_PURPLE_SWEET_POTATO = registerFood("boiled_purple_sweet_potato", 10, 0.62f, false);
+		BOILED_WHITE_SWEET_POTATO = registerFood("boiled_white_sweet_potato", 9, 0.58f, false);
+		BOILED_HONEY_SWEET_POTATO = registerFood("boiled_honey_sweet_potato", 12, 0.70f, false);
+
+		// 13. Kitchen Cookware & Cutting Boards (Nồi Luộc, Thớt Gỗ, Thớt Gỗ Tròn & Thớt Nhựa)
+		COOKING_POT = ModRegistry.registerBlock("cooking_pot", CookingPotBlock::new, potProperties());
+		COOKING_POT_ITEM = ModRegistry.registerBlockItem("cooking_pot", COOKING_POT, new Item.Properties());
+		COOKING_POT_BE = ModRegistry.registerBlockEntity("cooking_pot", CookingPotBlockEntity::new, COOKING_POT);
 		WOODEN_CUTTING_BOARD = ModRegistry.registerBlock("wooden_cutting_board",
 				props -> new CuttingBoardBlock(props, 1.8), woodBoardProperties());
 		WOODEN_CUTTING_BOARD_ITEM = ModRegistry.registerBlockItem("wooden_cutting_board", WOODEN_CUTTING_BOARD, new Item.Properties());
@@ -276,6 +297,7 @@ public final class SpiceFeature implements ModFeature {
 		PLASTIC_CUTTING_BOARD = ModRegistry.registerBlock("plastic_cutting_board",
 				props -> new CuttingBoardBlock(props, 1.2), plasticBoardProperties());
 		PLASTIC_CUTTING_BOARD_ITEM = ModRegistry.registerBlockItem("plastic_cutting_board", PLASTIC_CUTTING_BOARD, new Item.Properties());
+
 	}
 
 	private static Item registerSeed(String id, Block crop, float grassChance) {
@@ -314,9 +336,9 @@ public final class SpiceFeature implements ModFeature {
 				.sound(SoundType.CROP)
 				//? if >=26.3 {
 				.pushReaction(PushReaction.POPPED);
-		//?} else {
-		/*.pushReaction(PushReaction.DESTROY);
-		 *///?}
+				//?} else {
+				/*.pushReaction(PushReaction.DESTROY);
+				*///?}
 	}
 
 	private static BlockBehaviour.Properties treeProperties() {
@@ -348,6 +370,14 @@ public final class SpiceFeature implements ModFeature {
 					if (s == FirewoodPileBlock.PileStage.EMBERS) return 9;
 					return 0;
 				});
+	}
+
+	private static BlockBehaviour.Properties potProperties() {
+		return BlockBehaviour.Properties.of()
+				.mapColor(MapColor.METAL)
+				.strength(1.5f)
+				.noOcclusion()
+				.sound(SoundType.METAL);
 	}
 
 	private static BlockBehaviour.Properties plasticBoardProperties() {
@@ -393,11 +423,22 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(WHITE_SWEET_POTATO);
 		output.accept(HONEY_SWEET_POTATO);
 		output.accept(SWEET_POTATO_LEAVES);
+	}
+
+	public void appendFoodTabItems(CreativeModeTab.Output output) {
 		output.accept(ROASTED_YELLOW_SWEET_POTATO);
 		output.accept(ROASTED_PURPLE_SWEET_POTATO);
 		output.accept(ROASTED_WHITE_SWEET_POTATO);
 		output.accept(ROASTED_HONEY_SWEET_POTATO);
 		output.accept(BURNT_SWEET_POTATO);
+		output.accept(BOILED_YELLOW_SWEET_POTATO);
+		output.accept(BOILED_PURPLE_SWEET_POTATO);
+		output.accept(BOILED_WHITE_SWEET_POTATO);
+		output.accept(BOILED_HONEY_SWEET_POTATO);
+	}
+
+	public void appendKitchenwareTabItems(CreativeModeTab.Output output) {
+		output.accept(COOKING_POT_ITEM);
 		output.accept(WOODEN_CUTTING_BOARD_ITEM);
 		output.accept(ROUND_WOODEN_CUTTING_BOARD_ITEM);
 		output.accept(PLASTIC_CUTTING_BOARD_ITEM);

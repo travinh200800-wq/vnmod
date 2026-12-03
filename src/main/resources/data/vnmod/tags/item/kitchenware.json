@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "vnmod:cooking_pot",
+    "vnmod:wooden_cutting_board",
+    "vnmod:round_wooden_cutting_board",
+    "vnmod:plastic_cutting_board"
+  ]
+}

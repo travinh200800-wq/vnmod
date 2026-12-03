@@ -1,0 +1,204 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/firewood_embers",
+    "bark": "vnmod:block/firewood_bark",
+    "coal": "vnmod:block/firewood_coal",
+    "embers": "vnmod:block/firewood_embers",
+    "ash": "vnmod:block/firewood_ash",
+    "flame": "vnmod:block/firewood_flame",
+    "pot": "vnmod:block/roasted_honey_sweet_potato_tuber"
+  },
+  "elements": [
+    {
+      "name": "m_base",
+      "from": [
+        1.8,
+        0.0,
+        1.8
+      ],
+      "to": [
+        14.2,
+        1.5,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#embers"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#embers"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#embers"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#embers"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#embers"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#embers"
+        }
+      }
+    },
+    {
+      "name": "m_mid",
+      "from": [
+        3.2,
+        1.5,
+        3.2
+      ],
+      "to": [
+        12.8,
+        2.6,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            4,
+            14,
+            7
+          ],
+          "texture": "#embers"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            14,
+            7
+          ],
+          "texture": "#embers"
+        },
+        "east": {
+          "uv": [
+            2,
+            4,
+            14,
+            7
+          ],
+          "texture": "#embers"
+        },
+        "west": {
+          "uv": [
+            2,
+            4,
+            14,
+            7
+          ],
+          "texture": "#embers"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#embers"
+        }
+      }
+    },
+    {
+      "name": "m_top",
+      "from": [
+        5.0,
+        2.6,
+        5.0
+      ],
+      "to": [
+        11.0,
+        3.3,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#embers"
+        },
+        "south": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#embers"
+        },
+        "east": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#embers"
+        },
+        "west": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#embers"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#embers"
+        }
+      }
+    }
+  ]
+}

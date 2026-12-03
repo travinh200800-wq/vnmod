@@ -1,0 +1,474 @@
+{
+  "credit": "VN Mod - Vanilla-Style 3D boiled_white_sweet_potato (1:1 Texel)",
+  "textures": {
+    "particle": "vnmod:block/boiled_white_sweet_potato_tuber",
+    "tuber": "vnmod:block/boiled_white_sweet_potato_tuber"
+  },
+  "elements": [
+    {
+      "name": "tip_lo",
+      "from": [
+        7.1,
+        2.2,
+        7.1
+      ],
+      "to": [
+        8.9,
+        3.8,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12,
+            4,
+            15
+          ],
+          "texture": "#tuber"
+        },
+        "south": {
+          "uv": [
+            2,
+            12,
+            4,
+            15
+          ],
+          "texture": "#tuber"
+        },
+        "east": {
+          "uv": [
+            2,
+            12,
+            4,
+            15
+          ],
+          "texture": "#tuber"
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            4,
+            15
+          ],
+          "texture": "#tuber"
+        },
+        "down": {
+          "uv": [
+            2,
+            14,
+            4,
+            16
+          ],
+          "texture": "#tuber"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "sh_lo",
+      "from": [
+        6.3,
+        3.8,
+        6.4
+      ],
+      "to": [
+        9.7,
+        5.8,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8,
+            5,
+            11
+          ],
+          "texture": "#tuber"
+        },
+        "south": {
+          "uv": [
+            1,
+            8,
+            5,
+            11
+          ],
+          "texture": "#tuber"
+        },
+        "east": {
+          "uv": [
+            1,
+            8,
+            5,
+            11
+          ],
+          "texture": "#tuber"
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            5,
+            11
+          ],
+          "texture": "#tuber"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#tuber"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "belly",
+      "from": [
+        5.7,
+        5.8,
+        5.9
+      ],
+      "to": [
+        10.3,
+        10.4,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            2,
+            11,
+            10
+          ],
+          "texture": "#tuber"
+        },
+        "south": {
+          "uv": [
+            4,
+            2,
+            11,
+            10
+          ],
+          "texture": "#tuber"
+        },
+        "east": {
+          "uv": [
+            4,
+            2,
+            11,
+            10
+          ],
+          "texture": "#tuber"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            10
+          ],
+          "texture": "#tuber"
+        },
+        "up": {
+          "uv": [
+            4,
+            2,
+            11,
+            9
+          ],
+          "texture": "#tuber"
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            6,
+            12
+          ],
+          "texture": "#tuber"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "sh_hi",
+      "from": [
+        6.4,
+        10.4,
+        6.5
+      ],
+      "to": [
+        9.6,
+        12.2,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            5,
+            4
+          ],
+          "texture": "#tuber"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            5,
+            4
+          ],
+          "texture": "#tuber"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            5,
+            4
+          ],
+          "texture": "#tuber"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            5,
+            4
+          ],
+          "texture": "#tuber"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            5,
+            5
+          ],
+          "texture": "#tuber"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "tip_hi",
+      "from": [
+        7.2,
+        12.2,
+        7.2
+      ],
+      "to": [
+        8.8,
+        13.6,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            13,
+            4,
+            15
+          ],
+          "texture": "#tuber"
+        },
+        "south": {
+          "uv": [
+            2,
+            13,
+            4,
+            15
+          ],
+          "texture": "#tuber"
+        },
+        "east": {
+          "uv": [
+            2,
+            13,
+            4,
+            15
+          ],
+          "texture": "#tuber"
+        },
+        "west": {
+          "uv": [
+            2,
+            13,
+            4,
+            15
+          ],
+          "texture": "#tuber"
+        },
+        "up": {
+          "uv": [
+            2,
+            13,
+            4,
+            15
+          ],
+          "texture": "#tuber"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        15
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "gui": {
+      "rotation": [
+        26,
+        38,
+        -16
+      ],
+      "translation": [
+        0,
+        0.2,
+        0
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ]
+    }
+  }
+}

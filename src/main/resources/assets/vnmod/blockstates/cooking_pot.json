@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,stage=empty": {
+      "model": "vnmod:block/cooking_pot_empty"
+    },
+    "facing=north,stage=water": {
+      "model": "vnmod:block/cooking_pot_water"
+    },
+    "facing=north,stage=boiling": {
+      "model": "vnmod:block/cooking_pot_boiling"
+    },
+    "facing=north,stage=ready": {
+      "model": "vnmod:block/cooking_pot_ready"
+    },
+    "facing=east,stage=empty": {
+      "model": "vnmod:block/cooking_pot_empty",
+      "y": 90
+    },
+    "facing=east,stage=water": {
+      "model": "vnmod:block/cooking_pot_water",
+      "y": 90
+    },
+    "facing=east,stage=boiling": {
+      "model": "vnmod:block/cooking_pot_boiling",
+      "y": 90
+    },
+    "facing=east,stage=ready": {
+      "model": "vnmod:block/cooking_pot_ready",
+      "y": 90
+    },
+    "facing=south,stage=empty": {
+      "model": "vnmod:block/cooking_pot_empty",
+      "y": 180
+    },
+    "facing=south,stage=water": {
+      "model": "vnmod:block/cooking_pot_water",
+      "y": 180
+    },
+    "facing=south,stage=boiling": {
+      "model": "vnmod:block/cooking_pot_boiling",
+      "y": 180
+    },
+    "facing=south,stage=ready": {
+      "model": "vnmod:block/cooking_pot_ready",
+      "y": 180
+    },
+    "facing=west,stage=empty": {
+      "model": "vnmod:block/cooking_pot_empty",
+      "y": 270
+    },
+    "facing=west,stage=water": {
+      "model": "vnmod:block/cooking_pot_water",
+      "y": 270
+    },
+    "facing=west,stage=boiling": {
+      "model": "vnmod:block/cooking_pot_boiling",
+      "y": 270
+    },
+    "facing=west,stage=ready": {
+      "model": "vnmod:block/cooking_pot_ready",
+      "y": 270
+    }
+  }
+}

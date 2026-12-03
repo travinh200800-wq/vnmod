@@ -4,6 +4,7 @@ package com.condoi.vnmod.platform;
 import com.condoi.vnmod.VnMod;
 import com.condoi.vnmod.client.VnModClient;
 import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
+import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.network.OpenTeaCartChestPayload;
 import net.fabricmc.api.ClientModInitializer;
@@ -160,6 +161,10 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 		);
 
 		UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
+			InteractionResult firewoodRes = FirewoodPileBlock.handleRightClickPlace(player, level, hand, hitResult);
+			if (firewoodRes != InteractionResult.PASS) {
+				return firewoodRes;
+			}
 			if (hand != InteractionHand.MAIN_HAND) {
 				return InteractionResult.PASS;
 			}
