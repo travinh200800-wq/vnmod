@@ -1,0 +1,220 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/turmeric_foliage_broad",
+    "skin": "vnmod:block/turmeric_skin",
+    "stem": "vnmod:block/turmeric_stem",
+    "young": "vnmod:block/turmeric_foliage_young",
+    "broad": "vnmod:block/turmeric_foliage_broad",
+    "flower": "vnmod:block/turmeric_flower"
+  },
+  "elements": [
+    {
+      "name": "tur_c",
+      "from": [
+        6.5,
+        0,
+        7.0
+      ],
+      "to": [
+        9.5,
+        1.4,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            3,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            3,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            3,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            3,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            3,
+            6
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "st0",
+      "from": [
+        7.25,
+        1.0,
+        7.25
+      ],
+      "to": [
+        8.75,
+        6.5,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8,
+            3,
+            15
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            1,
+            8,
+            3,
+            15
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            1,
+            8,
+            3,
+            15
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            3,
+            15
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "name": "fol_a",
+      "from": [
+        2.0,
+        1.5,
+        8
+      ],
+      "to": [
+        14.0,
+        12.5,
+        8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          1.5,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        }
+      }
+    },
+    {
+      "name": "fol_b",
+      "from": [
+        2.0,
+        1.5,
+        8
+      ],
+      "to": [
+        14.0,
+        12.5,
+        8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          1.5,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        }
+      }
+    }
+  ]
+}

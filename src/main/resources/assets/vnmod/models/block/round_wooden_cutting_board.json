@@ -1,0 +1,683 @@
+{
+  "credit": "VN Mod - Vanilla-Style 3D Round Wooden Cutting Board (Thớt Gỗ Tròn, 1:1 Texel)",
+  "textures": {
+    "particle": "vnmod:block/round_wooden_cutting_board",
+    "top": "vnmod:block/round_wooden_cutting_board",
+    "bark": "vnmod:block/round_wooden_cutting_board_bark"
+  },
+  "elements": [
+    {
+      "name": "core",
+      "from": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "to": [
+        13.0,
+        2.4,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            12,
+            5
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            12,
+            5
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            12,
+            5
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            12,
+            5
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "rim_e",
+      "from": [
+        13.0,
+        0.0,
+        4.5
+      ],
+      "to": [
+        14.2,
+        2.4,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            14,
+            4,
+            16,
+            12
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            14,
+            4,
+            16,
+            12
+          ],
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "rim_w",
+      "from": [
+        1.8,
+        0.0,
+        4.5
+      ],
+      "to": [
+        3.0,
+        2.4,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            2,
+            12
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            2,
+            12
+          ],
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "rim_n",
+      "from": [
+        4.5,
+        0.0,
+        1.8
+      ],
+      "to": [
+        11.5,
+        2.4,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            12,
+            2
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            12,
+            2
+          ],
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "rim_s",
+      "from": [
+        4.5,
+        0.0,
+        13.0
+      ],
+      "to": [
+        11.5,
+        2.4,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            8,
+            10
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            4,
+            14,
+            12,
+            16
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            4,
+            14,
+            12,
+            16
+          ],
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "ring_n",
+      "from": [
+        14.2,
+        0.9,
+        6.8
+      ],
+      "to": [
+        15.6,
+        1.5,
+        7.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "down": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        }
+      }
+    },
+    {
+      "name": "ring_s",
+      "from": [
+        14.2,
+        0.9,
+        8.7
+      ],
+      "to": [
+        15.6,
+        1.5,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "down": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        }
+      }
+    },
+    {
+      "name": "ring_end",
+      "from": [
+        15.1,
+        0.9,
+        7.3
+      ],
+      "to": [
+        15.6,
+        1.5,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        },
+        "down": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#bark"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.0,
+        0.5
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.0,
+        0.5
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        15,
+        35,
+        0
+      ],
+      "translation": [
+        0.5,
+        3.0,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        15,
+        35,
+        0
+      ],
+      "translation": [
+        0.5,
+        3.0,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "gui": {
+      "rotation": [
+        48,
+        32,
+        -12
+      ],
+      "translation": [
+        0,
+        1.5,
+        0
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -5.5
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ]
+    }
+  }
+}

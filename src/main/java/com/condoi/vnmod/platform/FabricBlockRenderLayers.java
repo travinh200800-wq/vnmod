@@ -15,6 +15,7 @@ public final class FabricBlockRenderLayers {
 /*package com.condoi.vnmod.platform;
 
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
@@ -35,6 +36,21 @@ public final class FabricBlockRenderLayers {
 				TeaSetFeature.TEA_BUSH,
 				TobaccoFeature.TOBACCO_CROP,
 				TobaccoFeature.RUSTIC_TOBACCO_CROP,
+				SpiceFeature.CHILI_CROP,
+				SpiceFeature.SHALLOT_CROP,
+				SpiceFeature.GARLIC_CROP,
+				SpiceFeature.GINGER_CROP,
+				SpiceFeature.LEMONGRASS_CROP,
+				SpiceFeature.GALANGAL_CROP,
+				SpiceFeature.TURMERIC_CROP,
+				SpiceFeature.CHIVES_CROP,
+				SpiceFeature.LIME_TREE,
+				SpiceFeature.PEPPER_CROP,
+				SpiceFeature.PINK_PEPPER_CROP,
+				SpiceFeature.YELLOW_SWEET_POTATO_CROP,
+				SpiceFeature.PURPLE_SWEET_POTATO_CROP,
+				SpiceFeature.WHITE_SWEET_POTATO_CROP,
+				SpiceFeature.HONEY_SWEET_POTATO_CROP,
 				TeaSetFeature.PLASTIC_STOOL_RED,
 				TeaSetFeature.PLASTIC_TABLE_RED
 		);
@@ -44,6 +60,7 @@ public final class FabricBlockRenderLayers {
 /*package com.condoi.vnmod.platform;
 
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.RenderType;
@@ -64,6 +81,21 @@ public final class FabricBlockRenderLayers {
 				TeaSetFeature.TEA_BUSH,
 				TobaccoFeature.TOBACCO_CROP,
 				TobaccoFeature.RUSTIC_TOBACCO_CROP,
+				SpiceFeature.CHILI_CROP,
+				SpiceFeature.SHALLOT_CROP,
+				SpiceFeature.GARLIC_CROP,
+				SpiceFeature.GINGER_CROP,
+				SpiceFeature.LEMONGRASS_CROP,
+				SpiceFeature.GALANGAL_CROP,
+				SpiceFeature.TURMERIC_CROP,
+				SpiceFeature.CHIVES_CROP,
+				SpiceFeature.LIME_TREE,
+				SpiceFeature.PEPPER_CROP,
+				SpiceFeature.PINK_PEPPER_CROP,
+				SpiceFeature.YELLOW_SWEET_POTATO_CROP,
+				SpiceFeature.PURPLE_SWEET_POTATO_CROP,
+				SpiceFeature.WHITE_SWEET_POTATO_CROP,
+				SpiceFeature.HONEY_SWEET_POTATO_CROP,
 				TeaSetFeature.PLASTIC_STOOL_RED,
 				TeaSetFeature.PLASTIC_TABLE_RED
 		);

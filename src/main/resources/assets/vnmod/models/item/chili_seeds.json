@@ -1,8 +1,6 @@
 {
-	"format_version": "26.3",
-	"credit": "Made with Blockbench",
-	"parent": "minecraft:item/generated",
-	"textures": {
-		"layer0": "vnmod:item/chili_seeds"
-	}
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "vnmod:item/chili_seeds"
+  }
 }

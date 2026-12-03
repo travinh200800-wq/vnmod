@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "cookingtime": 400,
+  "experience": 0.15,
+  "ingredient": {
+    "item": "vnmod:green_peppercorn"
+  },
+  "result": {
+    "id": "vnmod:black_pepper"
+  }
+}

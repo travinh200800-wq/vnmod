@@ -1,0 +1,219 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/garlic_foliage_mature",
+    "bulb": "vnmod:block/garlic_bulb",
+    "stem": "vnmod:block/garlic_stem",
+    "young": "vnmod:block/garlic_foliage_young",
+    "mature": "vnmod:block/garlic_foliage_mature"
+  },
+  "elements": [
+    {
+      "name": "bulb_core",
+      "from": [
+        6.7,
+        0,
+        6.7
+      ],
+      "to": [
+        9.3,
+        1.8199999999999998,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "texture": "#bulb"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "texture": "#bulb"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "texture": "#bulb"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "texture": "#bulb"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "texture": "#bulb"
+        }
+      }
+    },
+    {
+      "name": "pseudostem",
+      "from": [
+        7.25,
+        1.5,
+        7.25
+      ],
+      "to": [
+        8.75,
+        7.5,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8,
+            3,
+            14
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            1,
+            8,
+            3,
+            14
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            1,
+            8,
+            3,
+            14
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            3,
+            14
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "name": "fol_a",
+      "from": [
+        2.5,
+        1.5,
+        8.0
+      ],
+      "to": [
+        13.5,
+        12.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        }
+      }
+    },
+    {
+      "name": "fol_b",
+      "from": [
+        2.5,
+        1.5,
+        8.0
+      ],
+      "to": [
+        13.5,
+        12.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        }
+      }
+    }
+  ]
+}

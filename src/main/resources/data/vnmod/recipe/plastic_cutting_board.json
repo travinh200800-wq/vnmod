@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:wooden_slabs",
+    "D": "minecraft:white_dye"
+  },
+  "pattern": [
+    "WWD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vnmod:plastic_cutting_board"
+  }
+}

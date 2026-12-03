@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:lime"
+  ],
+  "result": {
+    "count": 2,
+    "id": "vnmod:lime_seeds"
+  }
+}

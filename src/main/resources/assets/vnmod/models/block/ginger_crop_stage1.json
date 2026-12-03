@@ -1,0 +1,219 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/ginger_foliage_mature",
+    "skin": "vnmod:block/ginger_skin",
+    "cane": "vnmod:block/ginger_cane",
+    "young": "vnmod:block/ginger_foliage_young",
+    "mature": "vnmod:block/ginger_foliage_mature"
+  },
+  "elements": [
+    {
+      "name": "rhiz_c",
+      "from": [
+        6.5,
+        0,
+        7.0
+      ],
+      "to": [
+        9.5,
+        1.4,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            3,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            3,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            3,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            3,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            3,
+            6
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "cane_c",
+      "from": [
+        7.5,
+        1.0,
+        7.5
+      ],
+      "to": [
+        8.5,
+        9.0,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#cane"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#cane"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#cane"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#cane"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "texture": "#cane"
+        }
+      }
+    },
+    {
+      "name": "fol_a",
+      "from": [
+        2.5,
+        1.5,
+        8.0
+      ],
+      "to": [
+        13.5,
+        13.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        }
+      }
+    },
+    {
+      "name": "fol_b",
+      "from": [
+        2.5,
+        1.5,
+        8.0
+      ],
+      "to": [
+        13.5,
+        13.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        }
+      }
+    }
+  ]
+}

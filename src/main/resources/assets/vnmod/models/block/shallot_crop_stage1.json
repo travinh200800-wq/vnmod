@@ -1,0 +1,279 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/shallot_foliage_lush",
+    "bulb": "vnmod:block/shallot_bulb",
+    "stalk": "vnmod:block/shallot_stalk",
+    "young": "vnmod:block/shallot_foliage_young",
+    "lush": "vnmod:block/shallot_foliage_lush"
+  },
+  "elements": [
+    {
+      "name": "b0_b",
+      "from": [
+        6.7,
+        0,
+        6.7
+      ],
+      "to": [
+        9.3,
+        2.0,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#bulb"
+        }
+      }
+    },
+    {
+      "name": "b0_n",
+      "from": [
+        7.285,
+        2.0,
+        7.285
+      ],
+      "to": [
+        8.715,
+        2.8,
+        8.715
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        }
+      }
+    },
+    {
+      "name": "st1",
+      "from": [
+        7.5,
+        1.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        8.0,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            7,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            7,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "texture": "#stalk"
+        }
+      }
+    },
+    {
+      "name": "fol_a",
+      "from": [
+        3,
+        1.0,
+        8.0
+      ],
+      "to": [
+        13,
+        11.5,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        }
+      }
+    },
+    {
+      "name": "fol_b",
+      "from": [
+        3,
+        1.0,
+        8.0
+      ],
+      "to": [
+        13,
+        11.5,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#young"
+        }
+      }
+    }
+  ]
+}

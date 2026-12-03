@@ -1,0 +1,250 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/lime_leaf",
+    "bark": "vnmod:block/lime_bark",
+    "leaf": "vnmod:block/lime_leaf",
+    "leaf_card": "vnmod:block/lime_leaf_card",
+    "fruit": "vnmod:block/lime_fruit",
+    "flower": "vnmod:block/lime_flower"
+  },
+  "elements": [
+    {
+      "name": "stem",
+      "from": [
+        7.4,
+        0.0,
+        7.4
+      ],
+      "to": [
+        8.6,
+        4.8,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8,
+            3,
+            14
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            1,
+            8,
+            3,
+            14
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            1,
+            8,
+            3,
+            14
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            3,
+            14
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "texture": "#bark"
+        }
+      }
+    },
+    {
+      "name": "spr_lo_a",
+      "from": [
+        4.5,
+        2.2,
+        8.0
+      ],
+      "to": [
+        11.5,
+        7.6,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          2.2,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        }
+      }
+    },
+    {
+      "name": "spr_lo_b",
+      "from": [
+        4.5,
+        2.2,
+        8.0
+      ],
+      "to": [
+        11.5,
+        7.6,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          2.2,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        }
+      }
+    },
+    {
+      "name": "spr_hi_a",
+      "from": [
+        5.5,
+        3.8,
+        8.0
+      ],
+      "to": [
+        10.5,
+        8.2,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          3.8,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 22.5,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        }
+      }
+    },
+    {
+      "name": "spr_hi_b",
+      "from": [
+        5.5,
+        3.8,
+        8.0
+      ],
+      "to": [
+        10.5,
+        8.2,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          3.8,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -22.5,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,882 @@
+{
+  "credit": "VN Mod - Vanilla-Style 3D Green Peppercorn Cluster",
+  "textures": {
+    "particle": "vnmod:block/pepper_green_berry",
+    "berry": "vnmod:block/pepper_green_berry",
+    "spike": "vnmod:block/pepper_green_spike",
+    "stake": "vnmod:block/pepper_stake",
+    "leaf_card": "vnmod:block/pepper_leaf_card"
+  },
+  "elements": [
+    {
+      "name": "stem_top",
+      "from": [
+        7.6,
+        10.5,
+        7.6
+      ],
+      "to": [
+        8.4,
+        13.8,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            2,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            2,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            2,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "west": {
+          "uv": [
+            1,
+            2,
+            2,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": "#stake"
+        }
+      }
+    },
+    {
+      "name": "stem_e",
+      "from": [
+        8.0,
+        9.6,
+        7.7
+      ],
+      "to": [
+        9.8,
+        11.2,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "east": {
+          "uv": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            3,
+            2
+          ],
+          "texture": "#stake"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          11.0,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "stem_w",
+      "from": [
+        6.2,
+        9.6,
+        7.7
+      ],
+      "to": [
+        8.0,
+        11.2,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "east": {
+          "uv": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "texture": "#stake"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            3,
+            2
+          ],
+          "texture": "#stake"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          11.0,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "leaf_r",
+      "from": [
+        8.0,
+        11.8,
+        5.5
+      ],
+      "to": [
+        13.2,
+        11.8,
+        10.5
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          11.8,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "leaf_l",
+      "from": [
+        3.2,
+        12.0,
+        5.8
+      ],
+      "to": [
+        8.0,
+        12.0,
+        10.2
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          12.0,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "ch_c_core",
+      "from": [
+        7.25,
+        2.8,
+        7.25
+      ],
+      "to": [
+        8.75,
+        11.0,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#berry"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#berry"
+        }
+      }
+    },
+    {
+      "name": "ch_c_str_a",
+      "from": [
+        6.1,
+        2.2,
+        8.0
+      ],
+      "to": [
+        9.9,
+        11.5,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          2.2,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        }
+      }
+    },
+    {
+      "name": "ch_c_str_b",
+      "from": [
+        6.1,
+        2.2,
+        8.0
+      ],
+      "to": [
+        9.9,
+        11.5,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          2.2,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        }
+      }
+    },
+    {
+      "name": "ch_e_core",
+      "from": [
+        9.05,
+        3.6,
+        7.05
+      ],
+      "to": [
+        10.55,
+        10.2,
+        8.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#berry"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#berry"
+        }
+      }
+    },
+    {
+      "name": "ch_e_str_a",
+      "from": [
+        7.9,
+        3.0,
+        7.8
+      ],
+      "to": [
+        11.7,
+        10.7,
+        7.8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          9.8,
+          3.0,
+          7.8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        }
+      }
+    },
+    {
+      "name": "ch_e_str_b",
+      "from": [
+        7.9,
+        3.0,
+        7.8
+      ],
+      "to": [
+        11.7,
+        10.7,
+        7.8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          9.8,
+          3.0,
+          7.8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        }
+      }
+    },
+    {
+      "name": "ch_w_core",
+      "from": [
+        5.45,
+        3.8,
+        7.45
+      ],
+      "to": [
+        6.95,
+        10.2,
+        8.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            4,
+            12
+          ],
+          "texture": "#berry"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#berry"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#berry"
+        }
+      }
+    },
+    {
+      "name": "ch_w_str_a",
+      "from": [
+        4.3,
+        3.2,
+        8.2
+      ],
+      "to": [
+        8.1,
+        10.7,
+        8.2
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          6.2,
+          3.2,
+          8.2
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        }
+      }
+    },
+    {
+      "name": "ch_w_str_b",
+      "from": [
+        4.3,
+        3.2,
+        8.2
+      ],
+      "to": [
+        8.1,
+        10.7,
+        8.2
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          6.2,
+          3.2,
+          8.2
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spike"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        15
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "gui": {
+      "rotation": [
+        26,
+        38,
+        -16
+      ],
+      "translation": [
+        0,
+        0.2,
+        0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ]
+    }
+  }
+}

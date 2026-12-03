@@ -1,0 +1,234 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/pepper_leaf",
+    "stake": "vnmod:block/pepper_stake",
+    "leaf": "vnmod:block/pepper_leaf",
+    "green_berry": "vnmod:block/pepper_green_berry",
+    "green_spike": "vnmod:block/pepper_green_spike",
+    "red_berry": "vnmod:block/pepper_red_berry",
+    "red_spike": "vnmod:block/pepper_red_spike",
+    "black_berry": "vnmod:block/pepper_black_berry",
+    "black_spike": "vnmod:block/pepper_black_spike"
+  },
+  "elements": [
+    {
+      "name": "stake",
+      "from": [
+        6.9,
+        0.0,
+        6.9
+      ],
+      "to": [
+        9.1,
+        16.0,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            3,
+            16
+          ],
+          "texture": "#stake"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            3,
+            16
+          ],
+          "texture": "#stake"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            3,
+            16
+          ],
+          "texture": "#stake"
+        },
+        "west": {
+          "uv": [
+            1,
+            0,
+            3,
+            16
+          ],
+          "texture": "#stake"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "texture": "#stake"
+        }
+      }
+    },
+    {
+      "name": "fol_lo",
+      "from": [
+        4.6,
+        2.5,
+        4.6
+      ],
+      "to": [
+        11.4,
+        10.8,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            7,
+            8
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            7,
+            8
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            7,
+            8
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            7,
+            8
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            7,
+            7
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            7,
+            7
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "fol_fr_a",
+      "from": [
+        3.4,
+        1.5,
+        8.0
+      ],
+      "to": [
+        12.6,
+        13.5,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "fol_fr_b",
+      "from": [
+        3.4,
+        1.5,
+        8.0
+      ],
+      "to": [
+        12.6,
+        13.5,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        }
+      }
+    }
+  ]
+}

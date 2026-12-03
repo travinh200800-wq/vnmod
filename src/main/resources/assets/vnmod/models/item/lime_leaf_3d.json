@@ -1,0 +1,411 @@
+{
+  "credit": "VN Mod - Vanilla-Style 3D Fresh Lime Leaf Sprig (1:1 Texel)",
+  "textures": {
+    "particle": "vnmod:block/lime_leaf_card",
+    "leaf": "vnmod:block/lime_leaf_card",
+    "bark": "vnmod:block/lime_bark"
+  },
+  "elements": [
+    {
+      "name": "twig",
+      "from": [
+        7.6,
+        2.5,
+        7.6
+      ],
+      "to": [
+        8.4,
+        10.5,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            2,
+            12
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            2,
+            12
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            2,
+            12
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            1,
+            2,
+            2,
+            12
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": "#bark"
+        },
+        "down": {
+          "uv": [
+            1,
+            14,
+            2,
+            15
+          ],
+          "texture": "#bark"
+        }
+      }
+    },
+    {
+      "name": "leaf_top",
+      "from": [
+        4.8,
+        9.2,
+        8.0
+      ],
+      "to": [
+        11.2,
+        15.4,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          9.5,
+          8.0
+        ],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "leaf_ur",
+      "from": [
+        7.8,
+        7.6,
+        5.2
+      ],
+      "to": [
+        13.8,
+        7.6,
+        10.8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          7.6,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "leaf_ul",
+      "from": [
+        2.2,
+        7.2,
+        5.2
+      ],
+      "to": [
+        8.2,
+        7.2,
+        10.8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          7.2,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "leaf_lf",
+      "from": [
+        5.2,
+        5.2,
+        7.8
+      ],
+      "to": [
+        10.8,
+        5.2,
+        13.4
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          5.2,
+          8.0
+        ],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "name": "leaf_lb",
+      "from": [
+        5.2,
+        5.6,
+        2.6
+      ],
+      "to": [
+        10.8,
+        5.6,
+        8.2
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          5.6,
+          8.0
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        15
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "gui": {
+      "rotation": [
+        26,
+        38,
+        -16
+      ],
+      "translation": [
+        0,
+        0.4,
+        0
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ]
+    }
+  }
+}

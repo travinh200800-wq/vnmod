@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:wooden_slabs",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "WWS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vnmod:wooden_cutting_board"
+  }
+}

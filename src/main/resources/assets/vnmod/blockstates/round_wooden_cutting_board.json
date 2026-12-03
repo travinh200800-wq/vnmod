@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vnmod:block/round_wooden_cutting_board"
+    },
+    "facing=east": {
+      "model": "vnmod:block/round_wooden_cutting_board",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vnmod:block/round_wooden_cutting_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vnmod:block/round_wooden_cutting_board",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,520 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/pepper_leaf",
+    "stake": "vnmod:block/pepper_stake",
+    "leaf": "vnmod:block/pepper_leaf",
+    "green_berry": "vnmod:block/pepper_green_berry",
+    "green_spike": "vnmod:block/pepper_green_spike",
+    "red_berry": "vnmod:block/pepper_red_berry",
+    "red_spike": "vnmod:block/pepper_red_spike",
+    "black_berry": "vnmod:block/pepper_black_berry",
+    "black_spike": "vnmod:block/pepper_black_spike"
+  },
+  "elements": [
+    {
+      "name": "stake_lo",
+      "from": [
+        6.7,
+        0.0,
+        6.7
+      ],
+      "to": [
+        9.3,
+        16.0,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            4,
+            16
+          ],
+          "texture": "#stake"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            4,
+            16
+          ],
+          "texture": "#stake"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            4,
+            16
+          ],
+          "texture": "#stake"
+        },
+        "west": {
+          "uv": [
+            1,
+            0,
+            4,
+            16
+          ],
+          "texture": "#stake"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#stake"
+        }
+      }
+    },
+    {
+      "name": "stake_hi",
+      "from": [
+        6.7,
+        16.0,
+        6.7
+      ],
+      "to": [
+        9.3,
+        25.5,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            4,
+            10
+          ],
+          "texture": "#stake"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            4,
+            10
+          ],
+          "texture": "#stake"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            4,
+            10
+          ],
+          "texture": "#stake"
+        },
+        "west": {
+          "uv": [
+            1,
+            0,
+            4,
+            10
+          ],
+          "texture": "#stake"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#stake"
+        }
+      }
+    },
+    {
+      "name": "fol_lo",
+      "from": [
+        3.5,
+        3.5,
+        3.5
+      ],
+      "to": [
+        12.5,
+        13.0,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            9,
+            10
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            9,
+            10
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            9,
+            10
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            9,
+            10
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "fol_mid",
+      "from": [
+        3.6,
+        12.0,
+        3.6
+      ],
+      "to": [
+        12.4,
+        21.5,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            9,
+            10
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            9,
+            10
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            9,
+            10
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            9,
+            10
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "fol_top",
+      "from": [
+        4.6,
+        20.5,
+        4.6
+      ],
+      "to": [
+        11.4,
+        26.2,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            7,
+            6
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            7,
+            6
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            7,
+            6
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            7,
+            6
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            7,
+            7
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            7,
+            7
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "fr_lo_a",
+      "from": [
+        2.0,
+        3.0,
+        8.0
+      ],
+      "to": [
+        14.0,
+        14.5,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          3.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "fr_lo_b",
+      "from": [
+        2.0,
+        3.0,
+        8.0
+      ],
+      "to": [
+        14.0,
+        14.5,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          3.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "fr_hi_a",
+      "from": [
+        2.4,
+        12.5,
+        8.0
+      ],
+      "to": [
+        13.6,
+        25.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          12.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 22.5,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "fr_hi_b",
+      "from": [
+        2.4,
+        12.5,
+        8.0
+      ],
+      "to": [
+        13.6,
+        25.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          12.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -22.5,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf"
+        }
+      }
+    }
+  ]
+}

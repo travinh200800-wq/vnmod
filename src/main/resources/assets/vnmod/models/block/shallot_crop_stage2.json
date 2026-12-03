@@ -1,0 +1,537 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/shallot_foliage_lush",
+    "bulb": "vnmod:block/shallot_bulb",
+    "stalk": "vnmod:block/shallot_stalk",
+    "young": "vnmod:block/shallot_foliage_young",
+    "lush": "vnmod:block/shallot_foliage_lush"
+  },
+  "elements": [
+    {
+      "name": "bc_b",
+      "from": [
+        6.7,
+        0,
+        6.7
+      ],
+      "to": [
+        9.3,
+        2.2,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#bulb"
+        }
+      }
+    },
+    {
+      "name": "bc_n",
+      "from": [
+        7.285,
+        2.2,
+        7.285
+      ],
+      "to": [
+        8.715,
+        3.0,
+        8.715
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#bulb"
+        }
+      }
+    },
+    {
+      "name": "be_b",
+      "from": [
+        9.0,
+        0,
+        6.6
+      ],
+      "to": [
+        11.0,
+        1.8,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            4,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            4,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            4,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            4,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#bulb"
+        }
+      }
+    },
+    {
+      "name": "bw_b",
+      "from": [
+        5.0,
+        0,
+        7.4
+      ],
+      "to": [
+        7.0,
+        1.8,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            4,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            4,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            4,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            4,
+            6
+          ],
+          "texture": "#bulb"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#bulb"
+        }
+      }
+    },
+    {
+      "name": "st_c",
+      "from": [
+        7.5,
+        2.0,
+        7.5
+      ],
+      "to": [
+        8.5,
+        10.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            5,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "texture": "#stalk"
+        }
+      }
+    },
+    {
+      "name": "st_e",
+      "from": [
+        9.5,
+        1.5,
+        7.1
+      ],
+      "to": [
+        10.5,
+        9.0,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "texture": "#stalk"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.0,
+          1.5,
+          7.6
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "st_w",
+      "from": [
+        5.5,
+        1.5,
+        7.9
+      ],
+      "to": [
+        6.5,
+        9.0,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            2,
+            14
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "texture": "#stalk"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.0,
+          1.5,
+          8.4
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "fol_a",
+      "from": [
+        2,
+        1.5,
+        8.0
+      ],
+      "to": [
+        14,
+        16.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#lush"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#lush"
+        }
+      }
+    },
+    {
+      "name": "fol_b",
+      "from": [
+        2,
+        1.5,
+        8.0
+      ],
+      "to": [
+        14,
+        16.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#lush"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#lush"
+        }
+      }
+    }
+  ]
+}

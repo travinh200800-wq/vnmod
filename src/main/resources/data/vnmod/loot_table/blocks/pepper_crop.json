@@ -1,0 +1,113 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "vnmod:pepper_crop",
+                "state": {
+                  "age": "6"
+                }
+              },
+              "name": "vnmod:black_pepper"
+            },
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "vnmod:pepper_crop",
+                "state": {
+                  "age": "5"
+                }
+              },
+              "name": "vnmod:red_peppercorn"
+            },
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "vnmod:pepper_crop",
+                "state": {
+                  "age": "4"
+                }
+              },
+              "name": "vnmod:green_peppercorn"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:pepper_seeds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vnmod:pepper_crop",
+        "state": {
+          "age": "4"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vnmod:green_peppercorn"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vnmod:pepper_crop",
+        "state": {
+          "age": "5"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vnmod:red_peppercorn"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vnmod:pepper_crop",
+        "state": {
+          "age": "6"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vnmod:black_pepper"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vnmod:pepper_seeds"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "vnmod:blocks/pepper_crop"
+}

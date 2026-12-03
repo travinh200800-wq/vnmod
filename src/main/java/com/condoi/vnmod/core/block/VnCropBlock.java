@@ -1,5 +1,6 @@
 package com.condoi.vnmod.core.block;
 
+import com.condoi.vnmod.core.VnModHarvestConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -13,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
@@ -28,14 +30,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Supplier;
 
 /**
- * Shared 5-stage crop block (age 0..4) that can survive both on farmland and on wild forest dirt/grass.
- * Mature plants can be broken for leaves & seeds or right-clicked to harvest leaves and regrow.
+ * Shared 5-stage crop block (age 0..4) with configurable harvest yields (config/vnmod_harvest.json).
  */
 public class VnCropBlock extends CropBlock {
 	public static final int MAX_AGE = 4;
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_4;
 	private static final int REGROW_AGE_AFTER_HARVEST = 1;
-	private static final float RIGHT_CLICK_SEED_CHANCE = 0.75f;
 
 	private final Supplier<Item> seedSupplier;
 	private final Supplier<Item> leafSupplier;
@@ -74,6 +74,12 @@ public class VnCropBlock extends CropBlock {
 	}
 
 	@Override
+	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+		BlockPos below = pos.below();
+		return mayPlaceOn(level.getBlockState(below), level, below);
+	}
+
+	@Override
 	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		if (random.nextInt(3) != 0) {
 			super.randomTick(state, level, pos, random);
@@ -109,9 +115,10 @@ public class VnCropBlock extends CropBlock {
 
 		if (!level.isClientSide()) {
 			RandomSource random = level.getRandom();
-			int leafCount = 1 + random.nextInt(2);
-			popResource(level, pos, new ItemStack(leafSupplier.get(), leafCount));
-			if (random.nextFloat() < RIGHT_CLICK_SEED_CHANCE) {
+			VnModHarvestConfig.DropEntry cfg = VnModHarvestConfig.get(this);
+			int dropCount = cfg.rollPrimary(random);
+			popResource(level, pos, new ItemStack(leafSupplier.get(), dropCount));
+			if (random.nextFloat() < cfg.seedChance) {
 				popResource(level, pos, new ItemStack(seedSupplier.get(), 1));
 			}
 

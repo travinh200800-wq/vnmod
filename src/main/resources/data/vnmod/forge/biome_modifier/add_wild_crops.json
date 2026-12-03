@@ -4,7 +4,18 @@
   "features": [
     "vnmod:patch_wild_tobacco",
     "vnmod:patch_wild_rustic_tobacco",
-    "vnmod:patch_wild_tea_bush"
+    "vnmod:patch_wild_tea_bush",
+    "vnmod:patch_wild_chili",
+    "vnmod:patch_wild_shallot",
+    "vnmod:patch_wild_garlic",
+    "vnmod:patch_wild_ginger",
+    "vnmod:patch_wild_lemongrass",
+    "vnmod:patch_wild_galangal",
+    "vnmod:patch_wild_turmeric",
+    "vnmod:patch_wild_chives",
+    "vnmod:patch_wild_lime_tree",
+    "vnmod:patch_wild_pepper",
+    "vnmod:patch_wild_pink_pepper"
   ],
   "step": "vegetal_decoration"
 }

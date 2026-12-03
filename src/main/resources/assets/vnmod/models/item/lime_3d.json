@@ -1,0 +1,590 @@
+{
+  "credit": "VN Mod - Vanilla-Style 3D Vietnamese Key Lime (1:1 Texel)",
+  "textures": {
+    "particle": "vnmod:block/lime_fruit",
+    "fruit": "vnmod:block/lime_fruit",
+    "bark": "vnmod:block/lime_bark",
+    "leaf_card": "vnmod:block/lime_leaf_card"
+  },
+  "elements": [
+    {
+      "name": "tip",
+      "from": [
+        7.0,
+        3.0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        4.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            11,
+            4,
+            13
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            2,
+            11,
+            4,
+            13
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            2,
+            11,
+            4,
+            13
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            2,
+            11,
+            4,
+            13
+          ],
+          "texture": "#fruit"
+        },
+        "down": {
+          "uv": [
+            2,
+            11,
+            4,
+            13
+          ],
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "name": "lo",
+      "from": [
+        6.0,
+        4.0,
+        6.0
+      ],
+      "to": [
+        10.0,
+        5.2,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8,
+            5,
+            10
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            1,
+            8,
+            5,
+            10
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            1,
+            8,
+            5,
+            10
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            5,
+            10
+          ],
+          "texture": "#fruit"
+        },
+        "down": {
+          "uv": [
+            1,
+            8,
+            5,
+            12
+          ],
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "name": "belly",
+      "from": [
+        5.4,
+        5.2,
+        5.4
+      ],
+      "to": [
+        10.6,
+        8.8,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "texture": "#fruit"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "texture": "#fruit"
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            6,
+            12
+          ],
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "name": "hi",
+      "from": [
+        6.0,
+        8.8,
+        6.0
+      ],
+      "to": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            5,
+            3
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            5,
+            3
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            5,
+            3
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            5,
+            3
+          ],
+          "texture": "#fruit"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            5,
+            5
+          ],
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "name": "calyx",
+      "from": [
+        7.0,
+        10.0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        10.6,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            2,
+            16
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            2,
+            16
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            2,
+            16
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            2,
+            16
+          ],
+          "texture": "#fruit"
+        },
+        "up": {
+          "uv": [
+            0,
+            14,
+            2,
+            16
+          ],
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "name": "stem",
+      "from": [
+        7.6,
+        10.4,
+        7.6
+      ],
+      "to": [
+        8.4,
+        12.2,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            2,
+            5
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            2,
+            5
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            2,
+            5
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            1,
+            2,
+            2,
+            5
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": "#bark"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          10.4,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "leaf_r",
+      "from": [
+        8.0,
+        10.6,
+        5.5
+      ],
+      "to": [
+        13.5,
+        10.6,
+        10.5
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          10.6,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "leaf_l",
+      "from": [
+        4.0,
+        10.8,
+        6.0
+      ],
+      "to": [
+        8.0,
+        10.8,
+        10.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          10.8,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card",
+          "rotation": 270
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        15
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "gui": {
+      "rotation": [
+        26,
+        38,
+        -16
+      ],
+      "translation": [
+        0,
+        0.4,
+        0
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ]
+    }
+  }
+}

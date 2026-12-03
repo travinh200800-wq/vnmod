@@ -1,0 +1,1088 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/lemongrass_foliage_straight",
+    "stalk": "vnmod:block/lemongrass_stalk",
+    "young": "vnmod:block/lemongrass_foliage_young",
+    "straight": "vnmod:block/lemongrass_foliage_straight"
+  },
+  "elements": [
+    {
+      "name": "st_c",
+      "from": [
+        7.1,
+        0,
+        7.1
+      ],
+      "to": [
+        8.9,
+        7.5,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "texture": "#stalk"
+        }
+      }
+    },
+    {
+      "name": "st_c_lf_a",
+      "from": [
+        2.0,
+        6.0,
+        8.0
+      ],
+      "to": [
+        14.0,
+        22.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          6.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_c_lf_b",
+      "from": [
+        2.0,
+        6.0,
+        8.0
+      ],
+      "to": [
+        14.0,
+        22.0,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          6.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_e",
+      "from": [
+        8.75,
+        0,
+        7.05
+      ],
+      "to": [
+        10.25,
+        6.5,
+        8.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "texture": "#stalk"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.5,
+          0,
+          7.8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "st_e_lf_a",
+      "from": [
+        7.587,
+        4.505,
+        7.8
+      ],
+      "to": [
+        16.387,
+        17.505,
+        7.8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          11.987,
+          4.505,
+          7.8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_e_lf_b",
+      "from": [
+        7.587,
+        4.505,
+        7.8
+      ],
+      "to": [
+        16.387,
+        17.505,
+        7.8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          11.987,
+          4.505,
+          7.8
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_w",
+      "from": [
+        5.75,
+        0,
+        7.45
+      ],
+      "to": [
+        7.25,
+        6.5,
+        8.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "texture": "#stalk"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.5,
+          0,
+          8.2
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "st_w_lf_a",
+      "from": [
+        -0.387,
+        4.505,
+        8.2
+      ],
+      "to": [
+        8.413,
+        17.505,
+        8.2
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          4.013,
+          4.505,
+          8.2
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_w_lf_b",
+      "from": [
+        -0.387,
+        4.505,
+        8.2
+      ],
+      "to": [
+        8.413,
+        17.505,
+        8.2
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          4.013,
+          4.505,
+          8.2
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_n",
+      "from": [
+        7.05,
+        0,
+        5.75
+      ],
+      "to": [
+        8.55,
+        6.5,
+        7.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "texture": "#stalk"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.8,
+          0,
+          6.5
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "st_n_lf_a",
+      "from": [
+        3.4,
+        4.505,
+        4.013
+      ],
+      "to": [
+        12.2,
+        17.505,
+        4.013
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          7.8,
+          4.505,
+          4.013
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_n_lf_b",
+      "from": [
+        3.4,
+        4.505,
+        4.013
+      ],
+      "to": [
+        12.2,
+        17.505,
+        4.013
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          7.8,
+          4.505,
+          4.013
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_s",
+      "from": [
+        7.45,
+        0,
+        8.75
+      ],
+      "to": [
+        8.95,
+        6.5,
+        10.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "texture": "#stalk"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.2,
+          0,
+          9.5
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "st_s_lf_a",
+      "from": [
+        3.8,
+        4.505,
+        11.987
+      ],
+      "to": [
+        12.6,
+        17.505,
+        11.987
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.2,
+          4.505,
+          11.987
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_s_lf_b",
+      "from": [
+        3.8,
+        4.505,
+        11.987
+      ],
+      "to": [
+        12.6,
+        17.505,
+        11.987
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.2,
+          4.505,
+          11.987
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_ne",
+      "from": [
+        8.45,
+        0,
+        6.25
+      ],
+      "to": [
+        9.75,
+        5.6,
+        7.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "texture": "#stalk"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.1,
+          0,
+          6.9
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "st_ne_lf_a",
+      "from": [
+        7.443,
+        3.674,
+        6.9
+      ],
+      "to": [
+        15.043,
+        14.674,
+        6.9
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          11.243,
+          3.674,
+          6.9
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_ne_lf_b",
+      "from": [
+        7.443,
+        3.674,
+        6.9
+      ],
+      "to": [
+        15.043,
+        14.674,
+        6.9
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          11.243,
+          3.674,
+          6.9
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_sw",
+      "from": [
+        6.25,
+        0,
+        8.45
+      ],
+      "to": [
+        7.55,
+        5.6,
+        9.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            3,
+            16
+          ],
+          "texture": "#stalk"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "texture": "#stalk"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.9,
+          0,
+          9.1
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "st_sw_lf_a",
+      "from": [
+        0.957,
+        3.674,
+        9.1
+      ],
+      "to": [
+        8.557,
+        14.674,
+        9.1
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          4.757,
+          3.674,
+          9.1
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    },
+    {
+      "name": "st_sw_lf_b",
+      "from": [
+        0.957,
+        3.674,
+        9.1
+      ],
+      "to": [
+        8.557,
+        14.674,
+        9.1
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          4.757,
+          3.674,
+          9.1
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#straight"
+        }
+      }
+    }
+  ]
+}

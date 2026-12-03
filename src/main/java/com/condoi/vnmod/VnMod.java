@@ -4,6 +4,7 @@ import com.condoi.vnmod.core.ModFeature;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
 import com.condoi.vnmod.feature.trader.TraderFeature;
@@ -24,14 +25,23 @@ public final class VnMod {
 	public static final String MOD_ID = "vnmod";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static final List<ModFeature> FEATURES = List.of(
+	public static final List<ModFeature> MAIN_FEATURES = List.of(
 			TobaccoFeature.INSTANCE,
 			TeaSetFeature.INSTANCE,
 			TraderFeature.INSTANCE,
 			XiangqiFeature.INSTANCE
 	);
 
+	public static final List<ModFeature> FEATURES = List.of(
+			TobaccoFeature.INSTANCE,
+			TeaSetFeature.INSTANCE,
+			TraderFeature.INSTANCE,
+			XiangqiFeature.INSTANCE,
+			SpiceFeature.INSTANCE
+	);
+
 	public static CreativeModeTab mainCreativeTab;
+	public static CreativeModeTab plantsCreativeTab;
 	private static boolean featuresInitialized = false;
 
 	private VnMod() {
@@ -64,10 +74,19 @@ public final class VnMod {
 						.title(Component.translatable("itemGroup.vnmod.main"))
 						.icon(() -> new ItemStack(TobaccoFeature.CIGARETTE))
 						.displayItems((params, output) -> {
-							for (ModFeature feature : FEATURES) {
+							for (ModFeature feature : MAIN_FEATURES) {
 								feature.appendCreativeTabItems(output);
 							}
 						})
+						.build()
+		);
+
+		plantsCreativeTab = ModRegistry.registerCreativeTab(
+				ModRegistry.id("plants"),
+				ModRegistry.platform().createCreativeTabBuilder()
+						.title(Component.translatable("itemGroup.vnmod.plants"))
+						.icon(() -> new ItemStack(SpiceFeature.CHILI_PEPPER))
+						.displayItems((params, output) -> SpiceFeature.INSTANCE.appendCreativeTabItems(output))
 						.build()
 		);
 	}

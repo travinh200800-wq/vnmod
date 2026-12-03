@@ -3,6 +3,7 @@ package com.condoi.vnmod.platform;
 
 import com.condoi.vnmod.VnMod;
 import com.condoi.vnmod.client.VnModClient;
+import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.network.OpenTeaCartChestPayload;
 import net.fabricmc.api.ClientModInitializer;
@@ -13,6 +14,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
@@ -150,6 +152,7 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 	@Override
 	public void registerServerHooks() {
 		ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register(TeaSetFeature::handleBlockEntityLoad);
+		ServerChunkEvents.CHUNK_GENERATE.register(WildSpiceSpawner::onChunkGenerate);
 
 		registerServerboundPayloads();
 		ServerPlayNetworking.registerGlobalReceiver(OpenTeaCartChestPayload.TYPE, (payload, context) ->

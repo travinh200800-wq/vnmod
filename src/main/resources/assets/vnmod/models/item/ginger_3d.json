@@ -1,0 +1,562 @@
+{
+  "credit": "VN Mod - Vanilla-Style 3D Ginger Rhizome (1:1 Texel)",
+  "textures": {
+    "particle": "vnmod:block/ginger_skin",
+    "skin": "vnmod:block/ginger_skin",
+    "cane": "vnmod:block/ginger_cane"
+  },
+  "elements": [
+    {
+      "name": "palm",
+      "from": [
+        5.5,
+        5.5,
+        6.5
+      ],
+      "to": [
+        10.5,
+        8.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            5,
+            13
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "finger_l",
+      "from": [
+        3.0,
+        5.5,
+        6.75
+      ],
+      "to": [
+        6.0,
+        8.0,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            1,
+            10,
+            4,
+            13
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.5,
+          6.75,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "finger_r1",
+      "from": [
+        9.8,
+        7.2,
+        6.75
+      ],
+      "to": [
+        12.8,
+        9.7,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            4,
+            12
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.0,
+          8.0,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "finger_r2",
+      "from": [
+        9.5,
+        4.5,
+        7.0
+      ],
+      "to": [
+        12.0,
+        6.5,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            2,
+            5,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            2,
+            5,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            2,
+            5,
+            5,
+            7
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            2,
+            10,
+            5,
+            12
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.8,
+          5.8,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "finger_f",
+      "from": [
+        6.75,
+        5.0,
+        9.0
+      ],
+      "to": [
+        9.25,
+        7.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            1,
+            10,
+            4,
+            13
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          6.25,
+          9.2
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "bud",
+      "from": [
+        11.8,
+        9.5,
+        7.5
+      ],
+      "to": [
+        12.8,
+        11.0,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            2,
+            6
+          ],
+          "texture": "#cane"
+        },
+        "east": {
+          "uv": [
+            1,
+            4,
+            2,
+            6
+          ],
+          "texture": "#cane"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            2,
+            6
+          ],
+          "texture": "#cane"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            2,
+            6
+          ],
+          "texture": "#cane"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "texture": "#cane"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        15
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "gui": {
+      "rotation": [
+        26,
+        38,
+        -16
+      ],
+      "translation": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/pink_pepper_leaf",
+    "bark": "vnmod:block/pink_pepper_bark",
+    "leaf": "vnmod:block/pink_pepper_leaf",
+    "leaf_card": "vnmod:block/pink_pepper_leaf_card",
+    "flower": "vnmod:block/pink_pepper_flower",
+    "berry": "vnmod:block/pink_pepper_berry",
+    "cluster": "vnmod:block/pink_pepper_cluster"
+  },
+  "elements": [
+    {
+      "name": "stem",
+      "from": [
+        7.5,
+        0.0,
+        7.5
+      ],
+      "to": [
+        8.5,
+        4.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8,
+            2,
+            14
+          ],
+          "texture": "#bark"
+        },
+        "south": {
+          "uv": [
+            1,
+            8,
+            2,
+            14
+          ],
+          "texture": "#bark"
+        },
+        "east": {
+          "uv": [
+            1,
+            8,
+            2,
+            14
+          ],
+          "texture": "#bark"
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            2,
+            14
+          ],
+          "texture": "#bark"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": "#bark"
+        }
+      }
+    },
+    {
+      "name": "spr_a",
+      "from": [
+        4.5,
+        1.5,
+        8.0
+      ],
+      "to": [
+        11.5,
+        7.2,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        }
+      }
+    },
+    {
+      "name": "spr_b",
+      "from": [
+        4.5,
+        1.5,
+        8.0
+      ],
+      "to": [
+        11.5,
+        7.2,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#leaf_card"
+        }
+      }
+    }
+  ]
+}

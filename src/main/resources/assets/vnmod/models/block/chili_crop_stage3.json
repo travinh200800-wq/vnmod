@@ -2,719 +2,728 @@
   "ambientocclusion": false,
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "vnmod:block/chili_leaf",
+    "particle": "vnmod:block/chili_foliage_bush",
     "stem": "vnmod:block/chili_stem",
-    "leaf": "vnmod:block/chili_leaf",
-    "pod": "vnmod:block/chili_pod_green"
+    "young": "vnmod:block/chili_foliage_young",
+    "bush": "vnmod:block/chili_foliage_bush",
+    "bloom": "vnmod:block/chili_foliage_bloom",
+    "pod_g": "vnmod:block/chili_pod_green"
   },
   "elements": [
     {
-      "name": "trunk",
+      "name": "trunk_low",
       "from": [
-        7.2,
+        7,
         0,
-        7.2
+        7
       ],
       "to": [
-        8.8,
+        9,
+        10,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            2,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            2,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            2,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            2,
+            16
+          ],
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "name": "trunk_up",
+      "from": [
+        7.25,
+        10,
+        7.25
+      ],
+      "to": [
+        8.75,
+        16,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "name": "b_low_e",
+      "from": [
+        7.5,
+        6,
+        7.5
+      ],
+      "to": [
+        8.5,
+        13,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": "#stem"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6,
+          8
+        ],
+        "axis": "z",
+        "angle": -45
+      }
+    },
+    {
+      "name": "b_low_w",
+      "from": [
+        7.5,
+        6,
+        7.5
+      ],
+      "to": [
+        8.5,
+        13,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": "#stem"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      }
+    },
+    {
+      "name": "b_low_n",
+      "from": [
+        7.5,
+        7,
+        7.5
+      ],
+      "to": [
+        8.5,
         13.5,
-        8.8
+        8.5
       ],
       "faces": {
         "north": {
           "uv": [
-            4,
-            0,
-            12,
-            16
+            1,
+            3,
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "east": {
           "uv": [
-            4,
-            0,
-            12,
-            16
+            1,
+            3,
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "south": {
           "uv": [
-            4,
-            0,
-            12,
-            16
+            1,
+            3,
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "west": {
           "uv": [
-            4,
-            0,
-            12,
-            16
+            1,
+            3,
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "up": {
           "uv": [
-            4,
-            4,
-            12,
-            12
+            1,
+            1,
+            2,
+            2
           ],
           "texture": "#stem"
         }
-      }
-    },
-    {
-      "name": "branch_n",
-      "from": [
-        7.5,
-        5.5,
-        8.0
-      ],
-      "to": [
-        8.5,
-        12.2,
-        9.0
-      ],
+      },
       "rotation": {
         "origin": [
-          8.0,
-          5.5,
-          8.0
+          8,
+          7,
+          8
         ],
         "axis": "x",
-        "angle": 24.0
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            4,
-            4,
-            12,
-            16
-          ],
-          "texture": "#stem"
-        },
-        "east": {
-          "uv": [
-            4,
-            4,
-            12,
-            16
-          ],
-          "texture": "#stem"
-        },
-        "south": {
-          "uv": [
-            4,
-            4,
-            12,
-            16
-          ],
-          "texture": "#stem"
-        },
-        "west": {
-          "uv": [
-            4,
-            4,
-            12,
-            16
-          ],
-          "texture": "#stem"
-        }
+        "angle": -45
       }
     },
     {
-      "name": "branch_s",
+      "name": "b_low_s",
       "from": [
         7.5,
-        5.5,
-        7.0
-      ],
-      "to": [
-        8.5,
-        12.2,
-        8.0
-      ],
-      "rotation": {
-        "origin": [
-          8.0,
-          5.5,
-          8.0
-        ],
-        "axis": "x",
-        "angle": -24.0
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            4,
-            4,
-            12,
-            16
-          ],
-          "texture": "#stem"
-        },
-        "east": {
-          "uv": [
-            4,
-            4,
-            12,
-            16
-          ],
-          "texture": "#stem"
-        },
-        "south": {
-          "uv": [
-            4,
-            4,
-            12,
-            16
-          ],
-          "texture": "#stem"
-        },
-        "west": {
-          "uv": [
-            4,
-            4,
-            12,
-            16
-          ],
-          "texture": "#stem"
-        }
-      }
-    },
-    {
-      "name": "branch_e",
-      "from": [
-        8.0,
-        6.2,
+        7,
         7.5
       ],
       "to": [
-        9.0,
-        12.5,
+        8.5,
+        13.5,
         8.5
       ],
-      "rotation": {
-        "origin": [
-          8.0,
-          6.2,
-          8.0
-        ],
-        "axis": "z",
-        "angle": -24.0
-      },
       "faces": {
         "north": {
           "uv": [
-            4,
-            4,
-            12,
-            16
+            1,
+            3,
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "east": {
           "uv": [
-            4,
-            4,
-            12,
-            16
+            1,
+            3,
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "south": {
           "uv": [
-            4,
-            4,
-            12,
-            16
+            1,
+            3,
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "west": {
           "uv": [
-            4,
-            4,
-            12,
-            16
+            1,
+            3,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
           ],
           "texture": "#stem"
         }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
       }
     },
     {
-      "name": "branch_w",
+      "name": "b_up_e",
       "from": [
-        7.0,
-        6.2,
+        7.5,
+        11.5,
         7.5
       ],
       "to": [
-        8.0,
-        12.5,
+        8.5,
+        17,
         8.5
       ],
-      "rotation": {
-        "origin": [
-          8.0,
-          6.2,
-          8.0
-        ],
-        "axis": "z",
-        "angle": 24.0
-      },
       "faces": {
         "north": {
           "uv": [
+            1,
             4,
-            4,
-            12,
-            16
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "east": {
           "uv": [
+            1,
             4,
-            4,
-            12,
-            16
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "south": {
           "uv": [
+            1,
             4,
-            4,
-            12,
-            16
+            2,
+            10
           ],
           "texture": "#stem"
         },
         "west": {
           "uv": [
+            1,
             4,
-            4,
-            12,
-            16
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
           ],
           "texture": "#stem"
         }
-      }
-    },
-    {
-      "from": [
-        4.2,
-        5.6,
-        8.0
-      ],
-      "to": [
-        11.8,
-        5.6,
-        15.8
-      ],
-      "shade": false,
-      "rotation": {
-        "origin": [
-          8.0,
-          5.6,
-          8.0
-        ],
-        "axis": "x",
-        "angle": -22.5
       },
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#leaf"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 180,
-          "texture": "#leaf"
-        }
-      }
-    },
-    {
-      "from": [
-        4.2,
-        5.6,
-        0.2
-      ],
-      "to": [
-        11.8,
-        5.6,
-        8.0
-      ],
-      "shade": false,
       "rotation": {
         "origin": [
-          8.0,
-          5.6,
-          8.0
-        ],
-        "axis": "x",
-        "angle": 22.5
-      },
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 180,
-          "texture": "#leaf"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#leaf"
-        }
-      }
-    },
-    {
-      "from": [
-        8.0,
-        6.0,
-        4.2
-      ],
-      "to": [
-        15.8,
-        6.0,
-        11.8
-      ],
-      "shade": false,
-      "rotation": {
-        "origin": [
-          8.0,
-          6.0,
-          8.0
-        ],
-        "axis": "z",
-        "angle": 22.5
-      },
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 270,
-          "texture": "#leaf"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 270,
-          "texture": "#leaf"
-        }
-      }
-    },
-    {
-      "from": [
-        0.2,
-        6.0,
-        4.2
-      ],
-      "to": [
-        8.0,
-        6.0,
-        11.8
-      ],
-      "shade": false,
-      "rotation": {
-        "origin": [
-          8.0,
-          6.0,
-          8.0
+          8,
+          11.5,
+          8
         ],
         "axis": "z",
         "angle": -22.5
-      },
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 90,
-          "texture": "#leaf"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 90,
-          "texture": "#leaf"
-        }
       }
     },
     {
+      "name": "b_up_w",
       "from": [
-        4.4,
-        10.2,
+        7.5,
+        11.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        17,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            1,
+            4,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            2,
+            10
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": "#stem"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          11.5,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "fol_low_a",
+      "from": [
+        1,
+        4,
         8.0
       ],
       "to": [
-        11.6,
-        10.2,
-        15.2
-      ],
-      "shade": false,
-      "rotation": {
-        "origin": [
-          8.0,
-          10.2,
-          8.0
-        ],
-        "axis": "y",
-        "angle": 45
-      },
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#leaf"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 180,
-          "texture": "#leaf"
-        }
-      }
-    },
-    {
-      "from": [
-        4.4,
-        10.2,
-        0.8
-      ],
-      "to": [
-        11.6,
-        10.2,
+        15,
+        16,
         8.0
       ],
       "shade": false,
       "rotation": {
         "origin": [
           8.0,
-          10.2,
+          4,
           8.0
         ],
         "axis": "y",
         "angle": 45
       },
       "faces": {
-        "up": {
+        "north": {
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "rotation": 180,
-          "texture": "#leaf"
+          "texture": "#bush"
         },
-        "down": {
+        "south": {
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "texture": "#leaf"
+          "texture": "#bush"
         }
       }
     },
     {
+      "name": "fol_low_b",
       "from": [
-        8.0,
-        10.6,
-        4.4
-      ],
-      "to": [
-        15.2,
-        10.6,
-        11.6
-      ],
-      "shade": false,
-      "rotation": {
-        "origin": [
-          8.0,
-          10.6,
-          8.0
-        ],
-        "axis": "y",
-        "angle": 45
-      },
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 270,
-          "texture": "#leaf"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 270,
-          "texture": "#leaf"
-        }
-      }
-    },
-    {
-      "from": [
-        0.8,
-        10.6,
-        4.4
-      ],
-      "to": [
-        8.0,
-        10.6,
-        11.6
-      ],
-      "shade": false,
-      "rotation": {
-        "origin": [
-          8.0,
-          10.6,
-          8.0
-        ],
-        "axis": "y",
-        "angle": 45
-      },
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 90,
-          "texture": "#leaf"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 90,
-          "texture": "#leaf"
-        }
-      }
-    },
-    {
-      "from": [
-        5.4,
-        13.4,
+        1,
+        4,
         8.0
       ],
       "to": [
-        10.6,
-        13.4,
-        13.6
+        15,
+        16,
+        8.0
       ],
       "shade": false,
       "rotation": {
         "origin": [
           8.0,
-          13.4,
+          4,
           8.0
         ],
-        "axis": "x",
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bush"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bush"
+        }
+      }
+    },
+    {
+      "name": "fol_up_a",
+      "from": [
+        2,
+        10,
+        8.0
+      ],
+      "to": [
+        14,
+        22,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          10,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bloom"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bloom"
+        }
+      }
+    },
+    {
+      "name": "fol_up_b",
+      "from": [
+        2,
+        10,
+        8.0
+      ],
+      "to": [
+        14,
+        22,
+        8.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          10,
+          8.0
+        ],
+        "axis": "y",
         "angle": -22.5
       },
       "faces": {
-        "up": {
+        "north": {
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "texture": "#leaf"
+          "texture": "#bloom"
         },
-        "down": {
+        "south": {
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "rotation": 180,
-          "texture": "#leaf"
+          "texture": "#bloom"
         }
       }
     },
     {
+      "name": "crown_a",
       "from": [
-        5.4,
-        13.4,
-        2.4
+        2.5,
+        18.5,
+        2.5
       ],
       "to": [
-        10.6,
-        13.4,
-        8.0
+        13.5,
+        18.5,
+        13.5
       ],
       "shade": false,
       "rotation": {
         "origin": [
           8.0,
-          13.4,
+          18.5,
           8.0
         ],
         "axis": "x",
@@ -728,8 +737,7 @@
             16,
             16
           ],
-          "rotation": 180,
-          "texture": "#leaf"
+          "texture": "#bloom"
         },
         "down": {
           "uv": [
@@ -738,742 +746,1347 @@
             16,
             16
           ],
-          "texture": "#leaf"
+          "texture": "#bloom"
         }
       }
     },
     {
-      "name": "upper_stem",
+      "name": "crown_b",
       "from": [
-        7.3,
+        3.0,
+        19.5,
+        3.0
+      ],
+      "to": [
         13.0,
+        19.5,
+        13.0
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8.0,
+          19.5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bush"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bush"
+        }
+      }
+    },
+    {
+      "name": "gp1_cap",
+      "from": [
+        11.7,
+        10.75,
         7.3
       ],
       "to": [
-        8.7,
-        15.5,
+        12.7,
+        11.75,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.2,
+          11.5,
+          7.8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "gp1_body",
+      "from": [
+        11.45,
+        8.5,
+        7.05
+      ],
+      "to": [
+        12.95,
+        10.75,
+        8.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "texture": "#pod_g"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#pod_g"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.2,
+          11.5,
+          7.8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "gp1_tip",
+      "from": [
+        11.7,
+        7.25,
+        7.3
+      ],
+      "to": [
+        12.7,
+        8.5,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "east": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "west": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            3,
+            8
+          ],
+          "texture": "#pod_g"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.2,
+          11.5,
+          7.8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "gp2_cap",
+      "from": [
+        3.3,
+        10.25,
+        7.699999999999999
+      ],
+      "to": [
+        4.3,
+        11.25,
         8.7
       ],
       "faces": {
         "north": {
           "uv": [
-            4,
             2,
-            12,
-            12
+            2,
+            3,
+            3
           ],
           "texture": "#stem"
         },
         "east": {
           "uv": [
-            4,
             2,
-            12,
-            12
+            2,
+            3,
+            3
           ],
           "texture": "#stem"
         },
         "south": {
           "uv": [
-            4,
             2,
-            12,
-            12
+            2,
+            3,
+            3
           ],
           "texture": "#stem"
         },
         "west": {
           "uv": [
-            4,
             2,
-            12,
-            12
+            2,
+            3,
+            3
           ],
           "texture": "#stem"
         },
         "up": {
           "uv": [
-            4,
-            4,
-            12,
-            12
+            2,
+            2,
+            3,
+            3
           ],
           "texture": "#stem"
         }
+      },
+      "rotation": {
+        "origin": [
+          3.8,
+          11.0,
+          8.2
+        ],
+        "axis": "z",
+        "angle": -22.5
       }
     },
     {
+      "name": "gp2_body",
       "from": [
-        5.0,
-        14.8,
-        8.0
+        3.05,
+        8.0,
+        7.449999999999999
       ],
       "to": [
-        11.0,
-        14.8,
-        14.0
+        4.55,
+        10.25,
+        8.95
       ],
-      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "texture": "#pod_g"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#pod_g"
+        }
+      },
       "rotation": {
         "origin": [
-          8.0,
-          14.8,
-          8.0
+          3.8,
+          11.0,
+          8.2
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "gp2_tip",
+      "from": [
+        3.3,
+        6.75,
+        7.699999999999999
+      ],
+      "to": [
+        4.3,
+        8.0,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "east": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "west": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            3,
+            8
+          ],
+          "texture": "#pod_g"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.8,
+          11.0,
+          8.2
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "gp3_cap",
+      "from": [
+        7.3,
+        11.25,
+        3.3
+      ],
+      "to": [
+        8.3,
+        12.25,
+        4.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.8,
+          12.0,
+          3.8
         ],
         "axis": "x",
         "angle": -22.5
-      },
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#leaf"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 180,
-          "texture": "#leaf"
-        }
       }
     },
     {
+      "name": "gp3_body",
       "from": [
-        5.0,
-        14.8,
-        2.0
+        7.05,
+        9.0,
+        3.05
       ],
       "to": [
-        11.0,
-        14.8,
-        8.0
+        8.55,
+        11.25,
+        4.55
       ],
-      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "texture": "#pod_g"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#pod_g"
+        }
+      },
       "rotation": {
         "origin": [
-          8.0,
-          14.8,
-          8.0
+          7.8,
+          12.0,
+          3.8
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "gp3_tip",
+      "from": [
+        7.3,
+        7.75,
+        3.3
+      ],
+      "to": [
+        8.3,
+        9.0,
+        4.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "east": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "west": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            3,
+            8
+          ],
+          "texture": "#pod_g"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.8,
+          12.0,
+          3.8
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "gp4_cap",
+      "from": [
+        7.699999999999999,
+        10.75,
+        11.7
+      ],
+      "to": [
+        8.7,
+        11.75,
+        12.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "texture": "#stem"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.2,
+          11.5,
+          12.2
         ],
         "axis": "x",
         "angle": 22.5
-      },
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 180,
-          "texture": "#leaf"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#leaf"
-        }
       }
     },
     {
-      "name": "green_pod_1_body",
+      "name": "gp4_body",
       "from": [
-        10.77,
-        6.26,
-        7.57
+        7.449999999999999,
+        8.5,
+        11.45
       ],
       "to": [
-        11.63,
-        8.6,
-        8.43
+        8.95,
+        10.75,
+        12.95
       ],
-      "rotation": {
-        "origin": [
-          11.2,
-          8.6,
-          8.0
-        ],
-        "axis": "z",
-        "angle": -12.0
-      },
       "faces": {
         "north": {
           "uv": [
-            5,
+            1,
+            1,
             3,
-            11,
-            14
+            4
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "east": {
           "uv": [
-            5,
+            1,
+            1,
             3,
-            11,
-            14
+            4
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "south": {
           "uv": [
-            5,
+            1,
+            1,
             3,
-            11,
-            14
+            4
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "west": {
           "uv": [
-            5,
+            1,
+            1,
             3,
-            11,
-            14
+            4
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "up": {
           "uv": [
-            6,
-            3,
-            10,
-            5
+            2,
+            1,
+            4,
+            3
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "down": {
           "uv": [
-            6,
-            12,
-            10,
-            15
+            2,
+            4,
+            4,
+            6
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         }
+      },
+      "rotation": {
+        "origin": [
+          8.2,
+          11.5,
+          12.2
+        ],
+        "axis": "x",
+        "angle": 22.5
       }
     },
     {
-      "name": "green_pod_1_tip",
+      "name": "gp4_tip",
       "from": [
-        10.9,
-        5.09,
-        7.7
+        7.699999999999999,
+        7.25,
+        11.7
+      ],
+      "to": [
+        8.7,
+        8.5,
+        12.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "east": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "west": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            3,
+            8
+          ],
+          "texture": "#pod_g"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.2,
+          11.5,
+          12.2
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "gp5_cap",
+      "from": [
+        10.5,
+        15.75,
+        5.5
       ],
       "to": [
         11.5,
-        6.36,
-        8.3
+        16.75,
+        6.5
       ],
-      "rotation": {
-        "origin": [
-          11.2,
-          6.26,
-          8.0
-        ],
-        "axis": "z",
-        "angle": -16.799999999999997
-      },
       "faces": {
         "north": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            2,
+            3,
+            3
           ],
-          "texture": "#pod"
+          "texture": "#stem"
         },
         "east": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            2,
+            3,
+            3
           ],
-          "texture": "#pod"
+          "texture": "#stem"
         },
         "south": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            2,
+            3,
+            3
           ],
-          "texture": "#pod"
+          "texture": "#stem"
         },
         "west": {
           "uv": [
-            6,
-            11,
-            10,
-            16
-          ],
-          "texture": "#pod"
-        },
-        "down": {
-          "uv": [
-            7,
-            14,
-            9,
-            16
-          ],
-          "texture": "#pod"
-        }
-      }
-    },
-    {
-      "name": "green_pod_2_body",
-      "from": [
-        4.37,
-        6.26,
-        7.57
-      ],
-      "to": [
-        5.23,
-        8.6,
-        8.43
-      ],
-      "rotation": {
-        "origin": [
-          4.8,
-          8.6,
-          8.0
-        ],
-        "axis": "z",
-        "angle": 12.0
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            5,
+            2,
+            2,
             3,
-            11,
-            14
+            3
           ],
-          "texture": "#pod"
-        },
-        "east": {
-          "uv": [
-            5,
-            3,
-            11,
-            14
-          ],
-          "texture": "#pod"
-        },
-        "south": {
-          "uv": [
-            5,
-            3,
-            11,
-            14
-          ],
-          "texture": "#pod"
-        },
-        "west": {
-          "uv": [
-            5,
-            3,
-            11,
-            14
-          ],
-          "texture": "#pod"
+          "texture": "#stem"
         },
         "up": {
           "uv": [
-            6,
+            2,
+            2,
             3,
-            10,
-            5
+            3
           ],
-          "texture": "#pod"
-        },
-        "down": {
-          "uv": [
-            6,
-            12,
-            10,
-            15
-          ],
-          "texture": "#pod"
+          "texture": "#stem"
         }
+      },
+      "rotation": {
+        "origin": [
+          11.0,
+          16.5,
+          6.0
+        ],
+        "axis": "z",
+        "angle": 22.5
       }
     },
     {
-      "name": "green_pod_2_tip",
+      "name": "gp5_body",
+      "from": [
+        10.25,
+        13.5,
+        5.25
+      ],
+      "to": [
+        11.75,
+        15.75,
+        6.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            3,
+            4
+          ],
+          "texture": "#pod_g"
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "texture": "#pod_g"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#pod_g"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.0,
+          16.5,
+          6.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "gp5_tip",
+      "from": [
+        10.5,
+        12.25,
+        5.5
+      ],
+      "to": [
+        11.5,
+        13.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "east": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "west": {
+          "uv": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "texture": "#pod_g"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            3,
+            8
+          ],
+          "texture": "#pod_g"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.0,
+          16.5,
+          6.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "gp6_cap",
       "from": [
         4.5,
-        5.09,
-        7.7
+        15.25,
+        9.5
       ],
       "to": [
-        5.1,
-        6.36,
-        8.3
+        5.5,
+        16.25,
+        10.5
       ],
-      "rotation": {
-        "origin": [
-          4.8,
-          6.26,
-          8.0
-        ],
-        "axis": "z",
-        "angle": 16.799999999999997
-      },
       "faces": {
         "north": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            2,
+            3,
+            3
           ],
-          "texture": "#pod"
+          "texture": "#stem"
         },
         "east": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            2,
+            3,
+            3
           ],
-          "texture": "#pod"
+          "texture": "#stem"
         },
         "south": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            2,
+            3,
+            3
           ],
-          "texture": "#pod"
+          "texture": "#stem"
         },
         "west": {
           "uv": [
-            6,
-            11,
-            10,
-            16
-          ],
-          "texture": "#pod"
-        },
-        "down": {
-          "uv": [
-            7,
-            14,
-            9,
-            16
-          ],
-          "texture": "#pod"
-        }
-      }
-    },
-    {
-      "name": "green_pod_3_body",
-      "from": [
-        7.57,
-        5.86,
-        10.77
-      ],
-      "to": [
-        8.43,
-        8.2,
-        11.63
-      ],
-      "rotation": {
-        "origin": [
-          8.0,
-          8.2,
-          11.2
-        ],
-        "axis": "z",
-        "angle": -8.0
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            5,
+            2,
+            2,
             3,
-            11,
-            14
+            3
           ],
-          "texture": "#pod"
-        },
-        "east": {
-          "uv": [
-            5,
-            3,
-            11,
-            14
-          ],
-          "texture": "#pod"
-        },
-        "south": {
-          "uv": [
-            5,
-            3,
-            11,
-            14
-          ],
-          "texture": "#pod"
-        },
-        "west": {
-          "uv": [
-            5,
-            3,
-            11,
-            14
-          ],
-          "texture": "#pod"
+          "texture": "#stem"
         },
         "up": {
           "uv": [
-            6,
+            2,
+            2,
             3,
-            10,
-            5
+            3
           ],
-          "texture": "#pod"
-        },
-        "down": {
-          "uv": [
-            6,
-            12,
-            10,
-            15
-          ],
-          "texture": "#pod"
+          "texture": "#stem"
         }
+      },
+      "rotation": {
+        "origin": [
+          5.0,
+          16.0,
+          10.0
+        ],
+        "axis": "z",
+        "angle": -22.5
       }
     },
     {
-      "name": "green_pod_3_tip",
+      "name": "gp6_body",
       "from": [
-        7.7,
-        4.69,
-        10.9
+        4.25,
+        13.0,
+        9.25
       ],
       "to": [
-        8.3,
-        5.96,
-        11.5
+        5.75,
+        15.25,
+        10.75
       ],
-      "rotation": {
-        "origin": [
-          8.0,
-          5.86,
-          11.2
-        ],
-        "axis": "z",
-        "angle": -11.2
-      },
       "faces": {
         "north": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            1,
+            1,
+            3,
+            4
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "east": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            1,
+            1,
+            3,
+            4
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "south": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            1,
+            1,
+            3,
+            4
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "west": {
           "uv": [
-            6,
-            11,
-            10,
-            16
-          ],
-          "texture": "#pod"
-        },
-        "down": {
-          "uv": [
-            7,
-            14,
-            9,
-            16
-          ],
-          "texture": "#pod"
-        }
-      }
-    },
-    {
-      "name": "green_pod_4_body",
-      "from": [
-        7.57,
-        5.86,
-        4.37
-      ],
-      "to": [
-        8.43,
-        8.2,
-        5.23
-      ],
-      "rotation": {
-        "origin": [
-          8.0,
-          8.2,
-          4.8
-        ],
-        "axis": "z",
-        "angle": 8.0
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            5,
+            1,
+            1,
             3,
-            11,
-            14
+            4
           ],
-          "texture": "#pod"
-        },
-        "east": {
-          "uv": [
-            5,
-            3,
-            11,
-            14
-          ],
-          "texture": "#pod"
-        },
-        "south": {
-          "uv": [
-            5,
-            3,
-            11,
-            14
-          ],
-          "texture": "#pod"
-        },
-        "west": {
-          "uv": [
-            5,
-            3,
-            11,
-            14
-          ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "up": {
           "uv": [
-            6,
-            3,
-            10,
-            5
+            2,
+            1,
+            4,
+            3
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "down": {
           "uv": [
-            6,
-            12,
-            10,
-            15
+            2,
+            4,
+            4,
+            6
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         }
+      },
+      "rotation": {
+        "origin": [
+          5.0,
+          16.0,
+          10.0
+        ],
+        "axis": "z",
+        "angle": -22.5
       }
     },
     {
-      "name": "green_pod_4_tip",
+      "name": "gp6_tip",
       "from": [
-        7.7,
-        4.69,
-        4.5
+        4.5,
+        11.75,
+        9.5
       ],
       "to": [
-        8.3,
-        5.96,
-        5.1
+        5.5,
+        13.0,
+        10.5
       ],
-      "rotation": {
-        "origin": [
-          8.0,
-          5.86,
-          4.8
-        ],
-        "axis": "z",
-        "angle": 11.2
-      },
       "faces": {
         "north": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            5,
+            3,
+            7
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "east": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            5,
+            3,
+            7
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "south": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            5,
+            3,
+            7
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "west": {
           "uv": [
-            6,
-            11,
-            10,
-            16
+            2,
+            5,
+            3,
+            7
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         },
         "down": {
           "uv": [
+            2,
             7,
-            14,
-            9,
-            16
+            3,
+            8
           ],
-          "texture": "#pod"
+          "texture": "#pod_g"
         }
+      },
+      "rotation": {
+        "origin": [
+          5.0,
+          16.0,
+          10.0
+        ],
+        "axis": "z",
+        "angle": -22.5
       }
     }
   ]

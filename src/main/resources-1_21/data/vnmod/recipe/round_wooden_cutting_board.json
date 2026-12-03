@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "LIL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vnmod:round_wooden_cutting_board"
+  }
+}
