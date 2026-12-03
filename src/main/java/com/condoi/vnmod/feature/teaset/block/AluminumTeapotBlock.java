@@ -4,11 +4,15 @@ import com.condoi.vnmod.core.ModRegistry;
 //? if <26.3 {
 /*import com.mojang.serialization.MapCodec;
 *///?}
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
+import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.blockentity.AluminumTeapotBlockEntity;
 import com.condoi.vnmod.feature.teaset.item.AluminumTeapotItem;
 import com.condoi.vnmod.feature.teaset.item.ThermosFlaskItem;
+import com.condoi.vnmod.feature.teaset.item.WaterJugItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -118,7 +122,7 @@ public class AluminumTeapotBlock extends HorizontalDirectionalBlock implements E
 
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-		if (CampfireBlock.isLitCampfire(level.getBlockState(pos.below())) && random.nextInt(3) == 0) {
+		if (CookingPotBlockEntity.isHeated(level, pos) && random.nextInt(3) == 0) {
 			level.addParticle(
 					ParticleTypes.CAMPFIRE_COSY_SMOKE,
 					pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.15,
@@ -172,6 +176,69 @@ public class AluminumTeapotBlock extends HorizontalDirectionalBlock implements E
 
 		if (player.isShiftKeyDown()) {
 			return pickUpTeapot(level, pos, player, potBe);
+		}
+
+		// Fill water into placed teapot using 40L Water Jug (costs 2)
+		if (stack.is(TeaSetFeature.WATER_JUG_20L.asItem()) && !potBe.hasWater() && !potBe.hasBoilingWater() && potBe.getServings() <= 0) {
+			if (WaterJugItem.getWater(stack) < WaterJugItem.TEAPOT_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.not_enough",
+							WaterJugItem.TEAPOT_COST, WaterJugItem.getWater(stack)));
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (!level.isClientSide()) {
+				potBe.setHasWater(true);
+				if (!ModRegistry.isCreative(player)) {
+					WaterJugItem.setWater(stack, WaterJugItem.getWater(stack) - WaterJugItem.TEAPOT_COST);
+				}
+				level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.15f);
+				sendActionBar(player, Component.translatable("message.vnmod.teapot.water_filled"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		// Transfer cold or boiling water to/from a held Cooking Pot
+		if (stack.is(SpiceFeature.COOKING_POT_ITEM)) {
+			if (!potBe.hasWater() && !potBe.hasBoilingWater() && potBe.getServings() <= 0) {
+				if (CookingPotItem.hasBoilingWater(stack)) {
+					if (!level.isClientSide()) {
+						CookingPotItem.setHasBoilingWater(stack, false);
+						potBe.setHasBoilingWater(true);
+						level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.15f);
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.poured_to_teapot_boiling"));
+					}
+					return InteractionResult.SUCCESS;
+				}
+				if (CookingPotItem.hasWater(stack)) {
+					if (!level.isClientSide()) {
+						CookingPotItem.setHasWater(stack, false);
+						potBe.setHasWater(true);
+						level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.05f);
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.poured_to_teapot"));
+					}
+					return InteractionResult.SUCCESS;
+				}
+			} else if (CookingPotItem.isEmpty(stack) && potBe.getServings() <= 0) {
+				if (potBe.hasBoilingWater()) {
+					if (!level.isClientSide()) {
+						potBe.setHasBoilingWater(false);
+						CookingPotItem.setHasBoilingWater(stack, true);
+						level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8f, 1.15f);
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.boiling_water_filled"));
+					}
+					return InteractionResult.SUCCESS;
+				}
+				if (potBe.hasWater()) {
+					if (!level.isClientSide()) {
+						potBe.setHasWater(false);
+						CookingPotItem.setHasWater(stack, true);
+						level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8f, 1.05f);
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.water_filled"));
+					}
+					return InteractionResult.SUCCESS;
+				}
+			}
 		}
 
 		// Fill water into placed teapot using Water Bottle
@@ -253,7 +320,7 @@ public class AluminumTeapotBlock extends HorizontalDirectionalBlock implements E
 				}
 				return InteractionResult.CONSUME;
 			}
-			if (!CampfireBlock.isLitCampfire(level.getBlockState(pos.below()))) {
+			if (!CookingPotBlockEntity.isHeated(level, pos)) {
 				if (!level.isClientSide()) {
 					sendActionBar(player, Component.translatable("message.vnmod.teapot.need_campfire"));
 				}

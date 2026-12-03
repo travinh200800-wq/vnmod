@@ -1,5 +1,6 @@
 {
   "credit": "VN Mod - Vietnamese Cooking Pot (water)",
+  "render_type": "minecraft:translucent",
   "textures": {
     "particle": "vnmod:block/cooking_pot_metal",
     "metal": "vnmod:block/cooking_pot_metal",

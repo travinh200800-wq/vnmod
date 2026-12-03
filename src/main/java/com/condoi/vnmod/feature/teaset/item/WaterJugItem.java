@@ -1,8 +1,12 @@
 package com.condoi.vnmod.feature.teaset.item;
 
 import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
+import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
+import com.condoi.vnmod.feature.tobacco.item.BambooPipeItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,11 +36,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.function.Consumer;
 
 /**
- * 20L filtered water jug (Bình Nước Lọc 20L).
- * Holds up to 20 liters of purified drinking water for making iced tea & sweet tea.
+ * 40L filtered water jug (Bình Nước Lọc 40L).
+ * Holds up to 40 pours of purified water (2 Water Buckets = full) for glasses, teapots, cooking pots, and bamboo pipes.
  */
 public class WaterJugItem extends BlockItem {
-	public static final int MAX_WATER = 75;
+	public static final int MAX_WATER = 40;
+	public static final int BUCKET_REFILL = 20;
+	public static final int BOTTLE_REFILL = 5;
+	public static final int TEAPOT_COST = 2;
+	public static final int POT_COST = 2;
+	public static final int PIPE_COST = 1;
+	public static final int GLASS_COST = 1;
 	private static final int BAR_COLOR = 0x38B6FF;
 	private static final String TAG_WATER = "WaterLiters";
 
@@ -52,7 +62,9 @@ public class WaterJugItem extends BlockItem {
 				|| clickedState.is(TeaSetFeature.TEA_TRAY)
 				|| clickedState.is(TeaSetFeature.PLASTIC_TABLE_RED)
 				|| clickedState.is(TeaSetFeature.TEA_CART)
-				|| clickedState.is(TeaSetFeature.ALUMINUM_TEAPOT)) {
+				|| clickedState.is(TeaSetFeature.ALUMINUM_TEAPOT)
+				|| clickedState.is(TobaccoFeature.BAMBOO_PIPE_BLOCK)
+				|| clickedState.is(SpiceFeature.COOKING_POT)) {
 			return InteractionResult.PASS;
 		}
 		return super.useOn(context);
@@ -76,15 +88,16 @@ public class WaterJugItem extends BlockItem {
 		ItemStack jug = player.getItemInHand(hand);
 		InteractionHand otherHand = (hand == InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
 		ItemStack other = player.getItemInHand(otherHand);
+		boolean consume = !ModRegistry.isCreative(player);
 
 		if (other.is(TeaSetFeature.GLASS_CUP.asItem()) && GlassCupItem.getLiquid(other) == GlassLiquid.NONE) {
-			if (getWater(jug) <= 0) {
+			if (getWater(jug) < GLASS_COST) {
 				if (!level.isClientSide()) {
 					sendActionBar(player, Component.translatable("message.vnmod.water_jug.empty"));
 				}
 				return InteractionResult.FAIL;
 			}
-			if (!level.isClientSide() && tryConsume(jug, 1)) {
+			if (!level.isClientSide() && (!consume || tryConsume(jug, GLASS_COST))) {
 				int iceUses = GlassCupItem.getIceUses(other);
 				ItemStack filledGlass = GlassCupItem.createStack(iceUses, GlassLiquid.WATER);
 				if (other.getCount() == 1) {
@@ -97,6 +110,57 @@ public class WaterJugItem extends BlockItem {
 						SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.8f, 1.25f);
 				sendActionBar(player, Component.translatable("message.vnmod.water_jug.poured_glass",
 						getWater(jug), MAX_WATER));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		if (other.is(TeaSetFeature.ALUMINUM_TEAPOT.asItem()) && AluminumTeapotItem.isCompletelyEmpty(other)) {
+			if (getWater(jug) < TEAPOT_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.not_enough",
+							TEAPOT_COST, getWater(jug)));
+				}
+				return InteractionResult.FAIL;
+			}
+			if (!level.isClientSide() && (!consume || tryConsume(jug, TEAPOT_COST))) {
+				AluminumTeapotItem.setHasWater(other, true);
+				level.playSound(null, player.getX(), player.getY(), player.getZ(),
+						SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.8f, 1.1f);
+				sendActionBar(player, Component.translatable("message.vnmod.teapot.water_filled"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		if (other.is(SpiceFeature.COOKING_POT_ITEM) && CookingPotItem.isEmpty(other)) {
+			if (getWater(jug) < POT_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.not_enough",
+							POT_COST, getWater(jug)));
+				}
+				return InteractionResult.FAIL;
+			}
+			if (!level.isClientSide() && (!consume || tryConsume(jug, POT_COST))) {
+				CookingPotItem.setHasWater(other, true);
+				level.playSound(null, player.getX(), player.getY(), player.getZ(),
+						SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.8f, 1.05f);
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.water_filled"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		if (other.is(TobaccoFeature.BAMBOO_PIPE) && BambooPipeItem.getWater(other) < BambooPipeItem.MAX_WATER) {
+			if (getWater(jug) < PIPE_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.empty"));
+				}
+				return InteractionResult.FAIL;
+			}
+			if (!level.isClientSide() && (!consume || tryConsume(jug, PIPE_COST))) {
+				BambooPipeItem.setWater(other, BambooPipeItem.MAX_WATER);
+				level.playSound(null, player.getX(), player.getY(), player.getZ(),
+						SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.8f, 1.15f);
+				sendActionBar(player, Component.translatable("message.vnmod.bamboo_pipe.refilled",
+						BambooPipeItem.MAX_WATER, BambooPipeItem.MAX_WATER));
 			}
 			return InteractionResult.SUCCESS;
 		}

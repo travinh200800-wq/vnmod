@@ -17,7 +17,11 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 /*import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 *///?} else {
-/*import com.condoi.vnmod.feature.teaset.block.PlasticTableBlock;
+/*import com.condoi.vnmod.client.spice.CookingPotRenderer;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.block.CookingPotBlock;
+import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
+import com.condoi.vnmod.feature.teaset.block.PlasticTableBlock;
 import com.condoi.vnmod.feature.teaset.block.PlasticTableBlock.TablePart;
 import com.condoi.vnmod.feature.teaset.block.TeaCartBlock;
 import com.condoi.vnmod.feature.teaset.blockentity.PlasticTableBlockEntity;
@@ -25,6 +29,8 @@ import com.condoi.vnmod.feature.teaset.blockentity.PlateBlockEntity;
 import com.condoi.vnmod.feature.teaset.blockentity.TeaCartBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.item.ItemDisplayContext;
 *///?}
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -286,6 +292,11 @@ public final class TeaTrayRenderHelper {
 		poseStack.popPose();
 	}
 
+	private static final float[][] LEGACY_CART_ROAST_SLOTS = {
+			{ 5.5f / 16.0f, 19.6f / 16.0f, 6.7f / 16.0f,  18.0f },
+			{ 5.5f / 16.0f, 19.6f / 16.0f, 9.3f / 16.0f, -162.0f }
+	};
+
 	public static void renderTeaCart(
 			TeaCartBlockEntity blockEntity,
 			PoseStack poseStack,
@@ -308,6 +319,48 @@ public final class TeaTrayRenderHelper {
 			poseStack.pushPose();
 			poseStack.translate(LEGACY_CART_CUPS[i][0], 15.0f / 16.0f, LEGACY_CART_CUPS[i][1]);
 			renderSingleBlock(resolveCupBlockState(storage.getCupStackAt(i)), poseStack, bufferSource, packedLight, packedOverlay);
+			poseStack.popPose();
+		}
+
+		var itemRenderer = Minecraft.getInstance().getItemRenderer();
+		if (blockEntity.hasCookingPot()) {
+			CookingPotBlockEntity.PotState pot = blockEntity.getPotState();
+			BlockState potBlockState = SpiceFeature.COOKING_POT.defaultBlockState()
+					.setValue(CookingPotBlock.STAGE, pot.getStage());
+			poseStack.pushPose();
+			poseStack.translate(5.5f / 16.0f, 19.2f / 16.0f, 8.0f / 16.0f);
+			poseStack.scale(0.56f, 0.56f, 0.56f);
+			poseStack.translate(-0.5f, 0.0f, -0.5f);
+			renderSingleBlock(potBlockState, poseStack, bufferSource, packedLight, packedOverlay);
+			for (int i = 0; i < CookingPotBlockEntity.MAX_SLOTS; i++) {
+				ItemStack stack = pot.getDisplayStack(i);
+				if (stack.isEmpty()) {
+					continue;
+				}
+				poseStack.pushPose();
+				poseStack.translate(CookingPotRenderer.SLOTS[i][0], CookingPotRenderer.SLOTS[i][1], CookingPotRenderer.SLOTS[i][2]);
+				poseStack.rotateAround(Axis.YP.rotationDegrees(CookingPotRenderer.SLOTS[i][3]), 0.0f, 0.0f, 0.0f);
+				poseStack.rotateAround(Axis.XP.rotationDegrees(78.0f), 0.0f, 0.0f, 0.0f);
+				poseStack.scale(CookingPotRenderer.SCALE, CookingPotRenderer.SCALE, CookingPotRenderer.SCALE);
+				itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
+						poseStack, bufferSource, blockEntity.getLevel(), i);
+				poseStack.popPose();
+			}
+			poseStack.popPose();
+		}
+
+		for (int i = 0; i < TeaCartBlockEntity.MAX_ROAST_SLOTS; i++) {
+			ItemStack stack = blockEntity.getRoastDisplayStack(i);
+			if (stack.isEmpty()) {
+				continue;
+			}
+			poseStack.pushPose();
+			poseStack.translate(LEGACY_CART_ROAST_SLOTS[i][0], LEGACY_CART_ROAST_SLOTS[i][1], LEGACY_CART_ROAST_SLOTS[i][2]);
+			poseStack.rotateAround(Axis.YP.rotationDegrees(LEGACY_CART_ROAST_SLOTS[i][3]), 0.0f, 0.0f, 0.0f);
+			poseStack.rotateAround(Axis.XP.rotationDegrees(78.0f), 0.0f, 0.0f, 0.0f);
+			poseStack.scale(0.25f, 0.25f, 0.25f);
+			itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
+					poseStack, bufferSource, blockEntity.getLevel(), 10 + i);
 			poseStack.popPose();
 		}
 		poseStack.popPose();

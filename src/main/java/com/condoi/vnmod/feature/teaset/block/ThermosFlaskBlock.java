@@ -4,6 +4,8 @@ import com.condoi.vnmod.core.ModRegistry;
 //? if <26.3 {
 /*import com.mojang.serialization.MapCodec;
 *///?}
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.blockentity.ThermosFlaskBlockEntity;
 import com.condoi.vnmod.feature.teaset.item.AluminumTeapotItem;
@@ -122,6 +124,34 @@ public class ThermosFlaskBlock extends HorizontalDirectionalBlock implements Ent
 	) {
 		if (!(level.getBlockEntity(pos) instanceof ThermosFlaskBlockEntity flaskBe)) {
 			return InteractionResult.PASS;
+		}
+
+		if (stack.is(SpiceFeature.COOKING_POT_ITEM)) {
+			if (CookingPotItem.hasBoilingWater(stack) && flaskBe.getCharges() < ThermosFlaskItem.MAX_CHARGES) {
+				if (!level.isClientSide()) {
+					flaskBe.setCharges(ThermosFlaskItem.MAX_CHARGES);
+					CookingPotItem.setHasBoilingWater(stack, false);
+					level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.85f, 1.15f);
+					sendActionBar(player, Component.translatable("message.vnmod.thermos.filled",
+							ThermosFlaskItem.MAX_CHARGES, ThermosFlaskItem.MAX_CHARGES));
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (CookingPotItem.isEmpty(stack)) {
+				if (flaskBe.getCharges() > 0) {
+					if (!level.isClientSide() && flaskBe.tryConsumeOne()) {
+						CookingPotItem.setHasBoilingWater(stack, true);
+						level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.85f, 1.2f);
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.thermos_poured",
+								flaskBe.getCharges(), ThermosFlaskItem.MAX_CHARGES));
+					}
+					return InteractionResult.SUCCESS;
+				}
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.thermos.empty"));
+				}
+				return InteractionResult.CONSUME;
+			}
 		}
 
 		if (stack.is(TeaSetFeature.ALUMINUM_TEAPOT.asItem())) {

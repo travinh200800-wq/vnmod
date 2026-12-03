@@ -4,7 +4,9 @@ import com.condoi.vnmod.core.ModRegistry;
 //? if <26.3 {
 /*import com.mojang.serialization.MapCodec;
 *///?}
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.item.FireStarterItem;
+import com.condoi.vnmod.feature.teaset.item.WaterJugItem;
 import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
 import com.condoi.vnmod.feature.tobacco.blockentity.BambooPipeBlockEntity;
 import com.condoi.vnmod.feature.tobacco.item.BambooPipeItem;
@@ -130,6 +132,23 @@ public class BambooPipeBlock extends HorizontalDirectionalBlock implements Entit
 
 		if (player.isShiftKeyDown()) {
 			return pickUpPipe(level, pos, player, pipeBe);
+		}
+
+		if (stack.is(TeaSetFeature.WATER_JUG_20L.asItem()) && pipeBe.getWater() < BambooPipeItem.MAX_WATER) {
+			boolean consume = !ModRegistry.isCreative(player);
+			if (WaterJugItem.getWater(stack) < WaterJugItem.PIPE_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.empty"));
+				}
+				return InteractionResult.CONSUME;
+			}
+			if (!level.isClientSide() && (!consume || WaterJugItem.tryConsume(stack, WaterJugItem.PIPE_COST))) {
+				pipeBe.setWater(BambooPipeItem.MAX_WATER);
+				level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.15f);
+				sendActionBar(player, Component.translatable("message.vnmod.bamboo_pipe.refilled",
+						BambooPipeItem.MAX_WATER, BambooPipeItem.MAX_WATER));
+			}
+			return InteractionResult.SUCCESS;
 		}
 
 		if (stack.is(Items.POTION) && pipeBe.getWater() < BambooPipeItem.MAX_WATER) {

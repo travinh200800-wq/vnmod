@@ -1,6 +1,7 @@
 package com.condoi.vnmod.feature.teaset.item;
 
 import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -67,7 +68,9 @@ public class AluminumTeapotItem extends BlockItem {
 				|| clickedState.is(TeaSetFeature.TEA_TRAY)
 				|| clickedState.is(TeaSetFeature.TEA_CART)
 				|| clickedState.is(TeaSetFeature.THERMOS_FLASK)
-				|| clickedState.is(TeaSetFeature.TEACUP)) {
+				|| clickedState.is(TeaSetFeature.WATER_JUG_20L)
+				|| clickedState.is(TeaSetFeature.TEACUP)
+				|| clickedState.is(SpiceFeature.COOKING_POT)) {
 			return InteractionResult.PASS;
 		}
 
@@ -138,6 +141,24 @@ public class AluminumTeapotItem extends BlockItem {
 				}
 				return InteractionResult.SUCCESS;
 			}
+		}
+
+		if (isCompletelyEmpty(teapotStack) && otherStack.is(TeaSetFeature.WATER_JUG_20L.asItem())) {
+			boolean consume = !ModRegistry.isCreative(player);
+			if (WaterJugItem.getWater(otherStack) < WaterJugItem.TEAPOT_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.not_enough",
+							WaterJugItem.TEAPOT_COST, WaterJugItem.getWater(otherStack)));
+				}
+				return InteractionResult.FAIL;
+			}
+			if (!level.isClientSide() && (!consume || WaterJugItem.tryConsume(otherStack, WaterJugItem.TEAPOT_COST))) {
+				setHasWater(teapotStack, true);
+				level.playSound(null, player.getX(), player.getY(), player.getZ(),
+						SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.8f, 1.1f);
+				sendActionBar(player, Component.translatable("message.vnmod.teapot.water_filled"));
+			}
+			return InteractionResult.SUCCESS;
 		}
 
 		if (isCompletelyEmpty(teapotStack) && otherStack.is(Items.POTION)) {

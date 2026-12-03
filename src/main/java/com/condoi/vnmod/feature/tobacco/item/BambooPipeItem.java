@@ -1,7 +1,9 @@
 package com.condoi.vnmod.feature.tobacco.item;
 
 import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.item.FireStarterItem;
+import com.condoi.vnmod.feature.teaset.item.WaterJugItem;
 import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -100,9 +102,25 @@ public class BambooPipeItem extends BlockItem {
 
 		int water = getWater(pipeStack);
 
-		// 2. Refill water with offhand water bottle
+		// 2. Refill water with offhand water bottle or Water Jug (1 unit)
 		InteractionHand otherHand = (hand == InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
 		ItemStack otherStack = player.getItemInHand(otherHand);
+		if (water < MAX_WATER && otherStack.is(TeaSetFeature.WATER_JUG_20L.asItem())) {
+			boolean consume = !ModRegistry.isCreative(player);
+			if (WaterJugItem.getWater(otherStack) < WaterJugItem.PIPE_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.empty"));
+				}
+				return InteractionResult.FAIL;
+			}
+			if (!level.isClientSide() && (!consume || WaterJugItem.tryConsume(otherStack, WaterJugItem.PIPE_COST))) {
+				setWater(pipeStack, MAX_WATER);
+				level.playSound(null, player.getX(), player.getY(), player.getZ(),
+						SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.8f, 1.15f);
+				sendActionBar(player, Component.translatable("message.vnmod.bamboo_pipe.refilled", MAX_WATER, MAX_WATER));
+			}
+			return InteractionResult.SUCCESS;
+		}
 		if (water < MAX_WATER && otherStack.is(Items.POTION)) {
 			if (!level.isClientSide()) {
 				setWater(pipeStack, MAX_WATER);

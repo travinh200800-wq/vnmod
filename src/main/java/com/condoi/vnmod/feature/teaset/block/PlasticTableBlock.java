@@ -288,47 +288,23 @@ public class PlasticTableBlock extends BaseEntityBlock {
 			return InteractionResult.CONSUME;
 		}
 
-		// 2. If table half holds a 20L Water Jug prop, allow filling held glass cups or refilling jug
+		// 2. If table half holds a Water Jug prop, delegate to shared WaterJugBlock interaction helper
 		if (table.hasWaterJugProp()) {
 			ItemStack jug = table.getPropStack();
-			if (stack.is(TeaSetFeature.GLASS_CUP.asItem()) && GlassCupItem.getLiquid(stack) == GlassLiquid.NONE) {
-				if (WaterJugItem.getWater(jug) <= 0) {
-					if (!level.isClientSide()) {
-						sendActionBar(player, Component.translatable("message.vnmod.water_jug.empty"));
-					}
-					return InteractionResult.CONSUME;
+			WaterJugBlock.JugWaterAccessor accessor = new WaterJugBlock.JugWaterAccessor() {
+				@Override public int getWater() { return WaterJugItem.getWater(jug); }
+				@Override public boolean tryConsume(int amount) { return WaterJugItem.tryConsume(jug, amount); }
+				@Override public int addWater(int amount) {
+					int cur = WaterJugItem.getWater(jug);
+					int added = Math.min(amount, WaterJugItem.MAX_WATER - cur);
+					if (added > 0) WaterJugItem.setWater(jug, cur + added);
+					return added;
 				}
-				if (!level.isClientSide() && WaterJugItem.tryConsume(jug, 1)) {
-					table.syncTableState();
-					ItemStack filled = GlassCupItem.createStack(GlassCupItem.getIceUses(stack), GlassLiquid.WATER);
-					if (consume) {
-						if (stack.getCount() == 1) {
-							player.setItemInHand(hand, filled);
-						} else {
-							stack.shrink(1);
-							ModRegistry.giveItem(player, filled);
-						}
-					} else {
-						ModRegistry.giveItem(player, filled);
-					}
-					level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.25f);
-					sendActionBar(player, Component.translatable("message.vnmod.water_jug.poured_glass",
-							WaterJugItem.getWater(jug), WaterJugItem.MAX_WATER));
-				}
-				return InteractionResult.SUCCESS;
-			}
-			if (stack.is(Items.WATER_BUCKET) && WaterJugItem.getWater(jug) < WaterJugItem.MAX_WATER) {
-				if (!level.isClientSide()) {
-					WaterJugItem.setWater(jug, Math.min(WaterJugItem.MAX_WATER, WaterJugItem.getWater(jug) + 25));
-					table.syncTableState();
-					if (consume) {
-						player.setItemInHand(hand, new ItemStack(Items.BUCKET));
-					}
-					level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8f, 1.15f);
-					sendActionBar(player, Component.translatable("message.vnmod.water_jug.refilled",
-							WaterJugItem.getWater(jug), WaterJugItem.MAX_WATER));
-				}
-				return InteractionResult.SUCCESS;
+			};
+			InteractionResult jugResult = WaterJugBlock.handleJugItemInteraction(
+					accessor, stack, level, pos, player, hand, table::syncTableState);
+			if (jugResult != InteractionResult.PASS) {
+				return jugResult;
 			}
 		}
 

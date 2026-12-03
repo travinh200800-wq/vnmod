@@ -1,5 +1,6 @@
 package com.condoi.vnmod.feature.xiangqi.blockentity;
 
+import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.xiangqi.VillagerXiangqiHandler;
 import com.condoi.vnmod.feature.xiangqi.XiangqiBoardRegistry;
 import com.condoi.vnmod.feature.xiangqi.XiangqiFeature;
@@ -207,7 +208,7 @@ public class XiangqiBoardBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        output.putByteArray("Board", state.getRawBoard());
+        output.store("Board", com.mojang.serialization.Codec.BYTE_BUFFER, java.nio.ByteBuffer.wrap(state.getRawBoard()));
         output.putBoolean("RedTurn", state.isRedTurn());
         output.putInt("Selected", selectedIndex);
         output.putInt("LastFrom", state.getLastFrom());
@@ -246,17 +247,18 @@ public class XiangqiBoardBlockEntity extends BlockEntity {
 	@Override
 	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.loadAdditional(tag, registries);
-		if (tag.contains("Board")) {
-			state.loadRawBoard(tag.getByteArray("Board"));
+		byte[] loadedBoard = com.condoi.vnmod.feature.xiangqi.item.XiangqiBoardItem.getBoardBytes(tag);
+		if (loadedBoard.length == XiangqiBoardState.SIZE) {
+			state.loadRawBoard(loadedBoard);
 		}
-		state.setRedTurn(tag.getBoolean("RedTurn"));
-		selectedIndex = tag.contains("Selected") ? tag.getInt("Selected") : -1;
+		state.setRedTurn(ModRegistry.getBool(tag, "RedTurn", true));
+		selectedIndex = ModRegistry.getInt(tag, "Selected", -1);
 		state.setLastMove(
-				tag.contains("LastFrom") ? tag.getInt("LastFrom") : -1,
-				tag.contains("LastTo") ? tag.getInt("LastTo") : -1
+				ModRegistry.getInt(tag, "LastFrom", -1),
+				ModRegistry.getInt(tag, "LastTo", -1)
 		);
-		moveCount = tag.contains("MoveCount") ? tag.getInt("MoveCount") : 0;
-		rentalPaid = tag.getBoolean("RentalPaid");
+		moveCount = ModRegistry.getInt(tag, "MoveCount", 0);
+		rentalPaid = ModRegistry.getBool(tag, "RentalPaid", false);
 	}
 	*///?}
 

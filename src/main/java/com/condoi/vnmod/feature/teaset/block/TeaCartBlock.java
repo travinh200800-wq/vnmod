@@ -4,6 +4,10 @@ import com.condoi.vnmod.core.ModRegistry;
 //? if <26.3 {
 /*import com.mojang.serialization.MapCodec;
 *///?}
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.block.CookingPotBlock;
+import com.condoi.vnmod.feature.spice.block.CookingPotBlock.PotStage;
+import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.blockentity.TeaBoxBlockEntity;
@@ -11,6 +15,7 @@ import com.condoi.vnmod.feature.teaset.blockentity.TeaCartBlockEntity;
 import com.condoi.vnmod.feature.teaset.item.AluminumTeapotItem;
 import com.condoi.vnmod.feature.teaset.item.TeacupItem;
 import com.condoi.vnmod.feature.teaset.item.ThermosFlaskItem;
+import com.condoi.vnmod.feature.teaset.item.WaterJugItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -378,7 +383,9 @@ public class TeaCartBlock extends BaseEntityBlock {
 				}
 				return InteractionResult.SUCCESS;
 			}
-		} else if (stack.is(ItemTags.SHOVELS) || stack.is(Items.WATER_BUCKET)) {
+		} else if (stack.is(ItemTags.SHOVELS)
+				|| (stack.is(Items.WATER_BUCKET)
+						&& !(cart.hasCookingPot() && cart.getPotState().getStage() == PotStage.EMPTY))) {
 			if (!level.isClientSide()) {
 				setLitState(level, mainPos, mainState, false);
 				level.playSound(null, mainPos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7f, 1.0f);
@@ -387,13 +394,88 @@ public class TeaCartBlock extends BaseEntityBlock {
 			return InteractionResult.SUCCESS;
 		}
 
-		// 2. Attach teapot / fill water bottle / transfer thermos boiling water
+		// 2. Cooking Pot or direct 2-slot sweet potato roasting on the cart stove
+		if (stack.is(SpiceFeature.COOKING_POT.asItem())) {
+			if (!level.isClientSide()) {
+				if (cart.tryPlaceCookingPot(stack, consume)) {
+					level.playSound(null, mainPos, SoundEvents.METAL_PLACE, SoundSource.BLOCKS, 0.8f, 1.15f);
+					sendActionBar(player, Component.translatable("message.vnmod.tea_cart.pot_placed"));
+				} else {
+					sendActionBar(player, Component.translatable("message.vnmod.tea_cart.stove_busy"));
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		if (cart.hasCookingPot()) {
+			InteractionResult potResult = CookingPotBlock.handlePotItemUse(
+					cart.getPotState(),
+					level,
+					mainPos,
+					mainState.getValue(LIT),
+					stack,
+					player,
+					hand,
+					ignoredStage -> cart.syncCartState(),
+					cart::syncCartState
+			);
+			if (potResult != InteractionResult.PASS) {
+				return potResult;
+			}
+		}
+
+		if (FirewoodPileBlockEntity.getTypeCode(stack) > 0) {
+			if (cart.hasTeapot()) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.tea_cart.stove_busy"));
+				}
+				return InteractionResult.CONSUME;
+			}
+			if (!level.isClientSide()) {
+				if (cart.tryPlaceRoastPotato(stack, consume)) {
+					level.playSound(null, mainPos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.65f, 1.2f);
+					String key = mainState.getValue(LIT)
+							? "message.vnmod.tea_cart.roast_added"
+							: "message.vnmod.tea_cart.roast_need_heat";
+					sendActionBar(player, Component.translatable(key,
+							cart.getRoastCount(), TeaCartBlockEntity.MAX_ROAST_SLOTS));
+				} else {
+					sendActionBar(player, Component.translatable("message.vnmod.tea_cart.roast_full",
+							TeaCartBlockEntity.MAX_ROAST_SLOTS));
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		// 3. Attach teapot / fill water (Jug, Bottle) / transfer thermos boiling water
 		if (stack.is(TeaSetFeature.ALUMINUM_TEAPOT.asItem())) {
-			if (!level.isClientSide() && cart.tryPlaceTeapot(stack, consume)) {
-				level.playSound(null, mainPos, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 0.8f, 1.15f);
-				return InteractionResult.SUCCESS;
+			if (!level.isClientSide()) {
+				if (cart.tryPlaceTeapot(stack, consume)) {
+					level.playSound(null, mainPos, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 0.8f, 1.15f);
+					return InteractionResult.SUCCESS;
+				}
+				if (cart.isStoveOccupied()) {
+					sendActionBar(player, Component.translatable("message.vnmod.tea_cart.stove_busy"));
+				}
 			}
 			return InteractionResult.CONSUME;
+		}
+
+		if (stack.is(TeaSetFeature.WATER_JUG_20L.asItem()) && cart.hasTeapot()
+				&& !cart.hasWaterInTeapot() && !cart.hasBoilingWaterInTeapot() && !cart.hasBrewedTea()) {
+			if (WaterJugItem.getWater(stack) < WaterJugItem.TEAPOT_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.not_enough",
+							WaterJugItem.TEAPOT_COST, WaterJugItem.getWater(stack)));
+				}
+				return InteractionResult.CONSUME;
+			}
+			if (!level.isClientSide() && (!consume || WaterJugItem.tryConsume(stack, WaterJugItem.TEAPOT_COST))
+					&& cart.tryFillTeapotWater()) {
+				level.playSound(null, mainPos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.15f);
+				sendActionBar(player, Component.translatable("message.vnmod.teapot.water_filled"));
+			}
+			return InteractionResult.SUCCESS;
 		}
 
 		if (stack.is(Items.POTION) && cart.hasTeapot() && !cart.hasWaterInTeapot() && !cart.hasBoilingWaterInTeapot() && !cart.hasBrewedTea()) {
@@ -586,7 +668,37 @@ public class TeaCartBlock extends BaseEntityBlock {
 				return InteractionResult.SUCCESS;
 			}
 
-			// 4. Take an empty cup out of the showcase
+			// 4. Interact with Cooking Pot or roasting potatoes on the cart charcoal stove
+			boolean lit = state.getValue(LIT);
+			if (cart.hasCookingPot()) {
+				InteractionResult potRes = CookingPotBlock.handlePotEmptyHandUse(
+						cart.getPotState(),
+						level,
+						mainPos,
+						lit,
+						player,
+						true,
+						ignoredStage -> cart.syncCartState(),
+						cart::syncCartState
+				);
+				if (potRes != InteractionResult.PASS) {
+					return potRes;
+				}
+			}
+
+			if (cart.getRoastCount() > 0) {
+				ItemStack roasted = cart.tryTakeRoastPotato(lit);
+				if (!roasted.isEmpty()) {
+					ModRegistry.giveItem(player, roasted);
+					level.playSound(null, mainPos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.65f, 1.15f);
+					return InteractionResult.SUCCESS;
+				}
+				sendActionBar(player, Component.translatable("message.vnmod.tea_cart.roast_progress",
+						cart.getMaxRoastPercent()));
+				return InteractionResult.SUCCESS;
+			}
+
+			// 5. Take an empty cup out of the showcase
 			ItemStack emptyCup = cart.tryTakeCup();
 			if (!emptyCup.isEmpty()) {
 				ModRegistry.giveItem(player, emptyCup);
@@ -652,6 +764,12 @@ public class TeaCartBlock extends BaseEntityBlock {
 	private static InteractionResult tryTakeAttachment(Level level, BlockPos pos, Player player, TeaCartBlockEntity cart) {
 		if (!level.isClientSide()) {
 			ItemStack taken = cart.tryTakeTeapot();
+			if (taken.isEmpty()) {
+				taken = cart.tryTakeCookingPotOrPotato();
+			}
+			if (taken.isEmpty()) {
+				taken = cart.tryTakeRoastPotato(false);
+			}
 			if (taken.isEmpty()) {
 				taken = cart.tryTakeCup();
 			}

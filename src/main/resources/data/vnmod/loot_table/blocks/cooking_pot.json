@@ -1,17 +1,25 @@
 {
   "type": "minecraft:block",
-  "modifier": {
-    "type": "minecraft:explosion_decay"
-  },
   "pools": [
     {
-      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:custom_name",
+              "minecraft:custom_data"
+            ],
+            "source": "block_entity"
+          },
           "name": "vnmod:cooking_pot"
         }
-      ]
+      ],
+      "rolls": 1
     }
   ],
   "random_sequence": "vnmod:blocks/cooking_pot"

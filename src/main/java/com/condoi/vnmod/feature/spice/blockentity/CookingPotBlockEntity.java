@@ -5,8 +5,14 @@ import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.block.CookingPotBlock;
 import com.condoi.vnmod.feature.spice.block.CookingPotBlock.PotStage;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
+import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+//? if >=1.21.5 {
+import net.minecraft.core.component.DataComponentGetter;
+//?}
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -15,8 +21,10 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -32,91 +40,78 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * BlockEntity for Vietnamese Aluminum Cooking Pot (Nồi Luộc):
- * - Fill with water -> put up to 4 raw sweet potatoes -> place above Campfire, Fire, Magma,
- *   or lit Firewood Pile -> boils in 12s (240 ticks) into Boiled Sweet Potatoes (never burns!).
+ * BlockEntity for Vietnamese Aluminum Cooking Pot (Nồi):
+ * - Fill with cold or boiling water (Bucket, Water Jug, Teapot, or Thermos) -> put up to 4 raw sweet potatoes
+ *   -> place above Campfire, Fire, Magma, lit Firewood Pile, or Tea Cart stove -> boils in 12s (240 ticks;
+ *   6s if started with pre-boiled water) into Boiled Sweet Potatoes (never burns!).
+ * - Plain cold water also boils into Boiling Water in 5s (100 ticks) and can be scooped into a Teapot or Thermos!
  */
 public class CookingPotBlockEntity extends BlockEntity {
 	public static final int MAX_SLOTS = 4;
+	public static final int WATER_BOIL_TICKS = 100; // 5 seconds to boil plain water
 	public static final int BOIL_TICKS = 240; // 12 seconds to boil tender sweet potatoes
 
-	// 0=empty, 1=yellow, 2=purple, 3=white, 4=honey
-	private final int[] slots = new int[MAX_SLOTS];
-	private int boilProgress = 0;
-	private boolean cooked = false;
+	private final PotState potState = new PotState();
 
 	public CookingPotBlockEntity(BlockPos pos, BlockState state) {
 		super(SpiceFeature.COOKING_POT_BE, pos, state);
 	}
 
-	public int getItemCount() {
-		int c = 0;
-		for (int s : slots) {
-			if (s > 0) c++;
+	public PotState getPotState() {
+		if (level != null) {
+			BlockState state = getBlockState();
+			if (state.hasProperty(CookingPotBlock.STAGE)) {
+				potState.syncStageFromBlock(state.getValue(CookingPotBlock.STAGE));
+			}
 		}
-		return c;
+		return potState;
+	}
+
+	public int getItemCount() {
+		return getPotState().getItemCount();
 	}
 
 	public boolean isEmpty() {
-		return getItemCount() == 0;
+		return getPotState().isEmpty();
 	}
 
 	public boolean isCooked() {
-		return cooked;
+		return getPotState().isCooked();
+	}
+
+	public boolean isBoilingWater() {
+		return getPotState().isBoilingWater();
+	}
+
+	public ItemStack getDisplayStack(int slot) {
+		return getPotState().getDisplayStack(slot);
 	}
 
 	public boolean tryAddPotato(ItemStack stack) {
-		if (cooked) {
-			return false;
+		boolean added = getPotState().tryAddPotato(stack);
+		if (added) {
+			setChanged();
+			sync();
 		}
-		int code = FirewoodPileBlockEntity.getTypeCode(stack);
-		if (code == 0) {
-			return false;
-		}
-		for (int i = 0; i < MAX_SLOTS; i++) {
-			if (slots[i] == 0) {
-				slots[i] = code;
-				boilProgress = Math.max(0, boilProgress - 40);
-				setChanged();
-				sync();
-				return true;
-			}
-		}
-		return false;
+		return added;
 	}
 
 	public ItemStack tryTakeOne() {
-		for (int i = MAX_SLOTS - 1; i >= 0; i--) {
-			if (slots[i] > 0) {
-				ItemStack out = toResultStack(slots[i], cooked);
-				slots[i] = 0;
-				if (isEmpty()) {
-					cooked = false;
-					boilProgress = 0;
-				}
-				setChanged();
-				sync();
-				return out;
-			}
+		ItemStack out = getPotState().tryTakeOne();
+		if (!out.isEmpty()) {
+			setChanged();
+			sync();
 		}
-		return ItemStack.EMPTY;
+		return out;
 	}
 
 	public List<ItemStack> drainAll() {
-		List<ItemStack> list = new ArrayList<>();
-		for (int i = 0; i < MAX_SLOTS; i++) {
-			if (slots[i] > 0) {
-				list.add(toResultStack(slots[i], cooked));
-				slots[i] = 0;
-			}
-		}
-		cooked = false;
-		boilProgress = 0;
+		List<ItemStack> list = getPotState().drainAll();
 		setChanged();
 		return list;
 	}
 
-	private static ItemStack toResultStack(int code, boolean isBoiled) {
+	public static ItemStack toResultStack(int code, boolean isBoiled) {
 		if (isBoiled) {
 			Item item = switch (code) {
 				case 1 -> SpiceFeature.BOILED_YELLOW_SWEET_POTATO;
@@ -146,8 +141,7 @@ public class CookingPotBlockEntity extends BlockEntity {
 			return below.getValue(CampfireBlock.LIT);
 		}
 		if (below.is(SpiceFeature.FIREWOOD_PILE)) {
-			var st = below.getValue(FirewoodPileBlock.STAGE);
-			return st == FirewoodPileBlock.PileStage.BURNING || st == FirewoodPileBlock.PileStage.EMBERS;
+			return below.getValue(FirewoodPileBlock.STAGE).isHot();
 		}
 		return false;
 	}
@@ -156,37 +150,87 @@ public class CookingPotBlockEntity extends BlockEntity {
 		if (!(level instanceof ServerLevel serverLevel)) {
 			return;
 		}
-		PotStage stage = state.getValue(CookingPotBlock.STAGE);
-		if (stage != PotStage.BOILING || be.isEmpty() || be.cooked) {
-			return;
-		}
-		if (!isHeated(serverLevel, pos)) {
-			return;
-		}
-
-		be.boilProgress++;
-		if (serverLevel.getGameTime() % 14L == 0L) {
-			serverLevel.sendParticles(ParticleTypes.BUBBLE_POP,
-					pos.getX() + 0.5, pos.getY() + 0.42, pos.getZ() + 0.5, 3, 0.14, 0.03, 0.14, 0.01);
-			serverLevel.sendParticles(ParticleTypes.CLOUD,
-					pos.getX() + 0.5, pos.getY() + 0.50, pos.getZ() + 0.5, 1, 0.10, 0.05, 0.10, 0.02);
-		}
-
-		if (be.boilProgress >= BOIL_TICKS) {
-			be.cooked = true;
+		PotState pot = be.getPotState();
+		PotStage prevStage = state.getValue(CookingPotBlock.STAGE);
+		pot.syncStageFromBlock(prevStage);
+		pot.tick(serverLevel, pos.getX() + 0.5, pos.getY() + 0.42, pos.getZ() + 0.5, isHeated(serverLevel, pos), () -> {
 			be.setChanged();
-			serverLevel.setBlock(pos, state.setValue(CookingPotBlock.STAGE, PotStage.READY), Block.UPDATE_ALL);
-			serverLevel.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.9f, 1.15f);
-			serverLevel.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
-					pos.getX() + 0.5, pos.getY() + 0.52, pos.getZ() + 0.5, 6, 0.15, 0.08, 0.15, 0.02);
-		} else {
-			be.setChanged();
+			if (pot.getStage() != prevStage) {
+				serverLevel.setBlock(pos, state.setValue(CookingPotBlock.STAGE, pot.getStage()), Block.UPDATE_ALL);
+			} else {
+				be.sync();
+			}
+		}, be::setChanged);
+	}
+
+	public void sync() {
+		setChanged();
+		if (level != null && !level.isClientSide()) {
+			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
 		}
 	}
 
-	private void sync() {
-		if (level != null && !level.isClientSide()) {
-			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+	public ItemStack toItemStack() {
+		ItemStack stack = new ItemStack(SpiceFeature.COOKING_POT_ITEM);
+		PotState pot = getPotState();
+		if (pot.getStage() == PotStage.WATER && pot.isEmpty()) {
+			if (pot.isBoilingWater()) {
+				CookingPotItem.setHasBoilingWater(stack, true);
+			} else {
+				CookingPotItem.setHasWater(stack, true);
+			}
+		}
+		return stack;
+	}
+
+	//? if >=1.21.5 {
+	@Override
+	protected void applyImplicitComponents(DataComponentGetter components) {
+		super.applyImplicitComponents(components);
+		applyComponentsFromCustomData(components.get(DataComponents.CUSTOM_DATA));
+	}
+	//?} else {
+	/*@Override
+	protected void applyImplicitComponents(BlockEntity.DataComponentInput components) {
+		super.applyImplicitComponents(components);
+		applyComponentsFromCustomData(components.get(DataComponents.CUSTOM_DATA));
+	}
+	*///?}
+
+	private void applyComponentsFromCustomData(CustomData data) {
+		if (data != null) {
+			CompoundTag tag = data.copyTag();
+			boolean boiling = ModRegistry.getBool(tag, "BoilingWater", false);
+			boolean cold = ModRegistry.getBool(tag, "Water", false);
+			if (boiling || cold) {
+				potState.fillWater(boiling);
+			}
+		}
+	}
+
+	@Override
+	protected void collectImplicitComponents(DataComponentMap.Builder builder) {
+		super.collectImplicitComponents(builder);
+		PotState pot = getPotState();
+		if (pot.getStage() == PotStage.WATER && pot.isEmpty()) {
+			CompoundTag tag = new CompoundTag();
+			if (pot.isBoilingWater()) {
+				tag.putBoolean("BoilingWater", true);
+			} else {
+				tag.putBoolean("Water", true);
+			}
+			builder.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+		}
+	}
+
+	//? if >=1.21.5 {
+	@Override
+	//?}
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (level != null) {
+			for (ItemStack drop : potState.drainAll()) {
+				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop);
+			}
 		}
 	}
 
@@ -194,43 +238,277 @@ public class CookingPotBlockEntity extends BlockEntity {
 	@Override
 	protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
-		boilProgress = input.getIntOr("BoilProgress", 0);
-		cooked = input.getBooleanOr("Cooked", false);
-		for (int i = 0; i < MAX_SLOTS; i++) {
-			slots[i] = input.getIntOr("Slot" + i, 0);
-		}
+		potState.load(input, "BoilProgress", "Cooked", "BoilingWater", "PotStage", "Slot");
 	}
 
 	@Override
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
-		output.putInt("BoilProgress", boilProgress);
-		output.putBoolean("Cooked", cooked);
-		for (int i = 0; i < MAX_SLOTS; i++) {
-			output.putInt("Slot" + i, slots[i]);
-		}
+		potState.save(output, "BoilProgress", "Cooked", "BoilingWater", "PotStage", "Slot");
 	}
 	//?} else {
 	/*@Override
 	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.loadAdditional(tag, registries);
-		boilProgress = ModRegistry.getInt(tag, "BoilProgress", 0);
-		cooked = ModRegistry.getBool(tag, "Cooked", false);
-		for (int i = 0; i < MAX_SLOTS; i++) {
-			slots[i] = ModRegistry.getInt(tag, "Slot" + i, 0);
-		}
+		potState.load(tag, "BoilProgress", "Cooked", "BoilingWater", "PotStage", "Slot");
 	}
 
 	@Override
 	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.saveAdditional(tag, registries);
-		tag.putInt("BoilProgress", boilProgress);
-		tag.putBoolean("Cooked", cooked);
-		for (int i = 0; i < MAX_SLOTS; i++) {
-			tag.putInt("Slot" + i, slots[i]);
-		}
+		potState.save(tag, "BoilProgress", "Cooked", "BoilingWater", "PotStage", "Slot");
 	}
 	*///?}
+
+	/**
+	 * Shared pot state used by both standalone {@link CookingPotBlockEntity} and the Tea Cart stove.
+	 */
+	public static final class PotState {
+		private PotStage stage = PotStage.EMPTY;
+		private boolean boilingWater = false;
+		private int boilProgress = 0;
+		private boolean cooked = false;
+		private final int[] slots = new int[MAX_SLOTS];
+
+		public void syncStageFromBlock(PotStage blockStage) {
+			this.stage = blockStage;
+		}
+
+		public PotStage getStage() {
+			return stage;
+		}
+
+		public boolean isBoilingWater() {
+			return boilingWater;
+		}
+
+		public int getBoilProgress() {
+			return boilProgress;
+		}
+
+		public boolean isCooked() {
+			return cooked;
+		}
+
+		public int getItemCount() {
+			int c = 0;
+			for (int s : slots) {
+				if (s > 0) c++;
+			}
+			return c;
+		}
+
+		public boolean isEmpty() {
+			return getItemCount() == 0;
+		}
+
+		public int getWaterBoilPercent() {
+			return boilingWater ? 100 : Math.min(100, Math.round(boilProgress * 100.0f / WATER_BOIL_TICKS));
+		}
+
+		public int getCookPercent() {
+			return cooked ? 100 : Math.min(100, Math.round(boilProgress * 100.0f / BOIL_TICKS));
+		}
+
+		public ItemStack getDisplayStack(int slot) {
+			if (slot < 0 || slot >= MAX_SLOTS || slots[slot] <= 0) {
+				return ItemStack.EMPTY;
+			}
+			return toResultStack(slots[slot], cooked);
+		}
+
+		public void fillWater(boolean boiling) {
+			this.stage = PotStage.WATER;
+			this.boilingWater = boiling;
+			this.boilProgress = 0;
+			this.cooked = false;
+		}
+
+		public void clearWater() {
+			this.stage = PotStage.EMPTY;
+			this.boilingWater = false;
+			this.boilProgress = 0;
+			this.cooked = false;
+		}
+
+		public boolean tryAddPotato(ItemStack stack) {
+			if (cooked || (stage != PotStage.WATER && stage != PotStage.BOILING)) {
+				return false;
+			}
+			int code = FirewoodPileBlockEntity.getTypeCode(stack);
+			if (code == 0) {
+				return false;
+			}
+			boolean wasEmpty = isEmpty();
+			for (int i = 0; i < MAX_SLOTS; i++) {
+				if (slots[i] == 0) {
+					slots[i] = code;
+					if (wasEmpty) {
+						// Pre-boiled water cuts boiling time in half
+						boilProgress = boilingWater ? (BOIL_TICKS / 2) : 0;
+						boilingWater = false;
+					} else {
+						boilProgress = Math.max(0, boilProgress - 40);
+					}
+					stage = PotStage.BOILING;
+					return true;
+				}
+			}
+			return false;
+		}
+
+		public ItemStack tryTakeOne() {
+			for (int i = MAX_SLOTS - 1; i >= 0; i--) {
+				if (slots[i] > 0) {
+					ItemStack out = toResultStack(slots[i], cooked);
+					slots[i] = 0;
+					if (isEmpty()) {
+						stage = (stage == PotStage.READY || cooked) ? PotStage.EMPTY : PotStage.WATER;
+						cooked = false;
+						boilProgress = 0;
+						boilingWater = false;
+					}
+					return out;
+				}
+			}
+			return ItemStack.EMPTY;
+		}
+
+		public List<ItemStack> drainAll() {
+			List<ItemStack> list = new ArrayList<>();
+			for (int i = 0; i < MAX_SLOTS; i++) {
+				if (slots[i] > 0) {
+					list.add(toResultStack(slots[i], cooked));
+					slots[i] = 0;
+				}
+			}
+			cooked = false;
+			boilProgress = 0;
+			boilingWater = false;
+			stage = PotStage.EMPTY;
+			return list;
+		}
+
+		public void resetAll() {
+			for (int i = 0; i < MAX_SLOTS; i++) {
+				slots[i] = 0;
+			}
+			cooked = false;
+			boilProgress = 0;
+			boilingWater = false;
+			stage = PotStage.EMPTY;
+		}
+
+		public void tick(
+				ServerLevel serverLevel,
+				double px,
+				double py,
+				double pz,
+				boolean heated,
+				Runnable onMajorChange,
+				Runnable onDirty
+		) {
+			if (stage == PotStage.WATER && isEmpty()) {
+				if (!heated) {
+					return;
+				}
+				if (boilingWater) {
+					if (serverLevel.getGameTime() % 20L == 0L) {
+						serverLevel.sendParticles(ParticleTypes.CLOUD, px, py + 0.08, pz, 1, 0.08, 0.04, 0.08, 0.015);
+					}
+					return;
+				}
+				boilProgress++;
+				if (boilProgress % 16 == 0) {
+					serverLevel.sendParticles(ParticleTypes.BUBBLE_POP, px, py, pz, 2, 0.12, 0.02, 0.12, 0.01);
+				}
+				if (boilProgress >= WATER_BOIL_TICKS) {
+					boilProgress = 0;
+					boilingWater = true;
+					serverLevel.playSound(null, BlockPos.containing(px, py, pz),
+							SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.75f, 1.25f);
+					serverLevel.sendParticles(ParticleTypes.CLOUD, px, py + 0.08, pz, 4, 0.10, 0.04, 0.10, 0.02);
+					onMajorChange.run();
+				} else {
+					onDirty.run();
+				}
+				return;
+			}
+
+			if (stage != PotStage.BOILING || isEmpty() || cooked || !heated) {
+				return;
+			}
+
+			boilProgress++;
+			if (serverLevel.getGameTime() % 14L == 0L) {
+				serverLevel.sendParticles(ParticleTypes.BUBBLE_POP, px, py, pz, 3, 0.14, 0.03, 0.14, 0.01);
+				serverLevel.sendParticles(ParticleTypes.CLOUD, px, py + 0.08, pz, 1, 0.10, 0.05, 0.10, 0.02);
+			}
+
+			if (boilProgress >= BOIL_TICKS) {
+				cooked = true;
+				boilingWater = false;
+				stage = PotStage.READY;
+				BlockPos soundPos = BlockPos.containing(px, py, pz);
+				serverLevel.playSound(null, soundPos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.9f, 1.15f);
+				serverLevel.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, px, py + 0.10, pz, 6, 0.15, 0.08, 0.15, 0.02);
+				onMajorChange.run();
+			} else {
+				onDirty.run();
+			}
+		}
+
+		//? if >=1.21.6 {
+		public void load(ValueInput input, String progKey, String cookedKey, String boilingKey, String stageKey, String slotPrefix) {
+			boilProgress = input.getIntOr(progKey, 0);
+			cooked = input.getBooleanOr(cookedKey, false);
+			boilingWater = input.getBooleanOr(boilingKey, false);
+			stage = parseStage(input.getStringOr(stageKey, ""));
+			for (int i = 0; i < MAX_SLOTS; i++) {
+				slots[i] = input.getIntOr(slotPrefix + i, 0);
+			}
+		}
+
+		public void save(ValueOutput output, String progKey, String cookedKey, String boilingKey, String stageKey, String slotPrefix) {
+			output.putInt(progKey, boilProgress);
+			output.putBoolean(cookedKey, cooked);
+			output.putBoolean(boilingKey, boilingWater);
+			output.putString(stageKey, stage.getSerializedName());
+			for (int i = 0; i < MAX_SLOTS; i++) {
+				output.putInt(slotPrefix + i, slots[i]);
+			}
+		}
+		//?} else {
+		/*public void load(CompoundTag tag, String progKey, String cookedKey, String boilingKey, String stageKey, String slotPrefix) {
+			boilProgress = ModRegistry.getInt(tag, progKey, 0);
+			cooked = ModRegistry.getBool(tag, cookedKey, false);
+			boilingWater = ModRegistry.getBool(tag, boilingKey, false);
+			stage = parseStage(ModRegistry.getString(tag, stageKey, ""));
+			for (int i = 0; i < MAX_SLOTS; i++) {
+				slots[i] = ModRegistry.getInt(tag, slotPrefix + i, 0);
+			}
+		}
+
+		public void save(CompoundTag tag, String progKey, String cookedKey, String boilingKey, String stageKey, String slotPrefix) {
+			tag.putInt(progKey, boilProgress);
+			tag.putBoolean(cookedKey, cooked);
+			tag.putBoolean(boilingKey, boilingWater);
+			tag.putString(stageKey, stage.getSerializedName());
+			for (int i = 0; i < MAX_SLOTS; i++) {
+				tag.putInt(slotPrefix + i, slots[i]);
+			}
+		}
+		*///?}
+
+		private static PotStage parseStage(String name) {
+			for (PotStage value : PotStage.values()) {
+				if (value.getSerializedName().equals(name)) {
+					return value;
+				}
+			}
+			return PotStage.EMPTY;
+		}
+	}
 
 	@Override
 	public Packet<ClientGamePacketListener> getUpdatePacket() {

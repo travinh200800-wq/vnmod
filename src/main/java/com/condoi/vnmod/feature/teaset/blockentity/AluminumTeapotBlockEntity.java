@@ -1,6 +1,7 @@
 package com.condoi.vnmod.feature.teaset.blockentity;
 
 import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.block.AluminumTeapotBlock;
@@ -126,7 +127,7 @@ public class AluminumTeapotBlockEntity extends BlockEntity {
 		if (potBe.servings > 0 || (!potBe.brewing && !potBe.hasWater)) {
 			return;
 		}
-		if (!CampfireBlock.isLitCampfire(level.getBlockState(pos.below()))) {
+		if (!CookingPotBlockEntity.isHeated(level, pos)) {
 			return;
 		}
 

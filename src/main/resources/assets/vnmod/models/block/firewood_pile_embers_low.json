@@ -1,0 +1,272 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bark": "vnmod:block/firewood_bark",
+    "coal": "vnmod:block/firewood_coal",
+    "embers": "vnmod:block/firewood_embers",
+    "ash": "vnmod:block/firewood_ash",
+    "flame": "vnmod:block/firewood_flame",
+    "particle": "vnmod:block/firewood_embers"
+  },
+  "elements": [
+    {
+      "name": "m_base",
+      "from": [
+        1.8,
+        0.0,
+        1.8
+      ],
+      "to": [
+        14.2,
+        1.0,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#ash"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#ash"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#ash"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#ash"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#ash"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#ash"
+        }
+      }
+    },
+    {
+      "name": "m_base",
+      "from": [
+        1.8,
+        0.0,
+        1.8
+      ],
+      "to": [
+        14.2,
+        0.0,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#embers"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#embers"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#embers"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#embers"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#embers"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#embers"
+        }
+      }
+    },
+    {
+      "name": "m_mid",
+      "from": [
+        3.4,
+        0.0,
+        3.4
+      ],
+      "to": [
+        12.6,
+        1.8,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            4,
+            14,
+            7
+          ],
+          "texture": "#embers"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            14,
+            7
+          ],
+          "texture": "#embers"
+        },
+        "east": {
+          "uv": [
+            2,
+            4,
+            14,
+            7
+          ],
+          "texture": "#embers"
+        },
+        "west": {
+          "uv": [
+            2,
+            4,
+            14,
+            7
+          ],
+          "texture": "#embers"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#embers"
+        }
+      }
+    },
+    {
+      "name": "m_top",
+      "from": [
+        5.2,
+        1.8,
+        5.2
+      ],
+      "to": [
+        10.8,
+        2.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#embers"
+        },
+        "south": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#embers"
+        },
+        "east": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#embers"
+        },
+        "west": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#embers"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#embers"
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,11 @@ package com.condoi.vnmod.feature.teaset.blockentity;
 
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.core.util.ItemContainerHelper;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.block.CookingPotBlock.PotStage;
+import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
+import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.TeaStallRegistry;
@@ -63,6 +68,13 @@ import net.minecraft.world.level.block.state.BlockState;
 public class TeaCartBlockEntity extends BlockEntity implements Container, MenuProvider {
 	public static final int CHEST_SLOTS = 27;
 	public static final int MAX_CUPS = 4;
+	public static final int MAX_ROAST_SLOTS = 2;
+
+	public enum StoveMode {
+		NONE,
+		POT,
+		ROAST
+	}
 
 	private static final int TEAPOT_SLOT = 0;
 	private static final int TEA_BOX_SLOT = 1;
@@ -75,10 +87,15 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 	private static final String TAG_PLAYER_OWNED = "PlayerOwned";
 	private static final String TAG_CUPS_SOLD = "CupsSold";
 	private static final String TAG_EMERALDS_EARNED = "EmeraldsEarned";
+	private static final String TAG_STOVE_MODE = "StoveMode";
 
 	private final NonNullList<ItemStack> chestItems = NonNullList.withSize(CHEST_SLOTS, ItemStack.EMPTY);
 	private final NonNullList<ItemStack> attachments = NonNullList.withSize(ATTACHMENT_SLOTS, ItemStack.EMPTY);
 	private final TeaTrayStorage cupStorage = new TeaTrayStorage(attachments, TEAPOT_SLOT, FIRST_CUP_SLOT, MAX_CUPS);
+	private StoveMode stoveMode = StoveMode.NONE;
+	private final CookingPotBlockEntity.PotState potState = new CookingPotBlockEntity.PotState();
+	private final int[] roastTypes = new int[MAX_ROAST_SLOTS];
+	private final int[] roastTicks = new int[MAX_ROAST_SLOTS];
 	private boolean brewingTea = false;
 	private int brewProgress = 0;
 	private boolean playerOwned = false;
@@ -137,12 +154,158 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		return cupStorage.hasAnyFilledCup();
 	}
 
+	public boolean hasCookingPot() {
+		return stoveMode == StoveMode.POT;
+	}
+
+	public boolean isStoveOccupied() {
+		return hasTeapot() || stoveMode != StoveMode.NONE;
+	}
+
+	public StoveMode getStoveMode() {
+		return stoveMode;
+	}
+
+	public CookingPotBlockEntity.PotState getPotState() {
+		return potState;
+	}
+
+	public int getRoastCount() {
+		int c = 0;
+		for (int type : roastTypes) {
+			if (type > 0) c++;
+		}
+		return c;
+	}
+
+	public ItemStack getRoastDisplayStack(int slot) {
+		if (slot < 0 || slot >= MAX_ROAST_SLOTS || roastTypes[slot] <= 0) {
+			return ItemStack.EMPTY;
+		}
+		return FirewoodPileBlockEntity.toResultStack(roastTypes[slot], roastTicks[slot]);
+	}
+
+	public boolean hasReadyOrBurntRoast() {
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			if (roastTypes[i] > 0 && roastTicks[i] >= FirewoodPileBlockEntity.COOK_READY_TICKS) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public int getMaxRoastPercent() {
+		int maxTicks = 0;
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			if (roastTypes[i] > 0 && roastTicks[i] > maxTicks) {
+				maxTicks = roastTicks[i];
+			}
+		}
+		return Math.min(100, Math.round(maxTicks * 100.0f / FirewoodPileBlockEntity.COOK_READY_TICKS));
+	}
+
 	public boolean tryPlaceTeapot(ItemStack source, boolean consume) {
+		if (stoveMode != StoveMode.NONE) {
+			return false;
+		}
 		if (cupStorage.tryPlaceTeapot(source, consume)) {
 			syncCartState();
 			return true;
 		}
 		return false;
+	}
+
+	public boolean tryPlaceCookingPot(ItemStack source, boolean consume) {
+		if (hasTeapot() || stoveMode != StoveMode.NONE || source.isEmpty()) {
+			return false;
+		}
+		stoveMode = StoveMode.POT;
+		if (CookingPotItem.hasBoilingWater(source)) {
+			potState.fillWater(true);
+		} else if (CookingPotItem.hasWater(source)) {
+			potState.fillWater(false);
+		} else {
+			potState.resetAll();
+		}
+		if (consume) {
+			source.shrink(1);
+		}
+		syncCartState();
+		return true;
+	}
+
+	public ItemStack tryTakeCookingPotOrPotato() {
+		if (stoveMode != StoveMode.POT) {
+			return ItemStack.EMPTY;
+		}
+		if (!potState.isEmpty()) {
+			ItemStack taken = potState.tryTakeOne();
+			syncCartState();
+			return taken;
+		}
+		ItemStack potItem = new ItemStack(SpiceFeature.COOKING_POT_ITEM);
+		if (potState.getStage() == PotStage.WATER) {
+			if (potState.isBoilingWater()) {
+				CookingPotItem.setHasBoilingWater(potItem, true);
+			} else {
+				CookingPotItem.setHasWater(potItem, true);
+			}
+		}
+		stoveMode = StoveMode.NONE;
+		potState.resetAll();
+		syncCartState();
+		return potItem;
+	}
+
+	public boolean tryPlaceRoastPotato(ItemStack source, boolean consume) {
+		if (hasTeapot() || stoveMode == StoveMode.POT) {
+			return false;
+		}
+		int code = FirewoodPileBlockEntity.getTypeCode(source);
+		if (code == 0) {
+			return false;
+		}
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			if (roastTypes[i] == 0) {
+				roastTypes[i] = code;
+				roastTicks[i] = 0;
+				stoveMode = StoveMode.ROAST;
+				if (consume) {
+					source.shrink(1);
+				}
+				syncCartState();
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public ItemStack tryTakeRoastPotato(boolean readyOnly) {
+		int bestIdx = -1;
+		int bestTicks = -1;
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			if (roastTypes[i] <= 0) {
+				continue;
+			}
+			if (readyOnly && roastTicks[i] < FirewoodPileBlockEntity.COOK_READY_TICKS) {
+				continue;
+			}
+			if (roastTicks[i] > bestTicks) {
+				bestTicks = roastTicks[i];
+				bestIdx = i;
+			}
+		}
+		if (bestIdx < 0) {
+			return ItemStack.EMPTY;
+		}
+		ItemStack result = FirewoodPileBlockEntity.toResultStack(roastTypes[bestIdx], roastTicks[bestIdx]);
+		roastTypes[bestIdx] = 0;
+		roastTicks[bestIdx] = 0;
+		if (getRoastCount() == 0) {
+			stoveMode = StoveMode.NONE;
+		}
+		syncCartState();
+		return result;
 	}
 
 	public boolean tryFillTeapotWater() {
@@ -198,6 +361,19 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		if (level instanceof ServerLevel serverLevel && level.getGameTime() % 20 == 0) {
 			TeaStallRegistry.trackCart(serverLevel, pos);
 		}
+		if (cart.stoveMode == StoveMode.POT && level instanceof ServerLevel serverLevel) {
+			var stoveVec = TeaCartBlock.getStoveParticlePos(pos, state.getValue(TeaCartBlock.FACING));
+			cart.potState.tick(
+					serverLevel, stoveVec.x, stoveVec.y + 0.14, stoveVec.z,
+					state.getValue(TeaCartBlock.LIT),
+					cart::syncCartState, cart::setChanged
+			);
+			return;
+		}
+		if (cart.stoveMode == StoveMode.ROAST && level instanceof ServerLevel serverLevel) {
+			tickRoastPotatoes(serverLevel, pos, state, cart);
+			return;
+		}
 		if (!cart.hasTeapot()) {
 			if (cart.brewingTea || cart.brewProgress > 0) {
 				cart.brewingTea = false;
@@ -237,6 +413,58 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 			if (level instanceof ServerLevel serverLevel) {
 				TeaEffects.emitBrewSteam(serverLevel,
 						TeaCartBlock.getStoveParticlePos(pos, state.getValue(TeaCartBlock.FACING)).add(0.0, 0.3, 0.0));
+			}
+		}
+	}
+
+	private static void tickRoastPotatoes(ServerLevel level, BlockPos pos, BlockState state, TeaCartBlockEntity cart) {
+		if (!state.getValue(TeaCartBlock.LIT)) {
+			return;
+		}
+		var stoveVec = TeaCartBlock.getStoveParticlePos(pos, state.getValue(TeaCartBlock.FACING));
+		boolean changed = false;
+		boolean transitioned = false;
+		boolean anyReady = false;
+		boolean anyBurnt = false;
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			if (cart.roastTypes[i] <= 0) {
+				continue;
+			}
+			int prev = cart.roastTicks[i]++;
+			changed = true;
+			if (prev < FirewoodPileBlockEntity.COOK_READY_TICKS
+					&& cart.roastTicks[i] >= FirewoodPileBlockEntity.COOK_READY_TICKS) {
+				level.playSound(null, pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.75f, 1.35f);
+				level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
+						stoveVec.x, stoveVec.y + 0.12, stoveVec.z, 4, 0.10, 0.06, 0.10, 0.02);
+				transitioned = true;
+			}
+			if (prev < FirewoodPileBlockEntity.COOK_BURNT_TICKS
+					&& cart.roastTicks[i] >= FirewoodPileBlockEntity.COOK_BURNT_TICKS) {
+				level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7f, 0.75f);
+				level.sendParticles(ParticleTypes.LARGE_SMOKE,
+						stoveVec.x, stoveVec.y + 0.12, stoveVec.z, 8, 0.12, 0.08, 0.12, 0.025);
+				transitioned = true;
+			}
+			if (cart.roastTicks[i] >= FirewoodPileBlockEntity.COOK_BURNT_TICKS) {
+				anyBurnt = true;
+			} else if (cart.roastTicks[i] >= FirewoodPileBlockEntity.COOK_READY_TICKS) {
+				anyReady = true;
+			}
+		}
+
+		if (transitioned) {
+			cart.syncCartState();
+		} else if (changed) {
+			cart.setChanged();
+			if (level.getGameTime() % 18L == 0L) {
+				if (anyBurnt) {
+					level.sendParticles(ParticleTypes.LARGE_SMOKE,
+							stoveVec.x, stoveVec.y + 0.12, stoveVec.z, 2, 0.08, 0.04, 0.08, 0.015);
+				} else if (anyReady) {
+					level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
+							stoveVec.x, stoveVec.y + 0.12, stoveVec.z, 1, 0.08, 0.04, 0.08, 0.015);
+				}
 			}
 		}
 	}
@@ -441,7 +669,7 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		return stack;
 	}
 
-	private void syncCartState() {
+	public void syncCartState() {
 		setChanged();
 		if (level != null && !level.isClientSide()) {
 			BlockState current = getBlockState();
@@ -838,6 +1066,12 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		playerOwned = input.getBooleanOr(TAG_PLAYER_OWNED, false);
 		totalCupsSold = input.getIntOr(TAG_CUPS_SOLD, 0);
 		totalEmeraldsEarned = input.getIntOr(TAG_EMERALDS_EARNED, 0);
+		stoveMode = parseStoveMode(input.getStringOr(TAG_STOVE_MODE, ""));
+		potState.load(input, "PotBoilProgress", "PotCooked", "PotBoilingWater", "PotStage", "PotSlot");
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			roastTypes[i] = input.getIntOr("RoastType" + i, 0);
+			roastTicks[i] = input.getIntOr("RoastTick" + i, 0);
+		}
 	}
 
 	@Override
@@ -850,6 +1084,12 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		output.putBoolean(TAG_PLAYER_OWNED, playerOwned);
 		output.putInt(TAG_CUPS_SOLD, totalCupsSold);
 		output.putInt(TAG_EMERALDS_EARNED, totalEmeraldsEarned);
+		output.putString(TAG_STOVE_MODE, stoveMode.name());
+		potState.save(output, "PotBoilProgress", "PotCooked", "PotBoilingWater", "PotStage", "PotSlot");
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			output.putInt("RoastType" + i, roastTypes[i]);
+			output.putInt("RoastTick" + i, roastTicks[i]);
+		}
 	}
 	//?} else {
 	/*@Override
@@ -866,6 +1106,12 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		playerOwned = ModRegistry.getBool(tag, TAG_PLAYER_OWNED, false);
 		totalCupsSold = ModRegistry.getInt(tag, TAG_CUPS_SOLD, 0);
 		totalEmeraldsEarned = ModRegistry.getInt(tag, TAG_EMERALDS_EARNED, 0);
+		stoveMode = parseStoveMode(ModRegistry.getString(tag, TAG_STOVE_MODE, ""));
+		potState.load(tag, "PotBoilProgress", "PotCooked", "PotBoilingWater", "PotStage", "PotSlot");
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			roastTypes[i] = ModRegistry.getInt(tag, "RoastType" + i, 0);
+			roastTicks[i] = ModRegistry.getInt(tag, "RoastTick" + i, 0);
+		}
 	}
 
 	@Override
@@ -880,8 +1126,23 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		tag.putBoolean(TAG_PLAYER_OWNED, playerOwned);
 		tag.putInt(TAG_CUPS_SOLD, totalCupsSold);
 		tag.putInt(TAG_EMERALDS_EARNED, totalEmeraldsEarned);
+		tag.putString(TAG_STOVE_MODE, stoveMode.name());
+		potState.save(tag, "PotBoilProgress", "PotCooked", "PotBoilingWater", "PotStage", "PotSlot");
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			tag.putInt("RoastType" + i, roastTypes[i]);
+			tag.putInt("RoastTick" + i, roastTicks[i]);
+		}
 	}
 	*///?}
+
+	private static StoveMode parseStoveMode(String raw) {
+		for (StoveMode mode : StoveMode.values()) {
+			if (mode.name().equals(raw)) {
+				return mode;
+			}
+		}
+		return StoveMode.NONE;
+	}
 
 	//? if >=1.21.5 {
 	@Override
@@ -911,10 +1172,34 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 	@Override
 	//?}
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-		// Only drop counter attachments; chestItems stay preserved inside the dropped cart item
+		// Only drop counter attachments and stove items; chestItems stay preserved inside the dropped cart item
 		if (level != null) {
 			TeaStallRegistry.untrackCart(level, pos);
 			Containers.dropContents(level, pos, attachments);
+			if (stoveMode == StoveMode.POT) {
+				ItemStack potDrop = new ItemStack(SpiceFeature.COOKING_POT_ITEM);
+				if (potState.getStage() == PotStage.WATER && potState.isEmpty()) {
+					if (potState.isBoilingWater()) {
+						CookingPotItem.setHasBoilingWater(potDrop, true);
+					} else {
+						CookingPotItem.setHasWater(potDrop, true);
+					}
+				}
+				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, potDrop);
+				for (ItemStack drop : potState.drainAll()) {
+					Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, drop);
+				}
+			} else if (stoveMode == StoveMode.ROAST) {
+				for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+					if (roastTypes[i] > 0) {
+						Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
+								FirewoodPileBlockEntity.toResultStack(roastTypes[i], roastTicks[i]));
+						roastTypes[i] = 0;
+						roastTicks[i] = 0;
+					}
+				}
+			}
+			stoveMode = StoveMode.NONE;
 		}
 	}
 

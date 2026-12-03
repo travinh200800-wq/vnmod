@@ -140,12 +140,9 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 				.or(BiomeSelectors.tag(BiomeTags.IS_TAIGA))
 				.or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW));
 
-		BiomeModifications.addFeature(naturalBiomes, GenerationStep.Decoration.VEGETAL_DECORATION,
-				com.condoi.vnmod.core.VnModWorldgen.PATCH_WILD_TOBACCO);
-		BiomeModifications.addFeature(naturalBiomes, GenerationStep.Decoration.VEGETAL_DECORATION,
-				com.condoi.vnmod.core.VnModWorldgen.PATCH_WILD_RUSTIC_TOBACCO);
-		BiomeModifications.addFeature(naturalBiomes, GenerationStep.Decoration.VEGETAL_DECORATION,
-				com.condoi.vnmod.core.VnModWorldgen.PATCH_WILD_TEA_BUSH);
+		for (var patch : com.condoi.vnmod.core.VnModWorldgen.ALL_WILD_PLANT_PATCHES) {
+			BiomeModifications.addFeature(naturalBiomes, GenerationStep.Decoration.VEGETAL_DECORATION, patch);
+		}
 	}
 
 	protected abstract void registerServerboundPayloads();
@@ -153,7 +150,15 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 	@Override
 	public void registerServerHooks() {
 		ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register(TeaSetFeature::handleBlockEntityLoad);
+		//? if >=1.21.3 {
 		ServerChunkEvents.CHUNK_GENERATE.register(WildSpiceSpawner::onChunkGenerate);
+		//?} else {
+		/*ServerChunkEvents.CHUNK_LOAD.register((serverLevel, chunk) -> {
+			if (chunk.getInhabitedTime() == 0L) {
+				WildSpiceSpawner.onChunkGenerate(serverLevel, chunk);
+			}
+		});
+		*///?}
 
 		registerServerboundPayloads();
 		ServerPlayNetworking.registerGlobalReceiver(OpenTeaCartChestPayload.TYPE, (payload, context) ->

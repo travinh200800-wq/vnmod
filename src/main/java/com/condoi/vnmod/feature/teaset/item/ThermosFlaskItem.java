@@ -1,6 +1,7 @@
 package com.condoi.vnmod.feature.teaset.item;
 
 import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -47,7 +48,9 @@ public class ThermosFlaskItem extends BlockItem {
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
 		BlockState clickedState = context.getLevel().getBlockState(context.getClickedPos());
-		if (clickedState.is(TeaSetFeature.ALUMINUM_TEAPOT) || clickedState.is(TeaSetFeature.TEA_CART)) {
+		if (clickedState.is(TeaSetFeature.ALUMINUM_TEAPOT)
+				|| clickedState.is(TeaSetFeature.TEA_CART)
+				|| clickedState.is(SpiceFeature.COOKING_POT)) {
 			return InteractionResult.PASS;
 		}
 		return super.useOn(context);

@@ -5,7 +5,10 @@ import com.condoi.vnmod.client.teaset.PlasticTableRenderer;
 import com.condoi.vnmod.client.teaset.PlateRenderer;
 import com.condoi.vnmod.client.teaset.TeaCartRenderer;
 import com.condoi.vnmod.client.teaset.TeaTrayRenderer;
+import com.condoi.vnmod.client.spice.CookingPotRenderer;
+import com.condoi.vnmod.client.spice.FirewoodPileRenderer;
 import com.condoi.vnmod.client.xiangqi.XiangqiBoardRenderer;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.core.ModFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.xiangqi.XiangqiFeature;
@@ -57,6 +60,8 @@ public final class VnModClient {
 		registrar.register(TeaSetFeature.PLASTIC_TABLE_BE, PlasticTableRenderer::new);
 		registrar.register(TeaSetFeature.TEA_CART_BE, TeaCartRenderer::new);
 		registrar.register(XiangqiFeature.XIANGQI_BOARD_BE, XiangqiBoardRenderer::new);
+		registrar.register(SpiceFeature.FIREWOOD_PILE_BE, FirewoodPileRenderer::new);
+		registrar.register(SpiceFeature.COOKING_POT_BE, CookingPotRenderer::new);
 	}
 
 	public static boolean hasControlDown() {

@@ -255,6 +255,14 @@ public final class ModRegistry {
 		*///?}
 	}
 
+	public static String getString(CompoundTag tag, String key, String fallback) {
+		//? if >=1.21.5 {
+		return tag.getStringOr(key, fallback);
+		//?} else {
+		/*return tag.contains(key) ? tag.getString(key) : fallback;
+		*///?}
+	}
+
 	public static CompoundTag getCompound(CompoundTag tag, String key) {
 		//? if >=1.21.5 {
 		return tag.getCompound(key).orElseGet(CompoundTag::new);

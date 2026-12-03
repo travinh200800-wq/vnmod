@@ -29,7 +29,8 @@ public final class FabricBlockRenderLayers {
 				ChunkSectionLayer.TRANSLUCENT,
 				TeaSetFeature.GLASS_CUP,
 				TeaSetFeature.WATER_JUG_20L,
-				TeaSetFeature.TEA_CART
+				TeaSetFeature.TEA_CART,
+				SpiceFeature.COOKING_POT
 		);
 		BlockRenderLayerMap.putBlocks(
 				ChunkSectionLayer.CUTOUT,
@@ -75,7 +76,8 @@ public final class FabricBlockRenderLayers {
 				RenderType.translucent(),
 				TeaSetFeature.GLASS_CUP,
 				TeaSetFeature.WATER_JUG_20L,
-				TeaSetFeature.TEA_CART
+				TeaSetFeature.TEA_CART,
+				SpiceFeature.COOKING_POT
 		);
 		BlockRenderLayerMap.INSTANCE.putBlocks(
 				RenderType.cutout(),

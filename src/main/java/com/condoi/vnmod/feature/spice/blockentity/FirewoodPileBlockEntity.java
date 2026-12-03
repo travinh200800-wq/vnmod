@@ -14,6 +14,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -29,19 +30,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * BlockEntity for Vietnamese Firewood & Ember Sweet Potato Roasting Pile (Đống Củi / Than Vùi Khoai).
- * - Burns firewood -> glowing hot embers (10s).
- * - Holds up to 4 sweet potatoes buried in the embers.
- * - Cook time: 15s (300 ticks) -> Roasted Sweet Potato; >30s (600 ticks) -> Burnt Sweet Potato (Khoai Lang Khét)!
+ * BlockEntity for Vietnamese Firewood & Ember Roasting Pile (Đống Củi / Than Vùi Khoai):
+ * - Gradual burn-down: BURNING_HIGH (7s) -> BURNING_LOW (6s) -> EMBERS_HIGH (75s) -> EMBERS_LOW (45s) -> ASH.
+ * - Up to 4 sweet potatoes buried individually; each slot renders its exact raw / roasted / burnt 3D model!
  */
 public class FirewoodPileBlockEntity extends BlockEntity {
 	public static final int MAX_POTATOES = 4;
-	public static final int BURN_TO_EMBERS_TICKS = 200; // 10 seconds to burn wood into embers
-	public static final int EMBER_DURATION_TICKS = 2400; // 2 minutes of glowing embers
-	public static final int COOK_READY_TICKS = 300; // 15 seconds -> perfectly roasted!
-	public static final int COOK_BURNT_TICKS = 600; // 30 seconds -> left too long -> burnt black!
+	public static final int BURN_HIGH_TICKS = 1200;  // 60s blazing fire
+	public static final int BURN_LOW_TICKS = 800;    // 40s dying flames
+	public static final int EMBER_HIGH_TICKS = 2400; // 120s thick hot embers
+	public static final int EMBER_LOW_TICKS = 1200;  // 60s thinning embers before ash
+	public static final int COOK_READY_TICKS = 300;  // 15s -> perfectly roasted
+	public static final int COOK_BURNT_TICKS = 600;  // 30s -> burnt black!
 
-	// Potato type codes: 0=empty, 1=yellow, 2=purple, 3=white, 4=honey
 	private final int[] potatoTypes = new int[MAX_POTATOES];
 	private final int[] cookTicks = new int[MAX_POTATOES];
 	private int stageTicks = 0;
@@ -55,8 +56,8 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 		setChanged();
 	}
 
-	public void addEmberTicks(int ticks) {
-		this.stageTicks = Math.min(EMBER_DURATION_TICKS * 2, this.stageTicks + ticks);
+	public void addStageTicks(int ticks, int cap) {
+		this.stageTicks = Math.min(cap, this.stageTicks + ticks);
 		setChanged();
 	}
 
@@ -70,6 +71,13 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 
 	public boolean hasAnyPotato() {
 		return getPotatoCount() > 0;
+	}
+
+	public ItemStack getDisplayStack(int slot) {
+		if (slot < 0 || slot >= MAX_POTATOES || potatoTypes[slot] <= 0) {
+			return ItemStack.EMPTY;
+		}
+		return toResultStack(potatoTypes[slot], cookTicks[slot]);
 	}
 
 	public boolean hasAnyReady() {
@@ -100,9 +108,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 
 	public boolean tryBuryPotato(ItemStack stack) {
 		int code = getTypeCode(stack);
-		if (code == 0) {
-			return false;
-		}
+		if (code == 0) return false;
 		for (int i = 0; i < MAX_POTATOES; i++) {
 			if (potatoTypes[i] == 0) {
 				potatoTypes[i] = code;
@@ -115,9 +121,6 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 		return false;
 	}
 
-	/**
-	 * Pulls out the most-cooked potato first (roasted/burnt before raw).
-	 */
 	public ItemStack tryPullOnePotato() {
 		int bestIdx = -1;
 		int bestTicks = -1;
@@ -127,9 +130,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 				bestIdx = i;
 			}
 		}
-		if (bestIdx < 0) {
-			return ItemStack.EMPTY;
-		}
+		if (bestIdx < 0) return ItemStack.EMPTY;
 		ItemStack result = toResultStack(potatoTypes[bestIdx], cookTicks[bestIdx]);
 		potatoTypes[bestIdx] = 0;
 		cookTicks[bestIdx] = 0;
@@ -151,7 +152,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 		return drops;
 	}
 
-	private static ItemStack toResultStack(int code, int ticks) {
+	public static ItemStack toResultStack(int code, int ticks) {
 		if (ticks >= COOK_BURNT_TICKS) {
 			return new ItemStack(SpiceFeature.BURNT_SWEET_POTATO);
 		}
@@ -176,33 +177,29 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState state, FirewoodPileBlockEntity be) {
-		if (!(level instanceof ServerLevel serverLevel)) {
-			return;
-		}
+		if (!(level instanceof ServerLevel serverLevel)) return;
 		PileStage stage = state.getValue(FirewoodPileBlock.STAGE);
+		if (!stage.isHot()) return;
 
-		if (stage == PileStage.BURNING) {
-			be.stageTicks--;
-			be.cookBuriedPotatoes(serverLevel, pos, 1);
-			if (be.stageTicks <= 0) {
-				be.stageTicks = EMBER_DURATION_TICKS;
-				BlockState embers = state.setValue(FirewoodPileBlock.STAGE, PileStage.EMBERS)
-						.setValue(FirewoodPileBlock.HAS_POTATO, be.hasAnyPotato());
-				serverLevel.setBlock(pos, embers, Block.UPDATE_ALL);
-				serverLevel.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.35f, 1.3f);
+		be.stageTicks--;
+		be.cookBuriedPotatoes(serverLevel, pos, 1);
+
+		if (be.stageTicks <= 0) {
+			PileStage next;
+			int nextTicks;
+			switch (stage) {
+				case BURNING_HIGH -> { next = PileStage.BURNING_LOW; nextTicks = BURN_LOW_TICKS; }
+				case BURNING_LOW  -> { next = PileStage.EMBERS_HIGH; nextTicks = EMBER_HIGH_TICKS; }
+				case EMBERS_HIGH  -> { next = PileStage.EMBERS_LOW;  nextTicks = EMBER_LOW_TICKS; }
+				default           -> { next = PileStage.ASH;         nextTicks = 0; }
 			}
-			be.setChanged();
-		} else if (stage == PileStage.EMBERS) {
-			be.stageTicks--;
-			be.cookBuriedPotatoes(serverLevel, pos, 1);
-			if (be.stageTicks <= 0) {
-				BlockState ash = state.setValue(FirewoodPileBlock.STAGE, PileStage.ASH)
-						.setValue(FirewoodPileBlock.HAS_POTATO, be.hasAnyPotato());
-				serverLevel.setBlock(pos, ash, Block.UPDATE_ALL);
-				serverLevel.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 0.9f);
+			be.stageTicks = nextTicks;
+			serverLevel.setBlock(pos, state.setValue(FirewoodPileBlock.STAGE, next), Block.UPDATE_ALL);
+			if (next == PileStage.EMBERS_HIGH || next == PileStage.ASH) {
+				serverLevel.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.35f, 1.1f);
 			}
-			be.setChanged();
 		}
+		be.setChanged();
 	}
 
 	private void cookBuriedPotatoes(ServerLevel level, BlockPos pos, int step) {
@@ -213,23 +210,20 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 			cookTicks[i] = prev + step;
 			changed = true;
 
-			// Cue when perfectly roasted!
 			if (prev < COOK_READY_TICKS && cookTicks[i] >= COOK_READY_TICKS) {
-				level.playSound(null, pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.8f, 1.4f);
+				level.playSound(null, pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.85f, 1.4f);
 				level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
 						pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5, 5, 0.15, 0.1, 0.15, 0.02);
 				sync();
 			}
-			// Cue when burnt black!
 			if (prev < COOK_BURNT_TICKS && cookTicks[i] >= COOK_BURNT_TICKS) {
-				level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7f, 0.75f);
+				level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.75f, 0.75f);
 				level.sendParticles(ParticleTypes.LARGE_SMOKE,
 						pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5, 10, 0.2, 0.15, 0.2, 0.03);
 				sync();
 			}
 		}
 
-		// Periodic visual smoke cues on server so players notice ready vs burning!
 		if (changed && level.getGameTime() % 18L == 0L) {
 			if (hasAnyBurnt()) {
 				level.sendParticles(ParticleTypes.LARGE_SMOKE,
@@ -288,6 +282,17 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 		}
 	}
 	*///?}
+
+	//? if >=1.21.5 {
+	@Override
+	//?}
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (level != null) {
+			for (ItemStack drop : drainAllPotatoes()) {
+				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop);
+			}
+		}
+	}
 
 	@Override
 	public Packet<ClientGamePacketListener> getUpdatePacket() {

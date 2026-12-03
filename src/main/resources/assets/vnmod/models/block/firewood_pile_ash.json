@@ -2,13 +2,12 @@
   "ambientocclusion": false,
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "vnmod:block/firewood_ash",
     "bark": "vnmod:block/firewood_bark",
     "coal": "vnmod:block/firewood_coal",
     "embers": "vnmod:block/firewood_embers",
     "ash": "vnmod:block/firewood_ash",
     "flame": "vnmod:block/firewood_flame",
-    "pot": "vnmod:block/roasted_honey_sweet_potato_tuber"
+    "particle": "vnmod:block/firewood_ash"
   },
   "elements": [
     {
@@ -20,7 +19,7 @@
       ],
       "to": [
         14.2,
-        1.5,
+        1.0,
         14.2
       ],
       "faces": {
@@ -83,14 +82,14 @@
     {
       "name": "m_mid",
       "from": [
-        3.2,
-        1.5,
-        3.2
+        3.4,
+        1.0,
+        3.4
       ],
       "to": [
-        12.8,
-        2.6,
-        12.8
+        12.6,
+        1.6,
+        12.6
       ],
       "faces": {
         "north": {
@@ -135,66 +134,6 @@
             2,
             14,
             14
-          ],
-          "texture": "#ash"
-        }
-      }
-    },
-    {
-      "name": "m_top",
-      "from": [
-        5.0,
-        2.6,
-        5.0
-      ],
-      "to": [
-        11.0,
-        3.3,
-        11.0
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            4,
-            7,
-            12,
-            9
-          ],
-          "texture": "#ash"
-        },
-        "south": {
-          "uv": [
-            4,
-            7,
-            12,
-            9
-          ],
-          "texture": "#ash"
-        },
-        "east": {
-          "uv": [
-            4,
-            7,
-            12,
-            9
-          ],
-          "texture": "#ash"
-        },
-        "west": {
-          "uv": [
-            4,
-            7,
-            12,
-            9
-          ],
-          "texture": "#ash"
-        },
-        "up": {
-          "uv": [
-            4,
-            4,
-            12,
-            12
           ],
           "texture": "#ash"
         }

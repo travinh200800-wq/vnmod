@@ -5,6 +5,8 @@ import com.condoi.vnmod.VnMod;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
+import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
+import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.network.OpenTeaCartChestPayload;
 import com.google.common.collect.ImmutableSet;
@@ -213,6 +215,9 @@ public final class ForgeModEntrypoint implements VnModPlatform {
 	public void registerServerHooks() {
 		ChunkEvent.Load.BUS.addListener((ChunkEvent.Load event) -> {
 			if (event.getLevel() instanceof ServerLevel serverLevel && event.getChunk() instanceof LevelChunk chunk) {
+				if (event.isNewChunk()) {
+					WildSpiceSpawner.onChunkGenerate(serverLevel, chunk);
+				}
 				for (BlockEntity be : chunk.getBlockEntities().values()) {
 					TeaSetFeature.handleBlockEntityLoad(be, serverLevel);
 				}
@@ -220,6 +225,12 @@ public final class ForgeModEntrypoint implements VnModPlatform {
 		});
 
 		PlayerInteractEvent.RightClickBlock.BUS.addListener((Predicate<PlayerInteractEvent.RightClickBlock>) event -> {
+			InteractionResult firewoodRes = FirewoodPileBlock.handleRightClickPlace(
+					event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
+			if (firewoodRes != InteractionResult.PASS) {
+				event.setCancellationResult(firewoodRes);
+				return true;
+			}
 			if (event.getHand() != InteractionHand.MAIN_HAND) {
 				return false;
 			}

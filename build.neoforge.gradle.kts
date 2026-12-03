@@ -37,16 +37,21 @@ neoForge {
 }
 
 val isLegacy = !mcVersion.startsWith("26.")
+val isLegacyWorldgen = !mcVersion.startsWith("26.3")
 val isPre1214 = mcVersion in setOf("1.21", "1.21.1", "1.21.2", "1.21.3")
 val isPre1212 = mcVersion in setOf("1.21", "1.21.1")
 
 if (isLegacy) {
     sourceSets.main.get().resources.exclude(
-        "data/vnmod/worldgen/feature/**",
-        "data/vnmod/worldgen/placed_feature/**",
         "data/vnmod/trade_set/**",
         "data/vnmod/villager_trade/**",
         "data/vnmod/tags/villager_trade/**"
+    )
+}
+if (isLegacyWorldgen) {
+    sourceSets.main.get().resources.exclude(
+        "data/vnmod/worldgen/feature/**",
+        "data/vnmod/worldgen/placed_feature/**"
     )
 }
 if (isPre1214) {
@@ -64,7 +69,7 @@ tasks.processResources {
         "java_version" to project.property("java_version").toString()
     )
     exclude("fabric.mod.json", "META-INF/mods.toml", "data/vnmod/forge/**")
-    if (isLegacy) {
+    if (isLegacyWorldgen) {
         from(rootProject.file("src/main/resources-legacy"))
     }
     if (isPre1214) {

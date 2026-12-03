@@ -6,6 +6,8 @@ import com.condoi.vnmod.client.VnModClient;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
+import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
+import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.network.OpenTeaCartChestPayload;
 import com.google.common.collect.ImmutableSet;
@@ -88,10 +90,23 @@ public final class ForgeLegacyModEntrypoint implements VnModPlatform {
 	private final Map<Identifier, CreativeModeTab> pendingTabs = new LinkedHashMap<>();
 	private final Map<ItemLike, Float> pendingCompostables = new LinkedHashMap<>();
 
-	public ForgeLegacyModEntrypoint(FMLJavaModLoadingContext context) {
+*///?}
+//? if forge && >=1.21.1 && <1.21.6 {
+/*	public ForgeLegacyModEntrypoint(FMLJavaModLoadingContext context) {
+		initModBus(context.getModEventBus());
+	}
+*///?} else if forge && <1.21.1 {
+/*	@SuppressWarnings("removal")
+	public ForgeLegacyModEntrypoint() {
+		initModBus(FMLJavaModLoadingContext.get().getModEventBus());
+	}
+*///?}
+//? if forge && <1.21.6 {
+/*
+
+	private void initModBus(IEventBus modBus) {
 		INSTANCE = this;
 		ModRegistry.setPlatform(this);
-		IEventBus modBus = context.getModEventBus();
 		modBus.addListener(this::onRegister);
 		modBus.addListener(this::onCommonSetup);
 	}
@@ -216,6 +231,9 @@ public final class ForgeLegacyModEntrypoint implements VnModPlatform {
 	public void registerServerHooks() {
 		MinecraftForge.EVENT_BUS.addListener((ChunkEvent.Load event) -> {
 			if (event.getLevel() instanceof ServerLevel serverLevel && event.getChunk() instanceof LevelChunk chunk) {
+				if (event.isNewChunk()) {
+					WildSpiceSpawner.onChunkGenerate(serverLevel, chunk);
+				}
 				for (BlockEntity be : chunk.getBlockEntities().values()) {
 					TeaSetFeature.handleBlockEntityLoad(be, serverLevel);
 				}
@@ -223,6 +241,13 @@ public final class ForgeLegacyModEntrypoint implements VnModPlatform {
 		});
 
 		MinecraftForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock event) -> {
+			InteractionResult firewoodRes = FirewoodPileBlock.handleRightClickPlace(
+					event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
+			if (firewoodRes != InteractionResult.PASS) {
+				event.setCanceled(true);
+				event.setCancellationResult(firewoodRes);
+				return;
+			}
 			if (event.getHand() != InteractionHand.MAIN_HAND) {
 				return;
 			}

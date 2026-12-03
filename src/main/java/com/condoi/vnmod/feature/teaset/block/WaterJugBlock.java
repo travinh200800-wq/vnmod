@@ -4,12 +4,16 @@ import com.condoi.vnmod.core.ModRegistry;
 //? if <26.3 {
 /*import com.mojang.serialization.MapCodec;
 *///?}
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
 import com.condoi.vnmod.feature.teaset.blockentity.WaterJugBlockEntity;
 import com.condoi.vnmod.feature.teaset.item.AluminumTeapotItem;
 import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
 import com.condoi.vnmod.feature.teaset.item.WaterJugItem;
+import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
+import com.condoi.vnmod.feature.tobacco.item.BambooPipeItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -41,10 +45,16 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Placeable 20L purified water dispenser jug (Bình Nước Lọc 20L).
- * Pours filtered water into glass cups & teapots and can be refilled with water buckets/bottles.
+ * Placeable 40L purified water dispenser jug (Bình Nước Lọc 40L).
+ * Pours filtered water into glass cups (1), teapots (2), and bamboo pipes (1);
+ * refilled with Water Buckets (+20 each, 2 buckets = full) or Water Bottles (+5).
  */
 public class WaterJugBlock extends BaseEntityBlock {
+	public interface JugWaterAccessor {
+		int getWater();
+		boolean tryConsume(int amount);
+		int addWater(int amount);
+	}
 	//? if <26.3 {
 	/*public static final MapCodec<WaterJugBlock> CODEC = simpleCodec(WaterJugBlock::new);
 
@@ -131,17 +141,39 @@ public class WaterJugBlock extends BaseEntityBlock {
 		if (!(level.getBlockEntity(pos) instanceof WaterJugBlockEntity jugBe)) {
 			return InteractionResult.PASS;
 		}
+		JugWaterAccessor accessor = new JugWaterAccessor() {
+			@Override public int getWater() { return jugBe.getWater(); }
+			@Override public boolean tryConsume(int amount) { return jugBe.tryConsume(amount); }
+			@Override public int addWater(int amount) { return jugBe.addWater(amount); }
+		};
+		InteractionResult res = handleJugItemInteraction(accessor, stack, level, pos, player, hand, null);
+		return res != InteractionResult.PASS ? res : ModRegistry.tryWithEmptyHand();
+	}
+
+	/**
+	 * Shared interaction logic for both standalone {@link WaterJugBlock} and a jug placed on {@link PlasticTableBlock}.
+	 */
+	public static InteractionResult handleJugItemInteraction(
+			JugWaterAccessor jug,
+			ItemStack stack,
+			Level level,
+			BlockPos pos,
+			Player player,
+			InteractionHand hand,
+			Runnable onMutated
+	) {
 		boolean consume = !ModRegistry.isCreative(player);
 
-		// 1. Pour filtered water into held glass cup
+		// 1. Pour filtered water into held glass cup (1 unit)
 		if (stack.is(TeaSetFeature.GLASS_CUP.asItem()) && GlassCupItem.getLiquid(stack) == GlassLiquid.NONE) {
-			if (jugBe.getWater() <= 0) {
+			if (jug.getWater() < WaterJugItem.GLASS_COST) {
 				if (!level.isClientSide()) {
 					sendActionBar(player, Component.translatable("message.vnmod.water_jug.empty"));
 				}
 				return InteractionResult.CONSUME;
 			}
-			if (!level.isClientSide() && jugBe.tryConsume(1)) {
+			if (!level.isClientSide() && (!consume || jug.tryConsume(WaterJugItem.GLASS_COST))) {
+				if (onMutated != null) onMutated.run();
 				int iceUses = GlassCupItem.getIceUses(stack);
 				ItemStack filled = GlassCupItem.createStack(iceUses, GlassLiquid.WATER);
 				if (consume) {
@@ -156,20 +188,22 @@ public class WaterJugBlock extends BaseEntityBlock {
 				}
 				level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.25f);
 				sendActionBar(player, Component.translatable("message.vnmod.water_jug.poured_glass",
-						jugBe.getWater(), WaterJugItem.MAX_WATER));
+						jug.getWater(), WaterJugItem.MAX_WATER));
 			}
 			return InteractionResult.SUCCESS;
 		}
 
-		// 2. Fill empty aluminum teapot with filtered water
+		// 2. Fill empty aluminum teapot with filtered water (2 units)
 		if (stack.is(TeaSetFeature.ALUMINUM_TEAPOT.asItem()) && AluminumTeapotItem.isCompletelyEmpty(stack)) {
-			if (jugBe.getWater() < 6) {
+			if (jug.getWater() < WaterJugItem.TEAPOT_COST) {
 				if (!level.isClientSide()) {
-					sendActionBar(player, Component.translatable("message.vnmod.water_jug.empty"));
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.not_enough",
+							WaterJugItem.TEAPOT_COST, jug.getWater()));
 				}
 				return InteractionResult.CONSUME;
 			}
-			if (!level.isClientSide() && jugBe.tryConsume(6)) {
+			if (!level.isClientSide() && (!consume || jug.tryConsume(WaterJugItem.TEAPOT_COST))) {
+				if (onMutated != null) onMutated.run();
 				AluminumTeapotItem.setHasWater(stack, true);
 				level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.1f);
 				sendActionBar(player, Component.translatable("message.vnmod.teapot.water_filled"));
@@ -177,35 +211,73 @@ public class WaterJugBlock extends BaseEntityBlock {
 			return InteractionResult.SUCCESS;
 		}
 
-		// 3. Refill jug from Water Bucket or Water Bottle
-		if (stack.is(Items.WATER_BUCKET) && jugBe.getWater() < WaterJugItem.MAX_WATER) {
+		// 2b. Fill empty cooking pot with filtered water (2 units)
+		if (stack.is(SpiceFeature.COOKING_POT_ITEM) && CookingPotItem.isEmpty(stack)) {
+			if (jug.getWater() < WaterJugItem.POT_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.not_enough",
+							WaterJugItem.POT_COST, jug.getWater()));
+				}
+				return InteractionResult.CONSUME;
+			}
+			if (!level.isClientSide() && (!consume || jug.tryConsume(WaterJugItem.POT_COST))) {
+				if (onMutated != null) onMutated.run();
+				CookingPotItem.setHasWater(stack, true);
+				level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.05f);
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.water_filled"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		// 3. Refill held Bamboo Pipe with filtered water (1 unit)
+		if (stack.is(TobaccoFeature.BAMBOO_PIPE) && BambooPipeItem.getWater(stack) < BambooPipeItem.MAX_WATER) {
+			if (jug.getWater() < WaterJugItem.PIPE_COST) {
+				if (!level.isClientSide()) {
+					sendActionBar(player, Component.translatable("message.vnmod.water_jug.empty"));
+				}
+				return InteractionResult.CONSUME;
+			}
+			if (!level.isClientSide() && (!consume || jug.tryConsume(WaterJugItem.PIPE_COST))) {
+				if (onMutated != null) onMutated.run();
+				BambooPipeItem.setWater(stack, BambooPipeItem.MAX_WATER);
+				level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.15f);
+				sendActionBar(player, Component.translatable("message.vnmod.bamboo_pipe.refilled",
+						BambooPipeItem.MAX_WATER, BambooPipeItem.MAX_WATER));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		// 4. Refill jug from Water Bucket (+20, 2 buckets = 40 full) or Water Bottle (+5)
+		if (stack.is(Items.WATER_BUCKET) && jug.getWater() < WaterJugItem.MAX_WATER) {
 			if (!level.isClientSide()) {
-				jugBe.addWater(25);
+				jug.addWater(WaterJugItem.BUCKET_REFILL);
+				if (onMutated != null) onMutated.run();
 				if (consume) {
 					player.setItemInHand(hand, new ItemStack(Items.BUCKET));
 				}
 				level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8f, 1.15f);
 				sendActionBar(player, Component.translatable("message.vnmod.water_jug.refilled",
-						jugBe.getWater(), WaterJugItem.MAX_WATER));
+						jug.getWater(), WaterJugItem.MAX_WATER));
 			}
 			return InteractionResult.SUCCESS;
 		}
 
-		if (stack.is(Items.POTION) && jugBe.getWater() < WaterJugItem.MAX_WATER) {
+		if (stack.is(Items.POTION) && jug.getWater() < WaterJugItem.MAX_WATER) {
 			if (!level.isClientSide()) {
-				jugBe.addWater(5);
+				jug.addWater(WaterJugItem.BOTTLE_REFILL);
+				if (onMutated != null) onMutated.run();
 				if (consume) {
 					stack.shrink(1);
 					ModRegistry.giveItem(player, new ItemStack(Items.GLASS_BOTTLE));
 				}
 				level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.15f);
 				sendActionBar(player, Component.translatable("message.vnmod.water_jug.refilled",
-						jugBe.getWater(), WaterJugItem.MAX_WATER));
+						jug.getWater(), WaterJugItem.MAX_WATER));
 			}
 			return InteractionResult.SUCCESS;
 		}
 
-		return ModRegistry.tryWithEmptyHand();
+		return InteractionResult.PASS;
 	}
 
 	@Override

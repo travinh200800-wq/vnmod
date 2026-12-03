@@ -7,6 +7,7 @@ val modVersion = rootProject.property("mod_version").toString()
 val loaderVersion = property("loader_version").toString()
 val fabricApiVersion = property("fabric_api_version").toString()
 val javaVer = property("java_version").toString().toInt()
+val isLegacyWorldgen = !mcVersion.startsWith("26.3")
 
 group = rootProject.property("mod_group").toString()
 version = "$modVersion+$mcVersion-fabric"
@@ -29,6 +30,13 @@ loom {
     }
 }
 
+if (isLegacyWorldgen) {
+    sourceSets.main.get().resources.exclude(
+        "data/vnmod/worldgen/feature/**",
+        "data/vnmod/worldgen/placed_feature/**"
+    )
+}
+
 tasks.processResources {
     val replaceProps = mapOf(
         "version" to project.version.toString(),
@@ -38,6 +46,9 @@ tasks.processResources {
         "fabric_entrypoint" to "com.condoi.vnmod.platform.FabricModEntrypoint"
     )
     exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "data/vnmod/neoforge/**", "data/vnmod/forge/**")
+    if (isLegacyWorldgen) {
+        from(rootProject.file("src/main/resources-legacy"))
+    }
     inputs.properties(replaceProps)
 
     filesMatching(listOf("fabric.mod.json", "vnmod.mixins.json")) {

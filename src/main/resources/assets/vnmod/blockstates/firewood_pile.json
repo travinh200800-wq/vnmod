@@ -1,52 +1,34 @@
 {
   "variants": {
-    "stage=wood_1,has_potato=false": {
+    "stage=wood_1": {
       "model": "vnmod:block/firewood_pile_wood1"
     },
-    "stage=wood_1,has_potato=true": {
-      "model": "vnmod:block/firewood_pile_wood1"
-    },
-    "stage=wood_2,has_potato=false": {
+    "stage=wood_2": {
       "model": "vnmod:block/firewood_pile_wood2"
     },
-    "stage=wood_2,has_potato=true": {
-      "model": "vnmod:block/firewood_pile_wood2"
-    },
-    "stage=wood_3,has_potato=false": {
+    "stage=wood_3": {
       "model": "vnmod:block/firewood_pile_wood3"
     },
-    "stage=wood_3,has_potato=true": {
-      "model": "vnmod:block/firewood_pile_wood3"
-    },
-    "stage=wood_4,has_potato=false": {
+    "stage=wood_4": {
       "model": "vnmod:block/firewood_pile_wood4"
     },
-    "stage=wood_4,has_potato=true": {
-      "model": "vnmod:block/firewood_pile_wood4"
-    },
-    "stage=coal_pile,has_potato=false": {
+    "stage=coal_pile": {
       "model": "vnmod:block/firewood_pile_coal"
     },
-    "stage=coal_pile,has_potato=true": {
-      "model": "vnmod:block/firewood_pile_coal_potato"
+    "stage=burning_high": {
+      "model": "vnmod:block/firewood_pile_burning_high"
     },
-    "stage=burning,has_potato=false": {
-      "model": "vnmod:block/firewood_pile_burning"
+    "stage=burning_low": {
+      "model": "vnmod:block/firewood_pile_burning_low"
     },
-    "stage=burning,has_potato=true": {
-      "model": "vnmod:block/firewood_pile_burning_potato"
+    "stage=embers_high": {
+      "model": "vnmod:block/firewood_pile_embers_high"
     },
-    "stage=embers,has_potato=false": {
-      "model": "vnmod:block/firewood_pile_embers"
+    "stage=embers_low": {
+      "model": "vnmod:block/firewood_pile_embers_low"
     },
-    "stage=embers,has_potato=true": {
-      "model": "vnmod:block/firewood_pile_embers_potato"
-    },
-    "stage=ash,has_potato=false": {
+    "stage=ash": {
       "model": "vnmod:block/firewood_pile_ash"
-    },
-    "stage=ash,has_potato=true": {
-      "model": "vnmod:block/firewood_pile_ash_potato"
     }
   }
 }

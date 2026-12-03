@@ -12,6 +12,7 @@ import com.condoi.vnmod.feature.spice.block.CuttingBoardBlock;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
+import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
@@ -282,9 +283,9 @@ public final class SpiceFeature implements ModFeature {
 		BOILED_WHITE_SWEET_POTATO = registerFood("boiled_white_sweet_potato", 9, 0.58f, false);
 		BOILED_HONEY_SWEET_POTATO = registerFood("boiled_honey_sweet_potato", 12, 0.70f, false);
 
-		// 13. Kitchen Cookware & Cutting Boards (Nồi Luộc, Thớt Gỗ, Thớt Gỗ Tròn & Thớt Nhựa)
+		// 13. Kitchen Cookware & Cutting Boards (Nồi, Thớt Gỗ, Thớt Gỗ Tròn & Thớt Nhựa)
 		COOKING_POT = ModRegistry.registerBlock("cooking_pot", CookingPotBlock::new, potProperties());
-		COOKING_POT_ITEM = ModRegistry.registerBlockItem("cooking_pot", COOKING_POT, new Item.Properties());
+		COOKING_POT_ITEM = ModRegistry.registerCustomBlockItem("cooking_pot", props -> new CookingPotItem(COOKING_POT, props));
 		COOKING_POT_BE = ModRegistry.registerBlockEntity("cooking_pot", CookingPotBlockEntity::new, COOKING_POT);
 		WOODEN_CUTTING_BOARD = ModRegistry.registerBlock("wooden_cutting_board",
 				props -> new CuttingBoardBlock(props, 1.8), woodBoardProperties());
@@ -365,10 +366,13 @@ public final class SpiceFeature implements ModFeature {
 				.noOcclusion()
 				.sound(SoundType.WOOD)
 				.lightLevel(st -> {
-					var s = st.getValue(FirewoodPileBlock.STAGE);
-					if (s == FirewoodPileBlock.PileStage.BURNING) return 15;
-					if (s == FirewoodPileBlock.PileStage.EMBERS) return 9;
-					return 0;
+					return switch (st.getValue(FirewoodPileBlock.STAGE)) {
+						case BURNING_HIGH -> 15;
+						case BURNING_LOW  -> 12;
+						case EMBERS_HIGH  -> 10;
+						case EMBERS_LOW   -> 6;
+						default -> 0;
+					};
 				});
 	}
 
