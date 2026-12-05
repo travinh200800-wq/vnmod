@@ -1,0 +1,126 @@
+{
+  "recipes": [
+    {
+      "id": "render_pork_fat",
+      "inputs": [
+        {
+          "item": "vnmod:pork_fat"
+        },
+        {
+          "item": "vnmod:glass_jar"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:pork_cracklings",
+          "count": 1
+        },
+        {
+          "item": "vnmod:glass_jar",
+          "state": "oil"
+        }
+      ],
+      "note": "jei.vnmod.note.frying_pan_heat"
+    },
+    {
+      "id": "fry_scallion_oil",
+      "inputs": [
+        {
+          "item": "vnmod:glass_jar",
+          "state": "oil"
+        },
+        {
+          "item": "vnmod:chopped_scallion"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_jar",
+          "state": "scallion_oil"
+        }
+      ],
+      "note": "jei.vnmod.note.frying_pan_heat"
+    },
+    {
+      "id": "roast_rice",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:white_rice"
+          },
+          {
+            "item": "vnmod:brown_rice"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_rice",
+          "state": "hot",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.frying_pan_roast_rice"
+    },
+    {
+      "id": "pan_roast_corn",
+      "inputs": [
+        {
+          "item": "vnmod:corn"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_corn",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.frying_pan_heat"
+    },
+    {
+      "id": "pan_cook_lean_pork",
+      "inputs": [
+        {
+          "item": "vnmod:lean_pork"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:cooked_lean_pork",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.frying_pan_heat"
+    },
+    {
+      "id": "fry_tofu",
+      "inputs": [
+        {
+          "item": "vnmod:tofu"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:fried_tofu",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.frying_pan_heat"
+    },
+    {
+      "id": "roast_peanut_pan",
+      "inputs": [
+        {
+          "item": "vnmod:peanut"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_peanut",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.frying_pan_heat"
+    }
+  ]
+}

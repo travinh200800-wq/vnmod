@@ -1,0 +1,17 @@
+{
+  "parent": "vnmod:block/rice_sack_closed",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "vnmod:block/rice_sack_open_brown_rice"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "vnmod:block/rice_sack_open_white_rice"
+    }
+  ]
+}

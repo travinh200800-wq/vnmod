@@ -6,6 +6,7 @@ import com.condoi.vnmod.feature.spice.block.CookingPotBlock;
 import com.condoi.vnmod.feature.spice.block.CookingPotBlock.PotStage;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.spice.item.CookingPotItem;
+import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 //? if >=1.21.5 {
@@ -47,7 +48,10 @@ import java.util.List;
  * - Plain cold water also boils into Boiling Water in 5s (100 ticks) and can be scooped into a Teapot or Thermos!
  */
 public class CookingPotBlockEntity extends BlockEntity {
-	public static final int MAX_SLOTS = 4;
+	public static final int MAX_SLOTS = 16;
+	public static final int MAX_PORK_SKIN = 16;
+	public static final int MAX_SWEET_POTATO = 8;
+	public static final int MAX_CORN = 6;
 	public static final int WATER_BOIL_TICKS = 100; // 5 seconds to boil plain water
 	public static final int BOIL_TICKS = 240; // 12 seconds to boil tender sweet potatoes
 
@@ -111,6 +115,39 @@ public class CookingPotBlockEntity extends BlockEntity {
 		return list;
 	}
 
+	public static int getMaxCapacityForCode(int code) {
+		return switch (code) {
+			case 6, 7, 9 -> MAX_PORK_SKIN;
+			case 5 -> MAX_CORN;
+			case 1, 2, 3, 4 -> MAX_SWEET_POTATO;
+			default -> MAX_SWEET_POTATO;
+		};
+	}
+
+	public static String getContentNameKey(int code) {
+		return switch (code) {
+			case 6 -> "message.vnmod.cooking_pot.item.pork_skin";
+			case 7 -> "message.vnmod.cooking_pot.item.raw_salt";
+			case 9 -> "message.vnmod.cooking_pot.item.soybean";
+			case 5 -> "message.vnmod.cooking_pot.item.corn";
+			case 1, 2, 3, 4 -> "message.vnmod.cooking_pot.item.sweet_potato";
+			default -> "message.vnmod.cooking_pot.item.generic";
+		};
+	}
+
+	public static int getPotItemCode(ItemStack stack) {
+		if (stack.is(SpiceFeature.PORK_SKIN)) {
+			return 6;
+		}
+		if (stack.is(SpiceFeature.RAW_SALT)) {
+			return 7;
+		}
+		if (stack.is(SpiceFeature.GROUND_SOYBEAN)) {
+			return 9;
+		}
+		return FirewoodPileBlockEntity.getTypeCode(stack);
+	}
+
 	public static ItemStack toResultStack(int code, boolean isBoiled) {
 		if (isBoiled) {
 			Item item = switch (code) {
@@ -119,8 +156,13 @@ public class CookingPotBlockEntity extends BlockEntity {
 				case 3 -> SpiceFeature.BOILED_WHITE_SWEET_POTATO;
 				case 4 -> SpiceFeature.BOILED_HONEY_SWEET_POTATO;
 				case 5 -> SpiceFeature.BOILED_CORN;
+				case 6 -> SpiceFeature.BOILED_PORK_SKIN;
+				case 7 -> SpiceFeature.COARSE_SALT;
 				default -> SpiceFeature.BOILED_YELLOW_SWEET_POTATO;
 			};
+			if (code == 9) {
+				return KitchenJarItem.createSoyMilkJar(KitchenJarItem.SOY_MILK_MAX_USES);
+			}
 			return new ItemStack(item);
 		}
 		Item raw = switch (code) {
@@ -129,6 +171,9 @@ public class CookingPotBlockEntity extends BlockEntity {
 			case 3 -> SpiceFeature.WHITE_SWEET_POTATO;
 			case 4 -> SpiceFeature.HONEY_SWEET_POTATO;
 			case 5 -> SpiceFeature.CORN;
+			case 6 -> SpiceFeature.PORK_SKIN;
+			case 7 -> SpiceFeature.RAW_SALT;
+			case 9 -> SpiceFeature.GROUND_SOYBEAN;
 			default -> SpiceFeature.YELLOW_SWEET_POTATO;
 		};
 		return new ItemStack(raw);
@@ -155,14 +200,20 @@ public class CookingPotBlockEntity extends BlockEntity {
 		PotState pot = be.getPotState();
 		PotStage prevStage = state.getValue(CookingPotBlock.STAGE);
 		pot.syncStageFromBlock(prevStage);
-		pot.tick(serverLevel, pos.getX() + 0.5, pos.getY() + 0.42, pos.getZ() + 0.5, isHeated(serverLevel, pos), () -> {
+		boolean heated = isHeated(serverLevel, pos);
+		boolean hasLid = state.hasProperty(CookingPotBlock.LID) && state.getValue(CookingPotBlock.LID);
+		Runnable onMajor = () -> {
 			be.setChanged();
 			if (pot.getStage() != prevStage) {
 				serverLevel.setBlock(pos, state.setValue(CookingPotBlock.STAGE, pot.getStage()), Block.UPDATE_ALL);
 			} else {
 				be.sync();
 			}
-		}, be::setChanged);
+		};
+		pot.tick(serverLevel, pos.getX() + 0.5, pos.getY() + 0.42, pos.getZ() + 0.5, heated, onMajor, be::setChanged);
+		if (hasLid && heated && serverLevel.getGameTime() % 2L == 0L && pot.getStage() != PotStage.READY) {
+			pot.tick(serverLevel, pos.getX() + 0.5, pos.getY() + 0.42, pos.getZ() + 0.5, true, onMajor, be::setChanged);
+		}
 	}
 
 	public void sync() {
@@ -304,6 +355,18 @@ public class CookingPotBlockEntity extends BlockEntity {
 			return getItemCount() == 0;
 		}
 
+		public int getPrimaryCode() {
+			for (int s : slots) {
+				if (s > 0) return s;
+			}
+			return 0;
+		}
+
+		public int getCurrentMaxCapacity() {
+			int primary = getPrimaryCode();
+			return primary > 0 ? getMaxCapacityForCode(primary) : MAX_SLOTS;
+		}
+
 		public int getWaterBoilPercent() {
 			return boilingWater ? 100 : Math.min(100, Math.round(boilProgress * 100.0f / WATER_BOIL_TICKS));
 		}
@@ -337,12 +400,16 @@ public class CookingPotBlockEntity extends BlockEntity {
 			if (cooked || (stage != PotStage.WATER && stage != PotStage.BOILING)) {
 				return false;
 			}
-			int code = FirewoodPileBlockEntity.getTypeCode(stack);
+			int code = getPotItemCode(stack);
 			if (code == 0) {
 				return false;
 			}
 			boolean wasEmpty = isEmpty();
-			for (int i = 0; i < MAX_SLOTS; i++) {
+			int cap = wasEmpty ? getMaxCapacityForCode(code) : Math.min(getCurrentMaxCapacity(), getMaxCapacityForCode(code));
+			if (getItemCount() >= cap) {
+				return false;
+			}
+			for (int i = 0; i < cap; i++) {
 				if (slots[i] == 0) {
 					slots[i] = code;
 					if (wasEmpty) {
@@ -365,7 +432,7 @@ public class CookingPotBlockEntity extends BlockEntity {
 					ItemStack out = toResultStack(slots[i], cooked);
 					slots[i] = 0;
 					if (isEmpty()) {
-						stage = (stage == PotStage.READY || cooked) ? PotStage.EMPTY : PotStage.WATER;
+						stage = (stage == PotStage.READY || stage == PotStage.DRY_SALT || stage == PotStage.SOY_MILK || cooked) ? PotStage.EMPTY : PotStage.WATER;
 						cooked = false;
 						boilProgress = 0;
 						boilingWater = false;
@@ -454,7 +521,8 @@ public class CookingPotBlockEntity extends BlockEntity {
 			if (boilProgress >= BOIL_TICKS) {
 				cooked = true;
 				boilingWater = false;
-				stage = PotStage.READY;
+				int pcode = getPrimaryCode();
+				stage = (pcode == 7) ? PotStage.DRY_SALT : (pcode == 9 ? PotStage.SOY_MILK : PotStage.READY);
 				BlockPos soundPos = BlockPos.containing(px, py, pz);
 				serverLevel.playSound(null, soundPos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.28f, 1.45f);
 				serverLevel.playSound(null, soundPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.48f, 1.12f);

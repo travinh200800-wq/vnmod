@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vnmod:block/fish_sauce_bottle"
+    },
+    "facing=east": {
+      "model": "vnmod:block/fish_sauce_bottle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vnmod:block/fish_sauce_bottle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vnmod:block/fish_sauce_bottle",
+      "y": 270
+    }
+  }
+}

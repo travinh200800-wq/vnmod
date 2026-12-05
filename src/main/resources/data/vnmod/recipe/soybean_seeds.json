@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:soybean"
+  ],
+  "result": {
+    "id": "vnmod:soybean_seeds",
+    "count": 2
+  }
+}

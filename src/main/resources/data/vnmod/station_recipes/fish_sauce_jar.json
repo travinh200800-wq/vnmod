@@ -1,0 +1,55 @@
+{
+  "recipes": [
+    {
+      "id": "ferment_fish_sauce",
+      "inputs": [
+        [
+          {
+            "item": "minecraft:cod",
+            "count": 6
+          },
+          {
+            "item": "minecraft:salmon",
+            "count": 6
+          },
+          {
+            "item": "minecraft:tropical_fish",
+            "count": 6
+          }
+        ],
+        {
+          "item": "vnmod:coarse_salt",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:fish_sauce_bottle",
+          "count": 32
+        }
+      ],
+      "note": "jei.vnmod.note.fish_sauce_jar"
+    },
+    {
+      "id": "ferment_shrimp_paste",
+      "inputs": [
+        {
+          "item": "vnmod:raw_shrimp",
+          "count": 6
+        },
+        {
+          "item": "vnmod:coarse_salt",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_jar",
+          "state": "shrimp_paste",
+          "count": 16
+        }
+      ],
+      "note": "jei.vnmod.note.shrimp_paste_jar"
+    }
+  ]
+}

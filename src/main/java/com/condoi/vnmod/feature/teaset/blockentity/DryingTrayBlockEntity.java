@@ -4,7 +4,11 @@ import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.block.DryingTrayBlock;
 import com.condoi.vnmod.feature.teaset.block.DryingTrayBlock.DryingContent;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.item.RoastedRiceItem;
 import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -35,6 +39,7 @@ import java.util.List;
  */
 public class DryingTrayBlockEntity extends BlockEntity {
 	public static final int DRY_TIME_TICKS = 12000;
+	public static final int COOL_TIME_TICKS = 400; // 20s to cool hot roasted rice on tray!
 	private static final String TAG_DRY_PROGRESS = "DryProgress";
 	private static final String TAG_DRIED = "Dried";
 
@@ -42,8 +47,13 @@ public class DryingTrayBlockEntity extends BlockEntity {
 			Item freshItem,
 			Item driedItem,
 			DryingContent freshContent,
-			DryingContent driedContent
+			DryingContent driedContent,
+			int durationTicks,
+			boolean needsSun
 	) {
+		public DryingSpec(Item freshItem, Item driedItem, DryingContent freshContent, DryingContent driedContent) {
+			this(freshItem, driedItem, freshContent, driedContent, DRY_TIME_TICKS, true);
+		}
 	}
 
 	private final NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
@@ -79,12 +89,23 @@ public class DryingTrayBlockEntity extends BlockEntity {
 						TeaSetFeature.SUNFLOWER_SEEDS,
 						DryingContent.SUNFLOWER_FRESH,
 						DryingContent.SUNFLOWER_DRIED
+				),
+				new DryingSpec(
+						SpiceFeature.ROASTED_RICE,
+						SpiceFeature.ROASTED_RICE,
+						DryingContent.ROASTED_RICE_HOT,
+						DryingContent.ROASTED_RICE_COOLED,
+						COOL_TIME_TICKS,
+						false
 				)
 		);
 	}
 
 	public static DryingSpec findSpecForFresh(ItemStack stack) {
 		if (stack.isEmpty()) {
+			return null;
+		}
+		if (stack.is(SpiceFeature.ROASTED_RICE) && !RoastedRiceItem.isHot(stack)) {
 			return null;
 		}
 		for (DryingSpec spec : specs()) {
@@ -120,12 +141,17 @@ public class DryingTrayBlockEntity extends BlockEntity {
 		return items.get(0).getCount();
 	}
 
+	private int getDurationTicks() {
+		DryingSpec spec = findCurrentSpec();
+		return spec != null ? spec.durationTicks() : DRY_TIME_TICKS;
+	}
+
 	public int getProgressPercent() {
-		return Math.min(100, Math.round(dryProgress * 100.0f / DRY_TIME_TICKS));
+		return Math.min(100, Math.round(dryProgress * 100.0f / getDurationTicks()));
 	}
 
 	public int getRemainingSeconds() {
-		return Math.max(0, (DRY_TIME_TICKS - dryProgress + 19) / 20);
+		return Math.max(0, (getDurationTicks() - dryProgress + 19) / 20);
 	}
 
 	public boolean canSunDry(Level level, BlockPos pos) {
@@ -145,7 +171,7 @@ public class DryingTrayBlockEntity extends BlockEntity {
 		ItemStack current = items.get(0);
 		if (current.isEmpty()) {
 			int move = Math.min(source.getCount(), spec.freshItem().getDefaultMaxStackSize());
-			items.set(0, new ItemStack(spec.freshItem(), move));
+			items.set(0, source.copyWithCount(move));
 			if (consume) {
 				source.shrink(move);
 			}
@@ -153,7 +179,7 @@ public class DryingTrayBlockEntity extends BlockEntity {
 			syncState();
 			return true;
 		}
-		if (current.is(spec.freshItem()) && current.getCount() < current.getMaxStackSize()) {
+		if (ItemStack.isSameItemSameComponents(current, source) && current.getCount() < current.getMaxStackSize()) {
 			int move = Math.min(source.getCount(), current.getMaxStackSize() - current.getCount());
 			current.grow(move);
 			if (consume) {
@@ -181,21 +207,26 @@ public class DryingTrayBlockEntity extends BlockEntity {
 		if (trayBe.isEmpty() || trayBe.dried) {
 			return;
 		}
-		if (!trayBe.canSunDry(level, pos)) {
+		DryingSpec spec = trayBe.findCurrentSpec();
+		if (spec == null) {
+			return;
+		}
+		if (spec.needsSun() && !trayBe.canSunDry(level, pos)) {
 			return;
 		}
 
 		trayBe.dryProgress++;
-		if (trayBe.dryProgress >= DRY_TIME_TICKS) {
-			DryingSpec spec = trayBe.findCurrentSpec();
-			if (spec != null) {
-				int count = trayBe.items.get(0).getCount();
-				trayBe.items.set(0, new ItemStack(spec.driedItem(), count));
-				trayBe.dried = true;
-				trayBe.dryProgress = DRY_TIME_TICKS;
-				trayBe.syncState();
-				level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.4f, 1.3f);
-			}
+		if (!spec.needsSun() && level instanceof ServerLevel sl && trayBe.dryProgress % 25 == 0) {
+			sl.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.22, pos.getZ() + 0.5, 1, 0.14, 0.03, 0.14, 0.01);
+		}
+		int duration = spec.durationTicks();
+		if (trayBe.dryProgress >= duration) {
+			int count = trayBe.items.get(0).getCount();
+			trayBe.items.set(0, new ItemStack(spec.driedItem(), count));
+			trayBe.dried = true;
+			trayBe.dryProgress = duration;
+			trayBe.syncState();
+			level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.4f, 1.3f);
 		} else if (trayBe.dryProgress % 200 == 0) {
 			trayBe.setChanged();
 		}

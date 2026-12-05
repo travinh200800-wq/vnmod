@@ -1,6 +1,7 @@
 package com.condoi.vnmod.feature.teaset.item;
 
 import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.core.VnModDurabilityUtil;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
@@ -170,12 +171,12 @@ public class WaterJugItem extends BlockItem {
 
 	@Override
 	public boolean isBarVisible(ItemStack stack) {
-		return getWater(stack) < MAX_WATER;
+		return getWater(stack) < getMaxWater(stack);
 	}
 
 	@Override
 	public int getBarWidth(ItemStack stack) {
-		return Math.round(getWater(stack) * 13.0f / MAX_WATER);
+		return Math.round(getWater(stack) * 13.0f / getMaxWater(stack));
 	}
 
 	@Override
@@ -207,20 +208,28 @@ public class WaterJugItem extends BlockItem {
 	*///?}
 
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
-		tooltip.accept(Component.translatable("tooltip.vnmod.water_jug.amount", getWater(stack), MAX_WATER));
+		tooltip.accept(Component.translatable("tooltip.vnmod.water_jug.amount", getWater(stack), getMaxWater(stack)));
+		tooltip.accept(Component.translatable("tooltip.vnmod.water_jug.guide"));
+	}
+
+	public static int getMaxWater(ItemStack stack) {
+		return VnModDurabilityUtil.getMaxUses(stack, MAX_WATER);
 	}
 
 	public static int getWater(ItemStack stack) {
+		int max = getMaxWater(stack);
 		CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
 		if (customData == null || !customData.copyTag().contains(TAG_WATER)) {
-			return MAX_WATER;
+			return max;
 		}
-		return Mth.clamp(ModRegistry.getInt(customData.copyTag(), TAG_WATER, MAX_WATER), 0, MAX_WATER);
+		return Mth.clamp(ModRegistry.getInt(customData.copyTag(), TAG_WATER, max), 0, max);
 	}
 
 	public static void setWater(ItemStack stack, int liters) {
-		int clamped = Mth.clamp(liters, 0, MAX_WATER);
+		int max = getMaxWater(stack);
+		int clamped = Mth.clamp(liters, 0, max);
 		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(TAG_WATER, clamped));
+		VnModDurabilityUtil.syncDurability(stack, clamped, max);
 	}
 
 	public static boolean tryConsume(ItemStack stack, int liters) {

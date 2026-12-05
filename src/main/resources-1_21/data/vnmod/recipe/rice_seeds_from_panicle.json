@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vnmod:rice_panicle"
+    }
+  ],
+  "result": {
+    "id": "vnmod:rice_seeds",
+    "count": 3
+  }
+}

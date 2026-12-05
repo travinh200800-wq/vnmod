@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "vnmod:block/rustic_tobacco_leaf"
+    "layer0": "vnmod:item/fresh_rustic_tobacco_leaf"
   }
 }

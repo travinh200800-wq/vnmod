@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vnmod:mung_bean"
+    }
+  ],
+  "result": {
+    "id": "vnmod:mung_bean_seeds",
+    "count": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "vnmod:block/glass_jar",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "vnmod:block/oil_jar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "vnmod:block/scallion_oil_jar"
+    }
+  ]
+}

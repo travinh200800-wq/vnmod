@@ -1,0 +1,81 @@
+{
+  "recipes": [
+    {
+      "id": "dry_tobacco_leaf",
+      "inputs": [
+        {
+          "item": "vnmod:fresh_tobacco_leaf"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:dried_tobacco_leaf",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
+    },
+    {
+      "id": "dry_rustic_tobacco",
+      "inputs": [
+        {
+          "item": "vnmod:fresh_rustic_tobacco_leaf"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:rustic_tobacco_shredded",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
+    },
+    {
+      "id": "dry_tea_leaf",
+      "inputs": [
+        {
+          "item": "vnmod:fresh_tea_leaf"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:dried_tea_leaves",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
+    },
+    {
+      "id": "dry_sunflower_seeds",
+      "inputs": [
+        {
+          "item": "vnmod:fresh_sunflower_seeds"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:sunflower_seeds",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
+    },
+    {
+      "id": "cool_roasted_rice",
+      "inputs": [
+        {
+          "item": "vnmod:roasted_rice",
+          "state": "hot"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_rice",
+          "state": "cooled",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_cool"
+    }
+  ]
+}

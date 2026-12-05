@@ -1,13 +1,89 @@
 {
   "multipart": [
-    { "apply": { "model": "vnmod:block/drying_tray_empty" } },
-    { "when": { "content": "tobacco_fresh" },   "apply": { "model": "vnmod:block/drying_tobacco_fresh" } },
-    { "when": { "content": "tobacco_dried" },   "apply": { "model": "vnmod:block/drying_tobacco_dried" } },
-    { "when": { "content": "rustic_fresh" },    "apply": { "model": "vnmod:block/drying_rustic_fresh" } },
-    { "when": { "content": "rustic_dried" },    "apply": { "model": "vnmod:block/drying_rustic_dried" } },
-    { "when": { "content": "tea_fresh" },       "apply": { "model": "vnmod:block/drying_tea_fresh" } },
-    { "when": { "content": "tea_dried" },       "apply": { "model": "vnmod:block/drying_tea_dried" } },
-    { "when": { "content": "sunflower_fresh" }, "apply": { "model": "vnmod:block/drying_sunflower_fresh" } },
-    { "when": { "content": "sunflower_dried" }, "apply": { "model": "vnmod:block/drying_sunflower_dried" } }
+    {
+      "apply": {
+        "model": "vnmod:block/drying_tray_empty"
+      }
+    },
+    {
+      "when": {
+        "content": "tobacco_fresh"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_tobacco_fresh"
+      }
+    },
+    {
+      "when": {
+        "content": "tobacco_dried"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_tobacco_dried"
+      }
+    },
+    {
+      "when": {
+        "content": "rustic_fresh"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_rustic_fresh"
+      }
+    },
+    {
+      "when": {
+        "content": "rustic_dried"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_rustic_dried"
+      }
+    },
+    {
+      "when": {
+        "content": "tea_fresh"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_tea_fresh"
+      }
+    },
+    {
+      "when": {
+        "content": "tea_dried"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_tea_dried"
+      }
+    },
+    {
+      "when": {
+        "content": "sunflower_fresh"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_sunflower_fresh"
+      }
+    },
+    {
+      "when": {
+        "content": "sunflower_dried"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_sunflower_dried"
+      }
+    },
+    {
+      "when": {
+        "content": "roasted_rice_hot"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_roasted_rice_hot"
+      }
+    },
+    {
+      "when": {
+        "content": "roasted_rice_cooled"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_roasted_rice_cooled"
+      }
+    }
   ]
 }

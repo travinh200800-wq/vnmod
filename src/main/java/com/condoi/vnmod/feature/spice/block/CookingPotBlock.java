@@ -5,7 +5,11 @@ import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity.PotState;
 import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
+import com.condoi.vnmod.feature.spice.block.KitchenJarBlock.JarContents;
 import com.condoi.vnmod.feature.spice.item.CookingPotItem;
+import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
+import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
+import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.item.AluminumTeapotItem;
 import com.condoi.vnmod.feature.teaset.item.ThermosFlaskItem;
@@ -43,6 +47,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -70,7 +75,9 @@ public class CookingPotBlock extends BaseEntityBlock {
 		EMPTY("empty"),
 		WATER("water"),
 		BOILING("boiling"),
-		READY("ready");
+		READY("ready"),
+		DRY_SALT("dry_salt"),
+		SOY_MILK("soy_milk");
 
 		private final String name;
 
@@ -86,18 +93,20 @@ public class CookingPotBlock extends BaseEntityBlock {
 
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final EnumProperty<PotStage> STAGE = EnumProperty.create("stage", PotStage.class);
+	public static final BooleanProperty LID = BooleanProperty.create("lid");
 	private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 8.0, 14.0);
 
 	public CookingPotBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(this.stateDefinition.any()
 				.setValue(FACING, Direction.NORTH)
-				.setValue(STAGE, PotStage.EMPTY));
+				.setValue(STAGE, PotStage.EMPTY)
+				.setValue(LID, false));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, STAGE);
+		builder.add(FACING, STAGE, LID);
 	}
 
 	@Override
@@ -354,8 +363,46 @@ public class CookingPotBlock extends BaseEntityBlock {
 			}
 		}
 
+		// 4b. Scoop Hot Soy Milk from pot (GlassCup -> Hot Soy Milk Cup, empty GlassJar -> Soy Milk Jar!)
+		if (stage == PotStage.SOY_MILK && !pot.isEmpty()) {
+			if (stack.is(TeaSetFeature.GLASS_CUP.asItem()) && GlassCupItem.getLiquid(stack) == GlassLiquid.NONE) {
+				if (!level.isClientSide()) {
+					ItemStack taken = pot.tryTakeOne();
+					if (!taken.isEmpty()) {
+						if (consume) stack.shrink(1);
+						ModRegistry.giveItem(player, new ItemStack(SpiceFeature.HOT_SOY_MILK_CUP));
+						level.playSound(null, soundPos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.75f, 1.15f);
+						if (stage != pot.getStage()) {
+							onStageChange.accept(pot.getStage());
+						} else {
+							onSync.run();
+						}
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.scooped_hot_soy_milk", pot.getItemCount()));
+					}
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (stack.is(SpiceFeature.GLASS_JAR_ITEM) && KitchenJarItem.getContents(stack) == JarContents.EMPTY) {
+				if (!level.isClientSide()) {
+					ItemStack taken = pot.tryTakeOne();
+					if (!taken.isEmpty()) {
+						if (consume) stack.shrink(1);
+						ModRegistry.giveItem(player, KitchenJarItem.createSoyMilkJar(KitchenJarItem.SOY_MILK_MAX_USES));
+						level.playSound(null, soundPos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8f, 1.0f);
+						if (stage != pot.getStage()) {
+							onStageChange.accept(pot.getStage());
+						} else {
+							onSync.run();
+						}
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.scooped_soy_milk_jar", pot.getItemCount()));
+					}
+				}
+				return InteractionResult.SUCCESS;
+			}
+		}
+
 		// 5. Add raw sweet potato into pot with water
-		if (FirewoodPileBlockEntity.getTypeCode(stack) > 0) {
+		if (CookingPotBlockEntity.getPotItemCode(stack) > 0) {
 			if (stage == PotStage.EMPTY) {
 				if (!level.isClientSide()) {
 					sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.need_water"));
@@ -372,10 +419,14 @@ public class CookingPotBlock extends BaseEntityBlock {
 							onSync.run();
 						}
 						level.playSound(null, soundPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.5f, 1.3f);
+						Component itemLabel = Component.translatable(CookingPotBlockEntity.getContentNameKey(pot.getPrimaryCode()));
+						int cap = pot.getCurrentMaxCapacity();
 						String key = heated ? "message.vnmod.cooking_pot.boiling" : "message.vnmod.cooking_pot.need_heat";
-						sendActionBar(player, Component.translatable(key, pot.getItemCount(), CookingPotBlockEntity.MAX_SLOTS));
+						sendActionBar(player, Component.translatable(key, itemLabel, pot.getItemCount(), cap));
 					} else {
-						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.full"));
+						Component itemLabel = Component.translatable(CookingPotBlockEntity.getContentNameKey(pot.getPrimaryCode()));
+						int cap = pot.getCurrentMaxCapacity();
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.full", pot.getItemCount(), cap, itemLabel));
 					}
 				}
 				return InteractionResult.SUCCESS;
@@ -397,12 +448,38 @@ public class CookingPotBlock extends BaseEntityBlock {
 			return InteractionResult.PASS;
 		}
 		PotState pot = be.getPotState();
-		if (player.isShiftKeyDown() && pot.isEmpty()) {
+		boolean hasLid = state.getValue(LID);
+		if (player.isShiftKeyDown()) {
+			if (pot.getStage() == PotStage.EMPTY && pot.isEmpty() && !hasLid) {
+				if (!level.isClientSide()) {
+					ItemStack picked = be.toItemStack();
+					level.removeBlock(pos, false);
+					ModRegistry.giveItem(player, picked);
+					level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.7f, 1.1f);
+				}
+				return InteractionResult.SUCCESS;
+			}
 			if (!level.isClientSide()) {
-				ItemStack picked = be.toItemStack();
-				level.removeBlock(pos, false);
-				ModRegistry.giveItem(player, picked);
-				level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.7f, 1.1f);
+				boolean nextLid = !hasLid;
+				level.setBlock(pos, state.setValue(LID, nextLid), Block.UPDATE_ALL);
+				level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7f, nextLid ? 1.15f : 0.9f);
+				sendActionBar(player, Component.translatable(nextLid ? "message.vnmod.cooking_pot.lid_closed" : "message.vnmod.cooking_pot.lid_opened"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (hasLid && (pot.getStage() == PotStage.READY || pot.getStage() == PotStage.DRY_SALT || pot.getStage() == PotStage.SOY_MILK)) {
+			if (!level.isClientSide()) {
+				level.setBlock(pos, state.setValue(LID, false), Block.UPDATE_ALL);
+				level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7f, 0.9f);
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (pot.getStage() == PotStage.BOILING && !pot.isCooked()) {
+			if (!level.isClientSide()) {
+				boolean nextLid = !hasLid;
+				level.setBlock(pos, state.setValue(LID, nextLid), Block.UPDATE_ALL);
+				level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7f, nextLid ? 1.15f : 0.9f);
+				sendActionBar(player, Component.translatable(nextLid ? "message.vnmod.cooking_pot.lid_closed" : "message.vnmod.cooking_pot.lid_opened"));
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -442,14 +519,21 @@ public class CookingPotBlock extends BaseEntityBlock {
 			return InteractionResult.SUCCESS;
 		}
 
-		if (stage != PotStage.BOILING && stage != PotStage.READY) {
+		if (stage == PotStage.SOY_MILK) {
+			if (!level.isClientSide()) {
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.soy_milk_ready", pot.getItemCount()));
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (stage != PotStage.BOILING && stage != PotStage.READY && stage != PotStage.DRY_SALT) {
 			return InteractionResult.PASS;
 		}
 
 		if (showProgressWhenHeated && stage == PotStage.BOILING && heated && !pot.isCooked()) {
 			if (!level.isClientSide()) {
+				Component itemLabel = Component.translatable(CookingPotBlockEntity.getContentNameKey(pot.getPrimaryCode()));
 				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.boiling_progress",
-						pot.getCookPercent()));
+						itemLabel, pot.getCookPercent()));
 			}
 			return InteractionResult.SUCCESS;
 		}

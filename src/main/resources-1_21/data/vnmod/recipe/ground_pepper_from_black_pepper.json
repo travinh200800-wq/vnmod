@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vnmod:black_pepper"
+    }
+  ],
+  "result": {
+    "id": "vnmod:ground_pepper",
+    "count": 2
+  }
+}

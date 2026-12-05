@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vnmod:turmeric"
+    }
+  ],
+  "result": {
+    "id": "vnmod:turmeric_seeds",
+    "count": 2
+  }
+}

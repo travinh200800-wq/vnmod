@@ -11,7 +11,7 @@
     "S": "minecraft:stick"
   },
   "result": {
-    "count": 1,
-    "id": "vnmod:slicing_knife"
+    "id": "vnmod:slicing_knife",
+    "count": 1
   }
 }

@@ -1,0 +1,283 @@
+package com.condoi.vnmod.compat;
+
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.item.BastingBrushItem;
+import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
+import com.condoi.vnmod.feature.spice.item.RoastedRiceItem;
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Bo doc cong thuc JSON trung tam cho 7 khoi chuc nang cua VNMOD:
+ *   src/main/resources/data/vnmod/station_recipes/<station>.json
+ *
+ * Sau nay ban chi can them item moi va them 1 muc JSON trong thu muc station_recipes/,
+ * ca JEI, REI lan tra cuu cong thuc deu tu dong cap nhat ma khong can sua code Java!
+ */
+public final class VnModStationRecipes {
+
+	private static final Logger LOGGER = LoggerFactory.getLogger("vnmod-recipes");
+	private static final Map<StationId, List<StationRecipe>> CACHE = new EnumMap<>(StationId.class);
+
+	public enum StationId {
+		CUTTING_BOARD("cutting_board", "jei.vnmod.category.cutting_board", () -> SpiceFeature.WOODEN_CUTTING_BOARD),
+		FRYING_PAN("frying_pan", "jei.vnmod.category.frying_pan", () -> SpiceFeature.FRYING_PAN),
+		RICE_MORTAR("rice_mortar", "jei.vnmod.category.rice_mortar", () -> SpiceFeature.RICE_MORTAR),
+		GRINDING_MILL("grinding_mill", "jei.vnmod.category.grinding_mill", () -> SpiceFeature.GRINDING_MILL),
+		DRYING_TRAY("drying_tray", "jei.vnmod.category.drying_tray", () -> TeaSetFeature.DRYING_TRAY),
+		COOKING_POT("cooking_pot", "jei.vnmod.category.cooking_pot", () -> SpiceFeature.COOKING_POT),
+		FIREWOOD_PILE("firewood_pile", "jei.vnmod.category.firewood_pile", () -> SpiceFeature.FIREWOOD_PILE),
+		FISH_SAUCE_JAR("fish_sauce_jar", "jei.vnmod.category.fish_sauce_jar", () -> SpiceFeature.FISH_SAUCE_JAR),
+		TOFU_PRESS("tofu_press", "jei.vnmod.category.tofu_press", () -> SpiceFeature.TOFU_PRESS);
+
+		private final String path;
+		private final String titleKey;
+		private final Supplier<ItemLike> iconSupplier;
+
+		StationId(String path, String titleKey, Supplier<ItemLike> iconSupplier) {
+			this.path = path;
+			this.titleKey = titleKey;
+			this.iconSupplier = iconSupplier;
+		}
+
+		public String path() {
+			return path;
+		}
+
+		public String titleKey() {
+			return titleKey;
+		}
+
+		public ItemLike iconItem() {
+			return iconSupplier.get();
+		}
+	}
+
+	public record StationRecipe(
+			String id,
+			List<List<ItemStack>> inputs,
+			List<ItemStack> outputs,
+			String noteKey
+	) {}
+
+	private VnModStationRecipes() {}
+
+	public static List<ItemLike> getWorkstations(StationId station) {
+		return switch (station) {
+			case CUTTING_BOARD -> List.of(
+					SpiceFeature.WOODEN_CUTTING_BOARD,
+					SpiceFeature.ROUND_WOODEN_CUTTING_BOARD,
+					SpiceFeature.PLASTIC_CUTTING_BOARD,
+					TeaSetFeature.TEA_CART
+			);
+			case FRYING_PAN -> List.of(SpiceFeature.FRYING_PAN, TeaSetFeature.TEA_CART);
+			case RICE_MORTAR -> List.of(SpiceFeature.RICE_MORTAR);
+			case GRINDING_MILL -> List.of(SpiceFeature.GRINDING_MILL);
+			case DRYING_TRAY -> List.of(TeaSetFeature.DRYING_TRAY);
+			case COOKING_POT -> List.of(SpiceFeature.COOKING_POT);
+			case FIREWOOD_PILE -> List.of(SpiceFeature.FIREWOOD_PILE, TeaSetFeature.TEA_CART);
+			case FISH_SAUCE_JAR -> List.of(SpiceFeature.FISH_SAUCE_JAR);
+			case TOFU_PRESS -> List.of(SpiceFeature.TOFU_PRESS);
+		};
+	}
+
+	public static void clearCache() {
+		CACHE.clear();
+	}
+
+	public static List<StationRecipe> getRecipes(StationId station) {
+		return CACHE.computeIfAbsent(station, VnModStationRecipes::loadFromJson);
+	}
+
+	/**
+	 * Tra cuu nhanh cong thuc phu hop voi vat pham dau vao (ho tro cho cac BlockEntity sau nay).
+	 */
+	public static StationRecipe findFirstMatch(StationId station, ItemStack primaryInput) {
+		if (primaryInput.isEmpty()) {
+			return null;
+		}
+		for (StationRecipe recipe : getRecipes(station)) {
+			if (recipe.inputs().isEmpty()) {
+				continue;
+			}
+			for (ItemStack candidate : recipe.inputs().get(0)) {
+				if (matchesInput(primaryInput, candidate)) {
+					return recipe;
+				}
+			}
+		}
+		return null;
+	}
+
+	private static boolean matchesInput(ItemStack actual, ItemStack candidate) {
+		if (!actual.is(candidate.getItem())) {
+			return false;
+		}
+		if (actual.is(SpiceFeature.ROASTED_RICE)) {
+			return RoastedRiceItem.getState(actual) == RoastedRiceItem.getState(candidate);
+		}
+		if (actual.is(SpiceFeature.GLASS_JAR_ITEM)) {
+			return KitchenJarItem.getContents(actual) == KitchenJarItem.getContents(candidate);
+		}
+		if (actual.is(SpiceFeature.BASTING_BRUSH)) {
+			return BastingBrushItem.isCoated(actual) == BastingBrushItem.isCoated(candidate);
+		}
+		return true;
+	}
+
+	private static List<StationRecipe> loadFromJson(StationId station) {
+		String resourcePath = "/data/vnmod/station_recipes/" + station.path() + ".json";
+		List<StationRecipe> result = new ArrayList<>();
+		try (InputStream stream = VnModStationRecipes.class.getResourceAsStream(resourcePath)) {
+			if (stream == null) {
+				LOGGER.warn("Missing station recipe JSON: {}", resourcePath);
+				return result;
+			}
+			try (InputStreamReader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+				JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+				JsonArray recipesArr = root.getAsJsonArray("recipes");
+				if (recipesArr == null) {
+					return result;
+				}
+				for (JsonElement elem : recipesArr) {
+					if (!elem.isJsonObject()) {
+						continue;
+					}
+					StationRecipe parsed = parseRecipe(elem.getAsJsonObject());
+					if (parsed != null) {
+						result.add(parsed);
+					}
+				}
+			}
+		} catch (Exception e) {
+			LOGGER.error("Failed to load station recipes from {}", resourcePath, e);
+		}
+		return List.copyOf(result);
+	}
+
+	private static StationRecipe parseRecipe(JsonObject obj) {
+		String id = obj.has("id") ? obj.get("id").getAsString() : "unnamed";
+		String note = obj.has("note") ? obj.get("note").getAsString() : "";
+
+		List<List<ItemStack>> inputs = new ArrayList<>();
+		JsonArray inArr = obj.getAsJsonArray("inputs");
+		if (inArr != null) {
+			for (JsonElement slotElem : inArr) {
+				List<ItemStack> slotStacks = new ArrayList<>();
+				if (slotElem.isJsonArray()) {
+					for (JsonElement alt : slotElem.getAsJsonArray()) {
+						ItemStack st = parseStack(alt);
+						if (!st.isEmpty()) {
+							slotStacks.add(st);
+						}
+					}
+				} else {
+					ItemStack st = parseStack(slotElem);
+					if (!st.isEmpty()) {
+						slotStacks.add(st);
+					}
+				}
+				if (!slotStacks.isEmpty()) {
+					inputs.add(List.copyOf(slotStacks));
+				}
+			}
+		}
+
+		List<ItemStack> outputs = new ArrayList<>();
+		JsonArray outArr = obj.getAsJsonArray("outputs");
+		if (outArr != null) {
+			for (JsonElement outElem : outArr) {
+				ItemStack st = parseStack(outElem);
+				if (!st.isEmpty()) {
+					outputs.add(st);
+				}
+			}
+		}
+
+		if (inputs.isEmpty() || outputs.isEmpty()) {
+			return null;
+		}
+		return new StationRecipe(id, List.copyOf(inputs), List.copyOf(outputs), note);
+	}
+
+	private static ItemStack parseStack(JsonElement elem) {
+		if (elem == null || elem.isJsonNull()) {
+			return ItemStack.EMPTY;
+		}
+		String itemId;
+		int count = 1;
+		String state = null;
+		if (elem.isJsonPrimitive()) {
+			itemId = elem.getAsString();
+		} else if (elem.isJsonObject()) {
+			JsonObject obj = elem.getAsJsonObject();
+			if (!obj.has("item")) {
+				return ItemStack.EMPTY;
+			}
+			itemId = obj.get("item").getAsString();
+			count = obj.has("count") ? Math.max(1, obj.get("count").getAsInt()) : 1;
+			state = obj.has("state") ? obj.get("state").getAsString() : null;
+		} else {
+			return ItemStack.EMPTY;
+		}
+
+		Item item = lookupItem(itemId);
+		if (item == null || item == Items.AIR) {
+			LOGGER.warn("Unknown item in station recipe JSON: {}", itemId);
+			return ItemStack.EMPTY;
+		}
+
+		if (state != null) {
+			if (item == SpiceFeature.ROASTED_RICE) {
+				return switch (state) {
+					case "hot" -> RoastedRiceItem.createHot(count);
+					case "burnt" -> RoastedRiceItem.createBurnt(count);
+					default -> RoastedRiceItem.createCooled(count);
+				};
+			}
+			if (item == SpiceFeature.GLASS_JAR_ITEM) {
+				return switch (state) {
+					case "oil" -> KitchenJarItem.createOilJar(KitchenJarItem.OIL_MAX_USES);
+					case "scallion_oil" -> KitchenJarItem.createScallionOilJar(KitchenJarItem.SCALLION_OIL_MAX_USES);
+					case "shrimp_paste" -> KitchenJarItem.createShrimpPasteJar(KitchenJarItem.SHRIMP_PASTE_MAX_USES);
+					case "soy_milk" -> KitchenJarItem.createSoyMilkJar(KitchenJarItem.SOY_MILK_MAX_USES);
+					default -> new ItemStack(item, count);
+				};
+			}
+			if (item == SpiceFeature.BASTING_BRUSH && "coated".equals(state)) {
+				ItemStack brush = new ItemStack(item, count);
+				BastingBrushItem.setUses(brush, BastingBrushItem.MAX_USES);
+				return brush;
+			}
+		}
+		return new ItemStack(item, count);
+	}
+
+	private static Item lookupItem(String idStr) {
+		Identifier id = Identifier.parse(idStr);
+		//? if >=1.21.2 {
+		return BuiltInRegistries.ITEM.getValue(id);
+		//?} else {
+		/*return BuiltInRegistries.ITEM.get(id);
+		*///?}
+	}
+}

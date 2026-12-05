@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:shredded_pork_skin",
+    "vnmod:roasted_rice_powder",
+    "vnmod:ground_pepper"
+  ],
+  "result": {
+    "id": "vnmod:bi_heo",
+    "count": 2
+  }
+}

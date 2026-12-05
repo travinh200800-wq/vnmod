@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:shallot"
+  ],
+  "result": {
+    "id": "vnmod:shallot_seeds",
+    "count": 2
+  }
+}

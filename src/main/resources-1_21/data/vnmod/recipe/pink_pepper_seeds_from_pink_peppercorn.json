@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vnmod:pink_peppercorn"
+    }
+  ],
+  "result": {
+    "id": "vnmod:pink_pepper_seeds",
+    "count": 2
+  }
+}

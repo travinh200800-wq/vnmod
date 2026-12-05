@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "content=empty": {
+      "model": "vnmod:block/rice_mortar_empty"
+    },
+    "content=paddy": {
+      "model": "vnmod:block/rice_mortar_paddy"
+    },
+    "content=brown_rice": {
+      "model": "vnmod:block/rice_mortar_brown_rice"
+    },
+    "content=white_rice": {
+      "model": "vnmod:block/rice_mortar_white_rice"
+    },
+    "content=roasted_rice": {
+      "model": "vnmod:block/rice_mortar_roasted_rice"
+    },
+    "content=thinh": {
+      "model": "vnmod:block/rice_mortar_thinh"
+    },
+    "content=pepper": {
+      "model": "vnmod:block/rice_mortar_pepper"
+    },
+    "content=ground_pepper": {
+      "model": "vnmod:block/rice_mortar_ground_pepper"
+    },
+    "content=coarse_salt": {
+      "model": "vnmod:block/rice_mortar_white_rice"
+    },
+    "content=salt": {
+      "model": "vnmod:block/rice_mortar_white_rice"
+    },
+    "content=soybean": {
+      "model": "vnmod:block/rice_mortar_paddy"
+    },
+    "content=ground_soybean": {
+      "model": "vnmod:block/rice_mortar_thinh"
+    }
+  }
+}

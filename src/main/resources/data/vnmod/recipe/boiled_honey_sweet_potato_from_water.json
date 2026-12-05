@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:honey_sweet_potato",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "vnmod:boiled_honey_sweet_potato",
+    "count": 1
+  }
+}

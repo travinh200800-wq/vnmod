@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "contents",
+    "cases": [
+      {
+        "when": "oil",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:block/oil_jar"
+        }
+      },
+      {
+        "when": "scallion_oil",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:block/scallion_oil_jar"
+        }
+      },
+      {
+        "when": "shrimp_paste",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:block/shrimp_paste_jar"
+        }
+      },
+      {
+        "when": "soy_milk",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:block/soy_milk_jar"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "vnmod:block/glass_jar"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "recipes": [
+    {
+      "id": "press_tofu",
+      "inputs": [
+        {
+          "item": "vnmod:glass_jar",
+          "state": "soy_milk"
+        },
+        [
+          {
+            "item": "vnmod:lime"
+          },
+          {
+            "item": "vnmod:coarse_salt"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:tofu",
+          "count": 4
+        }
+      ],
+      "note": "jei.vnmod.note.tofu_press"
+    }
+  ]
+}

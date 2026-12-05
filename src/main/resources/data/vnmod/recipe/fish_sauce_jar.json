@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "T T",
+    "TTT"
+  ],
+  "key": {
+    "S": "#minecraft:wooden_slabs",
+    "T": "minecraft:terracotta"
+  },
+  "result": {
+    "id": "vnmod:fish_sauce_jar",
+    "count": 1
+  }
+}

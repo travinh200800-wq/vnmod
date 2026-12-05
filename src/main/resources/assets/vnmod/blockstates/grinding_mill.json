@@ -1,0 +1,140 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "solar": "false"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "solar": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_solar",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "solar": "false"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "solar": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_solar",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "solar": "false"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "solar": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_solar",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "solar": "false"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "solar": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_solar",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "content": "paddy"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_paddy"
+      }
+    },
+    {
+      "when": {
+        "content": "brown_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_brown_rice"
+      }
+    },
+    {
+      "when": {
+        "content": "white_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_white_rice"
+      }
+    },
+    {
+      "when": {
+        "content": "roasted_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_roasted_rice"
+      }
+    },
+    {
+      "when": {
+        "content": "thinh"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_thinh"
+      }
+    },
+    {
+      "when": {
+        "content": "pepper"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_pepper"
+      }
+    },
+    {
+      "when": {
+        "content": "ground_pepper"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_ground_pepper"
+      }
+    }
+  ]
+}

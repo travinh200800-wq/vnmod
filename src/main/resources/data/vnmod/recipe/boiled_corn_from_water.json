@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:corn",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "vnmod:boiled_corn",
+    "count": 1
+  }
+}

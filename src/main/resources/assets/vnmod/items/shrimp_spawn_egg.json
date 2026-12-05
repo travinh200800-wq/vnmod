@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "vnmod:item/shrimp_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -1014176
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -4906
+      }
+    ]
+  }
+}

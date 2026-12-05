@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:scallion"
+  ],
+  "result": {
+    "id": "vnmod:chopped_scallion",
+    "count": 2
+  }
+}

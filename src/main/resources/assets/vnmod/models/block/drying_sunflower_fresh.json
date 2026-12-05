@@ -1,6 +1,1307 @@
 {
-  "parent": "vnmod:block/drying_layer_br",
   "textures": {
-    "fill": "vnmod:block/drying_fresh"
-  }
+    "fill": "vnmod:block/drying_sunflower_fresh",
+    "particle": "vnmod:block/drying_sunflower_fresh"
+  },
+  "elements": [
+    {
+      "name": "seed_bed_sq",
+      "from": [
+        3.2,
+        0.7,
+        3.2
+      ],
+      "to": [
+        12.8,
+        1.16,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      }
+    },
+    {
+      "name": "seed_bed_dg",
+      "from": [
+        3.6,
+        0.72,
+        3.6
+      ],
+      "to": [
+        12.4,
+        1.16,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          0.94,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "name": "seed_mound",
+      "from": [
+        4.8,
+        1.12,
+        4.8
+      ],
+      "to": [
+        11.2,
+        1.44,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          1.28,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "seed_0",
+      "from": [
+        4.58,
+        1.14,
+        4.68
+      ],
+      "to": [
+        5.42,
+        1.44,
+        6.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.0,
+          1.29,
+          5.4
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "seed_1",
+      "from": [
+        6.78,
+        1.42,
+        5.48
+      ],
+      "to": [
+        7.62,
+        1.72,
+        6.92
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.2,
+          1.57,
+          6.2
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "name": "seed_2",
+      "from": [
+        9.17,
+        1.42,
+        5.28
+      ],
+      "to": [
+        10.03,
+        1.72,
+        6.72
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.6,
+          1.57,
+          6.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "seed_3",
+      "from": [
+        10.77,
+        1.14,
+        4.88
+      ],
+      "to": [
+        11.62,
+        1.44,
+        6.32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.2,
+          1.29,
+          5.6
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "seed_4",
+      "from": [
+        4.17,
+        1.14,
+        7.28
+      ],
+      "to": [
+        5.02,
+        1.44,
+        8.72
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.6,
+          1.29,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "name": "seed_5",
+      "from": [
+        6.38,
+        1.44,
+        7.28
+      ],
+      "to": [
+        7.22,
+        1.74,
+        8.72
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      }
+    },
+    {
+      "name": "seed_6",
+      "from": [
+        7.98,
+        1.46,
+        6.88
+      ],
+      "to": [
+        8.83,
+        1.76,
+        8.32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.4,
+          1.61,
+          7.6
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "name": "seed_7",
+      "from": [
+        9.57,
+        1.42,
+        7.68
+      ],
+      "to": [
+        10.43,
+        1.72,
+        9.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.0,
+          1.57,
+          8.4
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "seed_8",
+      "from": [
+        10.97,
+        1.14,
+        7.47
+      ],
+      "to": [
+        11.83,
+        1.44,
+        8.92
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.4,
+          1.29,
+          8.2
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "seed_9",
+      "from": [
+        4.78,
+        1.14,
+        9.68
+      ],
+      "to": [
+        5.62,
+        1.44,
+        11.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.2,
+          1.29,
+          10.4
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "name": "seed_10",
+      "from": [
+        6.98,
+        1.42,
+        9.08
+      ],
+      "to": [
+        7.83,
+        1.72,
+        10.53
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.4,
+          1.57,
+          9.8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "seed_11",
+      "from": [
+        8.77,
+        1.42,
+        9.28
+      ],
+      "to": [
+        9.62,
+        1.72,
+        10.72
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.2,
+          1.57,
+          10.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "seed_12",
+      "from": [
+        10.38,
+        1.14,
+        9.68
+      ],
+      "to": [
+        11.23,
+        1.44,
+        11.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.8,
+          1.29,
+          10.4
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "name": "seed_13",
+      "from": [
+        7.58,
+        1.14,
+        10.68
+      ],
+      "to": [
+        8.43,
+        1.44,
+        12.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            10,
+            4
+          ],
+          "texture": "#fill"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            4,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#fill"
+        }
+      }
+    }
+  ]
 }

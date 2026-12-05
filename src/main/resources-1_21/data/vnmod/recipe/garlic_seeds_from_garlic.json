@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vnmod:garlic"
+    }
+  ],
+  "result": {
+    "id": "vnmod:garlic_seeds",
+    "count": 2
+  }
+}

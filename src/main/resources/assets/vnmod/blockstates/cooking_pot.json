@@ -1,63 +1,183 @@
 {
   "variants": {
-    "facing=north,stage=empty": {
+    "facing=north,lid=false,stage=empty": {
       "model": "vnmod:block/cooking_pot_empty"
     },
-    "facing=north,stage=water": {
+    "facing=north,lid=true,stage=empty": {
+      "model": "vnmod:block/cooking_pot_lid"
+    },
+    "facing=north,lid=false,stage=water": {
       "model": "vnmod:block/cooking_pot_water"
     },
-    "facing=north,stage=boiling": {
+    "facing=north,lid=true,stage=water": {
+      "model": "vnmod:block/cooking_pot_lid"
+    },
+    "facing=north,lid=false,stage=boiling": {
       "model": "vnmod:block/cooking_pot_boiling"
     },
-    "facing=north,stage=ready": {
+    "facing=north,lid=true,stage=boiling": {
+      "model": "vnmod:block/cooking_pot_lid"
+    },
+    "facing=north,lid=false,stage=ready": {
       "model": "vnmod:block/cooking_pot_ready"
     },
-    "facing=east,stage=empty": {
+    "facing=north,lid=true,stage=ready": {
+      "model": "vnmod:block/cooking_pot_lid"
+    },
+    "facing=north,lid=false,stage=dry_salt": {
+      "model": "vnmod:block/cooking_pot_empty"
+    },
+    "facing=north,lid=true,stage=dry_salt": {
+      "model": "vnmod:block/cooking_pot_lid"
+    },
+    "facing=north,lid=false,stage=soy_milk": {
+      "model": "vnmod:block/cooking_pot_soy_milk"
+    },
+    "facing=north,lid=true,stage=soy_milk": {
+      "model": "vnmod:block/cooking_pot_lid"
+    },
+    "facing=east,lid=false,stage=empty": {
       "model": "vnmod:block/cooking_pot_empty",
       "y": 90
     },
-    "facing=east,stage=water": {
+    "facing=east,lid=true,stage=empty": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 90
+    },
+    "facing=east,lid=false,stage=water": {
       "model": "vnmod:block/cooking_pot_water",
       "y": 90
     },
-    "facing=east,stage=boiling": {
+    "facing=east,lid=true,stage=water": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 90
+    },
+    "facing=east,lid=false,stage=boiling": {
       "model": "vnmod:block/cooking_pot_boiling",
       "y": 90
     },
-    "facing=east,stage=ready": {
+    "facing=east,lid=true,stage=boiling": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 90
+    },
+    "facing=east,lid=false,stage=ready": {
       "model": "vnmod:block/cooking_pot_ready",
       "y": 90
     },
-    "facing=south,stage=empty": {
+    "facing=east,lid=true,stage=ready": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 90
+    },
+    "facing=east,lid=false,stage=dry_salt": {
+      "model": "vnmod:block/cooking_pot_empty",
+      "y": 90
+    },
+    "facing=east,lid=true,stage=dry_salt": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 90
+    },
+    "facing=east,lid=false,stage=soy_milk": {
+      "model": "vnmod:block/cooking_pot_soy_milk",
+      "y": 90
+    },
+    "facing=east,lid=true,stage=soy_milk": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 90
+    },
+    "facing=south,lid=false,stage=empty": {
       "model": "vnmod:block/cooking_pot_empty",
       "y": 180
     },
-    "facing=south,stage=water": {
+    "facing=south,lid=true,stage=empty": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 180
+    },
+    "facing=south,lid=false,stage=water": {
       "model": "vnmod:block/cooking_pot_water",
       "y": 180
     },
-    "facing=south,stage=boiling": {
+    "facing=south,lid=true,stage=water": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 180
+    },
+    "facing=south,lid=false,stage=boiling": {
       "model": "vnmod:block/cooking_pot_boiling",
       "y": 180
     },
-    "facing=south,stage=ready": {
+    "facing=south,lid=true,stage=boiling": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 180
+    },
+    "facing=south,lid=false,stage=ready": {
       "model": "vnmod:block/cooking_pot_ready",
       "y": 180
     },
-    "facing=west,stage=empty": {
+    "facing=south,lid=true,stage=ready": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 180
+    },
+    "facing=south,lid=false,stage=dry_salt": {
+      "model": "vnmod:block/cooking_pot_empty",
+      "y": 180
+    },
+    "facing=south,lid=true,stage=dry_salt": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 180
+    },
+    "facing=south,lid=false,stage=soy_milk": {
+      "model": "vnmod:block/cooking_pot_soy_milk",
+      "y": 180
+    },
+    "facing=south,lid=true,stage=soy_milk": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 180
+    },
+    "facing=west,lid=false,stage=empty": {
       "model": "vnmod:block/cooking_pot_empty",
       "y": 270
     },
-    "facing=west,stage=water": {
+    "facing=west,lid=true,stage=empty": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 270
+    },
+    "facing=west,lid=false,stage=water": {
       "model": "vnmod:block/cooking_pot_water",
       "y": 270
     },
-    "facing=west,stage=boiling": {
+    "facing=west,lid=true,stage=water": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 270
+    },
+    "facing=west,lid=false,stage=boiling": {
       "model": "vnmod:block/cooking_pot_boiling",
       "y": 270
     },
-    "facing=west,stage=ready": {
+    "facing=west,lid=true,stage=boiling": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 270
+    },
+    "facing=west,lid=false,stage=ready": {
       "model": "vnmod:block/cooking_pot_ready",
+      "y": 270
+    },
+    "facing=west,lid=true,stage=ready": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 270
+    },
+    "facing=west,lid=false,stage=dry_salt": {
+      "model": "vnmod:block/cooking_pot_empty",
+      "y": 270
+    },
+    "facing=west,lid=true,stage=dry_salt": {
+      "model": "vnmod:block/cooking_pot_lid",
+      "y": 270
+    },
+    "facing=west,lid=false,stage=soy_milk": {
+      "model": "vnmod:block/cooking_pot_soy_milk",
+      "y": 270
+    },
+    "facing=west,lid=true,stage=soy_milk": {
+      "model": "vnmod:block/cooking_pot_lid",
       "y": 270
     }
   }

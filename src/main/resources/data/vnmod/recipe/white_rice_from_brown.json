@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BB"
+  ],
+  "key": {
+    "B": "vnmod:brown_rice"
+  },
+  "result": {
+    "id": "vnmod:white_rice",
+    "count": 2
+  }
+}

@@ -3,6 +3,8 @@
 
 import com.condoi.vnmod.VnMod;
 import com.condoi.vnmod.client.VnModClient;
+import com.condoi.vnmod.client.spice.ShrimpRenderer;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.NoopRenderer;
@@ -20,8 +22,8 @@ public final class NeoForgeClientEvents {
 	@SubscribeEvent
 	public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
 		event.registerEntityRenderer(TeaSetFeature.SEAT_ENTITY, NoopRenderer::new);
+		event.registerEntityRenderer(SpiceFeature.SHRIMP_ENTITY, ShrimpRenderer::new);
 		VnModClient.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
-			ForgeLikeBlockRenderLayers.register();
 	}
 
 	@SubscribeEvent

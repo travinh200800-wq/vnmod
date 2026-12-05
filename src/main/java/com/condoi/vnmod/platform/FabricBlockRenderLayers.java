@@ -30,11 +30,14 @@ public final class FabricBlockRenderLayers {
 				TeaSetFeature.GLASS_CUP,
 				TeaSetFeature.WATER_JUG_20L,
 				TeaSetFeature.TEA_CART,
-				SpiceFeature.COOKING_POT
+				SpiceFeature.COOKING_POT,
+				SpiceFeature.GLASS_JAR,
+				SpiceFeature.GRINDING_MILL
 		);
 		BlockRenderLayerMap.putBlocks(
 				ChunkSectionLayer.CUTOUT,
 				TeaSetFeature.TEA_BUSH,
+				TeaSetFeature.DRYING_TRAY,
 				TobaccoFeature.TOBACCO_CROP,
 				TobaccoFeature.RUSTIC_TOBACCO_CROP,
 				SpiceFeature.CHILI_CROP,
@@ -53,6 +56,12 @@ public final class FabricBlockRenderLayers {
 				SpiceFeature.WHITE_SWEET_POTATO_CROP,
 				SpiceFeature.HONEY_SWEET_POTATO_CROP,
 				SpiceFeature.CORN_CROP,
+				SpiceFeature.RICE_CROP,
+				SpiceFeature.SOYBEAN_CROP,
+				SpiceFeature.PEANUT_CROP,
+				SpiceFeature.MUNG_BEAN_CROP,
+				SpiceFeature.BLACK_BEAN_CROP,
+				SpiceFeature.RED_BEAN_CROP,
 				SpiceFeature.FIREWOOD_PILE,
 				TeaSetFeature.PLASTIC_STOOL_RED,
 				TeaSetFeature.PLASTIC_TABLE_RED
@@ -78,11 +87,14 @@ public final class FabricBlockRenderLayers {
 				TeaSetFeature.GLASS_CUP,
 				TeaSetFeature.WATER_JUG_20L,
 				TeaSetFeature.TEA_CART,
-				SpiceFeature.COOKING_POT
+				SpiceFeature.COOKING_POT,
+				SpiceFeature.GLASS_JAR,
+				SpiceFeature.GRINDING_MILL
 		);
 		BlockRenderLayerMap.INSTANCE.putBlocks(
 				RenderType.cutout(),
 				TeaSetFeature.TEA_BUSH,
+				TeaSetFeature.DRYING_TRAY,
 				TobaccoFeature.TOBACCO_CROP,
 				TobaccoFeature.RUSTIC_TOBACCO_CROP,
 				SpiceFeature.CHILI_CROP,
@@ -101,6 +113,12 @@ public final class FabricBlockRenderLayers {
 				SpiceFeature.WHITE_SWEET_POTATO_CROP,
 				SpiceFeature.HONEY_SWEET_POTATO_CROP,
 				SpiceFeature.CORN_CROP,
+				SpiceFeature.RICE_CROP,
+				SpiceFeature.SOYBEAN_CROP,
+				SpiceFeature.PEANUT_CROP,
+				SpiceFeature.MUNG_BEAN_CROP,
+				SpiceFeature.BLACK_BEAN_CROP,
+				SpiceFeature.RED_BEAN_CROP,
 				SpiceFeature.FIREWOOD_PILE,
 				TeaSetFeature.PLASTIC_STOOL_RED,
 				TeaSetFeature.PLASTIC_TABLE_RED

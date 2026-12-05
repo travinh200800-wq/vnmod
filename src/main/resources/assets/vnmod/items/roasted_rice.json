@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "hot",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:item/hot_roasted_rice"
+        }
+      },
+      {
+        "when": "burnt",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:item/burnt_roasted_rice"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "vnmod:item/roasted_rice"
+    }
+  }
+}

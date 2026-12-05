@@ -1,0 +1,212 @@
+package com.condoi.vnmod.feature.spice.blockentity;
+
+import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+//? if >=1.21.6 {
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+//?}
+
+import java.util.List;
+
+/**
+ * BlockEntity for Vietnamese Cutting Boards:
+ * - Scallion -> Chopped Scallion (2x)
+ * - Raw Porkchop -> Lean Pork (1x) + Pork Fat (1x) + Pork Skin (1x)
+ */
+public class CuttingBoardBlockEntity extends BlockEntity {
+	public static final int CODE_EMPTY = 0;
+	public static final int CODE_SCALLION = 1;
+	public static final int CODE_CHOPPED_SCALLION = 2;
+	public static final int CODE_PORKCHOP = 3;
+	public static final int CODE_ROASTED_CORN = 4;
+	public static final int CODE_SCALLION_CORN = 5;
+	public static final int CODE_BOILED_PORK_SKIN = 6;
+	public static final int CODE_SHREDDED_PORK_SKIN = 7;
+
+	private int itemCode = CODE_EMPTY;
+	private int itemCount = 0;
+
+	public CuttingBoardBlockEntity(BlockPos pos, BlockState state) {
+		super(SpiceFeature.CUTTING_BOARD_BE, pos, state);
+	}
+
+	public boolean isEmpty() {
+		return itemCode == CODE_EMPTY || itemCount <= 0;
+	}
+
+	public boolean canChop() {
+		return (itemCode == CODE_SCALLION || itemCode == CODE_PORKCHOP || itemCode == CODE_BOILED_PORK_SKIN) && itemCount > 0;
+	}
+
+	public boolean canBrushCorn() {
+		return itemCode == CODE_ROASTED_CORN && itemCount > 0;
+	}
+
+	public static boolean isPlaceable(ItemStack stack) {
+		return stack.is(SpiceFeature.SCALLION) || stack.is(Items.PORKCHOP) || stack.is(SpiceFeature.ROASTED_CORN) || stack.is(SpiceFeature.BOILED_PORK_SKIN);
+	}
+
+	public boolean tryPlace(ItemStack stack) {
+		if (!isEmpty() || !isPlaceable(stack)) {
+			return false;
+		}
+		if (stack.is(SpiceFeature.SCALLION)) {
+			itemCode = CODE_SCALLION;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(Items.PORKCHOP)) {
+			itemCode = CODE_PORKCHOP;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(SpiceFeature.ROASTED_CORN)) {
+			itemCode = CODE_ROASTED_CORN;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(SpiceFeature.BOILED_PORK_SKIN)) {
+			itemCode = CODE_BOILED_PORK_SKIN;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Chops the ingredient on the board.
+	 * Returns extra items to give directly to the player (for multi-output cuts like Porkchop -> Lean Pork + Fat + Skin),
+	 * or an empty list if the result stays on the board (like Scallion -> Chopped Scallion).
+	 */
+	public List<ItemStack> chop() {
+		if (itemCode == CODE_SCALLION && itemCount > 0) {
+			itemCode = CODE_CHOPPED_SCALLION;
+			itemCount = 2;
+			sync();
+			return List.of();
+		}
+		if (itemCode == CODE_BOILED_PORK_SKIN && itemCount > 0) {
+			itemCode = CODE_SHREDDED_PORK_SKIN;
+			itemCount = 2;
+			sync();
+			return List.of();
+		}
+		if (itemCode == CODE_PORKCHOP && itemCount > 0) {
+			itemCode = CODE_EMPTY;
+			itemCount = 0;
+			sync();
+			return List.of(
+					new ItemStack(SpiceFeature.LEAN_PORK, 1),
+					new ItemStack(SpiceFeature.PORK_FAT, 1),
+					new ItemStack(SpiceFeature.PORK_SKIN, 1)
+			);
+		}
+		return List.of();
+	}
+
+	public boolean tryBrushCorn() {
+		if (itemCode == CODE_ROASTED_CORN && itemCount > 0) {
+			itemCode = CODE_SCALLION_CORN;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		return false;
+	}
+
+	public ItemStack takeItem() {
+		ItemStack out = getDisplayStack();
+		itemCode = CODE_EMPTY;
+		itemCount = 0;
+		sync();
+		return out;
+	}
+
+	public ItemStack getDisplayStack() {
+		if (itemCode == CODE_SCALLION && itemCount > 0) {
+			return new ItemStack(SpiceFeature.SCALLION, itemCount);
+		}
+		if (itemCode == CODE_CHOPPED_SCALLION && itemCount > 0) {
+			return new ItemStack(SpiceFeature.CHOPPED_SCALLION, itemCount);
+		}
+		if (itemCode == CODE_PORKCHOP && itemCount > 0) {
+			return new ItemStack(Items.PORKCHOP, itemCount);
+		}
+		if (itemCode == CODE_ROASTED_CORN && itemCount > 0) {
+			return new ItemStack(SpiceFeature.ROASTED_CORN, itemCount);
+		}
+		if (itemCode == CODE_SCALLION_CORN && itemCount > 0) {
+			return new ItemStack(SpiceFeature.SCALLION_OIL_ROASTED_CORN, itemCount);
+		}
+		if (itemCode == CODE_BOILED_PORK_SKIN && itemCount > 0) {
+			return new ItemStack(SpiceFeature.BOILED_PORK_SKIN, itemCount);
+		}
+		if (itemCode == CODE_SHREDDED_PORK_SKIN && itemCount > 0) {
+			return new ItemStack(SpiceFeature.SHREDDED_PORK_SKIN, itemCount);
+		}
+		return ItemStack.EMPTY;
+	}
+
+	private void sync() {
+		setChanged();
+		if (level != null && !level.isClientSide()) {
+			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+		}
+	}
+
+	//? if >=1.21.6 {
+	@Override
+	protected void loadAdditional(ValueInput input) {
+		super.loadAdditional(input);
+		itemCode = input.getIntOr("BoardItemCode", CODE_EMPTY);
+		itemCount = input.getIntOr("BoardItemCount", 0);
+	}
+
+	@Override
+	protected void saveAdditional(ValueOutput output) {
+		super.saveAdditional(output);
+		output.putInt("BoardItemCode", itemCode);
+		output.putInt("BoardItemCount", itemCount);
+	}
+	//?} else {
+	/*@Override
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		itemCode = ModRegistry.getInt(tag, "BoardItemCode", CODE_EMPTY);
+		itemCount = ModRegistry.getInt(tag, "BoardItemCount", 0);
+	}
+
+	@Override
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.putInt("BoardItemCode", itemCode);
+		tag.putInt("BoardItemCount", itemCount);
+	}
+	*///?}
+
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return saveWithoutMetadata(registries);
+	}
+
+	@Override
+	public Packet<ClientGamePacketListener> getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this);
+	}
+}

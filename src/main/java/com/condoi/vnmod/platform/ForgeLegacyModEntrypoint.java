@@ -8,6 +8,8 @@ import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
 import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
+import com.condoi.vnmod.feature.spice.block.KitchenJarBlock;
+import com.condoi.vnmod.feature.tobacco.block.BambooPipeBlock;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.network.OpenTeaCartChestPayload;
 import com.google.common.collect.ImmutableSet;
@@ -241,6 +243,20 @@ public final class ForgeLegacyModEntrypoint implements VnModPlatform {
 		});
 
 		MinecraftForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock event) -> {
+			InteractionResult jarPickup = KitchenJarBlock.handleShiftPickup(
+					event.getEntity(), event.getLevel(), event.getPos(), event.getHand());
+			if (jarPickup != InteractionResult.PASS) {
+				event.setCanceled(true);
+				event.setCancellationResult(jarPickup);
+				return;
+			}
+			InteractionResult pipePickup = BambooPipeBlock.handleShiftPickup(
+					event.getEntity(), event.getLevel(), event.getPos(), event.getHand());
+			if (pipePickup != InteractionResult.PASS) {
+				event.setCanceled(true);
+				event.setCancellationResult(pipePickup);
+				return;
+			}
 			InteractionResult firewoodRes = FirewoodPileBlock.handleRightClickPlace(
 					event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
 			if (firewoodRes != InteractionResult.PASS) {
@@ -282,26 +298,14 @@ public final class ForgeLegacyModEntrypoint implements VnModPlatform {
 	@Mod.EventBusSubscriber(modid = VnMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 	public static final class ClientGameEvents {
 		@SubscribeEvent
-		public static void onClientPreAttack(InputEvent.InteractionKeyMappingTriggered event) {
-			if (event.isAttack()) {
-				Minecraft mc = Minecraft.getInstance();
-				if (VnModClient.hasControlDown()
-						&& mc.player != null
-						&& mc.hitResult instanceof BlockHitResult blockHit
-						&& blockHit.getType() == HitResult.Type.BLOCK
-						&& mc.player.level().getBlockState(blockHit.getBlockPos()).is(TeaSetFeature.TEA_CART)) {
-					INSTANCE.sendOpenTeaCartChest(blockHit.getBlockPos());
-					event.setSwingHand(false);
-					event.setCanceled(true);
-				}
-			}
-		}
-
-		@SubscribeEvent
-		public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+		public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
 			if (event.getLevel().isClientSide()
 					&& VnModClient.hasControlDown()
 					&& event.getLevel().getBlockState(event.getPos()).is(TeaSetFeature.TEA_CART)) {
+				if (event.getHand() == InteractionHand.MAIN_HAND) {
+					INSTANCE.sendOpenTeaCartChest(event.getPos());
+				}
+				event.setCancellationResult(InteractionResult.SUCCESS);
 				event.setCanceled(true);
 			}
 		}

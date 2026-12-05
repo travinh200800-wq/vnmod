@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:roasted_corn",
+    "vnmod:chopped_scallion",
+    "vnmod:pork_fat"
+  ],
+  "result": {
+    "id": "vnmod:scallion_oil_roasted_corn",
+    "count": 1
+  }
+}

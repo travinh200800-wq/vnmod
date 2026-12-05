@@ -8,6 +8,8 @@ import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
 import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
+import com.condoi.vnmod.feature.spice.block.KitchenJarBlock;
+import com.condoi.vnmod.feature.tobacco.block.BambooPipeBlock;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.network.OpenTeaCartChestPayload;
 import com.google.common.collect.ImmutableSet;
@@ -222,6 +224,20 @@ public final class NeoForgeModEntrypoint implements VnModPlatform {
 		});
 
 		NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock event) -> {
+			InteractionResult jarPickup = KitchenJarBlock.handleShiftPickup(
+					event.getEntity(), event.getLevel(), event.getPos(), event.getHand());
+			if (jarPickup != InteractionResult.PASS) {
+				event.setCanceled(true);
+				event.setCancellationResult(jarPickup);
+				return;
+			}
+			InteractionResult pipePickup = BambooPipeBlock.handleShiftPickup(
+					event.getEntity(), event.getLevel(), event.getPos(), event.getHand());
+			if (pipePickup != InteractionResult.PASS) {
+				event.setCanceled(true);
+				event.setCancellationResult(pipePickup);
+				return;
+			}
 			InteractionResult firewoodRes = FirewoodPileBlock.handleRightClickPlace(
 					event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
 			if (firewoodRes != InteractionResult.PASS) {

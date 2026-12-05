@@ -1,0 +1,11 @@
+{
+  "parent": "vnmod:item/basting_brush_3d",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "vnmod:item/scallion_oil_brush_3d"
+    }
+  ]
+}

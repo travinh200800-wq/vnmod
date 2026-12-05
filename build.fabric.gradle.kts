@@ -63,7 +63,8 @@ tasks.processResources {
         "minecraft_version" to mc,
         "loader_version" to project.property("loader_version").toString(),
         "java_version" to project.property("java_version").toString(),
-        "fabric_entrypoint" to entrypoint
+        "fabric_entrypoint" to entrypoint,
+        "compat_entrypoints" to ""
     )
     exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "data/vnmod/neoforge/**", "data/vnmod/forge/**")
     if (isLegacy) {

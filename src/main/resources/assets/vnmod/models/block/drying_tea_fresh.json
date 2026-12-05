@@ -1,6 +1,747 @@
 {
-  "parent": "vnmod:block/drying_layer_bl",
+  "ambientocclusion": false,
   "textures": {
-    "fill": "vnmod:block/drying_fresh"
-  }
+    "fill": "vnmod:block/drying_tea_fresh",
+    "particle": "vnmod:block/drying_tea_fresh"
+  },
+  "elements": [
+    {
+      "name": "teaf_0",
+      "from": [
+        3.35,
+        0.78,
+        4.1
+      ],
+      "to": [
+        5.85,
+        0.86,
+        7.1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.6,
+          0.82,
+          5.6
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "teaf_1",
+      "from": [
+        5.55,
+        0.82,
+        3.0
+      ],
+      "to": [
+        8.05,
+        0.9,
+        6.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.8,
+          0.86,
+          4.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "teaf_2",
+      "from": [
+        8.05,
+        0.8,
+        3.1
+      ],
+      "to": [
+        10.55,
+        0.88,
+        6.1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.3,
+          0.84,
+          4.6
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "name": "teaf_3",
+      "from": [
+        10.05,
+        0.84,
+        4.5
+      ],
+      "to": [
+        12.55,
+        0.92,
+        7.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.3,
+          0.88,
+          6.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "teaf_4",
+      "from": [
+        3.05,
+        0.88,
+        6.7
+      ],
+      "to": [
+        5.55,
+        0.96,
+        9.7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.3,
+          0.92,
+          8.2
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "name": "teaf_5",
+      "from": [
+        5.0,
+        0.92,
+        5.25
+      ],
+      "to": [
+        7.6,
+        1.0,
+        8.35
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      }
+    },
+    {
+      "name": "teaf_6",
+      "from": [
+        7.8,
+        0.96,
+        5.05
+      ],
+      "to": [
+        10.4,
+        1.04,
+        8.15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.1,
+          1.0,
+          6.6
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "teaf_7",
+      "from": [
+        10.35,
+        0.88,
+        6.8
+      ],
+      "to": [
+        12.85,
+        0.96,
+        9.8
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.6,
+          0.92,
+          8.3
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "teaf_8",
+      "from": [
+        3.55,
+        0.9,
+        9.0
+      ],
+      "to": [
+        6.05,
+        0.98,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.8,
+          0.94,
+          10.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "teaf_9",
+      "from": [
+        5.7,
+        1.0,
+        7.65
+      ],
+      "to": [
+        8.3,
+        1.08,
+        10.75
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.0,
+          1.04,
+          9.2
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "name": "teaf_10",
+      "from": [
+        8.2,
+        1.04,
+        7.85
+      ],
+      "to": [
+        10.8,
+        1.12,
+        10.95
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      }
+    },
+    {
+      "name": "teaf_11",
+      "from": [
+        9.95,
+        0.92,
+        9.0
+      ],
+      "to": [
+        12.45,
+        1.0,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.2,
+          0.96,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "name": "teaf_12",
+      "from": [
+        5.35,
+        0.84,
+        10.0
+      ],
+      "to": [
+        7.85,
+        0.92,
+        13.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.6,
+          0.88,
+          11.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "teaf_13",
+      "from": [
+        7.95,
+        0.86,
+        9.9
+      ],
+      "to": [
+        10.45,
+        0.94,
+        12.9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.2,
+          0.9,
+          11.4
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "teaf_14",
+      "from": [
+        6.45,
+        1.12,
+        6.0
+      ],
+      "to": [
+        9.15,
+        1.2,
+        9.2
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.8,
+          1.16,
+          7.6
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "name": "teaf_15",
+      "from": [
+        7.15,
+        1.18,
+        6.7
+      ],
+      "to": [
+        9.85,
+        1.26,
+        9.9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.5,
+          1.22,
+          8.3
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "teaf_16",
+      "from": [
+        4.6,
+        1.06,
+        6.95
+      ],
+      "to": [
+        7.0,
+        1.14,
+        9.85
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.8,
+          1.1,
+          8.4
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "teaf_17",
+      "from": [
+        8.9,
+        1.08,
+        6.35
+      ],
+      "to": [
+        11.3,
+        1.16,
+        9.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.1,
+          1.12,
+          7.8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    }
+  ]
 }

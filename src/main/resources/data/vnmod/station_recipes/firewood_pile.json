@@ -1,0 +1,79 @@
+{
+  "recipes": [
+    {
+      "id": "ember_roast_corn",
+      "inputs": [
+        {
+          "item": "vnmod:corn"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_corn",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.firewood_pile"
+    },
+    {
+      "id": "ember_roast_yellow_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:yellow_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_yellow_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.firewood_pile"
+    },
+    {
+      "id": "ember_roast_purple_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:purple_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_purple_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.firewood_pile"
+    },
+    {
+      "id": "ember_roast_white_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:white_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_white_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.firewood_pile"
+    },
+    {
+      "id": "ember_roast_honey_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:honey_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_honey_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.firewood_pile"
+    }
+  ]
+}

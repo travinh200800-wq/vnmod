@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:ginger"
+  ],
+  "result": {
+    "id": "vnmod:ginger_seeds",
+    "count": 2
+  }
+}

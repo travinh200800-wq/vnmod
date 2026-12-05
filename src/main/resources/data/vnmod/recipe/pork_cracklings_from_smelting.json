@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "vnmod:pork_fat",
+  "result": {
+    "id": "vnmod:pork_cracklings"
+  }
+}

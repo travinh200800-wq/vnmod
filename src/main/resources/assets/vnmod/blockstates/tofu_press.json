@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=empty": {
+      "model": "vnmod:block/tofu_press_empty"
+    },
+    "stage=milk": {
+      "model": "vnmod:block/tofu_press_milk"
+    },
+    "stage=pressing": {
+      "model": "vnmod:block/tofu_press_pressing"
+    },
+    "stage=ready": {
+      "model": "vnmod:block/tofu_press_ready"
+    }
+  }
+}

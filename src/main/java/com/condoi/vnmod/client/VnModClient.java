@@ -6,6 +6,8 @@ import com.condoi.vnmod.client.teaset.PlateRenderer;
 import com.condoi.vnmod.client.teaset.TeaCartRenderer;
 import com.condoi.vnmod.client.teaset.TeaTrayRenderer;
 import com.condoi.vnmod.client.spice.CookingPotRenderer;
+import com.condoi.vnmod.client.spice.CuttingBoardRenderer;
+import com.condoi.vnmod.client.spice.FryingPanRenderer;
 import com.condoi.vnmod.client.spice.FirewoodPileRenderer;
 import com.condoi.vnmod.client.xiangqi.XiangqiBoardRenderer;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
@@ -13,11 +15,8 @@ import com.condoi.vnmod.core.ModFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.xiangqi.XiangqiFeature;
 import com.condoi.vnmod.platform.VnModPlatform;
-//? if >=1.21.9 {
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
-//?} else {
-/*import net.minecraft.client.gui.screens.Screen;
- *///?}
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 //? if >=1.21.9 {
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -62,13 +61,17 @@ public final class VnModClient {
 		registrar.register(XiangqiFeature.XIANGQI_BOARD_BE, XiangqiBoardRenderer::new);
 		registrar.register(SpiceFeature.FIREWOOD_PILE_BE, FirewoodPileRenderer::new);
 		registrar.register(SpiceFeature.COOKING_POT_BE, CookingPotRenderer::new);
+		registrar.register(SpiceFeature.FRYING_PAN_BE, FryingPanRenderer::new);
+		registrar.register(SpiceFeature.CUTTING_BOARD_BE, CuttingBoardRenderer::new);
 	}
 
 	public static boolean hasControlDown() {
-		//? if >=1.21.9 {
-		return Minecraft.getInstance().hasControlDown();
-		//?} else {
-		/*return Screen.hasControlDown();
-		 *///?}
+		//? if >=26.3 {
+		return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL);
+		//?} else if >=1.21.9 {
+		/*return InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), InputConstants.KEY_LCONTROL);
+		*///?} else {
+		/*return InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), InputConstants.KEY_LCONTROL);
+		*///?}
 	}
 }

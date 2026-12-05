@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:galangal"
+  ],
+  "result": {
+    "id": "vnmod:galangal_seeds",
+    "count": 2
+  }
+}

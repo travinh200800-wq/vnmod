@@ -56,7 +56,9 @@ public class DryingTrayBlock extends BaseEntityBlock {
 		TEA_FRESH("tea_fresh"),
 		TEA_DRIED("tea_dried"),
 		SUNFLOWER_FRESH("sunflower_fresh"),
-		SUNFLOWER_DRIED("sunflower_dried");
+		SUNFLOWER_DRIED("sunflower_dried"),
+		ROASTED_RICE_HOT("roasted_rice_hot"),
+		ROASTED_RICE_COOLED("roasted_rice_cooled");
 
 		private final String name;
 

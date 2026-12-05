@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "content=empty,facing=north,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 0
+    },
+    "content=empty,facing=north,open=true": {
+      "model": "vnmod:block/rice_sack_open_empty",
+      "y": 0
+    },
+    "content=brown_rice,facing=north,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 0
+    },
+    "content=brown_rice,facing=north,open=true": {
+      "model": "vnmod:block/rice_sack_open_brown_rice",
+      "y": 0
+    },
+    "content=white_rice,facing=north,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 0
+    },
+    "content=white_rice,facing=north,open=true": {
+      "model": "vnmod:block/rice_sack_open_white_rice",
+      "y": 0
+    },
+    "content=empty,facing=east,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 90
+    },
+    "content=empty,facing=east,open=true": {
+      "model": "vnmod:block/rice_sack_open_empty",
+      "y": 90
+    },
+    "content=brown_rice,facing=east,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 90
+    },
+    "content=brown_rice,facing=east,open=true": {
+      "model": "vnmod:block/rice_sack_open_brown_rice",
+      "y": 90
+    },
+    "content=white_rice,facing=east,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 90
+    },
+    "content=white_rice,facing=east,open=true": {
+      "model": "vnmod:block/rice_sack_open_white_rice",
+      "y": 90
+    },
+    "content=empty,facing=south,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 180
+    },
+    "content=empty,facing=south,open=true": {
+      "model": "vnmod:block/rice_sack_open_empty",
+      "y": 180
+    },
+    "content=brown_rice,facing=south,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 180
+    },
+    "content=brown_rice,facing=south,open=true": {
+      "model": "vnmod:block/rice_sack_open_brown_rice",
+      "y": 180
+    },
+    "content=white_rice,facing=south,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 180
+    },
+    "content=white_rice,facing=south,open=true": {
+      "model": "vnmod:block/rice_sack_open_white_rice",
+      "y": 180
+    },
+    "content=empty,facing=west,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 270
+    },
+    "content=empty,facing=west,open=true": {
+      "model": "vnmod:block/rice_sack_open_empty",
+      "y": 270
+    },
+    "content=brown_rice,facing=west,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 270
+    },
+    "content=brown_rice,facing=west,open=true": {
+      "model": "vnmod:block/rice_sack_open_brown_rice",
+      "y": 270
+    },
+    "content=white_rice,facing=west,open=false": {
+      "model": "vnmod:block/rice_sack_closed",
+      "y": 270
+    },
+    "content=white_rice,facing=west,open=true": {
+      "model": "vnmod:block/rice_sack_open_white_rice",
+      "y": 270
+    }
+  }
+}

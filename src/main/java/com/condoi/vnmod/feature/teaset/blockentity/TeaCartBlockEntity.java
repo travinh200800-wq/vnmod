@@ -5,6 +5,7 @@ import com.condoi.vnmod.core.util.ItemContainerHelper;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.block.CookingPotBlock.PotStage;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.FryingPanBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
 import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
@@ -73,6 +74,7 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 	public enum StoveMode {
 		NONE,
 		POT,
+		PAN,
 		ROAST
 	}
 
@@ -94,8 +96,11 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 	private final TeaTrayStorage cupStorage = new TeaTrayStorage(attachments, TEAPOT_SLOT, FIRST_CUP_SLOT, MAX_CUPS);
 	private StoveMode stoveMode = StoveMode.NONE;
 	private final CookingPotBlockEntity.PotState potState = new CookingPotBlockEntity.PotState();
+	private final FryingPanBlockEntity.PanState panState = new FryingPanBlockEntity.PanState();
 	private final int[] roastTypes = new int[MAX_ROAST_SLOTS];
 	private final int[] roastTicks = new int[MAX_ROAST_SLOTS];
+	private int boardType = 0;
+	private int boardItemCode = 0;
 	private boolean brewingTea = false;
 	private int brewProgress = 0;
 	private boolean playerOwned = false;
@@ -156,6 +161,14 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 
 	public boolean hasCookingPot() {
 		return stoveMode == StoveMode.POT;
+	}
+
+	public boolean hasFryingPan() {
+		return stoveMode == StoveMode.PAN;
+	}
+
+	public FryingPanBlockEntity.PanState getPanState() {
+		return panState;
 	}
 
 	public boolean isStoveOccupied() {
@@ -257,8 +270,36 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		return potItem;
 	}
 
+	public boolean tryPlaceFryingPan(ItemStack source, boolean consume) {
+		if (hasTeapot() || stoveMode != StoveMode.NONE || source.isEmpty()) {
+			return false;
+		}
+		stoveMode = StoveMode.PAN;
+		panState.resetAll();
+		if (consume) {
+			source.shrink(1);
+		}
+		syncCartState();
+		return true;
+	}
+
+	public ItemStack tryTakeFryingPanOrFood() {
+		if (stoveMode != StoveMode.PAN) {
+			return ItemStack.EMPTY;
+		}
+		if (!panState.isEmpty()) {
+			ItemStack taken = panState.tryTakeOne();
+			syncCartState();
+			return taken;
+		}
+		stoveMode = StoveMode.NONE;
+		panState.resetAll();
+		syncCartState();
+		return new ItemStack(SpiceFeature.FRYING_PAN_ITEM);
+	}
+
 	public boolean tryPlaceRoastPotato(ItemStack source, boolean consume) {
-		if (hasTeapot() || stoveMode == StoveMode.POT) {
+		if (hasTeapot() || stoveMode == StoveMode.POT || stoveMode == StoveMode.PAN) {
 			return false;
 		}
 		int code = FirewoodPileBlockEntity.getTypeCode(source);
@@ -268,7 +309,7 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
 			if (roastTypes[i] == 0) {
 				roastTypes[i] = code;
-				roastTicks[i] = 0;
+				roastTicks[i] = source.is(SpiceFeature.ROASTED_CORN) ? FirewoodPileBlockEntity.COOK_READY_TICKS : 0;
 				stoveMode = StoveMode.ROAST;
 				if (consume) {
 					source.shrink(1);
@@ -279,6 +320,190 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		}
 		return false;
 	}
+
+	public boolean hasBrushableRoastCorn() {
+		if (stoveMode != StoveMode.ROAST) {
+			return false;
+		}
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			if (roastTypes[i] == 5 && roastTicks[i] < FirewoodPileBlockEntity.COOK_BURNT_TICKS) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public boolean tryBrushRoastCorn() {
+		if (stoveMode != StoveMode.ROAST) {
+			return false;
+		}
+		int bestIdx = -1;
+		int bestTicks = -1;
+		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
+			if (roastTypes[i] == 5 && roastTicks[i] < FirewoodPileBlockEntity.COOK_BURNT_TICKS && roastTicks[i] > bestTicks) {
+				bestTicks = roastTicks[i];
+				bestIdx = i;
+			}
+		}
+		if (bestIdx < 0) {
+			return false;
+		}
+		roastTypes[bestIdx] = 6;
+		if (roastTicks[bestIdx] >= FirewoodPileBlockEntity.COOK_READY_TICKS) {
+			roastTicks[bestIdx] = FirewoodPileBlockEntity.COOK_READY_TICKS;
+		}
+		syncCartState();
+		return true;
+	}
+
+	public boolean hasCuttingBoard() {
+		return boardType > 0;
+	}
+
+	public int getCuttingBoardType() {
+		return boardType;
+	}
+
+	public int getBoardItemCode() {
+		return boardItemCode;
+	}
+
+	public BlockState getCuttingBoardBlockState() {
+		return switch (boardType) {
+			case 1 -> SpiceFeature.WOODEN_CUTTING_BOARD.defaultBlockState();
+			case 2 -> SpiceFeature.ROUND_WOODEN_CUTTING_BOARD.defaultBlockState();
+			case 3 -> SpiceFeature.PLASTIC_CUTTING_BOARD.defaultBlockState();
+			default -> null;
+		};
+	}
+
+	public float getCuttingBoardHeightPx() {
+		return switch (boardType) {
+			case 1 -> 1.8f;
+			case 2 -> 2.4f;
+			case 3 -> 1.2f;
+			default -> 1.8f;
+		};
+	}
+
+	public ItemStack getCuttingBoardItemStack() {
+		return switch (boardItemCode) {
+			case 1 -> new ItemStack(SpiceFeature.SCALLION);
+			case 2 -> new ItemStack(SpiceFeature.CHOPPED_SCALLION);
+			case 3 -> new ItemStack(Items.PORKCHOP);
+			case 4 -> new ItemStack(SpiceFeature.LEAN_PORK);
+			case 5 -> new ItemStack(SpiceFeature.ROASTED_CORN);
+			case 6 -> new ItemStack(SpiceFeature.SCALLION_OIL_ROASTED_CORN);
+			case 7 -> new ItemStack(SpiceFeature.BOILED_PORK_SKIN);
+			case 8 -> new ItemStack(SpiceFeature.SHREDDED_PORK_SKIN, 2);
+			default -> ItemStack.EMPTY;
+		};
+	}
+
+	public static int getCuttingBoardCode(ItemStack stack) {
+		if (stack.is(SpiceFeature.WOODEN_CUTTING_BOARD_ITEM)) return 1;
+		if (stack.is(SpiceFeature.ROUND_WOODEN_CUTTING_BOARD_ITEM)) return 2;
+		if (stack.is(SpiceFeature.PLASTIC_CUTTING_BOARD_ITEM)) return 3;
+		return 0;
+	}
+
+	public boolean tryPlaceCuttingBoard(ItemStack stack, boolean consume) {
+		int code = getCuttingBoardCode(stack);
+		if (code == 0 || boardType != 0) {
+			return false;
+		}
+		boardType = code;
+		boardItemCode = 0;
+		if (consume) {
+			stack.shrink(1);
+		}
+		syncCartState();
+		return true;
+	}
+
+	public boolean tryPlaceOnBoard(ItemStack stack, boolean consume) {
+		if (boardType == 0 || boardItemCode != 0) {
+			return false;
+		}
+		int itemCode = 0;
+		if (stack.is(SpiceFeature.SCALLION)) itemCode = 1;
+		else if (stack.is(Items.PORKCHOP)) itemCode = 3;
+		else if (stack.is(SpiceFeature.ROASTED_CORN)) itemCode = 5;
+		else if (stack.is(SpiceFeature.BOILED_PORK_SKIN)) itemCode = 7;
+		if (itemCode == 0) {
+			return false;
+		}
+		boardItemCode = itemCode;
+		if (consume) {
+			stack.shrink(1);
+		}
+		syncCartState();
+		return true;
+	}
+
+	public boolean canChopOnBoard() {
+		return boardType > 0 && (boardItemCode == 1 || boardItemCode == 3 || boardItemCode == 7);
+	}
+
+	public java.util.List<ItemStack> chopOnBoard() {
+		java.util.List<ItemStack> extras = new java.util.ArrayList<>();
+		if (boardItemCode == 1) {
+			boardItemCode = 2;
+			syncCartState();
+		} else if (boardItemCode == 7) {
+			boardItemCode = 8;
+			syncCartState();
+		} else if (boardItemCode == 3) {
+			boardItemCode = 0;
+			extras.add(new ItemStack(SpiceFeature.LEAN_PORK, 1));
+			extras.add(new ItemStack(SpiceFeature.PORK_FAT, 1));
+			extras.add(new ItemStack(SpiceFeature.PORK_SKIN, 1));
+			syncCartState();
+		}
+		return extras;
+	}
+
+	public boolean canBrushBoardCorn() {
+		return boardType > 0 && boardItemCode == 5;
+	}
+
+	public boolean tryBrushBoardCorn() {
+		if (!canBrushBoardCorn()) {
+			return false;
+		}
+		boardItemCode = 6;
+		syncCartState();
+		return true;
+	}
+
+	public ItemStack tryTakeBoardItem() {
+		if (boardType == 0 || boardItemCode == 0) {
+			return ItemStack.EMPTY;
+		}
+		ItemStack taken = getCuttingBoardItemStack();
+		boardItemCode = 0;
+		syncCartState();
+		return taken;
+	}
+
+	public ItemStack tryTakeCuttingBoard() {
+		if (boardType == 0) {
+			return ItemStack.EMPTY;
+		}
+		if (boardItemCode != 0) {
+			return tryTakeBoardItem();
+		}
+		ItemStack board = switch (boardType) {
+			case 1 -> new ItemStack(SpiceFeature.WOODEN_CUTTING_BOARD_ITEM);
+			case 2 -> new ItemStack(SpiceFeature.ROUND_WOODEN_CUTTING_BOARD_ITEM);
+			case 3 -> new ItemStack(SpiceFeature.PLASTIC_CUTTING_BOARD_ITEM);
+			default -> ItemStack.EMPTY;
+		};
+		boardType = 0;
+		syncCartState();
+		return board;
+	}
+
 
 	public ItemStack tryTakeRoastPotato(boolean readyOnly) {
 		int bestIdx = -1;
@@ -365,6 +590,15 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 			var stoveVec = TeaCartBlock.getStoveParticlePos(pos, state.getValue(TeaCartBlock.FACING));
 			cart.potState.tick(
 					serverLevel, stoveVec.x, stoveVec.y + 0.14, stoveVec.z,
+					state.getValue(TeaCartBlock.LIT),
+					cart::syncCartState, cart::setChanged
+			);
+			return;
+		}
+		if (cart.stoveMode == StoveMode.PAN && level instanceof ServerLevel serverLevel) {
+			var stoveVec = TeaCartBlock.getStoveParticlePos(pos, state.getValue(TeaCartBlock.FACING));
+			cart.panState.tick(
+					serverLevel, stoveVec.x, stoveVec.y + 0.08, stoveVec.z,
 					state.getValue(TeaCartBlock.LIT),
 					cart::syncCartState, cart::setChanged
 			);
@@ -1068,10 +1302,13 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		totalEmeraldsEarned = input.getIntOr(TAG_EMERALDS_EARNED, 0);
 		stoveMode = parseStoveMode(input.getStringOr(TAG_STOVE_MODE, ""));
 		potState.load(input, "PotBoilProgress", "PotCooked", "PotBoilingWater", "PotStage", "PotSlot");
+		panState.load(input, "PanSlot", "PanTick");
 		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
 			roastTypes[i] = input.getIntOr("RoastType" + i, 0);
 			roastTicks[i] = input.getIntOr("RoastTick" + i, 0);
 		}
+		boardType = input.getIntOr("BoardType", 0);
+		boardItemCode = input.getIntOr("BoardItem", 0);
 	}
 
 	@Override
@@ -1086,10 +1323,13 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		output.putInt(TAG_EMERALDS_EARNED, totalEmeraldsEarned);
 		output.putString(TAG_STOVE_MODE, stoveMode.name());
 		potState.save(output, "PotBoilProgress", "PotCooked", "PotBoilingWater", "PotStage", "PotSlot");
+		panState.save(output, "PanSlot", "PanTick");
 		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
 			output.putInt("RoastType" + i, roastTypes[i]);
 			output.putInt("RoastTick" + i, roastTicks[i]);
 		}
+		output.putInt("BoardType", boardType);
+		output.putInt("BoardItem", boardItemCode);
 	}
 	//?} else {
 	/*@Override
@@ -1108,10 +1348,13 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		totalEmeraldsEarned = ModRegistry.getInt(tag, TAG_EMERALDS_EARNED, 0);
 		stoveMode = parseStoveMode(ModRegistry.getString(tag, TAG_STOVE_MODE, ""));
 		potState.load(tag, "PotBoilProgress", "PotCooked", "PotBoilingWater", "PotStage", "PotSlot");
+		panState.load(tag, "PanSlot", "PanTick");
 		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
 			roastTypes[i] = ModRegistry.getInt(tag, "RoastType" + i, 0);
 			roastTicks[i] = ModRegistry.getInt(tag, "RoastTick" + i, 0);
 		}
+		boardType = ModRegistry.getInt(tag, "BoardType", 0);
+		boardItemCode = ModRegistry.getInt(tag, "BoardItem", 0);
 	}
 
 	@Override
@@ -1128,10 +1371,13 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		tag.putInt(TAG_EMERALDS_EARNED, totalEmeraldsEarned);
 		tag.putString(TAG_STOVE_MODE, stoveMode.name());
 		potState.save(tag, "PotBoilProgress", "PotCooked", "PotBoilingWater", "PotStage", "PotSlot");
+		panState.save(tag, "PanSlot", "PanTick");
 		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
 			tag.putInt("RoastType" + i, roastTypes[i]);
 			tag.putInt("RoastTick" + i, roastTicks[i]);
 		}
+		tag.putInt("BoardType", boardType);
+		tag.putInt("BoardItem", boardItemCode);
 	}
 	*///?}
 
@@ -1189,6 +1435,11 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 				for (ItemStack drop : potState.drainAll()) {
 					Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, drop);
 				}
+			} else if (stoveMode == StoveMode.PAN) {
+				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, new ItemStack(SpiceFeature.FRYING_PAN_ITEM));
+				for (ItemStack drop : panState.drainAll()) {
+					Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, drop);
+				}
 			} else if (stoveMode == StoveMode.ROAST) {
 				for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
 					if (roastTypes[i] > 0) {
@@ -1200,6 +1451,22 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 				}
 			}
 			stoveMode = StoveMode.NONE;
+			if (boardItemCode > 0) {
+				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, getCuttingBoardItemStack());
+				boardItemCode = 0;
+			}
+			if (boardType > 0) {
+				ItemStack boardDrop = switch (boardType) {
+					case 1 -> new ItemStack(SpiceFeature.WOODEN_CUTTING_BOARD_ITEM);
+					case 2 -> new ItemStack(SpiceFeature.ROUND_WOODEN_CUTTING_BOARD_ITEM);
+					case 3 -> new ItemStack(SpiceFeature.PLASTIC_CUTTING_BOARD_ITEM);
+					default -> ItemStack.EMPTY;
+				};
+				if (!boardDrop.isEmpty()) {
+					Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, boardDrop);
+				}
+				boardType = 0;
+			}
 		}
 	}
 

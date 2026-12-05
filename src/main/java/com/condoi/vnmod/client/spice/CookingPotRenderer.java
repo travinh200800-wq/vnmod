@@ -1,5 +1,6 @@
 package com.condoi.vnmod.client.spice;
 
+import com.condoi.vnmod.feature.spice.block.CookingPotBlock;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -30,17 +31,23 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 *///?}
 
 /**
- * Dynamic 3D item renderer for {@link CookingPotBlockEntity}: renders the exact count (0..4)
- * and real-time raw / roasted / boiled / burnt 3D sweet potato model in each slot!
+ * Dynamic 3D item renderer for {@link CookingPotBlockEntity}: renders up to 8 visible submerged 3D items
+ * inside the pot water using ItemDisplayContext.NONE so items never float above the pot rim.
  */
 //? if >=1.21.9 {
 public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEntity, CookingPotRenderer.State> {
-	public static final float SCALE = 0.36f;
+	public static final int VISIBLE_SLOTS = 8;
+	public static final float SCALE = 0.42f;
+	// { x, bottomSurfaceY, z, yRot } — bottomSurfaceY is converted via +0.5f * SCALE so y=0 of 3D model rests inside pot water!
 	public static final float[][] SLOTS = {
-			{ 0.40f, 0.36f, 0.40f,  20.0f },
-			{ 0.60f, 0.37f, 0.40f, -30.0f },
-			{ 0.40f, 0.37f, 0.60f, 150.0f },
-			{ 0.60f, 0.36f, 0.60f, -140.0f }
+			{ 0.41f, 0.11f, 0.41f,   20.0f },
+			{ 0.59f, 0.11f, 0.41f,  -30.0f },
+			{ 0.41f, 0.11f, 0.59f,  150.0f },
+			{ 0.59f, 0.11f, 0.59f, -140.0f },
+			{ 0.50f, 0.19f, 0.39f,   75.0f },
+			{ 0.61f, 0.19f, 0.50f,  -85.0f },
+			{ 0.50f, 0.19f, 0.61f,  110.0f },
+			{ 0.39f, 0.19f, 0.50f,  -15.0f }
 	};
 
 	private final ItemModelResolver itemModelResolver;
@@ -63,16 +70,21 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 			CrumblingOverlay crumblingOverlay
 	) {
 		BlockEntityRenderer.super.extractRenderState(be, state, partialTick, cameraPos, crumblingOverlay);
-		for (int i = 0; i < 4; i++) {
+		boolean hasLid = (be.getBlockState().hasProperty(CookingPotBlock.LID) && be.getBlockState().getValue(CookingPotBlock.LID))
+				|| (be.getBlockState().hasProperty(CookingPotBlock.STAGE) && be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.SOY_MILK);
+		int filled = 0;
+		for (int i = 0; !hasLid && i < CookingPotBlockEntity.MAX_SLOTS && filled < VISIBLE_SLOTS; i++) {
 			ItemStack stack = be.getDisplayStack(i);
 			if (!stack.isEmpty()) {
-				state.present[i] = true;
+				state.present[filled] = true;
 				itemModelResolver.updateForTopItem(
-						state.items[i], stack, ItemDisplayContext.FIXED, be.getLevel(), null, (int) be.getBlockPos().asLong() + i);
-			} else {
-				state.present[i] = false;
-				state.items[i].clear();
+						state.items[filled], stack, ItemDisplayContext.NONE, be.getLevel(), null, (int) be.getBlockPos().asLong() + filled);
+				filled++;
 			}
+		}
+		for (int i = filled; i < VISIBLE_SLOTS; i++) {
+			state.present[i] = false;
+			state.items[i].clear();
 		}
 	}
 
@@ -83,12 +95,11 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 			SubmitNodeCollector collector,
 			CameraRenderState cameraRenderState
 	) {
-		for (int i = 0; i < 4; i++) {
+		for (int i = 0; i < VISIBLE_SLOTS; i++) {
 			if (!state.present[i] || state.items[i].isEmpty()) continue;
 			poseStack.pushPose();
-			poseStack.translate(SLOTS[i][0], SLOTS[i][1], SLOTS[i][2]);
+			poseStack.translate(SLOTS[i][0], SLOTS[i][1] + 0.5f * SCALE, SLOTS[i][2]);
 			poseStack.rotateAround(Axis.YP.rotationDegrees(SLOTS[i][3]), 0.0f, 0.0f, 0.0f);
-			poseStack.rotateAround(Axis.XP.rotationDegrees(78.0f), 0.0f, 0.0f, 0.0f);
 			poseStack.scale(SCALE, SCALE, SCALE);
 			state.items[i].submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
@@ -96,8 +107,10 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 	}
 
 	public static class State extends BlockEntityRenderState {
-		public final boolean[] present = new boolean[4];
+		public final boolean[] present = new boolean[VISIBLE_SLOTS];
 		public final ItemStackRenderState[] items = new ItemStackRenderState[]{
+				new ItemStackRenderState(), new ItemStackRenderState(),
+				new ItemStackRenderState(), new ItemStackRenderState(),
 				new ItemStackRenderState(), new ItemStackRenderState(),
 				new ItemStackRenderState(), new ItemStackRenderState()
 		};
@@ -105,12 +118,17 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 }
 //?} else if >=1.21.5 {
 /*public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEntity> {
-	public static final float SCALE = 0.36f;
+	public static final int VISIBLE_SLOTS = 8;
+	public static final float SCALE = 0.42f;
 	public static final float[][] SLOTS = {
-			{ 0.40f, 0.36f, 0.40f,  20.0f },
-			{ 0.60f, 0.37f, 0.40f, -30.0f },
-			{ 0.40f, 0.37f, 0.60f, 150.0f },
-			{ 0.60f, 0.36f, 0.60f, -140.0f }
+			{ 0.41f, 0.11f, 0.41f,   20.0f },
+			{ 0.59f, 0.11f, 0.41f,  -30.0f },
+			{ 0.41f, 0.11f, 0.59f,  150.0f },
+			{ 0.59f, 0.11f, 0.59f, -140.0f },
+			{ 0.50f, 0.19f, 0.39f,   75.0f },
+			{ 0.61f, 0.19f, 0.50f,  -85.0f },
+			{ 0.50f, 0.19f, 0.61f,  110.0f },
+			{ 0.39f, 0.19f, 0.50f,  -15.0f }
 	};
 
 	public CookingPotRenderer(BlockEntityRendererProvider.Context context) {}
@@ -118,27 +136,35 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 	@Override
 	public void render(CookingPotBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay, Vec3 cameraPos) {
 		var renderer = Minecraft.getInstance().getItemRenderer();
-		for (int i = 0; i < 4; i++) {
+		boolean hasLid = (be.getBlockState().hasProperty(CookingPotBlock.LID) && be.getBlockState().getValue(CookingPotBlock.LID))
+				|| (be.getBlockState().hasProperty(CookingPotBlock.STAGE) && be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.SOY_MILK);
+		int filled = 0;
+		for (int i = 0; !hasLid && i < CookingPotBlockEntity.MAX_SLOTS && filled < VISIBLE_SLOTS; i++) {
 			ItemStack stack = be.getDisplayStack(i);
 			if (stack.isEmpty()) continue;
 			poseStack.pushPose();
-			poseStack.translate(SLOTS[i][0], SLOTS[i][1], SLOTS[i][2]);
-			poseStack.rotateAround(Axis.YP.rotationDegrees(SLOTS[i][3]), 0.0f, 0.0f, 0.0f);
-			poseStack.rotateAround(Axis.XP.rotationDegrees(78.0f), 0.0f, 0.0f, 0.0f);
+			poseStack.translate(SLOTS[filled][0], SLOTS[filled][1] + 0.5f * SCALE, SLOTS[filled][2]);
+			poseStack.rotateAround(Axis.YP.rotationDegrees(SLOTS[filled][3]), 0.0f, 0.0f, 0.0f);
 			poseStack.scale(SCALE, SCALE, SCALE);
-			renderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, be.getLevel(), i);
+			renderer.renderStatic(stack, ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, be.getLevel(), filled);
 			poseStack.popPose();
+			filled++;
 		}
 	}
 }
 *///?} else {
 /*public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEntity> {
-	public static final float SCALE = 0.36f;
+	public static final int VISIBLE_SLOTS = 8;
+	public static final float SCALE = 0.42f;
 	public static final float[][] SLOTS = {
-			{ 0.40f, 0.36f, 0.40f,  20.0f },
-			{ 0.60f, 0.37f, 0.40f, -30.0f },
-			{ 0.40f, 0.37f, 0.60f, 150.0f },
-			{ 0.60f, 0.36f, 0.60f, -140.0f }
+			{ 0.41f, 0.11f, 0.41f,   20.0f },
+			{ 0.59f, 0.11f, 0.41f,  -30.0f },
+			{ 0.41f, 0.11f, 0.59f,  150.0f },
+			{ 0.59f, 0.11f, 0.59f, -140.0f },
+			{ 0.50f, 0.19f, 0.39f,   75.0f },
+			{ 0.61f, 0.19f, 0.50f,  -85.0f },
+			{ 0.50f, 0.19f, 0.61f,  110.0f },
+			{ 0.39f, 0.19f, 0.50f,  -15.0f }
 	};
 
 	public CookingPotRenderer(BlockEntityRendererProvider.Context context) {}
@@ -146,16 +172,19 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 	@Override
 	public void render(CookingPotBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
 		var renderer = Minecraft.getInstance().getItemRenderer();
-		for (int i = 0; i < 4; i++) {
+		boolean hasLid = (be.getBlockState().hasProperty(CookingPotBlock.LID) && be.getBlockState().getValue(CookingPotBlock.LID))
+				|| (be.getBlockState().hasProperty(CookingPotBlock.STAGE) && be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.SOY_MILK);
+		int filled = 0;
+		for (int i = 0; !hasLid && i < CookingPotBlockEntity.MAX_SLOTS && filled < VISIBLE_SLOTS; i++) {
 			ItemStack stack = be.getDisplayStack(i);
 			if (stack.isEmpty()) continue;
 			poseStack.pushPose();
-			poseStack.translate(SLOTS[i][0], SLOTS[i][1], SLOTS[i][2]);
-			poseStack.rotateAround(Axis.YP.rotationDegrees(SLOTS[i][3]), 0.0f, 0.0f, 0.0f);
-			poseStack.rotateAround(Axis.XP.rotationDegrees(78.0f), 0.0f, 0.0f, 0.0f);
+			poseStack.translate(SLOTS[filled][0], SLOTS[filled][1] + 0.5f * SCALE, SLOTS[filled][2]);
+			poseStack.rotateAround(Axis.YP.rotationDegrees(SLOTS[filled][3]), 0.0f, 0.0f, 0.0f);
 			poseStack.scale(SCALE, SCALE, SCALE);
-			renderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, be.getLevel(), i);
+			renderer.renderStatic(stack, ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, be.getLevel(), filled);
 			poseStack.popPose();
+			filled++;
 		}
 	}
 }

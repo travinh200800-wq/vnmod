@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:chili_pepper"
+  ],
+  "result": {
+    "id": "vnmod:chili_seeds",
+    "count": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vnmod:red_bean"
+    }
+  ],
+  "result": {
+    "id": "vnmod:red_bean_seeds",
+    "count": 2
+  }
+}

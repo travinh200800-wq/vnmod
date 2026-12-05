@@ -18,9 +18,11 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 *///?} else {
 /*import com.condoi.vnmod.client.spice.CookingPotRenderer;
+import com.condoi.vnmod.client.spice.FryingPanRenderer;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.block.CookingPotBlock;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.FryingPanBlockEntity;
 import com.condoi.vnmod.feature.teaset.block.PlasticTableBlock;
 import com.condoi.vnmod.feature.teaset.block.PlasticTableBlock.TablePart;
 import com.condoi.vnmod.feature.teaset.block.TeaCartBlock;
@@ -342,6 +344,53 @@ public final class TeaTrayRenderHelper {
 				poseStack.rotateAround(Axis.YP.rotationDegrees(CookingPotRenderer.SLOTS[i][3]), 0.0f, 0.0f, 0.0f);
 				poseStack.rotateAround(Axis.XP.rotationDegrees(78.0f), 0.0f, 0.0f, 0.0f);
 				poseStack.scale(CookingPotRenderer.SCALE, CookingPotRenderer.SCALE, CookingPotRenderer.SCALE);
+				itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
+						poseStack, bufferSource, blockEntity.getLevel(), i);
+				poseStack.popPose();
+			}
+			poseStack.popPose();
+		}
+
+		if (blockEntity.hasCuttingBoard()) {
+			BlockState boardState = blockEntity.getCuttingBoardBlockState();
+			if (boardState != null) {
+				poseStack.pushPose();
+				poseStack.translate(22.5f / 16.0f, 15.0f / 16.0f, 11.75f / 16.0f);
+				poseStack.scale(0.48f, 0.48f, 0.48f);
+				poseStack.translate(-0.5f, 0.0f, -0.5f);
+				renderSingleBlock(boardState, poseStack, bufferSource, packedLight, packedOverlay);
+				ItemStack bItem = blockEntity.getCuttingBoardItemStack();
+				if (!bItem.isEmpty()) {
+					boolean flat = (blockEntity.getBoardItemCode() == 1 || blockEntity.getBoardItemCode() == 3);
+					poseStack.pushPose();
+					poseStack.translate(0.5f, (blockEntity.getCuttingBoardHeightPx() + (flat ? 0.5f : 0.35f)) / 16.0f, 0.5f);
+					if (flat) {
+						poseStack.rotateAround(Axis.XP.rotationDegrees(90.0f), 0.0f, 0.0f, 0.0f);
+					}
+					poseStack.scale(0.55f, 0.55f, 0.55f);
+					itemRenderer.renderStatic(bItem, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
+							poseStack, bufferSource, blockEntity.getLevel(), 77);
+					poseStack.popPose();
+				}
+				poseStack.popPose();
+			}
+		}
+
+		if (blockEntity.hasFryingPan()) {
+			FryingPanBlockEntity.PanState pan = blockEntity.getPanState();
+			poseStack.pushPose();
+			poseStack.translate(5.5f / 16.0f, 19.2f / 16.0f, 8.0f / 16.0f);
+			poseStack.scale(0.56f, 0.56f, 0.56f);
+			poseStack.translate(-0.5f, 0.0f, -0.5f);
+			renderSingleBlock(SpiceFeature.FRYING_PAN.defaultBlockState(), poseStack, bufferSource, packedLight, packedOverlay);
+			for (int i = 0; i < FryingPanBlockEntity.MAX_SLOTS; i++) {
+				ItemStack stack = pan.getDisplayStack(i);
+				if (stack.isEmpty()) continue;
+				poseStack.pushPose();
+				poseStack.translate(FryingPanRenderer.SLOTS[i][0], FryingPanRenderer.SLOTS[i][1], FryingPanRenderer.SLOTS[i][2]);
+				poseStack.rotateAround(Axis.YP.rotationDegrees(FryingPanRenderer.SLOTS[i][3]), 0.0f, 0.0f, 0.0f);
+				poseStack.rotateAround(Axis.XP.rotationDegrees(90.0f), 0.0f, 0.0f, 0.0f);
+				poseStack.scale(FryingPanRenderer.SCALE, FryingPanRenderer.SCALE, FryingPanRenderer.SCALE);
 				itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
 						poseStack, bufferSource, blockEntity.getLevel(), i);
 				poseStack.popPose();

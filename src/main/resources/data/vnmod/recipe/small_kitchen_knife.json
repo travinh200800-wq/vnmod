@@ -10,7 +10,7 @@
     "S": "minecraft:stick"
   },
   "result": {
-    "count": 1,
-    "id": "vnmod:small_kitchen_knife"
+    "id": "vnmod:small_kitchen_knife",
+    "count": 1
   }
 }

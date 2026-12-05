@@ -6,8 +6,11 @@ import com.condoi.vnmod.core.ModRegistry;
 *///?}
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.block.CookingPotBlock;
+import com.condoi.vnmod.feature.spice.block.FryingPanBlock;
 import com.condoi.vnmod.feature.spice.block.CookingPotBlock.PotStage;
 import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
+import com.condoi.vnmod.feature.spice.item.BastingBrushItem;
+import com.condoi.vnmod.feature.spice.item.KitchenKnifeItem;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.blockentity.TeaBoxBlockEntity;
@@ -395,6 +398,26 @@ public class TeaCartBlock extends BaseEntityBlock {
 		}
 
 		// 2. Cooking Pot or direct 2-slot sweet potato roasting on the cart stove
+		if (stack.is(SpiceFeature.FRYING_PAN_ITEM)) {
+			if (!level.isClientSide()) {
+				if (cart.tryPlaceFryingPan(stack, consume)) {
+					level.playSound(null, mainPos, SoundEvents.METAL_PLACE, SoundSource.BLOCKS, 0.8f, 1.15f);
+					sendActionBar(player, Component.translatable("message.vnmod.tea_cart.pan_placed"));
+				} else {
+					sendActionBar(player, Component.translatable("message.vnmod.tea_cart.stove_busy"));
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		if (cart.hasFryingPan()) {
+			InteractionResult panResult = FryingPanBlock.handlePanItemUse(
+					cart.getPanState(), level, mainPos, stack, player, hand, cart::syncCartState);
+			if (panResult != InteractionResult.PASS) {
+				return panResult;
+			}
+		}
+
 		if (stack.is(SpiceFeature.COOKING_POT.asItem())) {
 			if (!level.isClientSide()) {
 				if (cart.tryPlaceCookingPot(stack, consume)) {
@@ -422,6 +445,72 @@ public class TeaCartBlock extends BaseEntityBlock {
 			if (potResult != InteractionResult.PASS) {
 				return potResult;
 			}
+		}
+
+		// 2b. Cutting Board on the Push Cart front prep counter!
+		if (TeaCartBlockEntity.getCuttingBoardCode(stack) > 0) {
+			if (!level.isClientSide() && cart.tryPlaceCuttingBoard(stack, consume)) {
+				level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8f, 1.1f);
+				sendActionBar(player, Component.translatable("message.vnmod.tea_cart.board_placed"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		if (cart.canChopOnBoard() && stack.getItem() instanceof KitchenKnifeItem) {
+			if (!level.isClientSide()) {
+				var extras = cart.chopOnBoard();
+				for (ItemStack extra : extras) {
+					ModRegistry.giveItem(player, extra);
+				}
+				ModRegistry.hurtAndBreak(stack, 1, player, hand);
+				level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.85f, 1.35f);
+				level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.45f, 1.3f);
+				if (level instanceof ServerLevel sl) {
+					sl.sendParticles(extras.isEmpty() ? ParticleTypes.COMPOSTER : ParticleTypes.CRIT,
+							pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 6, 0.14, 0.05, 0.14, 0.02);
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		if (cart.canBrushBoardCorn() && stack.is(SpiceFeature.BASTING_BRUSH) && BastingBrushItem.isCoated(stack)
+				&& (state.getValue(PART) == CartPart.RIGHT || !cart.hasBrushableRoastCorn())) {
+			if (!level.isClientSide() && cart.tryBrushBoardCorn()) {
+				if (consume) {
+					BastingBrushItem.consumeUse(stack);
+				}
+				level.playSound(null, pos, SoundEvents.HONEY_BLOCK_STEP, SoundSource.BLOCKS, 0.75f, 1.25f);
+				if (level instanceof ServerLevel sl) {
+					sl.sendParticles(ParticleTypes.COMPOSTER, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 6, 0.14, 0.05, 0.14, 0.02);
+				}
+				sendActionBar(player, Component.translatable("message.vnmod.brush.applied_corn"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		if (cart.hasCuttingBoard() && cart.getBoardItemCode() == 0
+				&& (stack.is(SpiceFeature.SCALLION) || stack.is(Items.PORKCHOP)
+				|| (stack.is(SpiceFeature.ROASTED_CORN) && state.getValue(PART) == CartPart.RIGHT))) {
+			if (!level.isClientSide() && cart.tryPlaceOnBoard(stack, consume)) {
+				level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.7f, 1.25f);
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		if (stack.is(SpiceFeature.BASTING_BRUSH) && BastingBrushItem.isCoated(stack) && cart.hasBrushableRoastCorn()) {
+			if (!level.isClientSide() && cart.tryBrushRoastCorn()) {
+				if (consume) {
+					BastingBrushItem.consumeUse(stack);
+				}
+				level.playSound(null, mainPos, SoundEvents.HONEY_BLOCK_STEP, SoundSource.BLOCKS, 0.75f, 1.25f);
+				level.playSound(null, mainPos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.25f, 1.55f);
+				if (level instanceof ServerLevel sl) {
+					sl.sendParticles(ParticleTypes.COMPOSTER, mainPos.getX() + 0.5, mainPos.getY() + 1.05, mainPos.getZ() + 0.5, 6, 0.16, 0.06, 0.16, 0.02);
+					sl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mainPos.getX() + 0.5, mainPos.getY() + 1.1, mainPos.getZ() + 0.5, 4, 0.14, 0.08, 0.14, 0.02);
+				}
+				sendActionBar(player, Component.translatable("message.vnmod.brush.applied_firewood"));
+			}
+			return InteractionResult.SUCCESS;
 		}
 
 		if (FirewoodPileBlockEntity.getTypeCode(stack) > 0) {
@@ -670,6 +759,14 @@ public class TeaCartBlock extends BaseEntityBlock {
 
 			// 4. Interact with Cooking Pot or roasting potatoes on the cart charcoal stove
 			boolean lit = state.getValue(LIT);
+			if (cart.hasFryingPan()) {
+				InteractionResult panRes = FryingPanBlock.handlePanEmptyHandUse(
+						cart.getPanState(), level, mainPos, player, cart::syncCartState);
+				if (panRes != InteractionResult.PASS) {
+					return panRes;
+				}
+			}
+
 			if (cart.hasCookingPot()) {
 				InteractionResult potRes = CookingPotBlock.handlePotEmptyHandUse(
 						cart.getPotState(),
@@ -696,6 +793,16 @@ public class TeaCartBlock extends BaseEntityBlock {
 				sendActionBar(player, Component.translatable("message.vnmod.tea_cart.roast_progress",
 						cart.getMaxRoastPercent()));
 				return InteractionResult.SUCCESS;
+			}
+
+			// 4b. Take item off the Cutting Board on the cart counter
+			if (cart.hasCuttingBoard() && cart.getBoardItemCode() > 0) {
+				ItemStack boardItem = cart.tryTakeBoardItem();
+				if (!boardItem.isEmpty()) {
+					ModRegistry.giveItem(player, boardItem);
+					level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.65f, 1.15f);
+					return InteractionResult.SUCCESS;
+				}
 			}
 
 			// 5. Take an empty cup out of the showcase
@@ -768,6 +875,9 @@ public class TeaCartBlock extends BaseEntityBlock {
 				taken = cart.tryTakeCookingPotOrPotato();
 			}
 			if (taken.isEmpty()) {
+				taken = cart.tryTakeFryingPanOrFood();
+			}
+			if (taken.isEmpty()) {
 				taken = cart.tryTakeRoastPotato(false);
 			}
 			if (taken.isEmpty()) {
@@ -775,6 +885,9 @@ public class TeaCartBlock extends BaseEntityBlock {
 			}
 			if (taken.isEmpty()) {
 				taken = cart.tryTakeTeaBox();
+			}
+			if (taken.isEmpty()) {
+				taken = cart.tryTakeCuttingBoard();
 			}
 			if (taken.isEmpty()) {
 				taken = cart.tryTakeTray();

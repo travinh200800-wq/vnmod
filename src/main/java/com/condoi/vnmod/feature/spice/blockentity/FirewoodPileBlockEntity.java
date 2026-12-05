@@ -103,7 +103,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 		if (stack.is(SpiceFeature.PURPLE_SWEET_POTATO)) return 2;
 		if (stack.is(SpiceFeature.WHITE_SWEET_POTATO)) return 3;
 		if (stack.is(SpiceFeature.HONEY_SWEET_POTATO)) return 4;
-		if (stack.is(SpiceFeature.CORN)) return 5;
+		if (stack.is(SpiceFeature.CORN) || stack.is(SpiceFeature.ROASTED_CORN)) return 5;
 		return 0;
 	}
 
@@ -113,13 +113,41 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 		for (int i = 0; i < MAX_POTATOES; i++) {
 			if (potatoTypes[i] == 0) {
 				potatoTypes[i] = code;
-				cookTicks[i] = 0;
+				cookTicks[i] = stack.is(SpiceFeature.ROASTED_CORN) ? COOK_READY_TICKS : 0;
 				setChanged();
 				sync();
 				return true;
 			}
 		}
 		return false;
+	}
+
+	public boolean hasBrushableCorn() {
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			if (potatoTypes[i] == 5 && cookTicks[i] < COOK_BURNT_TICKS) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public boolean tryBrushCorn() {
+		int bestIdx = -1;
+		int bestTicks = -1;
+		for (int i = 0; i < MAX_POTATOES; i++) {
+			if (potatoTypes[i] == 5 && cookTicks[i] < COOK_BURNT_TICKS && cookTicks[i] > bestTicks) {
+				bestTicks = cookTicks[i];
+				bestIdx = i;
+			}
+		}
+		if (bestIdx < 0) return false;
+		potatoTypes[bestIdx] = 6;
+		if (cookTicks[bestIdx] >= COOK_READY_TICKS) {
+			cookTicks[bestIdx] = COOK_READY_TICKS;
+		}
+		setChanged();
+		sync();
+		return true;
 	}
 
 	public ItemStack tryPullOnePotato() {
@@ -155,7 +183,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 
 	public static ItemStack toResultStack(int code, int ticks) {
 		if (ticks >= COOK_BURNT_TICKS) {
-			return new ItemStack(code == 5 ? SpiceFeature.BURNT_CORN : SpiceFeature.BURNT_SWEET_POTATO);
+			return new ItemStack((code == 5 || code == 6) ? SpiceFeature.BURNT_CORN : SpiceFeature.BURNT_SWEET_POTATO);
 		}
 		if (ticks >= COOK_READY_TICKS) {
 			Item roasted = switch (code) {
@@ -164,6 +192,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 				case 3 -> SpiceFeature.ROASTED_WHITE_SWEET_POTATO;
 				case 4 -> SpiceFeature.ROASTED_HONEY_SWEET_POTATO;
 				case 5 -> SpiceFeature.ROASTED_CORN;
+				case 6 -> SpiceFeature.SCALLION_OIL_ROASTED_CORN;
 				default -> SpiceFeature.ROASTED_YELLOW_SWEET_POTATO;
 			};
 			return new ItemStack(roasted);
@@ -173,7 +202,7 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 			case 2 -> SpiceFeature.PURPLE_SWEET_POTATO;
 			case 3 -> SpiceFeature.WHITE_SWEET_POTATO;
 			case 4 -> SpiceFeature.HONEY_SWEET_POTATO;
-			case 5 -> SpiceFeature.CORN;
+			case 5, 6 -> SpiceFeature.CORN;
 			default -> SpiceFeature.YELLOW_SWEET_POTATO;
 		};
 		return new ItemStack(raw);

@@ -1,0 +1,146 @@
+{
+  "recipes": [
+    {
+      "id": "boil_pork_skin",
+      "inputs": [
+        {
+          "item": "vnmod:pork_skin"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_pork_skin",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot"
+    },
+    {
+      "id": "boil_corn",
+      "inputs": [
+        {
+          "item": "vnmod:corn"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_corn",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot"
+    },
+    {
+      "id": "boil_yellow_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:yellow_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_yellow_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot"
+    },
+    {
+      "id": "boil_purple_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:purple_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_purple_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot"
+    },
+    {
+      "id": "boil_white_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:white_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_white_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot"
+    },
+    {
+      "id": "boil_honey_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:honey_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_honey_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot"
+    },
+    {
+      "id": "boil_raw_salt",
+      "inputs": [
+        {
+          "item": "vnmod:raw_salt"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:coarse_salt",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot_salt"
+    },
+    {
+      "id": "boil_hot_soy_milk_cup",
+      "inputs": [
+        {
+          "item": "vnmod:ground_soybean"
+        },
+        {
+          "item": "vnmod:glass_cup"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:hot_soy_milk_cup",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.hot_soy_milk"
+    },
+    {
+      "id": "boil_soy_milk_jar",
+      "inputs": [
+        {
+          "item": "vnmod:ground_soybean"
+        },
+        {
+          "item": "vnmod:glass_jar"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_jar",
+          "state": "soy_milk",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.soy_milk_jar"
+    }
+  ]
+}

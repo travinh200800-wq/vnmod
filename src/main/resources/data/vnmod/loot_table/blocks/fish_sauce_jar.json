@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vnmod:fish_sauce_jar"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "vnmod:blocks/fish_sauce_jar"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 400,
+  "experience": 0.25,
+  "ingredient": "vnmod:peanut",
+  "result": {
+    "id": "vnmod:roasted_peanut"
+  }
+}

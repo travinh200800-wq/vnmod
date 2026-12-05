@@ -16,6 +16,16 @@ base {
     archivesName = "vnmod"
 }
 
+dependencies {
+    if (mcVersion == "26.3") {
+        compileOnly("mezz.jei:jei-26.3-common-api:31.17.0.108")
+        compileOnly("mezz.jei:jei-26.3-neoforge-api:31.17.0.108")
+        compileOnly("me.shedaniel:RoughlyEnoughItems-api-neoforge:26.3.824")
+        compileOnly("me.shedaniel.cloth:basic-math:0.6.1")
+        compileOnly("dev.architectury:architectury-neoforge:22.0.3")
+    }
+}
+
 neoForge {
     version = neoVersion
 

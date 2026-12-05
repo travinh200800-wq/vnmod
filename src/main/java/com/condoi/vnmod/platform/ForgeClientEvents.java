@@ -2,7 +2,6 @@
 /*package com.condoi.vnmod.platform;
 
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 
@@ -14,12 +13,8 @@ public final class ForgeClientEvents {
 
 	public static void register(BusGroup modBus) {
 		EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSupport::registerRenderers);
-		InputEvent.InteractionKeyMappingTriggered.Attack.BUS.addListener(
-				(Predicate<InputEvent.InteractionKeyMappingTriggered.Attack>) event ->
-						ForgeClientSupport.handleAttackInteraction(event, true)
-		);
-		PlayerInteractEvent.LeftClickBlock.BUS.addListener(
-				(Predicate<PlayerInteractEvent.LeftClickBlock>) ForgeClientSupport::handleLeftClickBlock
+		PlayerInteractEvent.RightClickBlock.BUS.addListener(
+				(Predicate<PlayerInteractEvent.RightClickBlock>) ForgeClientSupport::handleRightClickBlock
 		);
 	}
 }
@@ -27,7 +22,6 @@ public final class ForgeClientEvents {
 /*package com.condoi.vnmod.platform;
 
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 
@@ -39,12 +33,8 @@ public final class ForgeClientEvents {
 
 	public static void register(BusGroup modBus) {
 		EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSupport::registerRenderers);
-		InputEvent.InteractionKeyMappingTriggered.BUS.addListener(
-				(Predicate<InputEvent.InteractionKeyMappingTriggered>) event ->
-						ForgeClientSupport.handleAttackInteraction(event, false)
-		);
-		PlayerInteractEvent.LeftClickBlock.BUS.addListener(
-				(Predicate<PlayerInteractEvent.LeftClickBlock>) ForgeClientSupport::handleLeftClickBlock
+		PlayerInteractEvent.RightClickBlock.BUS.addListener(
+				(Predicate<PlayerInteractEvent.RightClickBlock>) ForgeClientSupport::handleRightClickBlock
 		);
 	}
 }
@@ -52,7 +42,6 @@ public final class ForgeClientEvents {
 /*package com.condoi.vnmod.platform;
 
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 
@@ -64,12 +53,8 @@ public final class ForgeClientEvents {
 
 	public static void register(BusGroup modBus) {
 		EntityRenderersEvent.RegisterRenderers.getBus(modBus).addListener(ForgeClientSupport::registerRenderers);
-		InputEvent.InteractionKeyMappingTriggered.BUS.addListener(
-				(Predicate<InputEvent.InteractionKeyMappingTriggered>) event ->
-						ForgeClientSupport.handleAttackInteraction(event, false)
-		);
-		PlayerInteractEvent.LeftClickBlock.BUS.addListener(
-				(Predicate<PlayerInteractEvent.LeftClickBlock>) ForgeClientSupport::handleLeftClickBlock
+		PlayerInteractEvent.RightClickBlock.BUS.addListener(
+				(Predicate<PlayerInteractEvent.RightClickBlock>) ForgeClientSupport::handleRightClickBlock
 		);
 	}
 }

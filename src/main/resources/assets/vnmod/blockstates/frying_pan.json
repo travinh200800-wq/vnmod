@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vnmod:block/frying_pan",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "vnmod:block/frying_pan",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vnmod:block/frying_pan",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vnmod:block/frying_pan",
+      "y": 270
+    }
+  }
+}

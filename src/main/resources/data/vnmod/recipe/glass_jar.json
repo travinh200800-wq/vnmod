@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "G G",
+    "GGG"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "id": "vnmod:glass_jar",
+    "count": 2
+  }
+}

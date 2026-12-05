@@ -1,0 +1,109 @@
+{
+  "recipes": [
+    {
+      "id": "chop_scallion",
+      "inputs": [
+        {
+          "item": "vnmod:scallion"
+        },
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:chopped_scallion",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "shred_boiled_pork_skin",
+      "inputs": [
+        {
+          "item": "vnmod:boiled_pork_skin"
+        },
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:shredded_pork_skin",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "butcher_pork",
+      "inputs": [
+        {
+          "item": "minecraft:porkchop"
+        },
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:lean_pork",
+          "count": 1
+        },
+        {
+          "item": "vnmod:pork_fat",
+          "count": 1
+        },
+        {
+          "item": "vnmod:pork_skin",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_pork"
+    },
+    {
+      "id": "brush_roasted_corn",
+      "inputs": [
+        {
+          "item": "vnmod:roasted_corn"
+        },
+        {
+          "item": "vnmod:basting_brush",
+          "state": "coated"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:scallion_oil_roasted_corn",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.brush_scallion_oil"
+    }
+  ]
+}

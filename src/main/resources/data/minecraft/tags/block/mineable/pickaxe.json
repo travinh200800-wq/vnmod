@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "vnmod:salt_ore",
+    "vnmod:deepslate_salt_ore",
+    "vnmod:fish_sauce_jar"
+  ]
+}

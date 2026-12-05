@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": "vnmod:lean_pork",
+  "result": {
+    "id": "vnmod:cooked_lean_pork"
+  }
+}

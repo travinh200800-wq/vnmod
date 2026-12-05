@@ -1,0 +1,105 @@
+{
+  "recipes": [
+    {
+      "id": "mill_paddy_to_brown",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:rice_seeds"
+          },
+          {
+            "item": "vnmod:rice_panicle"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:brown_rice",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill_power"
+    },
+    {
+      "id": "mill_brown_to_white",
+      "inputs": [
+        {
+          "item": "vnmod:brown_rice"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:white_rice",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill_power"
+    },
+    {
+      "id": "mill_roasted_rice_to_thinh",
+      "inputs": [
+        {
+          "item": "vnmod:roasted_rice",
+          "state": "cooled"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_rice_powder",
+          "count": 8
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill_thinh"
+    },
+    {
+      "id": "mill_pepper_to_ground",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:black_pepper"
+          },
+          {
+            "item": "vnmod:pink_peppercorn"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:ground_pepper",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill_power"
+    },
+    {
+      "id": "mill_coarse_salt_to_salt",
+      "inputs": [
+        {
+          "item": "vnmod:coarse_salt"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:salt",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill_power"
+    },
+    {
+      "id": "mill_soybean",
+      "inputs": [
+        {
+          "item": "vnmod:soybean"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:ground_soybean",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill_power"
+    }
+  ]
+}

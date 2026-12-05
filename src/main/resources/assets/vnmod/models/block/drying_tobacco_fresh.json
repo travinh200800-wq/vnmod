@@ -1,6 +1,420 @@
 {
-  "parent": "vnmod:block/drying_layer_tl",
+  "ambientocclusion": false,
   "textures": {
-    "fill": "vnmod:block/drying_fresh"
-  }
+    "fill": "vnmod:block/drying_tobacco_fresh",
+    "particle": "vnmod:block/drying_tobacco_fresh"
+  },
+  "elements": [
+    {
+      "name": "tf_0",
+      "from": [
+        3.3,
+        0.78,
+        2.3
+      ],
+      "to": [
+        7.1,
+        0.86,
+        8.1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.2,
+          0.82,
+          5.2
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "tf_1",
+      "from": [
+        8.7,
+        0.84,
+        2.4
+      ],
+      "to": [
+        12.5,
+        0.92,
+        8.2
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.6,
+          0.88,
+          5.3
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "tf_2",
+      "from": [
+        3.5,
+        0.9,
+        7.8
+      ],
+      "to": [
+        7.3,
+        0.98,
+        13.4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.4,
+          0.94,
+          10.6
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "tf_3",
+      "from": [
+        8.8,
+        0.96,
+        7.7
+      ],
+      "to": [
+        12.6,
+        1.04,
+        13.3
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.7,
+          1.0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "tf_4",
+      "from": [
+        6.05,
+        1.04,
+        2.0
+      ],
+      "to": [
+        9.95,
+        1.12,
+        7.4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      }
+    },
+    {
+      "name": "tf_5",
+      "from": [
+        6.05,
+        1.12,
+        8.5
+      ],
+      "to": [
+        9.95,
+        1.2,
+        13.9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          1.16,
+          11.2
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "name": "tf_6",
+      "from": [
+        2.7,
+        1.2,
+        5.3
+      ],
+      "to": [
+        6.5,
+        1.28,
+        10.7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.6,
+          1.24,
+          8.0
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "name": "tf_7",
+      "from": [
+        9.5,
+        1.28,
+        5.3
+      ],
+      "to": [
+        13.3,
+        1.36,
+        10.7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.4,
+          1.32,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "name": "tf_8",
+      "from": [
+        5.3,
+        1.38,
+        4.7
+      ],
+      "to": [
+        9.3,
+        1.46,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.3,
+          1.42,
+          7.6
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "tf_9",
+      "from": [
+        6.95,
+        1.48,
+        5.7
+      ],
+      "to": [
+        10.85,
+        1.56,
+        11.3
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fill"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.9,
+          1.52,
+          8.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
 }

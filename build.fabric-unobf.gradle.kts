@@ -20,6 +20,13 @@ dependencies {
     minecraft("com.mojang:minecraft:$mcVersion")
     implementation("net.fabricmc:fabric-loader:$loaderVersion")
     implementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
+    if (mcVersion == "26.3") {
+        compileOnly("mezz.jei:jei-26.3-common-api:31.17.0.108")
+        compileOnly("mezz.jei:jei-26.3-fabric-api:31.17.0.108")
+        compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:26.3.824")
+        compileOnly("me.shedaniel.cloth:basic-math:0.6.1")
+        compileOnly("dev.architectury:architectury-fabric:22.0.3")
+    }
 }
 
 loom {

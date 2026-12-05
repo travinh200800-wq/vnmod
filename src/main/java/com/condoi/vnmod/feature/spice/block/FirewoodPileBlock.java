@@ -3,6 +3,7 @@ package com.condoi.vnmod.feature.spice.block;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
+import com.condoi.vnmod.feature.spice.item.BastingBrushItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 //? if <26.3 {
 /*import com.mojang.serialization.MapCodec;
@@ -11,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -326,7 +328,27 @@ public class FirewoodPileBlock extends BaseEntityBlock {
 			}
 		}
 
-		// 4. Bury raw sweet potatoes into COAL_PILE or any hot fire/ember stage (up to 4!)
+		// 3b. Brush scallion oil directly onto corn roasting/roasted on the fire or coals!
+		if (stack.is(SpiceFeature.BASTING_BRUSH) && BastingBrushItem.isCoated(stack)
+				&& level.getBlockEntity(pos) instanceof FirewoodPileBlockEntity be && be.hasBrushableCorn()) {
+			if (!level.isClientSide() && be.tryBrushCorn()) {
+				if (!ModRegistry.isCreative(player)) {
+					BastingBrushItem.consumeUse(stack);
+				}
+				level.playSound(null, pos, SoundEvents.HONEY_BLOCK_STEP, SoundSource.BLOCKS, 0.75f, 1.25f);
+				level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.25f, 1.55f);
+				if (level instanceof ServerLevel sl) {
+					sl.sendParticles(ParticleTypes.COMPOSTER, pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5, 6, 0.16, 0.06, 0.16, 0.02);
+					sl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.getX() + 0.5, pos.getY() + 0.38, pos.getZ() + 0.5, 4, 0.14, 0.08, 0.14, 0.02);
+				}
+				if (player instanceof ServerPlayer sp) {
+					sp.sendSystemMessage(Component.translatable("message.vnmod.brush.applied_firewood"), true);
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		// 4. Bury raw sweet potatoes / corn (or roasted corn to warm & brush) into COAL_PILE or any hot fire/ember stage (up to 4!)
 		if (FirewoodPileBlockEntity.getTypeCode(stack) > 0 && (stage == PileStage.COAL_PILE || stage.isHot())) {
 			if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FirewoodPileBlockEntity be) {
 				if (be.tryBuryPotato(stack)) {

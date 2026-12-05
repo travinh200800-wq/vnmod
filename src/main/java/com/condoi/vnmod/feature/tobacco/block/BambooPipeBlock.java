@@ -258,6 +258,19 @@ public class BambooPipeBlock extends HorizontalDirectionalBlock implements Entit
 		return InteractionResult.SUCCESS;
 	}
 
+	public static InteractionResult handleShiftPickup(Player player, Level level, BlockPos pos, InteractionHand hand) {
+		if (hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown()) {
+			return InteractionResult.PASS;
+		}
+		if (!(level.getBlockState(pos).getBlock() instanceof BambooPipeBlock)) {
+			return InteractionResult.PASS;
+		}
+		if (level.getBlockEntity(pos) instanceof BambooPipeBlockEntity pipeBe) {
+			return pickUpPipe(level, pos, player, pipeBe);
+		}
+		return InteractionResult.PASS;
+	}
+
 	private static InteractionResult pickUpPipe(Level level, BlockPos pos, Player player, BambooPipeBlockEntity pipeBe) {
 		if (!level.isClientSide()) {
 			ItemStack picked = pipeBe.toItemStack();

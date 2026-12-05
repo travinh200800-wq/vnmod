@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:porkchop"
+    }
+  },
+  "result": {
+    "id": "vnmod:pork_fat",
+    "count": 2
+  }
+}

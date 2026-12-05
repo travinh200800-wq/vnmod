@@ -3,7 +3,12 @@ package com.condoi.vnmod.platform;
 
 import com.condoi.vnmod.VnMod;
 import com.condoi.vnmod.client.VnModClient;
+import com.condoi.vnmod.client.spice.ShrimpRenderer;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
+import com.condoi.vnmod.feature.spice.entity.ShrimpEntity;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.world.entity.MobCategory;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.network.OpenTeaCartChestPayload;
@@ -59,6 +64,7 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 	@Override
 	public void onInitialize() {
 		VnMod.init(this);
+		FabricDefaultAttributeRegistry.register(SpiceFeature.SHRIMP_ENTITY, ShrimpEntity.createAttributes());
 	}
 
 	@Override
@@ -143,6 +149,10 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 		for (var patch : com.condoi.vnmod.core.VnModWorldgen.ALL_WILD_PLANT_PATCHES) {
 			BiomeModifications.addFeature(naturalBiomes, GenerationStep.Decoration.VEGETAL_DECORATION, patch);
 		}
+		var shrimpBiomes = BiomeSelectors.tag(BiomeTags.IS_RIVER)
+				.or(BiomeSelectors.tag(BiomeTags.IS_OCEAN))
+				.or(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.BEACH));
+		BiomeModifications.addSpawn(shrimpBiomes, MobCategory.WATER_AMBIENT, SpiceFeature.SHRIMP_ENTITY, 14, 3, 6);
 	}
 
 	protected abstract void registerServerboundPayloads();
@@ -186,6 +196,7 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 	public void registerClientHooks() {
 		FabricBlockRenderLayers.register();
 		EntityRendererRegistry.register(TeaSetFeature.SEAT_ENTITY, NoopRenderer::new);
+		EntityRendererRegistry.register(SpiceFeature.SHRIMP_ENTITY, ShrimpRenderer::new);
 		VnModClient.registerBlockEntityRenderers(BlockEntityRenderers::register);
 
 		ClientPreAttackCallback.EVENT.register((client, player, clickCount) -> {

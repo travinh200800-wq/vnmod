@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "stage=empty": {
+      "model": "vnmod:block/fish_sauce_jar_empty"
+    },
+    "stage=loading": {
+      "model": "vnmod:block/fish_sauce_jar_loading"
+    },
+    "stage=fermenting": {
+      "model": "vnmod:block/fish_sauce_jar_fermenting"
+    },
+    "stage=ready": {
+      "model": "vnmod:block/fish_sauce_jar_ready"
+    },
+    "stage=ready_shrimp_paste": {
+      "model": "vnmod:block/fish_sauce_jar_ready_shrimp_paste"
+    }
+  }
+}

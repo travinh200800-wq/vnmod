@@ -2,6 +2,7 @@ package com.condoi.vnmod.feature.teaset.item;
 
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
@@ -50,7 +51,9 @@ public class GlassCupItem extends BlockItem {
 				|| clickedState.is(TeaSetFeature.PLATE)
 				|| clickedState.is(TeaSetFeature.TEA_TRAY)
 				|| clickedState.is(TeaSetFeature.PLASTIC_TABLE_RED)
-				|| clickedState.is(TeaSetFeature.TEA_CART)) {
+				|| clickedState.is(TeaSetFeature.TEA_CART)
+				|| clickedState.is(SpiceFeature.COOKING_POT)
+				|| clickedState.is(SpiceFeature.GLASS_JAR)) {
 			return InteractionResult.PASS;
 		}
 		if (isDrinkable(context.getItemInHand())) {
@@ -161,6 +164,7 @@ public class GlassCupItem extends BlockItem {
 		if (iceUses > 0) {
 			tooltip.accept(Component.translatable("tooltip.vnmod.glass_cup.ice_uses", iceUses, GlassCupBlock.MAX_ICE_USES));
 		}
+		tooltip.accept(Component.translatable("tooltip.vnmod.glass_cup.guide"));
 	}
 
 	public static int getIceUses(ItemStack stack) {

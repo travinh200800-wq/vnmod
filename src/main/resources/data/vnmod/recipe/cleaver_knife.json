@@ -3,14 +3,15 @@
   "category": "equipment",
   "pattern": [
     "II",
-    "IS"
+    "II",
+    "S "
   ],
   "key": {
     "I": "minecraft:iron_ingot",
     "S": "minecraft:stick"
   },
   "result": {
-    "count": 1,
-    "id": "vnmod:cleaver_knife"
+    "id": "vnmod:cleaver_knife",
+    "count": 1
   }
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "contents=empty": {
+      "model": "vnmod:block/glass_jar"
+    },
+    "contents=oil": {
+      "model": "vnmod:block/oil_jar"
+    },
+    "contents=scallion_oil": {
+      "model": "vnmod:block/scallion_oil_jar"
+    },
+    "contents=shrimp_paste": {
+      "model": "vnmod:block/shrimp_paste_jar"
+    },
+    "contents=soy_milk": {
+      "model": "vnmod:block/soy_milk_jar"
+    }
+  }
+}

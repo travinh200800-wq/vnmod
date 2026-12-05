@@ -16,6 +16,12 @@
 		],
 		"client": [
 			"${fabric_entrypoint}"
+		],
+		"jei_mod_plugin": [
+			"com.condoi.vnmod.compat.jei.VnModJeiPlugin"
+		],
+		"rei_client": [
+			"com.condoi.vnmod.compat.rei.VnModReiPlugin"
 		]
 	},
 	"mixins": [

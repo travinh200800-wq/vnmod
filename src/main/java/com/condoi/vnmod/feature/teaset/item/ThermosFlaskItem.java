@@ -1,6 +1,7 @@
 package com.condoi.vnmod.feature.teaset.item;
 
 import com.condoi.vnmod.core.ModRegistry;
+import com.condoi.vnmod.core.VnModDurabilityUtil;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import net.minecraft.core.component.DataComponents;
@@ -111,7 +112,7 @@ public class ThermosFlaskItem extends BlockItem {
 
 	@Override
 	public int getBarWidth(ItemStack stack) {
-		return Math.round(getCharges(stack) * 13.0f / MAX_CHARGES);
+		return Math.round(getCharges(stack) * 13.0f / getMaxCharges(stack));
 	}
 
 	@Override
@@ -143,17 +144,25 @@ public class ThermosFlaskItem extends BlockItem {
 	*///?}
 
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
-		tooltip.accept(Component.translatable("tooltip.vnmod.thermos.charges", getCharges(stack), MAX_CHARGES));
+		tooltip.accept(Component.translatable("tooltip.vnmod.thermos.charges", getCharges(stack), getMaxCharges(stack)));
+		tooltip.accept(Component.translatable("tooltip.vnmod.thermos.guide"));
+	}
+
+	public static int getMaxCharges(ItemStack stack) {
+		return VnModDurabilityUtil.getMaxUses(stack, MAX_CHARGES);
 	}
 
 	public static int getCharges(ItemStack stack) {
+		int max = getMaxCharges(stack);
 		CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-		return data == null ? 0 : Mth.clamp(ModRegistry.getInt(data.copyTag(), TAG_CHARGES, 0), 0, MAX_CHARGES);
+		return data == null ? 0 : Mth.clamp(ModRegistry.getInt(data.copyTag(), TAG_CHARGES, 0), 0, max);
 	}
 
 	public static void setCharges(ItemStack stack, int charges) {
-		int clamped = Mth.clamp(charges, 0, MAX_CHARGES);
+		int max = getMaxCharges(stack);
+		int clamped = Mth.clamp(charges, 0, max);
 		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(TAG_CHARGES, clamped));
+		VnModDurabilityUtil.syncDurability(stack, clamped, max);
 	}
 
 	public static boolean tryConsumeOne(ItemStack stack) {
