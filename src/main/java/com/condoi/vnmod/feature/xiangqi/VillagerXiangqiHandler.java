@@ -60,11 +60,6 @@ public final class VillagerXiangqiHandler {
 
     private VillagerXiangqiHandler() {}
 
-    public static boolean isPlayingChess(Villager villager) {
-        ChessSession s = SESSIONS.get(villager);
-        return s != null && s.phase != Phase.IDLE;
-    }
-
     public static void tickVillager(Villager villager, ServerLevel level) {
         if (!villager.isAlive() || villager.isBaby()) return;
 

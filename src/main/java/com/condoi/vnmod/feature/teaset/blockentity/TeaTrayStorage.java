@@ -9,7 +9,6 @@ import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
 import com.condoi.vnmod.feature.teaset.item.TeacupItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -58,10 +57,6 @@ public final class TeaTrayStorage {
 
 	public ItemStack getCupStackAt(int cupIndex) {
 		return (cupIndex >= 0 && cupIndex < maxCups) ? items.get(firstCupSlot + cupIndex) : ItemStack.EMPTY;
-	}
-
-	public boolean isGlassCupAt(int cupIndex) {
-		return hasCupAt(cupIndex) && items.get(firstCupSlot + cupIndex).is(TeaSetFeature.GLASS_CUP.asItem());
 	}
 
 	public boolean isCupFilledAt(int cupIndex) {

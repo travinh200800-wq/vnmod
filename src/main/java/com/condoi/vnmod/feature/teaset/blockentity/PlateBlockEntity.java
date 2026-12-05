@@ -2,7 +2,6 @@ package com.condoi.vnmod.feature.teaset.blockentity;
 
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock;
-import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.MixOutcome;
 import com.condoi.vnmod.feature.teaset.block.PlateBlock;
 import com.condoi.vnmod.feature.teaset.item.GlassCupItem;

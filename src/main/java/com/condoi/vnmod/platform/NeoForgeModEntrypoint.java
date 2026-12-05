@@ -2,7 +2,6 @@
 /*package com.condoi.vnmod.platform;
 
 import com.condoi.vnmod.VnMod;
-import com.condoi.vnmod.client.VnModClient;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
@@ -14,7 +13,6 @@ import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.network.OpenTeaCartChestPayload;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
@@ -39,9 +37,6 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -58,7 +53,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.BiFunction;
 
 @Mod(VnMod.MOD_ID)

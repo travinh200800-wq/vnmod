@@ -7,7 +7,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
 //? if >=1.21.5 {
@@ -38,10 +37,6 @@ public class FishSauceBottleItem extends BlockItem {
 		int next = Math.max(0, getRemainingUses(stack) - amount);
 		VnModDurabilityUtil.syncDurability(stack, next, max);
 		return next <= 0;
-	}
-
-	public static ItemStack createEmptyBottle() {
-		return new ItemStack(Items.GLASS_BOTTLE);
 	}
 
 	//? if >=1.21.5 {

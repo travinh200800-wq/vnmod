@@ -5,10 +5,8 @@ import com.condoi.vnmod.core.ModRegistry;
 /*import com.mojang.serialization.MapCodec;
 *///?}
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
-import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
 import com.condoi.vnmod.feature.teaset.blockentity.PlateBlockEntity;
 import com.condoi.vnmod.feature.teaset.blockentity.PlasticTableBlockEntity;
-import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
 import com.condoi.vnmod.feature.teaset.item.WaterJugItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

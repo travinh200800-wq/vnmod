@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.function.BiFunction;
-import java.util.function.Supplier;
 
 /**
  * Loader abstraction separating Fabric, NeoForge, and Forge lifecycle, registry,
@@ -59,10 +58,6 @@ public interface VnModPlatform {
 	void sendOpenTeaCartChest(BlockPos pos);
 
 	void registerClientHooks();
-
-	default boolean isClientLoaded() {
-		return false;
-	}
 
 	/**
 	 * Gives or drops an item into a player's inventory safely across MC versions.

@@ -100,48 +100,8 @@ public final class VnModStationRecipes {
 		};
 	}
 
-	public static void clearCache() {
-		CACHE.clear();
-	}
-
 	public static List<StationRecipe> getRecipes(StationId station) {
 		return CACHE.computeIfAbsent(station, VnModStationRecipes::loadFromJson);
-	}
-
-	/**
-	 * Tra cuu nhanh cong thuc phu hop voi vat pham dau vao (ho tro cho cac BlockEntity sau nay).
-	 */
-	public static StationRecipe findFirstMatch(StationId station, ItemStack primaryInput) {
-		if (primaryInput.isEmpty()) {
-			return null;
-		}
-		for (StationRecipe recipe : getRecipes(station)) {
-			if (recipe.inputs().isEmpty()) {
-				continue;
-			}
-			for (ItemStack candidate : recipe.inputs().get(0)) {
-				if (matchesInput(primaryInput, candidate)) {
-					return recipe;
-				}
-			}
-		}
-		return null;
-	}
-
-	private static boolean matchesInput(ItemStack actual, ItemStack candidate) {
-		if (!actual.is(candidate.getItem())) {
-			return false;
-		}
-		if (actual.is(SpiceFeature.ROASTED_RICE)) {
-			return RoastedRiceItem.getState(actual) == RoastedRiceItem.getState(candidate);
-		}
-		if (actual.is(SpiceFeature.GLASS_JAR_ITEM)) {
-			return KitchenJarItem.getContents(actual) == KitchenJarItem.getContents(candidate);
-		}
-		if (actual.is(SpiceFeature.BASTING_BRUSH)) {
-			return BastingBrushItem.isCoated(actual) == BastingBrushItem.isCoated(candidate);
-		}
-		return true;
 	}
 
 	private static List<StationRecipe> loadFromJson(StationId station) {

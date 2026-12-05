@@ -51,10 +51,6 @@ public class RoastedRiceItem extends Item {
 		return stack.is(SpiceFeature.ROASTED_RICE) && getState(stack) == STATE_HOT;
 	}
 
-	public static boolean isBurnt(ItemStack stack) {
-		return stack.is(SpiceFeature.ROASTED_RICE) && getState(stack) == STATE_BURNT;
-	}
-
 	public static ItemStack create(int state, int count) {
 		ItemStack stack = new ItemStack(SpiceFeature.ROASTED_RICE, count);
 		if (state == STATE_HOT || state == STATE_BURNT) {

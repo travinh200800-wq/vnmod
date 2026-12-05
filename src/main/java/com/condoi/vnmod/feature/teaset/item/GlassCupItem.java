@@ -1,6 +1,5 @@
 package com.condoi.vnmod.feature.teaset.item;
 
-import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;

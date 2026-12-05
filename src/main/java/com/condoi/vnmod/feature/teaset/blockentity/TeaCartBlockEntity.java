@@ -11,7 +11,6 @@ import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.TeaStallRegistry;
-import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
 import com.condoi.vnmod.feature.teaset.block.TeaCartBlock;
 import com.condoi.vnmod.feature.teaset.block.TeaCartBlock.TeapotState;
 import com.condoi.vnmod.feature.teaset.item.AluminumTeapotItem;
@@ -175,10 +174,6 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 		return hasTeapot() || stoveMode != StoveMode.NONE;
 	}
 
-	public StoveMode getStoveMode() {
-		return stoveMode;
-	}
-
 	public CookingPotBlockEntity.PotState getPotState() {
 		return potState;
 	}
@@ -196,15 +191,6 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 			return ItemStack.EMPTY;
 		}
 		return FirewoodPileBlockEntity.toResultStack(roastTypes[slot], roastTicks[slot]);
-	}
-
-	public boolean hasReadyOrBurntRoast() {
-		for (int i = 0; i < MAX_ROAST_SLOTS; i++) {
-			if (roastTypes[i] > 0 && roastTicks[i] >= FirewoodPileBlockEntity.COOK_READY_TICKS) {
-				return true;
-			}
-		}
-		return false;
 	}
 
 	public int getMaxRoastPercent() {
@@ -358,10 +344,6 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 
 	public boolean hasCuttingBoard() {
 		return boardType > 0;
-	}
-
-	public int getCuttingBoardType() {
-		return boardType;
 	}
 
 	public int getBoardItemCode() {
@@ -1046,21 +1028,6 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 	}
 
 	public record CigaretteSale(ItemStack cigaretteStack, int priceEmeralds) {
-	}
-
-	public static int getDrinkPrice(ItemStack cup) {
-		if (cup.isEmpty()) {
-			return 0;
-		}
-		if (cup.is(TeaSetFeature.GLASS_CUP.asItem())) {
-			return switch (GlassCupItem.getLiquid(cup)) {
-				case SWEET_TEA -> 3;
-				case TEA -> 2;
-				case WATER, SUGAR -> 1;
-				case NONE -> 0;
-			};
-		}
-		return 1;
 	}
 
 	public static int getCigarettePrice(net.minecraft.world.item.Item cig) {

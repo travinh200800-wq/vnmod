@@ -4,7 +4,6 @@ import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity.PotState;
-import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
 import com.condoi.vnmod.feature.spice.block.KitchenJarBlock.JarContents;
 import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.spice.item.KitchenJarItem;

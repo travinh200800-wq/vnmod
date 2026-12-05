@@ -44,12 +44,4 @@ public final class VnModDurabilityUtil {
 		}
 		stack.setDamageValue(max - clamped);
 	}
-
-	/**
-	 * Xoa thanh do ben (khi item rong nhu hu thuy tinh rong).
-	 */
-	public static void clearDurability(ItemStack stack) {
-		stack.remove(DataComponents.DAMAGE);
-		stack.remove(DataComponents.MAX_DAMAGE);
-	}
 }

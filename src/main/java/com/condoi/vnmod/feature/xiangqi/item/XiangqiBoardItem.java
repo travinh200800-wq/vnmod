@@ -1,6 +1,5 @@
 package com.condoi.vnmod.feature.xiangqi.item;
 
-import com.condoi.vnmod.feature.xiangqi.logic.XiangqiBoardState;
 import com.condoi.vnmod.feature.xiangqi.logic.XiangqiPiece;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
