@@ -1,10 +1,15 @@
 package com.condoi.vnmod.feature.spice;
 
+import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.core.block.PepperCropBlock;
 import com.condoi.vnmod.core.block.VnCropBlock;
-import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.spice.block.RiceCropBlock;
+import com.condoi.vnmod.feature.spice.block.WoodEarMushroomBlock;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import com.condoi.vnmod.feature.spice.entity.ShrimpEntity;
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -16,9 +21,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
 /**
- * Spawns natural, easy-to-find mature wild clumps of all 15 Vietnamese spice, tree & sweet potato plants
- * strictly on lush GRASS_BLOCK (never coarse_dirt, sand, or water) when new Overworld chunks generate.
+ * Spawns natural, sparse mature wild clumps of ALL Vietnamese crops (including any crops added in the future)
+ * strictly on lush GRASS_BLOCK (plus wild flooded rice along shallow water edges), Salt Ore veins, and wild Shrimp pods.
  */
 public final class WildSpiceSpawner {
 	private WildSpiceSpawner() {
@@ -43,37 +53,48 @@ public final class WildSpiceSpawner {
 			spawnWildShrimpPod(level, chunk, random);
 		}
 
-		// Natural wild flooded rice patches along shallow river/swamp water edges!
-		if (SpiceFeature.RICE_CROP != null && random.nextInt(3) == 0) {
+		// Sparse natural wild flooded rice patches along shallow river/swamp water edges (~1 in 6 chunks)
+		if (SpiceFeature.RICE_CROP != null && random.nextInt(6) == 0) {
 			spawnWildRicePatch(chunk, random);
 		}
 
-		// ~1 in 3 Overworld chunks spawns 1 neat natural clump of a Vietnamese plant
-		if (random.nextInt(3) != 0) {
+		// Sparse natural Wood Ear Mushrooms (Nấm Mèo) growing on Overworld tree trunks (~1 in 5 chunks)
+		if (SpiceFeature.WOOD_EAR_MUSHROOM_CROP != null && random.nextInt(5) == 0) {
+			spawnWildWoodEarMushrooms(chunk, random);
+		}
+
+		// Sparse natural land crop clump (~1 in 7 Overworld chunks) covering ALL registered crops
+		if (random.nextInt(7) != 0) {
 			return;
 		}
 
-		int species = random.nextInt(21);
-		BlockState plantState = pickMatureState(species);
+		List<Block> weightedPool = buildWeightedLandCropPool();
+		if (weightedPool.isEmpty()) {
+			return;
+		}
+
+		Block chosen = weightedPool.get(random.nextInt(weightedPool.size()));
+		BlockState plantState = matureStateOf(chosen);
 		if (plantState == null) {
 			return;
 		}
 
 		int attempts;
 		int maxPlaced;
-		int radius;
-		if (species == 8) {
-			attempts = 10;
-			maxPlaced = 2 + random.nextInt(2);
-			radius = 5;
-		} else if (species == 9 || species == 10) {
-			attempts = 14;
-			maxPlaced = 3 + random.nextInt(3);
-			radius = 4;
+		int radius = 3;
+		if (chosen == SpiceFeature.LIME_TREE) {
+			attempts = 6;
+			maxPlaced = 1 + random.nextInt(2); // 1-2 trees
+		} else if (chosen == SpiceFeature.PEPPER_CROP
+				|| chosen == SpiceFeature.PINK_PEPPER_CROP
+				|| chosen == TeaSetFeature.TEA_BUSH
+				|| chosen == TobaccoFeature.TOBACCO_CROP
+				|| chosen == TobaccoFeature.RUSTIC_TOBACCO_CROP) {
+			attempts = 8;
+			maxPlaced = 2 + random.nextInt(2); // 2-3 bushes/vines
 		} else {
-			attempts = 20;
-			maxPlaced = 6 + random.nextInt(5);
-			radius = 4;
+			attempts = 10;
+			maxPlaced = 2 + random.nextInt(3); // 2-4 plants
 		}
 
 		int centerLocalX = 4 + random.nextInt(8);
@@ -113,7 +134,65 @@ public final class WildSpiceSpawner {
 		}
 	}
 
+	/**
+	 * Dynamically collects EVERY land crop in VNMOD (including all newly added & future VnCropBlock subclasses).
+	 * Crops without legacy JSON placed_features get weight 2 so every species appears at a balanced rate.
+	 */
+	private static List<Block> buildWeightedLandCropPool() {
+		Set<Block> unique = new LinkedHashSet<>();
 
+		// Auto-discovered VnCropBlock instances (covers all existing & future crops automatically!)
+		for (Block block : VnCropBlock.getAllRegisteredCrops()) {
+			if (block != null && !(block instanceof RiceCropBlock)) {
+				unique.add(block);
+			}
+		}
+
+		// Explicit fallback for PepperCropBlock (does not extend VnCropBlock)
+		if (SpiceFeature.PEPPER_CROP != null) {
+			unique.add(SpiceFeature.PEPPER_CROP);
+		}
+
+		List<Block> weighted = new ArrayList<>(unique.size() * 2);
+		for (Block block : unique) {
+			weighted.add(block);
+			if (!hasLegacyJsonPlacedFeature(block)) {
+				// Newer/future crops without a JSON placed_feature get weight 2 to match legacy JSON crops
+				weighted.add(block);
+			}
+		}
+		return weighted;
+	}
+
+	private static boolean hasLegacyJsonPlacedFeature(Block block) {
+		return block == TeaSetFeature.TEA_BUSH
+				|| block == TobaccoFeature.TOBACCO_CROP
+				|| block == TobaccoFeature.RUSTIC_TOBACCO_CROP
+				|| block == SpiceFeature.CHILI_CROP
+				|| block == SpiceFeature.SHALLOT_CROP
+				|| block == SpiceFeature.GARLIC_CROP
+				|| block == SpiceFeature.GINGER_CROP
+				|| block == SpiceFeature.LEMONGRASS_CROP
+				|| block == SpiceFeature.GALANGAL_CROP
+				|| block == SpiceFeature.TURMERIC_CROP
+				|| block == SpiceFeature.CHIVES_CROP
+				|| block == SpiceFeature.LIME_TREE
+				|| block == SpiceFeature.PEPPER_CROP
+				|| block == SpiceFeature.PINK_PEPPER_CROP;
+	}
+
+	private static BlockState matureStateOf(Block block) {
+		if (block == null) {
+			return null;
+		}
+		if (block instanceof PepperCropBlock) {
+			return block.defaultBlockState().setValue(PepperCropBlock.AGE, 4);
+		}
+		if (block instanceof VnCropBlock) {
+			return block.defaultBlockState().setValue(VnCropBlock.AGE, VnCropBlock.MAX_AGE);
+		}
+		return block.defaultBlockState();
+	}
 
 	private static void spawnSaltOreVeins(LevelChunk chunk, RandomSource random) {
 		ChunkPos cpos = chunk.getPos();
@@ -151,7 +230,11 @@ public final class WildSpiceSpawner {
 		}
 
 		if (totalPlaced > 0) {
+			//? if >=1.21.2 {
 			chunk.markUnsaved();
+			//?} else {
+			/*chunk.setUnsaved(true);
+			*///?}
 		}
 	}
 
@@ -230,7 +313,7 @@ public final class WildSpiceSpawner {
 				.setValue(VnCropBlock.AGE, VnCropBlock.MAX_AGE)
 				.setValue(RiceCropBlock.WATERLOGGED, true);
 		int placed = 0;
-		for (int attempt = 0; attempt < 24 && placed < 7; attempt++) {
+		for (int attempt = 0; attempt < 14 && placed < 4; attempt++) {
 			int lx = Math.max(0, Math.min(15, cx + random.nextInt(7) - 3));
 			int lz = Math.max(0, Math.min(15, cz + random.nextInt(7) - 3));
 			int wx = minX + lx;
@@ -250,39 +333,40 @@ public final class WildSpiceSpawner {
 		}
 	}
 
-	private static BlockState pickMatureState(int idx) {
-		return switch (idx) {
-			case 0 -> matureCrop(SpiceFeature.CHILI_CROP);
-			case 1 -> matureCrop(SpiceFeature.SHALLOT_CROP);
-			case 2 -> matureCrop(SpiceFeature.GARLIC_CROP);
-			case 3 -> matureCrop(SpiceFeature.GINGER_CROP);
-			case 4 -> matureCrop(SpiceFeature.LEMONGRASS_CROP);
-			case 5 -> matureCrop(SpiceFeature.GALANGAL_CROP);
-			case 6 -> matureCrop(SpiceFeature.TURMERIC_CROP);
-			case 7 -> matureCrop(SpiceFeature.CHIVES_CROP);
-			case 8 -> matureCrop(SpiceFeature.LIME_TREE);
-			case 9 -> SpiceFeature.PEPPER_CROP != null
-					? SpiceFeature.PEPPER_CROP.defaultBlockState().setValue(PepperCropBlock.AGE, 4)
-					: null;
-			case 10 -> matureCrop(SpiceFeature.PINK_PEPPER_CROP);
-			case 11 -> matureCrop(SpiceFeature.YELLOW_SWEET_POTATO_CROP);
-			case 12 -> matureCrop(SpiceFeature.PURPLE_SWEET_POTATO_CROP);
-			case 13 -> matureCrop(SpiceFeature.WHITE_SWEET_POTATO_CROP);
-			case 14 -> matureCrop(SpiceFeature.HONEY_SWEET_POTATO_CROP);
-			case 15 -> matureCrop(SpiceFeature.CORN_CROP);
-			case 16 -> matureCrop(SpiceFeature.SOYBEAN_CROP);
-			case 17 -> matureCrop(SpiceFeature.PEANUT_CROP);
-			case 18 -> matureCrop(SpiceFeature.MUNG_BEAN_CROP);
-			case 19 -> matureCrop(SpiceFeature.BLACK_BEAN_CROP);
-			case 20 -> matureCrop(SpiceFeature.RED_BEAN_CROP);
-			default -> null;
-		};
-	}
-
-	private static BlockState matureCrop(Block block) {
-		if (block == null) {
-			return null;
+	private static void spawnWildWoodEarMushrooms(LevelChunk chunk, RandomSource random) {
+		int minX = chunk.getPos().getMinBlockX();
+		int minZ = chunk.getPos().getMinBlockZ();
+		int placed = 0;
+		int maxClusters = 1 + random.nextInt(3); // 1-3 clusters on logs in this chunk
+		Direction[] horizontals = { Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST };
+		for (int attempt = 0; attempt < 28 && placed < maxClusters; attempt++) {
+			int lx = 1 + random.nextInt(14);
+			int lz = 1 + random.nextInt(14);
+			int wx = minX + lx;
+			int wz = minZ + lz;
+			int surfaceY = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, lx, lz);
+			for (int dy = 1; dy <= 4 && placed < maxClusters; dy++) {
+				BlockPos logPos = new BlockPos(wx, surfaceY + dy - 2, wz);
+				if (!chunk.getBlockState(logPos).is(BlockTags.LOGS)) {
+					continue;
+				}
+				Direction side = horizontals[random.nextInt(4)];
+				BlockPos attachPos = logPos.relative(side);
+				int ax = attachPos.getX() - minX;
+				int az = attachPos.getZ() - minZ;
+				if (ax < 0 || ax > 15 || az < 0 || az > 15) continue;
+				if (!chunk.getBlockState(attachPos).isAir()) continue;
+				BlockState mushroom = SpiceFeature.WOOD_EAR_MUSHROOM_CROP.defaultBlockState()
+						.setValue(WoodEarMushroomBlock.FACING, side.getOpposite())
+						.setValue(WoodEarMushroomBlock.AGE, WoodEarMushroomBlock.MAX_AGE);
+				//? if >=1.21.5 {
+				chunk.setBlockState(attachPos, mushroom, 0);
+				//?} else {
+				/*chunk.setBlockState(attachPos, mushroom, false);
+				*///?}
+				placed++;
+				break;
+			}
 		}
-		return block.defaultBlockState().setValue(VnCropBlock.AGE, VnCropBlock.MAX_AGE);
 	}
 }

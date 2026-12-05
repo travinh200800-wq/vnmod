@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "open=true,steaming=false": {
+      "model": "vnmod:block/steamer_open"
+    },
+    "open=true,steaming=true": {
+      "model": "vnmod:block/steamer_open"
+    },
+    "open=false,steaming=false": {
+      "model": "vnmod:block/steamer_closed"
+    },
+    "open=false,steaming=true": {
+      "model": "vnmod:block/steamer_closed"
+    }
+  }
+}

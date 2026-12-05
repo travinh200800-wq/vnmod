@@ -84,6 +84,38 @@
       "apply": {
         "model": "vnmod:block/drying_roasted_rice_cooled"
       }
+    },
+    {
+      "when": {
+        "content": "wood_ear_fresh"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_wood_ear_fresh"
+      }
+    },
+    {
+      "when": {
+        "content": "wood_ear_dried"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_wood_ear_dried"
+      }
+    },
+    {
+      "when": {
+        "content": "arrowroot_starch"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_arrowroot_starch"
+      }
+    },
+    {
+      "when": {
+        "content": "glass_noodles"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_glass_noodles"
+      }
     }
   ]
 }

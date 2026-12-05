@@ -1,5 +1,6 @@
 package com.condoi.vnmod.feature.teaset.item;
 
+import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.teaset.TeaEffects;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
@@ -12,6 +13,8 @@ import net.minecraft.world.InteractionResult;
 //? if <1.21.2 {
 /*import net.minecraft.world.InteractionResultHolder;
 *///?}
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -117,6 +120,14 @@ public class GlassCupItem extends BlockItem {
 			case WATER, SUGAR -> TeaEffects.drinkFilteredWater(level, player);
 			case TEA -> TeaEffects.drinkIcedTea(level, player, hasIce);
 			case SWEET_TEA -> TeaEffects.drinkSweetTea(level, player, hasIce);
+			case HOT_SOY_MILK -> {
+				player.getFoodData().eat(5, 0.6f);
+				player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0));
+			}
+			case COLD_SOY_MILK -> {
+				player.getFoodData().eat(5, 0.6f);
+				player.addEffect(new MobEffectInstance(MobEffects.SPEED, 240, 0));
+			}
 			case NONE -> {
 			}
 		}
@@ -131,6 +142,8 @@ public class GlassCupItem extends BlockItem {
 			case SWEET_TEA -> Component.translatable(ice ? "item.vnmod.glass_cup.iced_sweet_tea" : "item.vnmod.glass_cup.sweet_tea");
 			case SUGAR -> Component.translatable(ice ? "item.vnmod.glass_cup.iced_sugar" : "item.vnmod.glass_cup.sugar");
 			case WATER -> Component.translatable(ice ? "item.vnmod.glass_cup.iced_water" : "item.vnmod.glass_cup.water");
+			case HOT_SOY_MILK -> Component.translatable("item.vnmod.hot_soy_milk_cup");
+			case COLD_SOY_MILK -> Component.translatable("item.vnmod.cold_soy_milk_cup");
 			case NONE -> Component.translatable(ice ? "item.vnmod.glass_cup.ice_only" : "block.vnmod.glass_cup");
 		};
 	}
@@ -202,7 +215,9 @@ public class GlassCupItem extends BlockItem {
 		return liquid == GlassLiquid.WATER
 				|| liquid == GlassLiquid.SUGAR
 				|| liquid == GlassLiquid.TEA
-				|| liquid == GlassLiquid.SWEET_TEA;
+				|| liquid == GlassLiquid.SWEET_TEA
+				|| liquid == GlassLiquid.HOT_SOY_MILK
+				|| liquid == GlassLiquid.COLD_SOY_MILK;
 	}
 
 	public static BlockState toBlockState(ItemStack stack) {

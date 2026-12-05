@@ -45,6 +45,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 	public static final int TYPE_PEPPER = 4;       // -> Ground Pepper (2x)
 	public static final int TYPE_COARSE_SALT = 5;  // -> Refined Salt (2x)
 	public static final int TYPE_SOYBEAN = 6;      // -> Ground Soybean (1x)
+	public static final int TYPE_ARROWROOT = 7;    // -> Arrowroot Starch (2x)
 
 	private int inputType = TYPE_NONE;
 	private int inputCount = 0;
@@ -75,6 +76,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 						case TYPE_PEPPER -> MillContent.GROUND_PEPPER;
 						case TYPE_COARSE_SALT -> MillContent.WHITE_RICE;
 						case TYPE_SOYBEAN -> MillContent.THINH;
+						case TYPE_ARROWROOT -> MillContent.WHITE_RICE;
 						default -> MillContent.EMPTY;
 					};
 				} else if (inputCount > 0) {
@@ -85,6 +87,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 						case TYPE_PEPPER -> MillContent.PEPPER;
 						case TYPE_COARSE_SALT -> MillContent.WHITE_RICE;
 						case TYPE_SOYBEAN -> MillContent.THINH;
+						case TYPE_ARROWROOT -> MillContent.WHITE_RICE;
 						default -> MillContent.EMPTY;
 					};
 				}
@@ -102,6 +105,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 		if (stack.is(SpiceFeature.BLACK_PEPPER) || stack.is(SpiceFeature.PINK_PEPPERCORN)) return TYPE_PEPPER;
 		if (stack.is(SpiceFeature.COARSE_SALT)) return TYPE_COARSE_SALT;
 		if (stack.is(SpiceFeature.SOYBEAN)) return TYPE_SOYBEAN;
+		if (stack.is(SpiceFeature.ARROWROOT)) return TYPE_ARROWROOT;
 		return TYPE_NONE;
 	}
 
@@ -134,7 +138,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 
 	private static int getYieldForType(int type) {
 		if (type == TYPE_ROASTED_RICE) return 8;
-		if (type == TYPE_PEPPER || type == TYPE_COARSE_SALT) return 2;
+		if (type == TYPE_PEPPER || type == TYPE_COARSE_SALT || type == TYPE_ARROWROOT) return 2;
 		return 1;
 	}
 
@@ -160,6 +164,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 			case TYPE_PEPPER -> new ItemStack(SpiceFeature.GROUND_PEPPER, count);
 			case TYPE_COARSE_SALT -> new ItemStack(SpiceFeature.SALT, count);
 			case TYPE_SOYBEAN -> new ItemStack(SpiceFeature.GROUND_SOYBEAN, count);
+			case TYPE_ARROWROOT -> new ItemStack(SpiceFeature.ARROWROOT_STARCH, count);
 			default -> ItemStack.EMPTY;
 		};
 	}
@@ -173,6 +178,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 			case TYPE_PEPPER -> new ItemStack(SpiceFeature.BLACK_PEPPER, count);
 			case TYPE_COARSE_SALT -> new ItemStack(SpiceFeature.COARSE_SALT, count);
 			case TYPE_SOYBEAN -> new ItemStack(SpiceFeature.SOYBEAN, count);
+			case TYPE_ARROWROOT -> new ItemStack(SpiceFeature.ARROWROOT, count);
 			default -> ItemStack.EMPTY;
 		};
 	}

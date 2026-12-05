@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "id": "steam_egg_meatloaf",
+      "inputs": [
+        {
+          "item": "vnmod:raw_egg_meatloaf"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:steamed_egg_meatloaf",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.steamer"
+    },
+    {
+      "id": "steam_pork_skin",
+      "inputs": [
+        {
+          "item": "vnmod:pork_skin"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_pork_skin",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.steamer"
+    },
+    {
+      "id": "steam_corn",
+      "inputs": [
+        {
+          "item": "vnmod:corn"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_corn",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.steamer"
+    }
+  ]
+}

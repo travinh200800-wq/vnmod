@@ -1,4 +1,4 @@
-//? if fabric && >=26.3 || neoforge && >=26.3 {
+//? if fabric && >=26.3 || neoforge && >=26.3 || <=1.21.1 {
 package com.condoi.vnmod.compat.jei;
 
 import com.condoi.vnmod.VnMod;
@@ -10,7 +10,12 @@ import java.util.Map;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
+//? if >=26.3 {
 import mezz.jei.api.recipe.types.IRecipeType;
+//?} else {
+/*import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.world.item.ItemStack;
+*///?}
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -21,6 +26,7 @@ import net.minecraft.world.level.ItemLike;
 public final class VnModJeiPlugin implements IModPlugin {
 
 	private static final Identifier UID = Identifier.fromNamespaceAndPath(VnMod.MOD_ID, "jei_plugin");
+	//? if >=26.3 {
 	private static final Map<StationId, IRecipeType<StationRecipe>> TYPES = new EnumMap<>(StationId.class);
 
 	static {
@@ -28,6 +34,15 @@ public final class VnModJeiPlugin implements IModPlugin {
 			TYPES.put(station, IRecipeType.create(VnMod.MOD_ID, station.path(), StationRecipe.class));
 		}
 	}
+	//?} else {
+	/*private static final Map<StationId, RecipeType<StationRecipe>> TYPES = new EnumMap<>(StationId.class);
+
+	static {
+		for (StationId station : StationId.values()) {
+			TYPES.put(station, RecipeType.create(VnMod.MOD_ID, station.path(), StationRecipe.class));
+		}
+	}
+	*///?}
 
 	@Override
 	public Identifier getPluginUid() {
@@ -52,10 +67,17 @@ public final class VnModJeiPlugin implements IModPlugin {
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		for (StationId station : StationId.values()) {
+			//? if >=26.3 {
 			IRecipeType<StationRecipe> type = TYPES.get(station);
 			for (ItemLike workstation : VnModStationRecipes.getWorkstations(station)) {
 				registration.addCraftingStation(type, workstation);
 			}
+			//?} else {
+			/*RecipeType<StationRecipe> type = TYPES.get(station);
+			for (ItemLike workstation : VnModStationRecipes.getWorkstations(station)) {
+				registration.addRecipeCatalyst(new ItemStack(workstation), type);
+			}
+			*///?}
 		}
 	}
 }

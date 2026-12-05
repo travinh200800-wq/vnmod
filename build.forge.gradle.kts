@@ -28,6 +28,10 @@ repositories {
 
 dependencies {
     implementation(minecraft.dependency("net.minecraftforge:forge:$mcVersion-$forgeVersion"))
+    if (mcVersion == "1.21.1" || mcVersion == "1.21") {
+        compileOnly("mezz.jei:jei-1.21.1-common-api:19.21.1.311")
+        compileOnly("mezz.jei:jei-1.21.1-forge-api:19.21.1.311")
+    }
 }
 
 java {
@@ -64,7 +68,9 @@ if (isLegacy) {
 if (isLegacyWorldgen) {
     sourceSets.main.get().resources.exclude(
         "data/vnmod/worldgen/feature/**",
-        "data/vnmod/worldgen/placed_feature/**"
+        "data/vnmod/worldgen/placed_feature/**",
+        "data/vnmod/loot_table/**",
+        "data/vnmod/structure/**"
     )
 }
 if (isPre1214) {

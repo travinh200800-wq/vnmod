@@ -1,0 +1,73 @@
+{
+  "recipes": [
+    {
+      "id": "grill_pork_ribs",
+      "inputs": [
+        {
+          "item": "vnmod:pork_ribs"
+        },
+        [
+          {
+            "item": "minecraft:charcoal"
+          },
+          {
+            "item": "minecraft:coal"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:grilled_pork_ribs",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.charcoal_grill"
+    },
+    {
+      "id": "grill_lean_pork",
+      "inputs": [
+        {
+          "item": "vnmod:lean_pork"
+        },
+        [
+          {
+            "item": "minecraft:charcoal"
+          },
+          {
+            "item": "minecraft:coal"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:cooked_lean_pork",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.charcoal_grill"
+    },
+    {
+      "id": "grill_corn",
+      "inputs": [
+        {
+          "item": "vnmod:corn"
+        },
+        [
+          {
+            "item": "minecraft:charcoal"
+          },
+          {
+            "item": "minecraft:coal"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:roasted_corn",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.charcoal_grill"
+    }
+  ]
+}

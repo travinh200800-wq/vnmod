@@ -42,7 +42,9 @@ public class GlassCupBlock extends Block {
 		WATER("water"),
 		SUGAR("sugar"),
 		TEA("tea"),
-		SWEET_TEA("sweet_tea");
+		SWEET_TEA("sweet_tea"),
+		HOT_SOY_MILK("hot_soy_milk"),
+		COLD_SOY_MILK("cold_soy_milk");
 
 		private final String name;
 

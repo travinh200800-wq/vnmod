@@ -1,0 +1,593 @@
+{
+  "credit": "VN Mod - 3D Peanut",
+  "textures": {
+    "particle": "vnmod:block/peanut_shell",
+    "bean": "vnmod:block/peanut_shell"
+  },
+  "elements": [
+    {
+      "name": "peanut1_lobe_a",
+      "from": [
+        3.8,
+        0.0,
+        5.4
+      ],
+      "to": [
+        7.3,
+        2.9,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          1.4,
+          7.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "peanut1_waist",
+      "from": [
+        7.1,
+        0.3,
+        5.9
+      ],
+      "to": [
+        8.9,
+        2.5,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          1.4,
+          7.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "peanut1_lobe_b",
+      "from": [
+        8.7,
+        0.0,
+        5.3
+      ],
+      "to": [
+        12.3,
+        3.0,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          1.4,
+          7.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "peanut2_lobe_a",
+      "from": [
+        5.0,
+        0.0,
+        9.0
+      ],
+      "to": [
+        7.9,
+        2.4,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.5,
+          1.2,
+          10.3
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "peanut2_waist",
+      "from": [
+        7.7,
+        0.25,
+        9.4
+      ],
+      "to": [
+        9.2,
+        2.1,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.5,
+          1.2,
+          10.3
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "peanut2_lobe_b",
+      "from": [
+        9.0,
+        0.0,
+        9.0
+      ],
+      "to": [
+        11.8,
+        2.5,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.5,
+          1.2,
+          10.3
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.8,
+        1.2
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.8,
+        1.2
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        16,
+        32,
+        -6
+      ],
+      "translation": [
+        1.4,
+        3.8,
+        0.4
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        16,
+        32,
+        -6
+      ],
+      "translation": [
+        1.4,
+        3.8,
+        0.4
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2.2,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "gui": {
+      "rotation": [
+        36,
+        38,
+        0
+      ],
+      "translation": [
+        0,
+        3.4,
+        0
+      ],
+      "scale": [
+        1.35,
+        1.35,
+        1.35
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

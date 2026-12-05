@@ -1,0 +1,147 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "vnmod:block/arrowroot_starch",
+    "mat": "vnmod:block/arrowroot_starch"
+  },
+  "elements": [
+    {
+      "name": "s_base",
+      "from": [
+        3.0,
+        0.8,
+        3.0
+      ],
+      "to": [
+        13.0,
+        1.4,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    },
+    {
+      "name": "s_top",
+      "from": [
+        4.5,
+        1.4,
+        4.5
+      ],
+      "to": [
+        11.5,
+        1.9,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    }
+  ]
+}

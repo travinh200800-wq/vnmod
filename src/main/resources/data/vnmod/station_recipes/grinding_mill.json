@@ -100,6 +100,21 @@
         }
       ],
       "note": "jei.vnmod.note.grinding_mill_power"
+    },
+    {
+      "id": "grind_arrowroot",
+      "inputs": [
+        {
+          "item": "vnmod:arrowroot"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:arrowroot_starch",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill"
     }
   ]
 }

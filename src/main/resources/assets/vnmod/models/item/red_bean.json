@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "vnmod:item/red_bean"
-  }
+  "parent": "vnmod:item/red_bean_3d"
 }

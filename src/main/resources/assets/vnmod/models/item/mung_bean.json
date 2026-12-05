@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "vnmod:item/mung_bean"
-  }
+  "parent": "vnmod:item/mung_bean_3d"
 }

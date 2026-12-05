@@ -12,11 +12,20 @@
         "block_state_property": "ice_uses",
         "cases": [
           {
-            "when": ["1", "2", "3"],
-            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_ice" }
+            "when": [
+              "1",
+              "2",
+              "3"
+            ],
+            "model": {
+              "type": "minecraft:model",
+              "model": "vnmod:block/glass_cup_ice"
+            }
           }
         ],
-        "fallback": { "type": "minecraft:empty" }
+        "fallback": {
+          "type": "minecraft:empty"
+        }
       },
       {
         "type": "minecraft:select",
@@ -25,22 +34,50 @@
         "cases": [
           {
             "when": "water",
-            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_liquid_sugar" }
+            "model": {
+              "type": "minecraft:model",
+              "model": "vnmod:block/glass_cup_liquid_sugar"
+            }
           },
           {
             "when": "sugar",
-            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_liquid_sugar" }
+            "model": {
+              "type": "minecraft:model",
+              "model": "vnmod:block/glass_cup_liquid_sugar"
+            }
           },
           {
             "when": "tea",
-            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_liquid_tea" }
+            "model": {
+              "type": "minecraft:model",
+              "model": "vnmod:block/glass_cup_liquid_tea"
+            }
           },
           {
             "when": "sweet_tea",
-            "model": { "type": "minecraft:model", "model": "vnmod:block/glass_cup_liquid_sweet_tea" }
+            "model": {
+              "type": "minecraft:model",
+              "model": "vnmod:block/glass_cup_liquid_sweet_tea"
+            }
+          },
+          {
+            "when": "hot_soy_milk",
+            "model": {
+              "type": "minecraft:model",
+              "model": "vnmod:block/glass_cup_liquid_soy_milk"
+            }
+          },
+          {
+            "when": "cold_soy_milk",
+            "model": {
+              "type": "minecraft:model",
+              "model": "vnmod:block/glass_cup_liquid_soy_milk"
+            }
           }
         ],
-        "fallback": { "type": "minecraft:empty" }
+        "fallback": {
+          "type": "minecraft:empty"
+        }
       }
     ]
   }

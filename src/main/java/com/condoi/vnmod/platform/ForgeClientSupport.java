@@ -29,7 +29,6 @@ final class ForgeClientSupport {
 				ForgeModEntrypoint.INSTANCE.sendOpenTeaCartChest(event.getPos());
 			}
 			event.setCancellationResult(InteractionResult.SUCCESS);
-			event.setCanceled(true);
 			return true;
 		}
 		return false;

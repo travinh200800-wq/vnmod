@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:lean_pork",
+    "vnmod:sliced_wood_ear_mushroom",
+    "vnmod:chopped_glass_noodles",
+    "minecraft:egg",
+    "vnmod:chopped_scallion"
+  ],
+  "result": {
+    "id": "vnmod:raw_egg_meatloaf",
+    "count": 2
+  }
+}

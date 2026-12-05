@@ -1,0 +1,608 @@
+{
+  "credit": "VN Mod - 3D glass_noodles",
+  "textures": {
+    "particle": "vnmod:block/glass_noodles_dry",
+    "mat": "vnmod:block/glass_noodles_dry"
+  },
+  "elements": [
+    {
+      "name": "coil_1",
+      "from": [
+        3.5,
+        0.0,
+        4.8
+      ],
+      "to": [
+        12.5,
+        1.2,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    },
+    {
+      "name": "coil_2",
+      "from": [
+        3.2,
+        0.0,
+        6.4
+      ],
+      "to": [
+        12.8,
+        1.2,
+        7.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    },
+    {
+      "name": "coil_3",
+      "from": [
+        3.4,
+        0.0,
+        8.2
+      ],
+      "to": [
+        12.6,
+        1.2,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    },
+    {
+      "name": "coil_4",
+      "from": [
+        3.6,
+        0.0,
+        10.0
+      ],
+      "to": [
+        12.4,
+        1.2,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    },
+    {
+      "name": "coil_top1",
+      "from": [
+        4.2,
+        1.2,
+        5.6
+      ],
+      "to": [
+        11.8,
+        2.4,
+        7.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    },
+    {
+      "name": "coil_top2",
+      "from": [
+        4.2,
+        1.2,
+        8.4
+      ],
+      "to": [
+        11.8,
+        2.4,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    },
+    {
+      "name": "tie_band",
+      "from": [
+        7.2,
+        -0.1,
+        4.5
+      ],
+      "to": [
+        8.8,
+        2.6,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.6,
+        1.2
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.6,
+        1.2
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        16,
+        32,
+        -6
+      ],
+      "translation": [
+        1.4,
+        3.6,
+        0.4
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        16,
+        32,
+        -6
+      ],
+      "translation": [
+        1.4,
+        3.6,
+        0.4
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2.2,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "gui": {
+      "rotation": [
+        36,
+        38,
+        0
+      ],
+      "translation": [
+        0,
+        3.2,
+        0
+      ],
+      "scale": [
+        1.28,
+        1.28,
+        1.28
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

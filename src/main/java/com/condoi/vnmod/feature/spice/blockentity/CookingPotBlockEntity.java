@@ -117,7 +117,7 @@ public class CookingPotBlockEntity extends BlockEntity {
 
 	public static int getMaxCapacityForCode(int code) {
 		return switch (code) {
-			case 6, 7, 9 -> MAX_PORK_SKIN;
+			case 6, 7, 9, 10 -> MAX_PORK_SKIN;
 			case 5 -> MAX_CORN;
 			case 1, 2, 3, 4 -> MAX_SWEET_POTATO;
 			default -> MAX_SWEET_POTATO;
@@ -129,6 +129,7 @@ public class CookingPotBlockEntity extends BlockEntity {
 			case 6 -> "message.vnmod.cooking_pot.item.pork_skin";
 			case 7 -> "message.vnmod.cooking_pot.item.raw_salt";
 			case 9 -> "message.vnmod.cooking_pot.item.soybean";
+			case 10 -> "message.vnmod.cooking_pot.item.glass_noodles";
 			case 5 -> "message.vnmod.cooking_pot.item.corn";
 			case 1, 2, 3, 4 -> "message.vnmod.cooking_pot.item.sweet_potato";
 			default -> "message.vnmod.cooking_pot.item.generic";
@@ -145,6 +146,9 @@ public class CookingPotBlockEntity extends BlockEntity {
 		if (stack.is(SpiceFeature.GROUND_SOYBEAN)) {
 			return 9;
 		}
+		if (stack.is(SpiceFeature.GLASS_NOODLES)) {
+			return 10;
+		}
 		return FirewoodPileBlockEntity.getTypeCode(stack);
 	}
 
@@ -158,6 +162,7 @@ public class CookingPotBlockEntity extends BlockEntity {
 				case 5 -> SpiceFeature.BOILED_CORN;
 				case 6 -> SpiceFeature.BOILED_PORK_SKIN;
 				case 7 -> SpiceFeature.COARSE_SALT;
+				case 10 -> SpiceFeature.COOKED_GLASS_NOODLES;
 				default -> SpiceFeature.BOILED_YELLOW_SWEET_POTATO;
 			};
 			if (code == 9) {
@@ -174,6 +179,7 @@ public class CookingPotBlockEntity extends BlockEntity {
 			case 6 -> SpiceFeature.PORK_SKIN;
 			case 7 -> SpiceFeature.RAW_SALT;
 			case 9 -> SpiceFeature.GROUND_SOYBEAN;
+			case 10 -> SpiceFeature.GLASS_NOODLES;
 			default -> SpiceFeature.YELLOW_SWEET_POTATO;
 		};
 		return new ItemStack(raw);

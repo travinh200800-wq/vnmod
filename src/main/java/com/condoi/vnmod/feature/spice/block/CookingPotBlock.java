@@ -4,6 +4,7 @@ import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity.PotState;
+import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
 import com.condoi.vnmod.feature.spice.block.KitchenJarBlock.JarContents;
 import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
@@ -369,7 +370,7 @@ public class CookingPotBlock extends BaseEntityBlock {
 					ItemStack taken = pot.tryTakeOne();
 					if (!taken.isEmpty()) {
 						if (consume) stack.shrink(1);
-						ModRegistry.giveItem(player, new ItemStack(SpiceFeature.HOT_SOY_MILK_CUP));
+						ModRegistry.giveItem(player, GlassCupItem.createStack(0, GlassLiquid.HOT_SOY_MILK));
 						level.playSound(null, soundPos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.75f, 1.15f);
 						if (stage != pot.getStage()) {
 							onStageChange.accept(pot.getStage());

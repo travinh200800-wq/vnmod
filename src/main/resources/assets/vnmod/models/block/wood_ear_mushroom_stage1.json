@@ -1,0 +1,243 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "vnmod:block/wood_ear_fresh",
+    "fungus": "vnmod:block/wood_ear_fresh"
+  },
+  "elements": [
+    {
+      "name": "bud_1",
+      "from": [
+        5.2,
+        6.0,
+        0.0
+      ],
+      "to": [
+        8.5,
+        8.4,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "texture": "#fungus"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#fungus"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            12,
+            12
+          ],
+          "texture": "#fungus"
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            13,
+            11
+          ],
+          "texture": "#fungus"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#fungus"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            15,
+            15
+          ],
+          "texture": "#fungus"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.8,
+          7.2,
+          0.0
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "bud_2",
+      "from": [
+        8.0,
+        8.2,
+        0.0
+      ],
+      "to": [
+        11.2,
+        10.3,
+        2.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "texture": "#fungus"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#fungus"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            12,
+            12
+          ],
+          "texture": "#fungus"
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            13,
+            11
+          ],
+          "texture": "#fungus"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#fungus"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            15,
+            15
+          ],
+          "texture": "#fungus"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.6,
+          9.2,
+          0.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "bud_3",
+      "from": [
+        6.2,
+        4.2,
+        0.0
+      ],
+      "to": [
+        9.0,
+        5.8,
+        1.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "texture": "#fungus"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#fungus"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            12,
+            12
+          ],
+          "texture": "#fungus"
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            13,
+            11
+          ],
+          "texture": "#fungus"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#fungus"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            15,
+            15
+          ],
+          "texture": "#fungus"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.6,
+          5.0,
+          0.0
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

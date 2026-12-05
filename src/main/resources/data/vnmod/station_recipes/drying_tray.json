@@ -76,6 +76,36 @@
         }
       ],
       "note": "jei.vnmod.note.drying_tray_cool"
+    },
+    {
+      "id": "dry_wood_ear_mushroom",
+      "inputs": [
+        {
+          "item": "vnmod:wood_ear_mushroom"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:dried_wood_ear_mushroom",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
+    },
+    {
+      "id": "dry_glass_noodles",
+      "inputs": [
+        {
+          "item": "vnmod:arrowroot_starch"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_noodles",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
     }
   ]
 }

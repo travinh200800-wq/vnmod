@@ -104,6 +104,68 @@
         }
       ],
       "note": "jei.vnmod.note.brush_scallion_oil"
+    },
+    {
+      "id": "slice_wood_ear_mushroom",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:wood_ear_mushroom"
+          },
+          {
+            "item": "vnmod:dried_wood_ear_mushroom"
+          }
+        ],
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:sliced_wood_ear_mushroom",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "chop_glass_noodles",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:cooked_glass_noodles"
+          },
+          {
+            "item": "vnmod:glass_noodles"
+          }
+        ],
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:chopped_glass_noodles",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
     }
   ]
 }

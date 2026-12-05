@@ -34,6 +34,12 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 	public static final int CODE_SCALLION_CORN = 5;
 	public static final int CODE_BOILED_PORK_SKIN = 6;
 	public static final int CODE_SHREDDED_PORK_SKIN = 7;
+	public static final int CODE_WOOD_EAR = 8;
+	public static final int CODE_DRIED_WOOD_EAR = 9;
+	public static final int CODE_SLICED_WOOD_EAR = 10;
+	public static final int CODE_COOKED_GLASS_NOODLES = 11;
+	public static final int CODE_DRY_GLASS_NOODLES = 12;
+	public static final int CODE_CHOPPED_GLASS_NOODLES = 13;
 
 	private int itemCode = CODE_EMPTY;
 	private int itemCount = 0;
@@ -47,7 +53,7 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 	}
 
 	public boolean canChop() {
-		return (itemCode == CODE_SCALLION || itemCode == CODE_PORKCHOP || itemCode == CODE_BOILED_PORK_SKIN) && itemCount > 0;
+		return (itemCode == CODE_SCALLION || itemCode == CODE_PORKCHOP || itemCode == CODE_BOILED_PORK_SKIN || itemCode == CODE_WOOD_EAR || itemCode == CODE_DRIED_WOOD_EAR || itemCode == CODE_COOKED_GLASS_NOODLES || itemCode == CODE_DRY_GLASS_NOODLES) && itemCount > 0;
 	}
 
 	public boolean canBrushCorn() {
@@ -55,7 +61,7 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 	}
 
 	public static boolean isPlaceable(ItemStack stack) {
-		return stack.is(SpiceFeature.SCALLION) || stack.is(Items.PORKCHOP) || stack.is(SpiceFeature.ROASTED_CORN) || stack.is(SpiceFeature.BOILED_PORK_SKIN);
+		return stack.is(SpiceFeature.SCALLION) || stack.is(Items.PORKCHOP) || stack.is(SpiceFeature.ROASTED_CORN) || stack.is(SpiceFeature.BOILED_PORK_SKIN) || stack.is(SpiceFeature.WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.DRIED_WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.COOKED_GLASS_NOODLES) || stack.is(SpiceFeature.GLASS_NOODLES);
 	}
 
 	public boolean tryPlace(ItemStack stack) {
@@ -86,6 +92,30 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 			sync();
 			return true;
 		}
+		if (stack.is(SpiceFeature.WOOD_EAR_MUSHROOM)) {
+			itemCode = CODE_WOOD_EAR;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(SpiceFeature.DRIED_WOOD_EAR_MUSHROOM)) {
+			itemCode = CODE_DRIED_WOOD_EAR;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(SpiceFeature.COOKED_GLASS_NOODLES)) {
+			itemCode = CODE_COOKED_GLASS_NOODLES;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(SpiceFeature.GLASS_NOODLES)) {
+			itemCode = CODE_DRY_GLASS_NOODLES;
+			itemCount = 1;
+			sync();
+			return true;
+		}
 		return false;
 	}
 
@@ -103,6 +133,18 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 		}
 		if (itemCode == CODE_BOILED_PORK_SKIN && itemCount > 0) {
 			itemCode = CODE_SHREDDED_PORK_SKIN;
+			itemCount = 2;
+			sync();
+			return List.of();
+		}
+		if ((itemCode == CODE_WOOD_EAR || itemCode == CODE_DRIED_WOOD_EAR) && itemCount > 0) {
+			itemCode = CODE_SLICED_WOOD_EAR;
+			itemCount = 2;
+			sync();
+			return List.of();
+		}
+		if ((itemCode == CODE_COOKED_GLASS_NOODLES || itemCode == CODE_DRY_GLASS_NOODLES) && itemCount > 0) {
+			itemCode = CODE_CHOPPED_GLASS_NOODLES;
 			itemCount = 2;
 			sync();
 			return List.of();
@@ -159,6 +201,24 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 		}
 		if (itemCode == CODE_SHREDDED_PORK_SKIN && itemCount > 0) {
 			return new ItemStack(SpiceFeature.SHREDDED_PORK_SKIN, itemCount);
+		}
+		if (itemCode == CODE_WOOD_EAR && itemCount > 0) {
+			return new ItemStack(SpiceFeature.WOOD_EAR_MUSHROOM, itemCount);
+		}
+		if (itemCode == CODE_DRIED_WOOD_EAR && itemCount > 0) {
+			return new ItemStack(SpiceFeature.DRIED_WOOD_EAR_MUSHROOM, itemCount);
+		}
+		if (itemCode == CODE_SLICED_WOOD_EAR && itemCount > 0) {
+			return new ItemStack(SpiceFeature.SLICED_WOOD_EAR_MUSHROOM, itemCount);
+		}
+		if (itemCode == CODE_COOKED_GLASS_NOODLES && itemCount > 0) {
+			return new ItemStack(SpiceFeature.COOKED_GLASS_NOODLES, itemCount);
+		}
+		if (itemCode == CODE_DRY_GLASS_NOODLES && itemCount > 0) {
+			return new ItemStack(SpiceFeature.GLASS_NOODLES, itemCount);
+		}
+		if (itemCode == CODE_CHOPPED_GLASS_NOODLES && itemCount > 0) {
+			return new ItemStack(SpiceFeature.CHOPPED_GLASS_NOODLES, itemCount);
 		}
 		return ItemStack.EMPTY;
 	}

@@ -1,6 +1,20 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "vnmod:item/tofu_3d"
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "fried",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:item/fried_tofu_3d"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "vnmod:item/tofu_3d"
+    }
   }
 }

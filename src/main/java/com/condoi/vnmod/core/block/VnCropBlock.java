@@ -27,6 +27,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Supplier;
 
 /**
@@ -36,6 +39,7 @@ public class VnCropBlock extends CropBlock {
 	public static final int MAX_AGE = 4;
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_4;
 	private static final int REGROW_AGE_AFTER_HARVEST = 1;
+	private static final List<Block> REGISTERED_CROPS = new CopyOnWriteArrayList<>();
 
 	private final Supplier<Item> seedSupplier;
 	private final Supplier<Item> leafSupplier;
@@ -51,6 +55,11 @@ public class VnCropBlock extends CropBlock {
 		this.seedSupplier = seedSupplier;
 		this.leafSupplier = leafSupplier;
 		this.shapes = shapes;
+		REGISTERED_CROPS.add(this);
+	}
+
+	public static List<Block> getAllRegisteredCrops() {
+		return Collections.unmodifiableList(REGISTERED_CROPS);
 	}
 
 	@Override
@@ -70,13 +79,17 @@ public class VnCropBlock extends CropBlock {
 
 	@Override
 	protected boolean mayPlaceOn(BlockState floor, BlockGetter level, BlockPos pos) {
-		return floor.is(Blocks.FARMLAND) || floor.is(BlockTags.DIRT);
+		return floor.is(Blocks.FARMLAND);
 	}
 
 	@Override
 	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
 		BlockPos below = pos.below();
-		return mayPlaceOn(level.getBlockState(below), level, below);
+		BlockState floor = level.getBlockState(below);
+		if (getAge(state) == 0) {
+			return floor.is(Blocks.FARMLAND);
+		}
+		return floor.is(Blocks.FARMLAND) || floor.is(BlockTags.DIRT);
 	}
 
 	@Override

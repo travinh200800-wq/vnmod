@@ -117,7 +117,8 @@
       ],
       "outputs": [
         {
-          "item": "vnmod:hot_soy_milk_cup",
+          "item": "vnmod:glass_cup",
+          "state": "hot_soy_milk",
           "count": 1
         }
       ],
@@ -141,6 +142,21 @@
         }
       ],
       "note": "jei.vnmod.note.soy_milk_jar"
+    },
+    {
+      "id": "boil_glass_noodles",
+      "inputs": [
+        {
+          "item": "vnmod:glass_noodles"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:cooked_glass_noodles",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot_boil"
     }
   ]
 }

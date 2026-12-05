@@ -97,6 +97,18 @@ public class DryingTrayBlockEntity extends BlockEntity {
 						DryingContent.ROASTED_RICE_COOLED,
 						COOL_TIME_TICKS,
 						false
+				),
+				new DryingSpec(
+						SpiceFeature.WOOD_EAR_MUSHROOM,
+						SpiceFeature.DRIED_WOOD_EAR_MUSHROOM,
+						DryingContent.WOOD_EAR_FRESH,
+						DryingContent.WOOD_EAR_DRIED
+				),
+				new DryingSpec(
+						SpiceFeature.ARROWROOT_STARCH,
+						SpiceFeature.GLASS_NOODLES,
+						DryingContent.ARROWROOT_STARCH,
+						DryingContent.GLASS_NOODLES
 				)
 		);
 	}

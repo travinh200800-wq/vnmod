@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "vnmod:item/peanut"
+    "model": "vnmod:item/peanut_3d"
   }
 }

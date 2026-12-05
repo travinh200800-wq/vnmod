@@ -209,10 +209,12 @@ public final class ForgeLegacyModEntrypoint implements VnModPlatform {
 		MinecraftForge.EVENT_BUS.addListener((LootTableLoadEvent event) -> {
 			ResourceKey<net.minecraft.world.level.storage.loot.LootTable> key =
 					ResourceKey.create(Registries.LOOT_TABLE, event.getName());
-			if (!VnModLootModifiers.isGrassLootTable(key)) {
-				return;
-			}
-			for (var rule : VnModLootModifiers.getGrassDropRules()) {
+			var rules = VnModLootModifiers.isGrassLootTable(key)
+					? VnModLootModifiers.getGrassDropRules()
+					: (VnModLootModifiers.isPigLootTable(key)
+							? VnModLootModifiers.getPigDropRules()
+							: List.<VnModLootModifiers.GrassDropRule>of());
+			for (var rule : rules) {
 				LootPool.Builder pool = ModRegistry.lootPoolWithOneRoll()
 						.when(LootItemRandomChanceCondition.randomChance(rule.chance()))
 						.add(LootItem.lootTableItem(rule.drop()));

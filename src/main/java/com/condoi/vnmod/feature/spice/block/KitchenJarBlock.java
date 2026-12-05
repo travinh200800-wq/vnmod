@@ -129,7 +129,8 @@ public class KitchenJarBlock extends Block implements EntityBlock {
 						be.setUses(rem);
 					}
 				}
-				ModRegistry.giveItem(player, new ItemStack(SpiceFeature.COLD_SOY_MILK_CUP));
+				int ice = Math.max(1, GlassCupItem.getIceUses(stack));
+				ModRegistry.giveItem(player, GlassCupItem.createStack(ice, GlassLiquid.COLD_SOY_MILK));
 				level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.75f, 1.2f);
 				if (player instanceof ServerPlayer sp) {
 					sp.sendSystemMessage(Component.translatable("message.vnmod.soy_milk_jar.poured_cold", Math.max(0, rem)), true);

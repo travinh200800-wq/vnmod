@@ -1,0 +1,263 @@
+{
+  "credit": "VN Mod - 3D raw_egg_meatloaf",
+  "textures": {
+    "particle": "vnmod:block/egg_meatloaf_raw",
+    "mat": "vnmod:block/egg_meatloaf_raw"
+  },
+  "elements": [
+    {
+      "name": "mix_base",
+      "from": [
+        4.2,
+        0.0,
+        4.6
+      ],
+      "to": [
+        11.8,
+        2.0,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    },
+    {
+      "name": "mix_top",
+      "from": [
+        5.0,
+        2.0,
+        5.4
+      ],
+      "to": [
+        11.0,
+        3.2,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "texture": "#mat"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.6,
+        1.2
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.6,
+        1.2
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        16,
+        32,
+        -6
+      ],
+      "translation": [
+        1.4,
+        3.6,
+        0.4
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        16,
+        32,
+        -6
+      ],
+      "translation": [
+        1.4,
+        3.6,
+        0.4
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2.2,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "gui": {
+      "rotation": [
+        36,
+        38,
+        0
+      ],
+      "translation": [
+        0,
+        3.2,
+        0
+      ],
+      "scale": [
+        1.28,
+        1.28,
+        1.28
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

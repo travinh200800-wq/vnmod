@@ -85,13 +85,17 @@ public class PepperCropBlock extends CropBlock {
 
 	@Override
 	protected boolean mayPlaceOn(BlockState floor, BlockGetter level, BlockPos pos) {
-		return floor.is(Blocks.FARMLAND) || floor.is(BlockTags.DIRT);
+		return floor.is(Blocks.FARMLAND);
 	}
 
 	@Override
 	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
 		BlockPos below = pos.below();
-		return mayPlaceOn(level.getBlockState(below), level, below);
+		BlockState floor = level.getBlockState(below);
+		if (getAge(state) == 0) {
+			return floor.is(Blocks.FARMLAND);
+		}
+		return floor.is(Blocks.FARMLAND) || floor.is(BlockTags.DIRT);
 	}
 
 	@Override

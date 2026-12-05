@@ -65,6 +65,10 @@ public final class ForgeLikeBlockRenderLayers {
 				SpiceFeature.MUNG_BEAN_CROP,
 				SpiceFeature.BLACK_BEAN_CROP,
 				SpiceFeature.RED_BEAN_CROP,
+				SpiceFeature.WOOD_EAR_MUSHROOM_CROP,
+				SpiceFeature.ARROWROOT_CROP,
+				SpiceFeature.CHARCOAL_GRILL,
+				SpiceFeature.STEAMER,
 				SpiceFeature.FIREWOOD_PILE,
 				TeaSetFeature.PLASTIC_STOOL_RED,
 				TeaSetFeature.PLASTIC_TABLE_RED

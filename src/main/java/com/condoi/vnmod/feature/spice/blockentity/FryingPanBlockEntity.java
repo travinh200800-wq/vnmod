@@ -3,6 +3,7 @@ package com.condoi.vnmod.feature.spice.blockentity;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.item.RoastedRiceItem;
+import com.condoi.vnmod.feature.spice.item.TofuItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
@@ -76,7 +77,7 @@ public class FryingPanBlockEntity extends BlockEntity {
 		if (stack.is(SpiceFeature.LEAN_PORK)) return 14;
 		if (stack.is(SpiceFeature.PORK_FAT)) return 15;
 		if (stack.is(SpiceFeature.WHITE_RICE) || stack.is(SpiceFeature.BROWN_RICE)) return 17;
-		if (stack.is(SpiceFeature.TOFU)) return 18;
+		if (stack.is(SpiceFeature.TOFU) && !TofuItem.isFried(stack)) return 18;
 		if (stack.is(SpiceFeature.PEANUT)) return 19;
 		return 0;
 	}
@@ -87,6 +88,7 @@ public class FryingPanBlockEntity extends BlockEntity {
 			if (tick >= FRY_TICKS) return RoastedRiceItem.createHot(1);
 			return new ItemStack(SpiceFeature.WHITE_RICE);
 		}
+		if (code == 18) return tick >= FRY_TICKS ? TofuItem.createFried(1) : TofuItem.createRaw(1);
 		return toStack(code, tick >= FRY_TICKS);
 	}
 
@@ -109,7 +111,7 @@ public class FryingPanBlockEntity extends BlockEntity {
 			case 15 -> SpiceFeature.PORK_CRACKLINGS;
 			case 16 -> SpiceFeature.SCALLION_OIL_ROASTED_CORN;
 			case 17 -> SpiceFeature.ROASTED_RICE;
-			case 18 -> SpiceFeature.FRIED_TOFU;
+			case 18 -> SpiceFeature.TOFU;
 			case 19 -> SpiceFeature.ROASTED_PEANUT;
 			default -> Items.AIR;
 		} : switch (code) {
@@ -134,6 +136,7 @@ public class FryingPanBlockEntity extends BlockEntity {
 			case 19 -> SpiceFeature.PEANUT;
 			default -> Items.AIR;
 		};
+		if (code == 18) return cooked ? TofuItem.createFried(1) : TofuItem.createRaw(1);
 		return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
 	}
 

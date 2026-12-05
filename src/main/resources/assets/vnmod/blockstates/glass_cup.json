@@ -1,10 +1,65 @@
 {
   "multipart": [
-    { "apply": { "model": "vnmod:block/glass_cup_empty" } },
-    { "when": { "ice_uses": "1|2|3" }, "apply": { "model": "vnmod:block/glass_cup_ice" } },
-    { "when": { "liquid": "water" }, "apply": { "model": "vnmod:block/glass_cup_liquid_sugar" } },
-    { "when": { "liquid": "tea" }, "apply": { "model": "vnmod:block/glass_cup_liquid_tea" } },
-    { "when": { "liquid": "sugar" }, "apply": { "model": "vnmod:block/glass_cup_liquid_sugar" } },
-    { "when": { "liquid": "sweet_tea" }, "apply": { "model": "vnmod:block/glass_cup_liquid_sweet_tea" } }
+    {
+      "apply": {
+        "model": "vnmod:block/glass_cup_empty"
+      }
+    },
+    {
+      "when": {
+        "ice_uses": "1|2|3"
+      },
+      "apply": {
+        "model": "vnmod:block/glass_cup_ice"
+      }
+    },
+    {
+      "when": {
+        "liquid": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/glass_cup_liquid_sugar"
+      }
+    },
+    {
+      "when": {
+        "liquid": "tea"
+      },
+      "apply": {
+        "model": "vnmod:block/glass_cup_liquid_tea"
+      }
+    },
+    {
+      "when": {
+        "liquid": "sugar"
+      },
+      "apply": {
+        "model": "vnmod:block/glass_cup_liquid_sugar"
+      }
+    },
+    {
+      "when": {
+        "liquid": "sweet_tea"
+      },
+      "apply": {
+        "model": "vnmod:block/glass_cup_liquid_sweet_tea"
+      }
+    },
+    {
+      "when": {
+        "liquid": "hot_soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/glass_cup_liquid_soy_milk"
+      }
+    },
+    {
+      "when": {
+        "liquid": "cold_soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/glass_cup_liquid_soy_milk"
+      }
+    }
   ]
 }

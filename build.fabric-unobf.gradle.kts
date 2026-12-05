@@ -40,7 +40,9 @@ loom {
 if (isLegacyWorldgen) {
     sourceSets.main.get().resources.exclude(
         "data/vnmod/worldgen/feature/**",
-        "data/vnmod/worldgen/placed_feature/**"
+        "data/vnmod/worldgen/placed_feature/**",
+        "data/vnmod/loot_table/**",
+        "data/vnmod/structure/**"
     )
 }
 

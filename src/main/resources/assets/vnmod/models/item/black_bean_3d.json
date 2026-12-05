@@ -1,0 +1,749 @@
+{
+  "credit": "VN Mod - 3D Black Bean",
+  "textures": {
+    "particle": "vnmod:block/black_bean_bean",
+    "bean": "vnmod:block/black_bean_bean"
+  },
+  "elements": [
+    {
+      "name": "bb_1_core",
+      "from": [
+        4.4,
+        0.0,
+        5.35
+      ],
+      "to": [
+        7.6,
+        2.0,
+        7.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            0,
+            11,
+            6,
+            16
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.0,
+          1.0,
+          6.4
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "bb_1_cap",
+      "from": [
+        4.85,
+        2.0,
+        5.64
+      ],
+      "to": [
+        7.15,
+        2.35,
+        7.16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.0,
+          1.0,
+          6.4
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "bb_2_core",
+      "from": [
+        8.25,
+        0.0,
+        5.75
+      ],
+      "to": [
+        11.35,
+        2.0,
+        7.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11,
+            6,
+            16
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.8,
+          1.0,
+          6.8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "bb_2_cap",
+      "from": [
+        8.68,
+        2.0,
+        6.04
+      ],
+      "to": [
+        10.92,
+        2.35,
+        7.56
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.8,
+          1.0,
+          6.8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "bb_3_core",
+      "from": [
+        6.0,
+        0.0,
+        8.75
+      ],
+      "to": [
+        9.2,
+        2.0,
+        10.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            0,
+            11,
+            6,
+            16
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.6,
+          1.0,
+          9.8
+        ],
+        "axis": "y",
+        "angle": 45.0
+      }
+    },
+    {
+      "name": "bb_3_cap",
+      "from": [
+        6.45,
+        2.0,
+        9.04
+      ],
+      "to": [
+        8.75,
+        2.35,
+        10.56
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.6,
+          1.0,
+          9.8
+        ],
+        "axis": "y",
+        "angle": 45.0
+      }
+    },
+    {
+      "name": "bb_4_core",
+      "from": [
+        6.45,
+        1.9,
+        6.7
+      ],
+      "to": [
+        9.55,
+        3.9,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            0,
+            11,
+            6,
+            16
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          2.9,
+          7.7
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "bb_4_cap",
+      "from": [
+        6.88,
+        3.9,
+        6.98
+      ],
+      "to": [
+        9.12,
+        4.25,
+        8.42
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            10,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            11,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            11,
+            8
+          ],
+          "texture": "#bean"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            9
+          ],
+          "texture": "#bean"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            13,
+            13
+          ],
+          "texture": "#bean"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          2.9,
+          7.7
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.8,
+        1.2
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2.8,
+        1.2
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        16,
+        32,
+        -6
+      ],
+      "translation": [
+        1.4,
+        3.8,
+        0.4
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        16,
+        32,
+        -6
+      ],
+      "translation": [
+        1.4,
+        3.8,
+        0.4
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2.2,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "gui": {
+      "rotation": [
+        36,
+        38,
+        0
+      ],
+      "translation": [
+        0,
+        3.4,
+        0
+      ],
+      "scale": [
+        1.35,
+        1.35,
+        1.35
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

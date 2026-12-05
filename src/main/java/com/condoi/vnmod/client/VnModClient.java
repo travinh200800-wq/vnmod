@@ -9,6 +9,8 @@ import com.condoi.vnmod.client.spice.CookingPotRenderer;
 import com.condoi.vnmod.client.spice.CuttingBoardRenderer;
 import com.condoi.vnmod.client.spice.FryingPanRenderer;
 import com.condoi.vnmod.client.spice.FirewoodPileRenderer;
+import com.condoi.vnmod.client.spice.CharcoalGrillRenderer;
+import com.condoi.vnmod.client.spice.SteamerRenderer;
 import com.condoi.vnmod.client.xiangqi.XiangqiBoardRenderer;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.core.ModFeature;
@@ -63,6 +65,8 @@ public final class VnModClient {
 		registrar.register(SpiceFeature.COOKING_POT_BE, CookingPotRenderer::new);
 		registrar.register(SpiceFeature.FRYING_PAN_BE, FryingPanRenderer::new);
 		registrar.register(SpiceFeature.CUTTING_BOARD_BE, CuttingBoardRenderer::new);
+		registrar.register(SpiceFeature.CHARCOAL_GRILL_BE, CharcoalGrillRenderer::new);
+		registrar.register(SpiceFeature.STEAMER_BE, SteamerRenderer::new);
 	}
 
 	public static boolean hasControlDown() {

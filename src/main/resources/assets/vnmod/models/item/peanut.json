@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "vnmod:item/peanut"
-  }
+  "parent": "vnmod:item/peanut_3d"
 }

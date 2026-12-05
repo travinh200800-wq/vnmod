@@ -15,7 +15,11 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-//?} else {
+//?} else if >=1.21.2 {
+/*import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+*///?} else {
 /*import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.Identifier;
@@ -88,7 +92,57 @@ public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.
 		public final ItemStackRenderState model = new ItemStackRenderState();
 	}
 }
-//?} else {
+//?} else if >=1.21.2 {
+/*public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.State> {
+	public ShrimpRenderer(EntityRendererProvider.Context context) {
+		super(context);
+		this.shadowRadius = 0.22f;
+	}
+
+	@Override
+	public State createRenderState() {
+		return new State();
+	}
+
+	@Override
+	public void extractRenderState(ShrimpEntity entity, State state, float partialTick) {
+		super.extractRenderState(entity, state, partialTick);
+		state.yRot = Mth.lerp(partialTick, entity.yRotO, entity.getYRot());
+		state.ageInTicks = entity.tickCount + partialTick;
+		state.inWater = entity.isInWater();
+		state.baby = entity.isShrimpBaby();
+		state.entityId = entity.getId();
+	}
+
+	@Override
+	public void render(State state, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
+		super.render(state, poseStack, bufferSource, packedLight);
+		poseStack.pushPose();
+		float bob = state.inWater ? Mth.sin(state.ageInTicks * 0.22f) * 0.03f : 0.0f;
+		float wiggle = Mth.sin(state.ageInTicks * (state.inWater ? 0.45f : 0.9f)) * (state.inWater ? 8.0f : 16.0f);
+		poseStack.translate(0.0f, 0.22f + bob, 0.0f);
+		poseStack.rotateAround(Axis.YP.rotationDegrees(180.0f - state.yRot + wiggle), 0.0f, 0.0f, 0.0f);
+		if (!state.inWater) {
+			poseStack.rotateAround(Axis.ZP.rotationDegrees(90.0f), 0.0f, 0.0f, 0.0f);
+		}
+		float sc = state.baby ? 0.48f : 0.85f;
+		poseStack.scale(sc, sc, sc);
+		Minecraft mc = Minecraft.getInstance();
+		mc.getItemRenderer().renderStatic(
+				new ItemStack(SpiceFeature.RAW_SHRIMP), ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY,
+				poseStack, bufferSource, mc.level, state.entityId);
+		poseStack.popPose();
+	}
+
+	public static class State extends EntityRenderState {
+		public float yRot;
+		public float ageInTicks;
+		public boolean inWater;
+		public boolean baby;
+		public int entityId;
+	}
+}
+*///?} else {
 /*public class ShrimpRenderer extends EntityRenderer<ShrimpEntity> {
 	public ShrimpRenderer(EntityRendererProvider.Context context) {
 		super(context);
@@ -113,7 +167,7 @@ public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.
 		if (!inWater) {
 			poseStack.rotateAround(Axis.ZP.rotationDegrees(90.0f), 0.0f, 0.0f, 0.0f);
 		}
-		float sc = state.baby ? 0.48f : 0.85f;
+		float sc = entity.isShrimpBaby() ? 0.48f : 0.85f;
 		poseStack.scale(sc, sc, sc);
 		Minecraft.getInstance().getItemRenderer().renderStatic(
 				new ItemStack(SpiceFeature.RAW_SHRIMP), ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY,

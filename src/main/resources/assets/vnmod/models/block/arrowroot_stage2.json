@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "vnmod:block/arrowroot_stage2"
+  }
+}

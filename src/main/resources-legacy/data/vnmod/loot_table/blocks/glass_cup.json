@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "vnmod:glass_cup",
+              "properties": [
+                "ice_uses",
+                "liquid"
+              ]
+            }
+          ],
+          "name": "vnmod:glass_cup"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vnmod:blocks/glass_cup"
+}

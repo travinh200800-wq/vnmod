@@ -15,12 +15,17 @@ import com.condoi.vnmod.feature.spice.block.RiceCropBlock;
 import com.condoi.vnmod.feature.spice.block.FishSauceBottleBlock;
 import com.condoi.vnmod.feature.spice.block.FishSauceJarBlock;
 import com.condoi.vnmod.feature.spice.block.TofuPressBlock;
+import com.condoi.vnmod.feature.spice.block.WoodEarMushroomBlock;
+import com.condoi.vnmod.feature.spice.block.CharcoalGrillBlock;
+import com.condoi.vnmod.feature.spice.block.SteamerBlock;
 import com.condoi.vnmod.feature.spice.block.RiceMortarBlock;
 import com.condoi.vnmod.feature.spice.block.GrindingMillBlock;
 import com.condoi.vnmod.feature.spice.block.RiceSackBlock;
 import com.condoi.vnmod.feature.spice.blockentity.FishSauceBottleBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.FishSauceJarBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.TofuPressBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.CharcoalGrillBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.SteamerBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.RiceMortarBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.GrindingMillBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.RiceSackBlockEntity;
@@ -28,7 +33,9 @@ import com.condoi.vnmod.feature.spice.item.RiceSackItem;
 import com.condoi.vnmod.feature.spice.entity.ShrimpEntity;
 import com.condoi.vnmod.feature.spice.item.FishSauceBottleItem;
 import com.condoi.vnmod.feature.spice.item.RoastedRiceItem;
-import com.condoi.vnmod.feature.spice.item.SoyMilkCupItem;
+import com.condoi.vnmod.feature.spice.item.TofuItem;
+import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
+import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -221,9 +228,31 @@ public final class SpiceFeature implements ModFeature {
 	public static Item ROASTED_PEANUT;
 	public static Item GROUND_SOYBEAN;
 	public static Item TOFU;
-	public static Item FRIED_TOFU;
-	public static Item HOT_SOY_MILK_CUP;
-	public static Item COLD_SOY_MILK_CUP;
+	public static Block WOOD_EAR_MUSHROOM_CROP;
+	public static Item WOOD_EAR_MUSHROOM;
+	public static Item DRIED_WOOD_EAR_MUSHROOM;
+	public static Item SLICED_WOOD_EAR_MUSHROOM;
+
+	// Arrowroot & Vietnamese Glass Noodles (Dong Riềng & Miến Dong)
+	public static Block ARROWROOT_CROP;
+	public static Item ARROWROOT_SEEDS;
+	public static Item ARROWROOT;
+	public static Item ARROWROOT_STARCH;
+	public static Item GLASS_NOODLES;
+	public static Item COOKED_GLASS_NOODLES;
+	public static Item CHOPPED_GLASS_NOODLES;
+
+	// Sườn Heo & Chả Trứng (Cơm Tấm Sườn Bì Chả)
+	public static Item PORK_RIBS;
+	public static Item GRILLED_PORK_RIBS;
+	public static Item RAW_EGG_MEATLOAF;
+	public static Item STEAMED_EGG_MEATLOAF;
+	public static Block CHARCOAL_GRILL;
+	public static Item CHARCOAL_GRILL_ITEM;
+	public static BlockEntityType<CharcoalGrillBlockEntity> CHARCOAL_GRILL_BE;
+	public static Block STEAMER;
+	public static Item STEAMER_ITEM;
+	public static BlockEntityType<SteamerBlockEntity> STEAMER_BE;
 	public static Block TOFU_PRESS;
 	public static Item TOFU_PRESS_ITEM;
 	public static BlockEntityType<TofuPressBlockEntity> TOFU_PRESS_BE;
@@ -460,7 +489,9 @@ public final class SpiceFeature implements ModFeature {
 		RAW_SHRIMP = registerFood("raw_shrimp", 2, 0.25f, false);
 		//? if >=1.21.9 {
 		SHRIMP_SPAWN_EGG = ModRegistry.registerItem("shrimp_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(SHRIMP_ENTITY)));
-		//?} else {
+		//?} else if >=1.21.4 {
+		/*SHRIMP_SPAWN_EGG = ModRegistry.registerItem("shrimp_spawn_egg", props -> new SpawnEggItem(SHRIMP_ENTITY, props));
+		*///?} else {
 		/*SHRIMP_SPAWN_EGG = ModRegistry.registerItem("shrimp_spawn_egg", props -> new SpawnEggItem(SHRIMP_ENTITY, 0xF08660, 0xFFECD6, props));
 		*///?}
 
@@ -487,10 +518,39 @@ public final class SpiceFeature implements ModFeature {
 		RED_BEAN = registerFood("red_bean", 2, 0.25f, false);
 		ROASTED_PEANUT = registerFood("roasted_peanut", 3, 0.45f, false);
 		GROUND_SOYBEAN = ModRegistry.registerItem("ground_soybean", Item::new);
-		TOFU = registerFood("tofu", 4, 0.45f, false);
-		FRIED_TOFU = registerFood("fried_tofu", 6, 0.65f, false);
-		HOT_SOY_MILK_CUP = ModRegistry.registerItem("hot_soy_milk_cup", props -> new SoyMilkCupItem(props, true));
-		COLD_SOY_MILK_CUP = ModRegistry.registerItem("cold_soy_milk_cup", props -> new SoyMilkCupItem(props, false));
+		TOFU = ModRegistry.registerItem("tofu", props -> new TofuItem(props.food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.45f).build())));
+		WOOD_EAR_MUSHROOM_CROP = ModRegistry.registerBlock("wood_ear_mushroom_crop", WoodEarMushroomBlock::new,
+				BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.FUNGUS));
+		WOOD_EAR_MUSHROOM = ModRegistry.registerBlockItem("wood_ear_mushroom", WOOD_EAR_MUSHROOM_CROP,
+				new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).build()));
+		DRIED_WOOD_EAR_MUSHROOM = ModRegistry.registerItem("dried_wood_ear_mushroom", Item::new);
+		SLICED_WOOD_EAR_MUSHROOM = ModRegistry.registerItem("sliced_wood_ear_mushroom", Item::new);
+
+		// Arrowroot & Vietnamese Glass Noodles (Dong Riềng & Miến Dong)
+		ARROWROOT_CROP = ModRegistry.registerBlock("arrowroot_crop",
+				props -> new VnCropBlock(props, () -> ARROWROOT_SEEDS, () -> ARROWROOT, GALANGAL_SHAPES),
+				BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.CROP));
+		ARROWROOT_SEEDS = ModRegistry.registerBlockItem("arrowroot_seeds", ARROWROOT_CROP, new Item.Properties());
+		ARROWROOT = registerFood("arrowroot", 2, 0.25f, false);
+		ARROWROOT_STARCH = ModRegistry.registerItem("arrowroot_starch", Item::new);
+		GLASS_NOODLES = ModRegistry.registerItem("glass_noodles", Item::new);
+		COOKED_GLASS_NOODLES = registerFood("cooked_glass_noodles", 5, 0.5f, false);
+		CHOPPED_GLASS_NOODLES = ModRegistry.registerItem("chopped_glass_noodles", Item::new);
+
+		// Sườn Heo & Chả Trứng (Cơm Tấm Sườn Bì Chả)
+		PORK_RIBS = registerFood("pork_ribs", 3, 0.3f, false);
+		GRILLED_PORK_RIBS = registerFood("grilled_pork_ribs", 8, 0.85f, false);
+		RAW_EGG_MEATLOAF = ModRegistry.registerItem("raw_egg_meatloaf", Item::new);
+		STEAMED_EGG_MEATLOAF = registerFood("steamed_egg_meatloaf", 8, 0.85f, false);
+		VnModLootModifiers.addPigDrop(PORK_RIBS, 0.85f);
+		CHARCOAL_GRILL = ModRegistry.registerBlock("charcoal_grill", CharcoalGrillBlock::new,
+				BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL).noOcclusion().lightLevel(st -> st.getValue(CharcoalGrillBlock.LIT) ? 13 : 0));
+		CHARCOAL_GRILL_ITEM = ModRegistry.registerBlockItem("charcoal_grill", CHARCOAL_GRILL, new Item.Properties());
+		CHARCOAL_GRILL_BE = ModRegistry.registerBlockEntity("charcoal_grill", CharcoalGrillBlockEntity::new, CHARCOAL_GRILL);
+		STEAMER = ModRegistry.registerBlock("steamer", SteamerBlock::new,
+				BlockBehaviour.Properties.of().strength(1.0f).sound(SoundType.BAMBOO_WOOD).noOcclusion());
+		STEAMER_ITEM = ModRegistry.registerBlockItem("steamer", STEAMER, new Item.Properties());
+		STEAMER_BE = ModRegistry.registerBlockEntity("steamer", SteamerBlockEntity::new, STEAMER);
 		TOFU_PRESS = ModRegistry.registerBlock("tofu_press", TofuPressBlock::new,
 				BlockBehaviour.Properties.of().strength(1.5f, 3.0f).sound(SoundType.WOOD).noOcclusion());
 		TOFU_PRESS_ITEM = ModRegistry.registerBlockItem("tofu_press", TOFU_PRESS, new Item.Properties());
@@ -724,10 +784,25 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(GROUND_SOYBEAN);
 		output.accept(KitchenJarItem.createSoyMilkJar(KitchenJarItem.SOY_MILK_MAX_USES));
 		output.accept(TOFU_PRESS_ITEM);
-		output.accept(TOFU);
-		output.accept(FRIED_TOFU);
-		output.accept(HOT_SOY_MILK_CUP);
-		output.accept(COLD_SOY_MILK_CUP);
+		output.accept(TofuItem.createRaw(1));
+		output.accept(TofuItem.createFried(1));
+		output.accept(WOOD_EAR_MUSHROOM);
+		output.accept(DRIED_WOOD_EAR_MUSHROOM);
+		output.accept(SLICED_WOOD_EAR_MUSHROOM);
+		output.accept(ARROWROOT_SEEDS);
+		output.accept(ARROWROOT);
+		output.accept(ARROWROOT_STARCH);
+		output.accept(GLASS_NOODLES);
+		output.accept(COOKED_GLASS_NOODLES);
+		output.accept(CHOPPED_GLASS_NOODLES);
+		output.accept(PORK_RIBS);
+		output.accept(GRILLED_PORK_RIBS);
+		output.accept(RAW_EGG_MEATLOAF);
+		output.accept(STEAMED_EGG_MEATLOAF);
+		output.accept(CHARCOAL_GRILL_ITEM);
+		output.accept(STEAMER_ITEM);
+		output.accept(GlassCupItem.createStack(0, GlassLiquid.HOT_SOY_MILK));
+		output.accept(GlassCupItem.createStack(3, GlassLiquid.COLD_SOY_MILK));
 		output.accept(CORN);
 	}
 

@@ -1,4 +1,4 @@
-//? if fabric && >=26.3 || neoforge && >=26.3 {
+//? if fabric && >=26.3 || neoforge && >=26.3 || <=1.21.1 {
 package com.condoi.vnmod.compat.jei;
 
 import com.condoi.vnmod.compat.VnModStationRecipes.StationId;
@@ -9,7 +9,11 @@ import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
+//? if >=26.3 {
 import mezz.jei.api.recipe.types.IRecipeType;
+//?} else {
+/*import mezz.jei.api.recipe.RecipeType;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -19,7 +23,11 @@ public final class VnModStationJeiCategory extends AbstractRecipeCategory<Statio
 	private static final int HEIGHT = 52;
 
 	public VnModStationJeiCategory(
+			//? if >=26.3 {
 			IRecipeType<StationRecipe> recipeType,
+			//?} else {
+			/*RecipeType<StationRecipe> recipeType,
+			*///?}
 			StationId station,
 			IGuiHelper guiHelper
 	) {
@@ -43,20 +51,21 @@ public final class VnModStationJeiCategory extends AbstractRecipeCategory<Statio
 		}
 
 		List<ItemStack> outputs = recipe.outputs();
-		int outputStartX = outputs.size() == 1 ? 104 : (outputs.size() == 2 ? 92 : 84);
+		int outputStartX = outputs.size() == 1 ? 104 : 84;
 		for (int i = 0; i < outputs.size() && i < 3; i++) {
-			builder.addOutputSlot(outputStartX + i * 22, 10)
-					.setOutputSlotBackground()
-					.addItemStacks(List.of(outputs.get(i)));
+			builder.addOutputSlot(outputStartX + i * 20, 10)
+					.setStandardSlotBackground()
+					.addItemStack(outputs.get(i));
 		}
 	}
 
 	@Override
+	@SuppressWarnings("removal")
 	public void createRecipeExtras(IRecipeExtrasBuilder builder, StationRecipe recipe, IFocusGroup focuses) {
 		builder.addRecipeArrow().setPosition(54, 10);
 		if (recipe.noteKey() != null && !recipe.noteKey().isEmpty()) {
-			builder.addText(Component.translatable(recipe.noteKey()), WIDTH - 8, 12)
-					.setPosition(4, 36)
+			builder.addText(Component.translatable(recipe.noteKey()), WIDTH - 8, 18)
+					.setPosition(4, 32)
 					.setColor(0xFF555555);
 		}
 	}

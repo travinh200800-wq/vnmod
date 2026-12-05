@@ -19,6 +19,7 @@ public final class VnModLootModifiers {
 	}
 
 	private static final List<GrassDropRule> GRASS_DROP_RULES = new ArrayList<>();
+	private static final List<GrassDropRule> PIG_DROP_RULES = new ArrayList<>();
 	private static final List<Block> GRASS_BLOCKS = List.of(
 			Blocks.SHORT_GRASS,
 			Blocks.TALL_GRASS,
@@ -36,6 +37,19 @@ public final class VnModLootModifiers {
 
 	public static List<GrassDropRule> getGrassDropRules() {
 		return Collections.unmodifiableList(GRASS_DROP_RULES);
+	}
+
+	public static void addPigDrop(ItemLike drop, float chance) {
+		PIG_DROP_RULES.add(new GrassDropRule(drop, chance));
+	}
+
+	public static List<GrassDropRule> getPigDropRules() {
+		return Collections.unmodifiableList(PIG_DROP_RULES);
+	}
+
+	public static boolean isPigLootTable(ResourceKey<LootTable> key) {
+		return key != null && "minecraft".equals(key.identifier().getNamespace())
+				&& "entities/pig".equals(key.identifier().getPath());
 	}
 
 	public static void init() {

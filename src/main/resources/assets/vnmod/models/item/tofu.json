@@ -1,3 +1,11 @@
 {
-  "parent": "vnmod:item/tofu_3d"
+  "parent": "vnmod:item/tofu_3d",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "vnmod:item/fried_tofu_3d"
+    }
+  ]
 }

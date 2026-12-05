@@ -101,8 +101,9 @@
       ],
       "outputs": [
         {
-          "item": "vnmod:fried_tofu",
-          "count": 1
+          "item": "vnmod:tofu",
+          "count": 1,
+          "state": "fried"
         }
       ],
       "note": "jei.vnmod.note.frying_pan_heat"

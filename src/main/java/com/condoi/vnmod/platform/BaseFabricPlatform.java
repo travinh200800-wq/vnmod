@@ -125,10 +125,15 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 	@Override
 	public void initLootModifiers() {
 		LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-			if (!source.isBuiltin() || !com.condoi.vnmod.core.VnModLootModifiers.isGrassLootTable(key)) {
+			if (!source.isBuiltin()) {
 				return;
 			}
-			for (var rule : com.condoi.vnmod.core.VnModLootModifiers.getGrassDropRules()) {
+			var rules = com.condoi.vnmod.core.VnModLootModifiers.isGrassLootTable(key)
+					? com.condoi.vnmod.core.VnModLootModifiers.getGrassDropRules()
+					: (com.condoi.vnmod.core.VnModLootModifiers.isPigLootTable(key)
+							? com.condoi.vnmod.core.VnModLootModifiers.getPigDropRules()
+							: java.util.List.<com.condoi.vnmod.core.VnModLootModifiers.GrassDropRule>of());
+			for (var rule : rules) {
 				LootPool.Builder pool = com.condoi.vnmod.core.ModRegistry.lootPoolWithOneRoll()
 						.when(LootItemRandomChanceCondition.randomChance(rule.chance()))
 						.add(LootItem.lootTableItem(rule.drop()));

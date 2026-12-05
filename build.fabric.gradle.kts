@@ -25,6 +25,10 @@ dependencies {
     mappings(loom.officialMojangMappings())
     modImplementation("net.fabricmc:fabric-loader:$loaderVersion")
     modImplementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
+    if (mcVersion == "1.21.1" || mcVersion == "1.21") {
+        compileOnly("mezz.jei:jei-1.21.1-common-api:19.21.1.311")
+        compileOnly("mezz.jei:jei-1.21.1-fabric-api:19.21.1.311")
+    }
 }
 
 loom {
@@ -39,6 +43,8 @@ if (isLegacy) {
     sourceSets.main.get().resources.exclude(
         "data/vnmod/worldgen/feature/**",
         "data/vnmod/worldgen/placed_feature/**",
+        "data/vnmod/loot_table/**",
+        "data/vnmod/structure/**",
         "data/vnmod/trade_set/**",
         "data/vnmod/villager_trade/**",
         "data/vnmod/tags/villager_trade/**"
