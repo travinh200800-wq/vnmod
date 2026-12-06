@@ -1,0 +1,91 @@
+{
+  "credit": "VN Mod - Pure Green Chopped Scallion Oil Garnish",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "vnmod:block/plate_scallion_oil",
+    "oil": "vnmod:block/plate_scallion_oil"
+  },
+  "elements": [
+    {
+      "name": "scallion_rice_top",
+      "from": [
+        5.0,
+        3.72,
+        5.0
+      ],
+      "to": [
+        7.6,
+        3.76,
+        7.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#oil"
+        }
+      }
+    },
+    {
+      "name": "scallion_rice_mid",
+      "from": [
+        4.4,
+        3.22,
+        4.4
+      ],
+      "to": [
+        8.2,
+        3.26,
+        8.2
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#oil"
+        }
+      }
+    },
+    {
+      "name": "scallion_rib",
+      "from": [
+        8.9,
+        2.38,
+        5.2
+      ],
+      "to": [
+        12.0,
+        2.42,
+        8.8
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#oil"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          2.4,
+          7.0
+        ],
+        "axis": "y",
+        "angle": -15
+      }
+    }
+  ]
+}

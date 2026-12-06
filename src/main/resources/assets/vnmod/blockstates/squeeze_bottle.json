@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "contents=empty": {
+      "model": "vnmod:block/squeeze_bottle_empty"
+    },
+    "contents=chili_sauce": {
+      "model": "vnmod:block/squeeze_bottle_chili_sauce"
+    }
+  }
+}

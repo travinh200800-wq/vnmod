@@ -3,6 +3,7 @@ package com.condoi.vnmod.compat;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.item.BastingBrushItem;
 import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
+import com.condoi.vnmod.feature.spice.item.SqueezeBottleItem;
 import com.condoi.vnmod.feature.spice.item.RoastedRiceItem;
 import com.condoi.vnmod.feature.spice.item.TofuItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
@@ -52,7 +53,9 @@ public final class VnModStationRecipes {
 		FISH_SAUCE_JAR("fish_sauce_jar", "jei.vnmod.category.fish_sauce_jar", () -> SpiceFeature.FISH_SAUCE_JAR),
 		TOFU_PRESS("tofu_press", "jei.vnmod.category.tofu_press", () -> SpiceFeature.TOFU_PRESS),
 		CHARCOAL_GRILL("charcoal_grill", "jei.vnmod.category.charcoal_grill", () -> SpiceFeature.CHARCOAL_GRILL),
-		STEAMER("steamer", "jei.vnmod.category.steamer", () -> SpiceFeature.STEAMER);
+		STEAMER("steamer", "jei.vnmod.category.steamer", () -> SpiceFeature.STEAMER),
+		RICE_PAPER_STEAMER("rice_paper_steamer", "jei.vnmod.category.rice_paper_steamer", () -> SpiceFeature.RICE_PAPER_STEAMER),
+		RICE_PAPER_RACK("rice_paper_rack", "jei.vnmod.category.rice_paper_rack", () -> SpiceFeature.RICE_PAPER_RACK);
 
 		private final String path;
 		private final String titleKey;
@@ -104,6 +107,8 @@ public final class VnModStationRecipes {
 			case TOFU_PRESS -> List.of(SpiceFeature.TOFU_PRESS);
 			case CHARCOAL_GRILL -> List.of(SpiceFeature.CHARCOAL_GRILL);
 			case STEAMER -> List.of(SpiceFeature.STEAMER);
+			case RICE_PAPER_STEAMER -> List.of(SpiceFeature.RICE_PAPER_STEAMER);
+			case RICE_PAPER_RACK -> List.of(SpiceFeature.RICE_PAPER_RACK);
 		};
 	}
 
@@ -267,6 +272,15 @@ public final class VnModStationRecipes {
 					case "scallion_oil" -> KitchenJarItem.createScallionOilJar(KitchenJarItem.SCALLION_OIL_MAX_USES);
 					case "shrimp_paste" -> KitchenJarItem.createShrimpPasteJar(KitchenJarItem.SHRIMP_PASTE_MAX_USES);
 					case "soy_milk" -> KitchenJarItem.createSoyMilkJar(KitchenJarItem.SOY_MILK_MAX_USES);
+					case "chili_sauce" -> KitchenJarItem.createChiliSauceJar(KitchenJarItem.CHILI_SAUCE_MAX_USES);
+					case "chili_salt" -> KitchenJarItem.createChiliSaltJar(KitchenJarItem.CHILI_SALT_MAX_USES);
+					case "shrimp_chili_salt" -> KitchenJarItem.createShrimpChiliSaltJar(KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES);
+					default -> new ItemStack(item, count);
+				};
+			}
+			if (item == SpiceFeature.SQUEEZE_BOTTLE_ITEM) {
+				return switch (state) {
+					case "chili_sauce" -> SqueezeBottleItem.createChiliSauceBottle(SqueezeBottleItem.CHILI_SAUCE_MAX_USES);
 					default -> new ItemStack(item, count);
 				};
 			}

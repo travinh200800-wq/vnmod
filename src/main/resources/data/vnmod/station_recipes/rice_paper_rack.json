@@ -1,0 +1,19 @@
+{
+  "recipes": [
+    {
+      "id": "dry_rice_paper",
+      "inputs": [
+        {
+          "item": "vnmod:wet_rice_paper"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:rice_paper",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.rice_paper_rack"
+    }
+  ]
+}

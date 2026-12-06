@@ -31,6 +31,27 @@
           "type": "minecraft:model",
           "model": "vnmod:block/soy_milk_jar"
         }
+      },
+      {
+        "when": "chili_sauce",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:block/chili_sauce_jar"
+        }
+      },
+      {
+        "when": "chili_salt",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:block/chili_salt_jar"
+        }
+      },
+      {
+        "when": "shrimp_chili_salt",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:block/shrimp_chili_salt_jar"
+        }
       }
     ],
     "fallback": {

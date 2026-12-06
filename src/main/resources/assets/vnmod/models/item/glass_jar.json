@@ -12,6 +12,36 @@
         "custom_model_data": 2
       },
       "model": "vnmod:block/scallion_oil_jar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "vnmod:block/shrimp_paste_jar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "vnmod:block/soy_milk_jar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "vnmod:block/chili_sauce_jar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "vnmod:block/chili_salt_jar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "vnmod:block/shrimp_chili_salt_jar"
     }
   ]
 }

@@ -157,6 +157,149 @@
         }
       ],
       "note": "jei.vnmod.note.cooking_pot_boil"
+    },
+    {
+      "id": "steam_rice_paper_cloth",
+      "inputs": [
+        {
+          "item": "vnmod:rice_flour"
+        },
+        {
+          "item": "vnmod:steamer_cloth"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:wet_rice_paper",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.steamer_cloth_pot"
+    },
+    {
+      "id": "cook_chili_sauce_bottle",
+      "inputs": [
+        {
+          "item": "vnmod:ground_chili"
+        },
+        {
+          "item": "vnmod:minced_garlic"
+        },
+        {
+          "item": "vnmod:sliced_tomato"
+        },
+        {
+          "item": "vnmod:salt"
+        },
+        {
+          "item": "minecraft:sugar"
+        },
+        {
+          "item": "vnmod:squeeze_bottle"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:squeeze_bottle",
+          "state": "chili_sauce",
+          "count": 4
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot_chili_sauce_full"
+    },
+    {
+      "id": "cook_chili_sauce_jar",
+      "inputs": [
+        {
+          "item": "vnmod:ground_chili"
+        },
+        {
+          "item": "vnmod:minced_garlic"
+        },
+        {
+          "item": "vnmod:sliced_tomato"
+        },
+        {
+          "item": "vnmod:salt"
+        },
+        {
+          "item": "minecraft:sugar"
+        },
+        {
+          "item": "vnmod:glass_jar"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_jar",
+          "state": "chili_sauce",
+          "count": 4
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot_chili_sauce_full"
+    },
+    {
+      "id": "boil_shrimp_plain",
+      "inputs": [
+        {
+          "item": "vnmod:raw_shrimp"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_shrimp",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot_shrimp"
+    },
+    {
+      "id": "boil_shrimp_salted",
+      "inputs": [
+        {
+          "item": "vnmod:raw_shrimp"
+        },
+        {
+          "item": "vnmod:salt"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_shrimp",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot_shrimp_salted"
+    },
+    {
+      "id": "crystallize_msg",
+      "inputs": [
+        {
+          "item": "vnmod:raw_msg"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:msg",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot_msg"
+    },
+    {
+      "id": "boil_peanut",
+      "inputs": [
+        {
+          "item": "vnmod:peanut"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_peanut",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cooking_pot_peanut"
     }
   ]
 }

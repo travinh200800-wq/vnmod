@@ -115,6 +115,106 @@
         }
       ],
       "note": "jei.vnmod.note.grinding_mill"
+    },
+    {
+      "id": "grind_rice_flour",
+      "inputs": [
+        {
+          "item": "vnmod:broken_rice"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:rice_flour",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill"
+    },
+    {
+      "id": "grind_dried_chili",
+      "inputs": [
+        {
+          "item": "vnmod:dried_chili"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:chili_powder",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill"
+    },
+    {
+      "id": "grind_fresh_chili",
+      "inputs": [
+        {
+          "item": "vnmod:chili_pepper"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:ground_chili",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill"
+    },
+    {
+      "id": "mill_chili_salt",
+      "inputs": [
+        {
+          "item": "vnmod:salt"
+        },
+        [
+          {
+            "item": "vnmod:chili_pepper"
+          },
+          {
+            "item": "vnmod:ground_chili"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:chili_salt",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill"
+    },
+    {
+      "id": "mill_raw_shrimp_chili_salt",
+      "inputs": [
+        {
+          "item": "vnmod:dried_shrimp"
+        },
+        {
+          "item": "vnmod:salt"
+        },
+        [
+          {
+            "item": "vnmod:chili_pepper"
+          },
+          {
+            "item": "vnmod:ground_chili"
+          }
+        ],
+        {
+          "item": "minecraft:sugar"
+        },
+        {
+          "item": "vnmod:msg"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:raw_shrimp_chili_salt",
+          "count": 4
+        }
+      ],
+      "note": "jei.vnmod.note.grinding_mill"
     }
   ]
 }

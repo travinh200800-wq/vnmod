@@ -166,6 +166,125 @@
         }
       ],
       "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "slice_cucumber",
+      "inputs": [
+        {
+          "item": "vnmod:cucumber"
+        },
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:sliced_cucumber",
+          "count": 3
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "slice_tomato",
+      "inputs": [
+        {
+          "item": "vnmod:tomato"
+        },
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:sliced_tomato",
+          "count": 3
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "mince_garlic",
+      "inputs": [
+        {
+          "item": "vnmod:garlic"
+        },
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:minced_garlic",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "mince_lean_pork",
+      "inputs": [
+        {
+          "item": "vnmod:lean_pork"
+        },
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:minced_pork",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "shell_raw_peanut_board",
+      "inputs": [
+        {
+          "item": "vnmod:peanut"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:peanut_kernel",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
     }
   ]
 }

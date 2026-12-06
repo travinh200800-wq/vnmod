@@ -17,13 +17,21 @@ base {
 }
 
 dependencies {
-    if (mcVersion == "1.21.1" || mcVersion == "1.21") {
-        compileOnly("mezz.jei:jei-1.21.1-common-api:19.21.1.311")
-        compileOnly("mezz.jei:jei-1.21.1-neoforge-api:19.21.1.311")
+    val jeiCoords = when (mcVersion) {
+        "1.21", "1.21.1" -> "1.21.1" to "19.21.1.311"
+        "1.21.5" -> "1.21.5" to "21.4.0.25"
+        "1.21.8" -> "1.21.8" to "24.2.0.6"
+        "1.21.11" -> "1.21.11" to "27.17.0.53"
+        "26.1.2" -> "26.1.2" to "29.19.0.52"
+        "26.2" -> "26.2" to "30.20.0.154"
+        "26.3" -> "26.3" to "31.17.0.108"
+        else -> null
+    }
+    if (jeiCoords != null) {
+        compileOnly("mezz.jei:jei-${jeiCoords.first}-common-api:${jeiCoords.second}")
+        compileOnly("mezz.jei:jei-${jeiCoords.first}-neoforge-api:${jeiCoords.second}")
     }
     if (mcVersion == "26.3") {
-        compileOnly("mezz.jei:jei-26.3-common-api:31.17.0.108")
-        compileOnly("mezz.jei:jei-26.3-neoforge-api:31.17.0.108")
         compileOnly("me.shedaniel:RoughlyEnoughItems-api-neoforge:26.3.824")
         compileOnly("me.shedaniel.cloth:basic-math:0.6.1")
         compileOnly("dev.architectury:architectury-neoforge:22.0.3")

@@ -6,6 +6,8 @@ import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity.PotState;
 import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
 import com.condoi.vnmod.feature.spice.block.KitchenJarBlock.JarContents;
+import com.condoi.vnmod.feature.spice.block.SqueezeBottleBlock.BottleContents;
+import com.condoi.vnmod.feature.spice.item.SqueezeBottleItem;
 import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
@@ -77,7 +79,10 @@ public class CookingPotBlock extends BaseEntityBlock {
 		BOILING("boiling"),
 		READY("ready"),
 		DRY_SALT("dry_salt"),
-		SOY_MILK("soy_milk");
+		SOY_MILK("soy_milk"),
+		BROKEN_RICE("broken_rice"),
+		CHILI_SAUCE("chili_sauce"),
+		RICE_PAPER_READY("rice_paper_ready");
 
 		private final String name;
 
@@ -94,6 +99,9 @@ public class CookingPotBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final EnumProperty<PotStage> STAGE = EnumProperty.create("stage", PotStage.class);
 	public static final BooleanProperty LID = BooleanProperty.create("lid");
+	public static final BooleanProperty STEAMER = BooleanProperty.create("steamer");
+	public static final BooleanProperty CLOTH = BooleanProperty.create("cloth");
+	private static final VoxelShape SHAPE_STEAMER = Block.box(2.0, 0.0, 2.0, 14.0, 15.5, 14.0);
 	private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 8.0, 14.0);
 
 	public CookingPotBlock(Properties properties) {
@@ -101,12 +109,14 @@ public class CookingPotBlock extends BaseEntityBlock {
 		registerDefaultState(this.stateDefinition.any()
 				.setValue(FACING, Direction.NORTH)
 				.setValue(STAGE, PotStage.EMPTY)
-				.setValue(LID, false));
+				.setValue(LID, true)
+				.setValue(STEAMER, false)
+				.setValue(CLOTH, false));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, STAGE, LID);
+		builder.add(FACING, STAGE, LID, STEAMER, CLOTH);
 	}
 
 	@Override
@@ -145,7 +155,7 @@ public class CookingPotBlock extends BaseEntityBlock {
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return SHAPE;
+		return state.getValue(STEAMER) ? SHAPE_STEAMER : SHAPE;
 	}
 
 	@Override
@@ -208,6 +218,40 @@ public class CookingPotBlock extends BaseEntityBlock {
 			Player player,
 			InteractionHand hand
 	) {
+		if (stack.is(SpiceFeature.STEAMER_ITEM)) {
+			if (!state.getValue(STEAMER) && !state.getValue(CLOTH)) {
+				if (!level.isClientSide()) {
+					level.setBlock(pos, state.setValue(STEAMER, true).setValue(LID, false), Block.UPDATE_ALL);
+					if (!ModRegistry.isCreative(player)) stack.shrink(1);
+					level.playSound(null, pos, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS, 0.85f, 1.0f);
+					sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.steamer_attached"));
+				}
+				return InteractionResult.SUCCESS;
+			}
+		}
+		if (stack.is(SpiceFeature.STEAMER_CLOTH)) {
+			if (!state.getValue(CLOTH) && !state.getValue(STEAMER)) {
+				if (!level.isClientSide()) {
+					level.setBlock(pos, state.setValue(CLOTH, true).setValue(LID, false), Block.UPDATE_ALL);
+					if (!ModRegistry.isCreative(player)) stack.shrink(1);
+					level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.85f, 1.15f);
+					sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.cloth_attached"));
+				}
+				return InteractionResult.SUCCESS;
+			}
+		}
+		if (stack.is(SpiceFeature.RICE_FLOUR) && !state.getValue(CLOTH)) {
+			if (!level.isClientSide()) {
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.need_cloth"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (stack.is(SpiceFeature.RAW_EGG_MEATLOAF) && !state.getValue(STEAMER)) {
+			if (!level.isClientSide()) {
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.need_steamer"));
+			}
+			return InteractionResult.SUCCESS;
+		}
 		if (!(level.getBlockEntity(pos) instanceof CookingPotBlockEntity be)) {
 			return InteractionResult.PASS;
 		}
@@ -215,7 +259,7 @@ public class CookingPotBlock extends BaseEntityBlock {
 		return handlePotItemUse(
 				pot, level, pos, CookingPotBlockEntity.isHeated(level, pos),
 				stack, player, hand,
-				nextStage -> level.setBlock(pos, state.setValue(STAGE, nextStage), Block.UPDATE_ALL),
+				nextStage -> level.setBlock(pos, state.setValue(STAGE, nextStage).setValue(LID, false), Block.UPDATE_ALL),
 				be::sync
 		);
 	}
@@ -401,6 +445,75 @@ public class CookingPotBlock extends BaseEntityBlock {
 			}
 		}
 
+		// 4c. Fill empty Squeeze Bottle (primary) or empty Glass Jar with Chili Sauce from pot!
+		if (stage == PotStage.CHILI_SAUCE && !pot.isEmpty()) {
+			if (stack.is(SpiceFeature.SQUEEZE_BOTTLE_ITEM) && SqueezeBottleItem.getContents(stack) == BottleContents.EMPTY) {
+				if (!level.isClientSide()) {
+					ItemStack taken = pot.tryTakeOne();
+					if (!taken.isEmpty()) {
+						if (consume) stack.shrink(1);
+						ModRegistry.giveItem(player, SqueezeBottleItem.createChiliSauceBottle(SqueezeBottleItem.CHILI_SAUCE_MAX_USES));
+						level.playSound(null, soundPos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8f, 1.05f);
+						if (stage != pot.getStage()) {
+							onStageChange.accept(pot.getStage());
+						} else {
+							onSync.run();
+						}
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.scooped_chili_sauce_bottle", pot.getItemCount()));
+					}
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (stack.is(SpiceFeature.GLASS_JAR_ITEM) && KitchenJarItem.getContents(stack) == JarContents.EMPTY) {
+				if (!level.isClientSide()) {
+					ItemStack taken = pot.tryTakeOne();
+					if (!taken.isEmpty()) {
+						if (consume) stack.shrink(1);
+						ModRegistry.giveItem(player, KitchenJarItem.createChiliSauceJar(KitchenJarItem.CHILI_SAUCE_MAX_USES));
+						level.playSound(null, soundPos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8f, 0.95f);
+						if (stage != pot.getStage()) {
+							onStageChange.accept(pot.getStage());
+						} else {
+							onSync.run();
+						}
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.scooped_chili_sauce_jar", pot.getItemCount()));
+					}
+				}
+				return InteractionResult.SUCCESS;
+			}
+		}
+
+		// 4d. Add Chili Sauce seasonings (Minced Garlic, Sliced Tomato, Salt, Sugar) into Chili Sauce pot!
+		if (stage == PotStage.BOILING && pot.getPrimaryCode() == 13 && !pot.isCooked()) {
+			if (pot.tryAddChiliSeasoning(stack)) {
+				if (!level.isClientSide()) {
+					if (consume) stack.shrink(1);
+					onSync.run();
+					level.playSound(null, soundPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.45f, 1.35f);
+					if (pot.isChiliReadyToSimmer()) {
+						sendActionBar(player, Component.translatable(heated
+								? "message.vnmod.cooking_pot.chili_simmering"
+								: "message.vnmod.cooking_pot.chili_need_heat"));
+					} else {
+						sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.chili_missing", pot.getMissingChiliText()));
+					}
+				}
+				return InteractionResult.SUCCESS;
+			}
+		}
+
+		// 4e. Optional: add Salt when boiling Raw Shrimp (code 15) for extra flavor & 2x Boiled Shrimp yield!
+		if (stage == PotStage.BOILING && pot.getPrimaryCode() == 15 && !pot.isCooked() && stack.is(SpiceFeature.SALT) && !pot.isShrimpSalted()) {
+			if (!level.isClientSide()) {
+				pot.markShrimpSalted();
+				if (consume) stack.shrink(1);
+				onSync.run();
+				level.playSound(null, soundPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.45f, 1.4f);
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.shrimp_salted"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
 		// 5. Add raw sweet potato into pot with water
 		if (CookingPotBlockEntity.getPotItemCode(stack) > 0) {
 			if (stage == PotStage.EMPTY) {
@@ -419,10 +532,14 @@ public class CookingPotBlock extends BaseEntityBlock {
 							onSync.run();
 						}
 						level.playSound(null, soundPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.5f, 1.3f);
-						Component itemLabel = Component.translatable(CookingPotBlockEntity.getContentNameKey(pot.getPrimaryCode()));
-						int cap = pot.getCurrentMaxCapacity();
-						String key = heated ? "message.vnmod.cooking_pot.boiling" : "message.vnmod.cooking_pot.need_heat";
-						sendActionBar(player, Component.translatable(key, itemLabel, pot.getItemCount(), cap));
+						if (pot.getPrimaryCode() == 13 && !pot.isChiliReadyToSimmer()) {
+							sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.chili_missing", pot.getMissingChiliText()));
+						} else {
+							Component itemLabel = Component.translatable(CookingPotBlockEntity.getContentNameKey(pot.getPrimaryCode()));
+							int cap = pot.getCurrentMaxCapacity();
+							String key = heated ? "message.vnmod.cooking_pot.boiling" : "message.vnmod.cooking_pot.need_heat";
+							sendActionBar(player, Component.translatable(key, itemLabel, pot.getItemCount(), cap));
+						}
 					} else {
 						Component itemLabel = Component.translatable(CookingPotBlockEntity.getContentNameKey(pot.getPrimaryCode()));
 						int cap = pot.getCurrentMaxCapacity();
@@ -450,7 +567,25 @@ public class CookingPotBlock extends BaseEntityBlock {
 		PotState pot = be.getPotState();
 		boolean hasLid = state.getValue(LID);
 		if (player.isShiftKeyDown()) {
-			if (pot.getStage() == PotStage.EMPTY && pot.isEmpty() && !hasLid) {
+			if (state.getValue(CLOTH) && pot.isEmpty()) {
+				if (!level.isClientSide()) {
+					level.setBlock(pos, state.setValue(CLOTH, false).setValue(LID, false), Block.UPDATE_ALL);
+					ModRegistry.giveItem(player, new ItemStack(SpiceFeature.STEAMER_CLOTH));
+					level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 0.8f, 1.1f);
+					sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.cloth_removed"));
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (state.getValue(STEAMER) && pot.isEmpty() && !hasLid) {
+				if (!level.isClientSide()) {
+					level.setBlock(pos, state.setValue(STEAMER, false).setValue(LID, false), Block.UPDATE_ALL);
+					ModRegistry.giveItem(player, new ItemStack(SpiceFeature.STEAMER_ITEM));
+					level.playSound(null, pos, SoundEvents.BAMBOO_WOOD_BREAK, SoundSource.BLOCKS, 0.8f, 1.1f);
+					sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.steamer_removed"));
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (pot.getStage() == PotStage.EMPTY && pot.isEmpty() && !hasLid && !state.getValue(CLOTH)) {
 				if (!level.isClientSide()) {
 					ItemStack picked = be.toItemStack();
 					level.removeBlock(pos, false);
@@ -467,26 +602,36 @@ public class CookingPotBlock extends BaseEntityBlock {
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (hasLid && (pot.getStage() == PotStage.READY || pot.getStage() == PotStage.DRY_SALT || pot.getStage() == PotStage.SOY_MILK)) {
+		// Empty hand on a closed pot ALWAYS opens the lid cleanly
+		if (hasLid) {
 			if (!level.isClientSide()) {
 				level.setBlock(pos, state.setValue(LID, false), Block.UPDATE_ALL);
 				level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7f, 0.9f);
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.lid_opened"));
+			}
+			return InteractionResult.SUCCESS;
+		}
+		// Empty hand on an open empty pot closes the lid cleanly
+		if (pot.getStage() == PotStage.EMPTY && pot.isEmpty()) {
+			if (!level.isClientSide()) {
+				level.setBlock(pos, state.setValue(LID, true), Block.UPDATE_ALL);
+				level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7f, 1.15f);
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.lid_closed"));
 			}
 			return InteractionResult.SUCCESS;
 		}
 		if (pot.getStage() == PotStage.BOILING && !pot.isCooked()) {
 			if (!level.isClientSide()) {
-				boolean nextLid = !hasLid;
-				level.setBlock(pos, state.setValue(LID, nextLid), Block.UPDATE_ALL);
-				level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7f, nextLid ? 1.15f : 0.9f);
-				sendActionBar(player, Component.translatable(nextLid ? "message.vnmod.cooking_pot.lid_closed" : "message.vnmod.cooking_pot.lid_opened"));
+				level.setBlock(pos, state.setValue(LID, true), Block.UPDATE_ALL);
+				level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7f, 1.15f);
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.lid_closed"));
 			}
 			return InteractionResult.SUCCESS;
 		}
 		return handlePotEmptyHandUse(
 				pot, level, pos, CookingPotBlockEntity.isHeated(level, pos),
 				player, false,
-				nextStage -> level.setBlock(pos, state.setValue(STAGE, nextStage), Block.UPDATE_ALL),
+				nextStage -> level.setBlock(pos, state.setValue(STAGE, nextStage).setValue(LID, false), Block.UPDATE_ALL),
 				be::sync
 		);
 	}
@@ -525,7 +670,19 @@ public class CookingPotBlock extends BaseEntityBlock {
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (stage != PotStage.BOILING && stage != PotStage.READY && stage != PotStage.DRY_SALT) {
+		if (stage == PotStage.CHILI_SAUCE) {
+			if (!level.isClientSide()) {
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.chili_sauce_ready", pot.getItemCount()));
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (stage == PotStage.BOILING && pot.getPrimaryCode() == 13 && !pot.isChiliReadyToSimmer()) {
+			if (!level.isClientSide()) {
+				sendActionBar(player, Component.translatable("message.vnmod.cooking_pot.chili_missing", pot.getMissingChiliText()));
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (stage != PotStage.BOILING && stage != PotStage.READY && stage != PotStage.DRY_SALT && stage != PotStage.BROKEN_RICE && stage != PotStage.RICE_PAPER_READY) {
 			return InteractionResult.PASS;
 		}
 
@@ -563,6 +720,12 @@ public class CookingPotBlock extends BaseEntityBlock {
 
 	@Override
 	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+		if (!level.isClientSide() && !ModRegistry.isCreative(player) && state.hasProperty(STEAMER) && state.getValue(STEAMER)) {
+			popResource(level, pos, new ItemStack(SpiceFeature.STEAMER_ITEM));
+		}
+		if (!level.isClientSide() && !ModRegistry.isCreative(player) && state.hasProperty(CLOTH) && state.getValue(CLOTH)) {
+			popResource(level, pos, new ItemStack(SpiceFeature.STEAMER_CLOTH));
+		}
 		if (!level.isClientSide()) {
 			boolean dropLoot = !ModRegistry.isCreative(player);
 			if (level.getBlockEntity(pos) instanceof CookingPotBlockEntity be) {

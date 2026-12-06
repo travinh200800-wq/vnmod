@@ -419,7 +419,6 @@ public final class TeaSetFeature implements ModFeature {
 		output.accept(FRESH_SUNFLOWER_SEEDS);
 		output.accept(SUNFLOWER_SEEDS);
 
-		output.accept(DRYING_TRAY);
 		output.accept(MATCHBOX);
 		output.accept(GAS_LIGHTER);
 		output.accept(THERMOS_FLASK);

@@ -120,6 +120,23 @@ public class SteamerBlock extends Block implements EntityBlock {
 	*///?}
 
 	private boolean handleItemUse(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
+		if (stack.is(SpiceFeature.STEAMER_ITEM)) {
+			BlockPos above = pos.above();
+			if (level.getBlockState(above).canBeReplaced()) {
+				if (!level.isClientSide()) {
+					if (state.hasProperty(OPEN) && !state.getValue(OPEN)) {
+						level.setBlock(pos, state.setValue(OPEN, true), Block.UPDATE_ALL);
+					}
+					level.setBlock(above, SpiceFeature.STEAMER.defaultBlockState(), Block.UPDATE_ALL);
+					if (!ModRegistry.isCreative(player)) {
+						stack.shrink(1);
+					}
+					level.playSound(null, above, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS, 0.9f, 1.0f);
+				}
+				return true;
+			}
+			return false;
+		}
 		if (!(level.getBlockEntity(pos) instanceof SteamerBlockEntity be)) {
 			return false;
 		}

@@ -11,6 +11,7 @@ import com.condoi.vnmod.feature.spice.block.CookingPotBlock;
 import com.condoi.vnmod.feature.spice.block.CuttingBoardBlock;
 import com.condoi.vnmod.feature.spice.block.FryingPanBlock;
 import com.condoi.vnmod.feature.spice.block.KitchenJarBlock;
+import com.condoi.vnmod.feature.spice.block.SqueezeBottleBlock;
 import com.condoi.vnmod.feature.spice.block.RiceCropBlock;
 import com.condoi.vnmod.feature.spice.block.FishSauceBottleBlock;
 import com.condoi.vnmod.feature.spice.block.FishSauceJarBlock;
@@ -18,6 +19,25 @@ import com.condoi.vnmod.feature.spice.block.TofuPressBlock;
 import com.condoi.vnmod.feature.spice.block.WoodEarMushroomBlock;
 import com.condoi.vnmod.feature.spice.block.CharcoalGrillBlock;
 import com.condoi.vnmod.feature.spice.block.SteamerBlock;
+import com.condoi.vnmod.feature.spice.block.RicePaperSteamerBlock;
+import com.condoi.vnmod.feature.spice.block.RicePaperRackBlock;
+import com.condoi.vnmod.feature.spice.block.PlasticPlateBlock;
+import com.condoi.vnmod.feature.spice.block.MeatloafBowlBlock;
+import com.condoi.vnmod.feature.spice.block.MangoLogBlock;
+import com.condoi.vnmod.feature.spice.block.MangoLeavesBlock;
+import com.condoi.vnmod.feature.spice.block.MangoFruitBlock;
+import com.condoi.vnmod.feature.spice.block.MangoSaplingBlock;
+import com.condoi.vnmod.feature.spice.blockentity.MangoFruitBlockEntity;
+import com.condoi.vnmod.feature.spice.item.MangoPickerItem;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import com.condoi.vnmod.feature.spice.block.RiceMortarBlock;
 import com.condoi.vnmod.feature.spice.block.GrindingMillBlock;
 import com.condoi.vnmod.feature.spice.block.RiceSackBlock;
@@ -26,6 +46,8 @@ import com.condoi.vnmod.feature.spice.blockentity.FishSauceJarBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.TofuPressBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.CharcoalGrillBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.SteamerBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.RicePaperSteamerBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.RicePaperRackBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.RiceMortarBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.GrindingMillBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.RiceSackBlockEntity;
@@ -34,6 +56,8 @@ import com.condoi.vnmod.feature.spice.entity.ShrimpEntity;
 import com.condoi.vnmod.feature.spice.item.FishSauceBottleItem;
 import com.condoi.vnmod.feature.spice.item.RoastedRiceItem;
 import com.condoi.vnmod.feature.spice.item.TofuItem;
+import com.condoi.vnmod.feature.spice.item.ComTamPlateItem;
+import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
 import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
 import net.minecraft.world.item.SpawnEggItem;
@@ -44,10 +68,14 @@ import com.condoi.vnmod.feature.spice.blockentity.CookingPotBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.CuttingBoardBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.FryingPanBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.KitchenJarBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.SqueezeBottleBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.MeatloafBowlBlockEntity;
 import com.condoi.vnmod.feature.spice.blockentity.FirewoodPileBlockEntity;
 import com.condoi.vnmod.feature.spice.item.CookingPotItem;
 import com.condoi.vnmod.feature.spice.item.BastingBrushItem;
 import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
+import com.condoi.vnmod.feature.spice.item.SqueezeBottleItem;
+import com.condoi.vnmod.feature.spice.item.BoiledPeanutItem;
 import com.condoi.vnmod.feature.spice.item.KitchenKnifeItem;
 import com.condoi.vnmod.feature.spice.item.RiceSeedItem;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -96,6 +124,17 @@ public final class SpiceFeature implements ModFeature {
 	public static Block CHILI_CROP;
 	public static Item CHILI_SEEDS;
 	public static Item CHILI_PEPPER;
+	public static Item DRIED_CHILI;
+	public static Item CHILI_POWDER;
+	public static Item GROUND_CHILI;
+	public static Block CUCUMBER_CROP;
+	public static Item CUCUMBER_SEEDS;
+	public static Item CUCUMBER;
+	public static Item SLICED_CUCUMBER;
+	public static Block TOMATO_CROP;
+	public static Item TOMATO_SEEDS;
+	public static Item TOMATO;
+	public static Item SLICED_TOMATO;
 
 	// Shallot & Scallion (Hành tím & Hành lá)
 	public static Block SHALLOT_CROP;
@@ -108,6 +147,8 @@ public final class SpiceFeature implements ModFeature {
 	public static Block GARLIC_CROP;
 	public static Item GARLIC_SEEDS;
 	public static Item GARLIC;
+	public static Item GARLIC_CLOVE;
+	public static Item MINCED_GARLIC;
 
 	// Ginger (Gừng)
 	public static Block GINGER_CROP;
@@ -189,6 +230,8 @@ public final class SpiceFeature implements ModFeature {
 	public static Item RICE_PANICLE;
 	public static Item BROWN_RICE;
 	public static Item WHITE_RICE;
+	public static Item BROKEN_RICE;
+	public static Item COOKED_BROKEN_RICE;
 	public static Item ROASTED_RICE;
 	public static Item ROASTED_RICE_POWDER;
 	public static Item GROUND_PEPPER;
@@ -207,6 +250,13 @@ public final class SpiceFeature implements ModFeature {
 	public static Item FISH_SAUCE_BOTTLE;
 	public static EntityType<ShrimpEntity> SHRIMP_ENTITY;
 	public static Item RAW_SHRIMP;
+	public static Item BOILED_SHRIMP;
+	public static Item DRIED_SHRIMP;
+	public static Item RAW_MSG;
+	public static Item MSG;
+	public static Item CHILI_SALT;
+	public static Item RAW_SHRIMP_CHILI_SALT;
+	public static Item SHRIMP_CHILI_SALT;
 	public static Item SHRIMP_SPAWN_EGG;
 
 	// Vietnamese Beans (Đậu Nành, Đậu Phộng, Đậu Xanh, Đậu Đen, Đậu Đỏ)
@@ -216,6 +266,9 @@ public final class SpiceFeature implements ModFeature {
 	public static Block PEANUT_CROP;
 	public static Item PEANUT_SEEDS;
 	public static Item PEANUT;
+	public static Item PEANUT_KERNEL;
+	public static Item BOILED_PEANUT;
+	public static Item BOILED_PEANUT_KERNEL;
 	public static Block MUNG_BEAN_CROP;
 	public static Item MUNG_BEAN_SEEDS;
 	public static Item MUNG_BEAN;
@@ -252,7 +305,53 @@ public final class SpiceFeature implements ModFeature {
 	public static BlockEntityType<CharcoalGrillBlockEntity> CHARCOAL_GRILL_BE;
 	public static Block STEAMER;
 	public static Item STEAMER_ITEM;
+	public static Item STEAMER_CLOTH;
 	public static BlockEntityType<SteamerBlockEntity> STEAMER_BE;
+
+	// Bánh Tráng (Rice Paper) & Dĩa Nhựa Cơm Tấm Sườn Bì Chả
+	public static Item RICE_FLOUR;
+	public static Item WET_RICE_PAPER;
+	public static Item RICE_PAPER;
+	public static Block RICE_PAPER_STEAMER;
+	public static Item RICE_PAPER_STEAMER_ITEM;
+	public static BlockEntityType<RicePaperSteamerBlockEntity> RICE_PAPER_STEAMER_BE;
+	public static Block RICE_PAPER_RACK;
+	public static Item RICE_PAPER_RACK_ITEM;
+	public static BlockEntityType<RicePaperRackBlockEntity> RICE_PAPER_RACK_BE;
+	public static Block PLASTIC_PLATE;
+	public static Item PLASTIC_PLATE_ITEM;
+	public static Block MEATLOAF_BOWL;
+	public static Item MEATLOAF_BOWL_ITEM;
+	public static BlockEntityType<MeatloafBowlBlockEntity> MEATLOAF_BOWL_BE;
+	// Mango Tree, Wood Set & Picker (Cây Xoài, Bộ Gỗ Xoài & Cây Hái Xoài)
+	public static Block MANGO_LOG;
+	public static Item MANGO_LOG_ITEM;
+	public static Block STRIPPED_MANGO_LOG;
+	public static Item STRIPPED_MANGO_LOG_ITEM;
+	public static Block MANGO_PLANKS;
+	public static Item MANGO_PLANKS_ITEM;
+	public static Block MANGO_SLAB;
+	public static Item MANGO_SLAB_ITEM;
+	public static Block MANGO_STAIRS;
+	public static Item MANGO_STAIRS_ITEM;
+	public static Block MANGO_FENCE;
+	public static Item MANGO_FENCE_ITEM;
+	public static Block MANGO_FENCE_GATE;
+	public static Item MANGO_FENCE_GATE_ITEM;
+	public static Block MANGO_DOOR;
+	public static Item MANGO_DOOR_ITEM;
+	public static Block MANGO_TRAPDOOR;
+	public static Item MANGO_TRAPDOOR_ITEM;
+	public static Block MANGO_LEAVES;
+	public static Item MANGO_LEAVES_ITEM;
+	public static Block MANGO_SAPLING;
+	public static Item MANGO_SAPLING_ITEM;
+	public static Block MANGO_FRUIT;
+	public static BlockEntityType<MangoFruitBlockEntity> MANGO_FRUIT_BE;
+	public static Item GREEN_MANGO;
+	public static Item RIPE_MANGO;
+	public static Item MANGO_PICKER;
+	public static Item COM_TAM_SUON_BI_CHA;
 	public static Block TOFU_PRESS;
 	public static Item TOFU_PRESS_ITEM;
 	public static BlockEntityType<TofuPressBlockEntity> TOFU_PRESS_BE;
@@ -269,6 +368,7 @@ public final class SpiceFeature implements ModFeature {
 
 	// Vietnamese Pork Cuts & Rendered Lard Cracklings (Thịt Nạc, Mỡ Heo, Da Heo, Tóp Mỡ)
 	public static Item LEAN_PORK;
+	public static Item MINCED_PORK;
 	public static Item COOKED_LEAN_PORK;
 	public static Item PORK_FAT;
 	public static Item PORK_SKIN;
@@ -293,6 +393,9 @@ public final class SpiceFeature implements ModFeature {
 	public static Item GLASS_JAR_ITEM;
 	public static Item BASTING_BRUSH;
 	public static BlockEntityType<KitchenJarBlockEntity> KITCHEN_JAR_BE;
+	public static Block SQUEEZE_BOTTLE;
+	public static Item SQUEEZE_BOTTLE_ITEM;
+	public static BlockEntityType<SqueezeBottleBlockEntity> SQUEEZE_BOTTLE_BE;
 	public static Block WOODEN_CUTTING_BOARD;
 	public static Item WOODEN_CUTTING_BOARD_ITEM;
 	public static Block ROUND_WOODEN_CUTTING_BOARD;
@@ -329,51 +432,69 @@ public final class SpiceFeature implements ModFeature {
 				props -> new VnCropBlock(props, () -> CHILI_SEEDS, () -> CHILI_PEPPER, CHILI_SHAPES), cropProperties());
 		CHILI_SEEDS = registerSeed("chili_seeds", CHILI_CROP, 0.04f);
 		CHILI_PEPPER = registerFood("chili_pepper", 2, 0.3f, true);
+		DRIED_CHILI = registerFood("dried_chili", 1, 0.2f, true);
+		CHILI_POWDER = ModRegistry.registerItem("chili_powder", Item::new);
+		GROUND_CHILI = ModRegistry.registerItem("ground_chili", Item::new);
+
+		// Cucumber (Dưa Leo) & Tomato (Cà Chua)
+		CUCUMBER_CROP = ModRegistry.registerBlock("cucumber_crop",
+				props -> new VnCropBlock(props, () -> CUCUMBER_SEEDS, () -> CUCUMBER, CHILI_SHAPES), cropProperties());
+		CUCUMBER_SEEDS = registerSeed("cucumber_seeds", CUCUMBER_CROP, 0.04f);
+		CUCUMBER = registerFood("cucumber", 2, 0.3f, false);
+		SLICED_CUCUMBER = registerFood("sliced_cucumber", 1, 0.2f, false);
+
+		TOMATO_CROP = ModRegistry.registerBlock("tomato_crop",
+				props -> new VnCropBlock(props, () -> TOMATO_SEEDS, () -> TOMATO, CHILI_SHAPES), cropProperties());
+		TOMATO_SEEDS = registerSeed("tomato_seeds", TOMATO_CROP, 0.04f);
+		TOMATO = registerFood("tomato", 2, 0.3f, false);
+		SLICED_TOMATO = registerFood("sliced_tomato", 1, 0.2f, false);
 
 		// 2. Shallot & Scallion (Hành tím & Hành lá - thu được cả củ hành lẫn bó hành lá!)
 		SHALLOT_CROP = ModRegistry.registerBlock("shallot_crop",
-				props -> new ShallotCropBlock(props, () -> SHALLOT_SEEDS, () -> SCALLION, () -> SHALLOT, SHALLOT_SHAPES), cropProperties());
+				props -> new ShallotCropBlock(props, () -> SHALLOT, () -> SCALLION, () -> SHALLOT, SHALLOT_SHAPES), cropProperties());
 		SHALLOT_SEEDS = registerSeed("shallot_seeds", SHALLOT_CROP, 0.04f);
-		SHALLOT = registerFood("shallot", 2, 0.3f, false);
-		SCALLION = registerFood("scallion", 1, 0.2f, false);
+		SHALLOT = registerPlantableFood("shallot", SHALLOT_CROP, 2, 0.3f, 0.03f);
+		SCALLION = registerPlantableFood("scallion", SHALLOT_CROP, 1, 0.2f, 0.03f);
 		CHOPPED_SCALLION = registerFood("chopped_scallion", 1, 0.25f, false);
 
 		// 3. Garlic (Tỏi)
 		GARLIC_CROP = ModRegistry.registerBlock("garlic_crop",
-				props -> new VnCropBlock(props, () -> GARLIC_SEEDS, () -> GARLIC, GARLIC_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> GARLIC_CLOVE, () -> GARLIC, GARLIC_SHAPES), cropProperties());
 		GARLIC_SEEDS = registerSeed("garlic_seeds", GARLIC_CROP, 0.04f);
 		GARLIC = registerFood("garlic", 2, 0.3f, false);
+		GARLIC_CLOVE = registerPlantableFood("garlic_clove", GARLIC_CROP, 1, 0.2f, 0.03f);
+		MINCED_GARLIC = registerFood("minced_garlic", 1, 0.2f, false);
 
 		// 4. Ginger (Gừng)
 		GINGER_CROP = ModRegistry.registerBlock("ginger_crop",
-				props -> new VnCropBlock(props, () -> GINGER_SEEDS, () -> GINGER, GINGER_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> GINGER, () -> GINGER, GINGER_SHAPES), cropProperties());
 		GINGER_SEEDS = registerSeed("ginger_seeds", GINGER_CROP, 0.03f);
-		GINGER = registerFood("ginger", 2, 0.3f, false);
+		GINGER = registerPlantableFood("ginger", GINGER_CROP, 2, 0.3f, 0.03f);
 
 		// 5. Lemongrass (Sả)
 		LEMONGRASS_CROP = ModRegistry.registerBlock("lemongrass_crop",
-				props -> new ShallotCropBlock(props, () -> LEMONGRASS_SEEDS, () -> LEMONGRASS, () -> LEMONGRASS_LEAF, LEMONGRASS_SHAPES), cropProperties());
+				props -> new ShallotCropBlock(props, () -> LEMONGRASS, () -> LEMONGRASS, () -> LEMONGRASS_LEAF, LEMONGRASS_SHAPES), cropProperties());
 		LEMONGRASS_SEEDS = registerSeed("lemongrass_seeds", LEMONGRASS_CROP, 0.03f);
-		LEMONGRASS = registerFood("lemongrass", 1, 0.2f, false);
+		LEMONGRASS = registerPlantableFood("lemongrass", LEMONGRASS_CROP, 1, 0.2f, 0.03f);
 		LEMONGRASS_LEAF = registerFood("lemongrass_leaf", 1, 0.15f, false);
 
 		// 6. Galangal (Riềng)
 		GALANGAL_CROP = ModRegistry.registerBlock("galangal_crop",
-				props -> new VnCropBlock(props, () -> GALANGAL_SEEDS, () -> GALANGAL, GALANGAL_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> GALANGAL, () -> GALANGAL, GALANGAL_SHAPES), cropProperties());
 		GALANGAL_SEEDS = registerSeed("galangal_seeds", GALANGAL_CROP, 0.03f);
-		GALANGAL = registerFood("galangal", 2, 0.3f, false);
+		GALANGAL = registerPlantableFood("galangal", GALANGAL_CROP, 2, 0.3f, 0.03f);
 
 		// 7. Turmeric (Nghệ)
 		TURMERIC_CROP = ModRegistry.registerBlock("turmeric_crop",
-				props -> new VnCropBlock(props, () -> TURMERIC_SEEDS, () -> TURMERIC, TURMERIC_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> TURMERIC, () -> TURMERIC, TURMERIC_SHAPES), cropProperties());
 		TURMERIC_SEEDS = registerSeed("turmeric_seeds", TURMERIC_CROP, 0.03f);
-		TURMERIC = registerFood("turmeric", 2, 0.3f, false);
+		TURMERIC = registerPlantableFood("turmeric", TURMERIC_CROP, 2, 0.3f, 0.03f);
 
 		// 8. Chives (Hẹ)
 		CHIVES_CROP = ModRegistry.registerBlock("chives_crop",
-				props -> new VnCropBlock(props, () -> CHIVES_SEEDS, () -> CHIVES, CHIVES_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> CHIVES, () -> CHIVES, CHIVES_SHAPES), cropProperties());
 		CHIVES_SEEDS = registerSeed("chives_seeds", CHIVES_CROP, 0.03f);
-		CHIVES = registerFood("chives", 1, 0.2f, false);
+		CHIVES = registerPlantableFood("chives", CHIVES_CROP, 1, 0.2f, 0.03f);
 
 		// 9. Lime Tree (Cây Chanh - trồng từ hạt giống hoặc cây giống, cắt kéo lấy lá chanh)
 		LIME_TREE = ModRegistry.registerBlock("lime_tree",
@@ -395,15 +516,15 @@ public final class SpiceFeature implements ModFeature {
 						PEPPER_SHAPES
 				), cropProperties());
 		PEPPER_SEEDS = registerSeed("pepper_seeds", PEPPER_CROP, 0.035f);
-		GREEN_PEPPERCORN = registerFood("green_peppercorn", 1, 0.2f, true);
-		RED_PEPPERCORN = registerFood("red_peppercorn", 1, 0.25f, true);
+		GREEN_PEPPERCORN = registerPlantableFood("green_peppercorn", PEPPER_CROP, 1, 0.2f, 0.03f);
+		RED_PEPPERCORN = registerPlantableFood("red_peppercorn", PEPPER_CROP, 1, 0.2f, 0.03f);
 		BLACK_PEPPER = registerFood("black_pepper", 1, 0.2f, false);
 
 		// 11. Pink Pepper Shrub (Cây Tiêu Hồng - giống cây bụi quả hồng riêng biệt)
 		PINK_PEPPER_CROP = ModRegistry.registerBlock("pink_pepper_crop",
 				props -> new VnCropBlock(props, () -> PINK_PEPPER_SEEDS, () -> PINK_PEPPERCORN, PINK_PEPPER_SHAPES), cropProperties());
 		PINK_PEPPER_SEEDS = registerSeed("pink_pepper_seeds", PINK_PEPPER_CROP, 0.025f);
-		PINK_PEPPERCORN = registerFood("pink_peppercorn", 1, 0.25f, true);
+		PINK_PEPPERCORN = registerPlantableFood("pink_peppercorn", PINK_PEPPER_CROP, 1, 0.2f, 0.03f);
 
 		// 12. Sweet Potatoes (Khoai Lang Vàng, Tím, Trắng, Mật — trồng trực tiếp từ củ, hái kèm Rau Lang!)
 		SWEET_POTATO_LEAVES = registerFood("sweet_potato_leaves", 1, 0.2f, false);
@@ -464,6 +585,8 @@ public final class SpiceFeature implements ModFeature {
 		ModRegistry.registerCompostable(RICE_PANICLE, 0.65f);
 		BROWN_RICE = ModRegistry.registerItem("brown_rice", Item::new);
 		WHITE_RICE = ModRegistry.registerItem("white_rice", Item::new);
+		BROKEN_RICE = ModRegistry.registerItem("broken_rice", Item::new);
+		COOKED_BROKEN_RICE = registerFood("cooked_broken_rice", 5, 0.55f, false);
 		ROASTED_RICE = ModRegistry.registerItem("roasted_rice", RoastedRiceItem::new);
 		ROASTED_RICE_POWDER = ModRegistry.registerItem("roasted_rice_powder", Item::new);
 		GROUND_PEPPER = ModRegistry.registerItem("ground_pepper", Item::new);
@@ -487,6 +610,13 @@ public final class SpiceFeature implements ModFeature {
 		SHRIMP_ENTITY = ModRegistry.registerEntity("shrimp", ShrimpEntity::new, MobCategory.WATER_AMBIENT,
 				b -> b.sized(0.45f, 0.3f).clientTrackingRange(4));
 		RAW_SHRIMP = registerFood("raw_shrimp", 2, 0.25f, false);
+		BOILED_SHRIMP = registerFood("boiled_shrimp", 3, 0.4f, false);
+		DRIED_SHRIMP = registerFood("dried_shrimp", 2, 0.35f, false);
+		RAW_MSG = ModRegistry.registerItem("raw_msg", Item::new);
+		MSG = ModRegistry.registerItem("msg", Item::new);
+		CHILI_SALT = ModRegistry.registerItem("chili_salt", Item::new);
+		RAW_SHRIMP_CHILI_SALT = ModRegistry.registerItem("raw_shrimp_chili_salt", Item::new);
+		SHRIMP_CHILI_SALT = ModRegistry.registerItem("shrimp_chili_salt", Item::new);
 		//? if >=1.21.9 {
 		SHRIMP_SPAWN_EGG = ModRegistry.registerItem("shrimp_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(SHRIMP_ENTITY)));
 		//?} else if >=1.21.4 {
@@ -497,25 +627,28 @@ public final class SpiceFeature implements ModFeature {
 
 		// Vietnamese Beans (Đậu Nành, Đậu Phộng, Đậu Xanh, Đậu Đen, Đậu Đỏ)
 		SOYBEAN_CROP = ModRegistry.registerBlock("soybean_crop",
-				props -> new VnCropBlock(props, () -> SOYBEAN_SEEDS, () -> SOYBEAN, BEAN_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> SOYBEAN, () -> SOYBEAN, BEAN_SHAPES), cropProperties());
 		SOYBEAN_SEEDS = registerSeed("soybean_seeds", SOYBEAN_CROP, 0.04f);
-		SOYBEAN = registerFood("soybean", 2, 0.25f, false);
+		SOYBEAN = registerPlantableFood("soybean", SOYBEAN_CROP, 2, 0.25f, 0.03f);
 		PEANUT_CROP = ModRegistry.registerBlock("peanut_crop",
-				props -> new VnCropBlock(props, () -> PEANUT_SEEDS, () -> PEANUT, BEAN_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> PEANUT_KERNEL, () -> PEANUT, BEAN_SHAPES), cropProperties());
 		PEANUT_SEEDS = registerSeed("peanut_seeds", PEANUT_CROP, 0.04f);
 		PEANUT = registerFood("peanut", 2, 0.25f, false);
+		PEANUT_KERNEL = registerPlantableFood("peanut_kernel", PEANUT_CROP, 2, 0.25f, 0.03f);
+		BOILED_PEANUT = ModRegistry.registerItem("boiled_peanut", BoiledPeanutItem::new);
+		BOILED_PEANUT_KERNEL = registerFood("boiled_peanut_kernel", 4, 0.5f, false);
 		MUNG_BEAN_CROP = ModRegistry.registerBlock("mung_bean_crop",
-				props -> new VnCropBlock(props, () -> MUNG_BEAN_SEEDS, () -> MUNG_BEAN, BEAN_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> MUNG_BEAN, () -> MUNG_BEAN, BEAN_SHAPES), cropProperties());
 		MUNG_BEAN_SEEDS = registerSeed("mung_bean_seeds", MUNG_BEAN_CROP, 0.04f);
-		MUNG_BEAN = registerFood("mung_bean", 2, 0.25f, false);
+		MUNG_BEAN = registerPlantableFood("mung_bean", MUNG_BEAN_CROP, 2, 0.25f, 0.03f);
 		BLACK_BEAN_CROP = ModRegistry.registerBlock("black_bean_crop",
-				props -> new VnCropBlock(props, () -> BLACK_BEAN_SEEDS, () -> BLACK_BEAN, BEAN_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> BLACK_BEAN, () -> BLACK_BEAN, BEAN_SHAPES), cropProperties());
 		BLACK_BEAN_SEEDS = registerSeed("black_bean_seeds", BLACK_BEAN_CROP, 0.04f);
-		BLACK_BEAN = registerFood("black_bean", 2, 0.25f, false);
+		BLACK_BEAN = registerPlantableFood("black_bean", BLACK_BEAN_CROP, 2, 0.25f, 0.03f);
 		RED_BEAN_CROP = ModRegistry.registerBlock("red_bean_crop",
-				props -> new VnCropBlock(props, () -> RED_BEAN_SEEDS, () -> RED_BEAN, BEAN_SHAPES), cropProperties());
+				props -> new VnCropBlock(props, () -> RED_BEAN, () -> RED_BEAN, BEAN_SHAPES), cropProperties());
 		RED_BEAN_SEEDS = registerSeed("red_bean_seeds", RED_BEAN_CROP, 0.04f);
-		RED_BEAN = registerFood("red_bean", 2, 0.25f, false);
+		RED_BEAN = registerPlantableFood("red_bean", RED_BEAN_CROP, 2, 0.25f, 0.03f);
 		ROASTED_PEANUT = registerFood("roasted_peanut", 3, 0.45f, false);
 		GROUND_SOYBEAN = ModRegistry.registerItem("ground_soybean", Item::new);
 		TOFU = ModRegistry.registerItem("tofu", props -> new TofuItem(props.food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.45f).build())));
@@ -528,10 +661,10 @@ public final class SpiceFeature implements ModFeature {
 
 		// Arrowroot & Vietnamese Glass Noodles (Dong Riềng & Miến Dong)
 		ARROWROOT_CROP = ModRegistry.registerBlock("arrowroot_crop",
-				props -> new VnCropBlock(props, () -> ARROWROOT_SEEDS, () -> ARROWROOT, GALANGAL_SHAPES),
+				props -> new VnCropBlock(props, () -> ARROWROOT, () -> ARROWROOT, GALANGAL_SHAPES),
 				BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.CROP));
 		ARROWROOT_SEEDS = ModRegistry.registerBlockItem("arrowroot_seeds", ARROWROOT_CROP, new Item.Properties());
-		ARROWROOT = registerFood("arrowroot", 2, 0.25f, false);
+		ARROWROOT = registerPlantableFood("arrowroot", ARROWROOT_CROP, 2, 0.3f, 0.03f);
 		ARROWROOT_STARCH = ModRegistry.registerItem("arrowroot_starch", Item::new);
 		GLASS_NOODLES = ModRegistry.registerItem("glass_noodles", Item::new);
 		COOKED_GLASS_NOODLES = registerFood("cooked_glass_noodles", 5, 0.5f, false);
@@ -550,7 +683,71 @@ public final class SpiceFeature implements ModFeature {
 		STEAMER = ModRegistry.registerBlock("steamer", SteamerBlock::new,
 				BlockBehaviour.Properties.of().strength(1.0f).sound(SoundType.BAMBOO_WOOD).noOcclusion());
 		STEAMER_ITEM = ModRegistry.registerBlockItem("steamer", STEAMER, new Item.Properties());
+		STEAMER_CLOTH = ModRegistry.registerItem("steamer_cloth", Item::new);
 		STEAMER_BE = ModRegistry.registerBlockEntity("steamer", SteamerBlockEntity::new, STEAMER);
+
+		// Bánh Tráng (Rice Paper) & Dĩa Nhựa Cơm Tấm Sườn Bì Chả
+		RICE_FLOUR = ModRegistry.registerItem("rice_flour", Item::new);
+		WET_RICE_PAPER = registerFood("wet_rice_paper", 2, 0.25f, false);
+		RICE_PAPER = registerFood("rice_paper", 2, 0.2f, false);
+		RICE_PAPER_STEAMER = ModRegistry.registerBlock("rice_paper_steamer", RicePaperSteamerBlock::new,
+				BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.METAL).noOcclusion());
+		RICE_PAPER_STEAMER_ITEM = ModRegistry.registerBlockItem("rice_paper_steamer", RICE_PAPER_STEAMER, new Item.Properties());
+		RICE_PAPER_STEAMER_BE = ModRegistry.registerBlockEntity("rice_paper_steamer", RicePaperSteamerBlockEntity::new, RICE_PAPER_STEAMER);
+		RICE_PAPER_RACK = ModRegistry.registerBlock("rice_paper_rack", RicePaperRackBlock::new,
+				BlockBehaviour.Properties.of().strength(0.8f).sound(SoundType.BAMBOO_WOOD).noOcclusion());
+		RICE_PAPER_RACK_ITEM = ModRegistry.registerBlockItem("rice_paper_rack", RICE_PAPER_RACK, new Item.Properties());
+		RICE_PAPER_RACK_BE = ModRegistry.registerBlockEntity("rice_paper_rack", RicePaperRackBlockEntity::new, RICE_PAPER_RACK);
+		PLASTIC_PLATE = ModRegistry.registerBlock("plastic_plate", PlasticPlateBlock::new,
+				BlockBehaviour.Properties.of().strength(0.4f).sound(SoundType.WOOD).noOcclusion());
+		PLASTIC_PLATE_ITEM = ModRegistry.registerBlockItem("plastic_plate", PLASTIC_PLATE, new Item.Properties());
+		MEATLOAF_BOWL = ModRegistry.registerBlock("meatloaf_bowl", MeatloafBowlBlock::new,
+				BlockBehaviour.Properties.of().strength(0.5f).sound(SoundType.METAL).noOcclusion());
+		MEATLOAF_BOWL_ITEM = ModRegistry.registerBlockItem("meatloaf_bowl", MEATLOAF_BOWL, new Item.Properties());
+		MEATLOAF_BOWL_BE = ModRegistry.registerBlockEntity("meatloaf_bowl", MeatloafBowlBlockEntity::new, MEATLOAF_BOWL);
+
+		// Mango Tree & Full Wood Set (Cây Xoài & Gỗ Xoài)
+		MANGO_LOG = ModRegistry.registerBlock("mango_log", MangoLogBlock::new,
+				BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD));
+		MANGO_LOG_ITEM = ModRegistry.registerBlockItem("mango_log", MANGO_LOG, new Item.Properties());
+		STRIPPED_MANGO_LOG = ModRegistry.registerBlock("stripped_mango_log", RotatedPillarBlock::new,
+				BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD));
+		STRIPPED_MANGO_LOG_ITEM = ModRegistry.registerBlockItem("stripped_mango_log", STRIPPED_MANGO_LOG, new Item.Properties());
+		MANGO_PLANKS = ModRegistry.registerBlock("mango_planks", Block::new,
+				BlockBehaviour.Properties.of().strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		MANGO_PLANKS_ITEM = ModRegistry.registerBlockItem("mango_planks", MANGO_PLANKS, new Item.Properties());
+		MANGO_SLAB = ModRegistry.registerBlock("mango_slab", SlabBlock::new,
+				BlockBehaviour.Properties.of().strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		MANGO_SLAB_ITEM = ModRegistry.registerBlockItem("mango_slab", MANGO_SLAB, new Item.Properties());
+		MANGO_STAIRS = ModRegistry.registerBlock("mango_stairs", props -> new StairBlock(MANGO_PLANKS.defaultBlockState(), props),
+				BlockBehaviour.Properties.of().strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		MANGO_STAIRS_ITEM = ModRegistry.registerBlockItem("mango_stairs", MANGO_STAIRS, new Item.Properties());
+		MANGO_FENCE = ModRegistry.registerBlock("mango_fence", FenceBlock::new,
+				BlockBehaviour.Properties.of().strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		MANGO_FENCE_ITEM = ModRegistry.registerBlockItem("mango_fence", MANGO_FENCE, new Item.Properties());
+		MANGO_FENCE_GATE = ModRegistry.registerBlock("mango_fence_gate", props -> new FenceGateBlock(WoodType.OAK, props),
+				BlockBehaviour.Properties.of().strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		MANGO_FENCE_GATE_ITEM = ModRegistry.registerBlockItem("mango_fence_gate", MANGO_FENCE_GATE, new Item.Properties());
+		MANGO_DOOR = ModRegistry.registerBlock("mango_door", props -> new DoorBlock(BlockSetType.OAK, props),
+				BlockBehaviour.Properties.of().strength(3.0f).sound(SoundType.WOOD).noOcclusion());
+		MANGO_DOOR_ITEM = ModRegistry.registerBlockItem("mango_door", MANGO_DOOR, new Item.Properties());
+		MANGO_TRAPDOOR = ModRegistry.registerBlock("mango_trapdoor", props -> new TrapDoorBlock(BlockSetType.OAK, props),
+				BlockBehaviour.Properties.of().strength(3.0f).sound(SoundType.WOOD).noOcclusion());
+		MANGO_TRAPDOOR_ITEM = ModRegistry.registerBlockItem("mango_trapdoor", MANGO_TRAPDOOR, new Item.Properties());
+		MANGO_LEAVES = ModRegistry.registerBlock("mango_leaves", MangoLeavesBlock::new,
+				BlockBehaviour.Properties.of().strength(0.2f).sound(SoundType.GRASS).noOcclusion());
+		MANGO_LEAVES_ITEM = ModRegistry.registerBlockItem("mango_leaves", MANGO_LEAVES, new Item.Properties());
+		MANGO_SAPLING = ModRegistry.registerBlock("mango_sapling", MangoSaplingBlock::new,
+				BlockBehaviour.Properties.of().noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
+		MANGO_SAPLING_ITEM = ModRegistry.registerBlockItem("mango_sapling", MANGO_SAPLING, new Item.Properties());
+		MANGO_FRUIT = ModRegistry.registerBlock("mango_fruit", MangoFruitBlock::new,
+				BlockBehaviour.Properties.of().strength(0.2f).sound(SoundType.GRASS).noOcclusion());
+		MANGO_FRUIT_BE = ModRegistry.registerBlockEntity("mango_fruit", MangoFruitBlockEntity::new, MANGO_FRUIT);
+		GREEN_MANGO = registerFood("green_mango", 3, 0.35f, false);
+		RIPE_MANGO = registerFood("ripe_mango", 5, 0.6f, false);
+		MANGO_PICKER = ModRegistry.registerItem("mango_picker", props -> new MangoPickerItem(props.stacksTo(1)));
+		COM_TAM_SUON_BI_CHA = ModRegistry.registerItem("com_tam_suon_bi_cha", props -> new ComTamPlateItem(
+				props.stacksTo(16).food(new FoodProperties.Builder().nutrition(14).saturationModifier(1.2f).build())));
 		TOFU_PRESS = ModRegistry.registerBlock("tofu_press", TofuPressBlock::new,
 				BlockBehaviour.Properties.of().strength(1.5f, 3.0f).sound(SoundType.WOOD).noOcclusion());
 		TOFU_PRESS_ITEM = ModRegistry.registerBlockItem("tofu_press", TOFU_PRESS, new Item.Properties());
@@ -571,6 +768,7 @@ public final class SpiceFeature implements ModFeature {
 
 		// 16. Pork Cuts & Rendered Cracklings (Lóc thịt heo trên thớt & thắng tóp mỡ)
 		LEAN_PORK = registerFood("lean_pork", 3, 0.30f, false);
+		MINCED_PORK = registerFood("minced_pork", 2, 0.25f, false);
 		COOKED_LEAN_PORK = registerFood("cooked_lean_pork", 8, 0.70f, false);
 		PORK_FAT = registerFood("pork_fat", 2, 0.20f, false);
 		PORK_SKIN = registerFood("pork_skin", 1, 0.15f, false);
@@ -590,6 +788,10 @@ public final class SpiceFeature implements ModFeature {
 		GLASS_JAR_ITEM = ModRegistry.registerCustomBlockItem("glass_jar",
 				props -> new KitchenJarItem(GLASS_JAR, props.stacksTo(16)));
 		KITCHEN_JAR_BE = ModRegistry.registerBlockEntity("kitchen_jar", KitchenJarBlockEntity::new, GLASS_JAR);
+		SQUEEZE_BOTTLE = ModRegistry.registerBlock("squeeze_bottle", SqueezeBottleBlock::new,
+				BlockBehaviour.Properties.of().strength(0.25f).sound(SoundType.WOOD).noOcclusion());
+		SQUEEZE_BOTTLE_ITEM = ModRegistry.registerItem("squeeze_bottle", props -> new SqueezeBottleItem(SQUEEZE_BOTTLE, props.stacksTo(16)));
+		SQUEEZE_BOTTLE_BE = ModRegistry.registerBlockEntity("squeeze_bottle", SqueezeBottleBlockEntity::new, SQUEEZE_BOTTLE);
 		BASTING_BRUSH = ModRegistry.registerItem("basting_brush", props -> new BastingBrushItem(props.durability(BastingBrushItem.MAX_USES)));
 		WOODEN_CUTTING_BOARD = ModRegistry.registerBlock("wooden_cutting_board",
 				props -> new CuttingBoardBlock(props, 1.8), woodBoardProperties());
@@ -716,34 +918,45 @@ public final class SpiceFeature implements ModFeature {
 
 	@Override
 	public void appendCreativeTabItems(CreativeModeTab.Output output) {
+		// Tab 2: Cây Trồng & Gia Vị
 		output.accept(CHILI_SEEDS);
 		output.accept(CHILI_PEPPER);
-		output.accept(SHALLOT_SEEDS);
+		output.accept(CUCUMBER_SEEDS);
+		output.accept(CUCUMBER);
+		output.accept(TOMATO_SEEDS);
+		output.accept(TOMATO);
 		output.accept(SHALLOT);
 		output.accept(SCALLION);
-		output.accept(CHOPPED_SCALLION);
-		output.accept(GARLIC_SEEDS);
 		output.accept(GARLIC);
-		output.accept(GINGER_SEEDS);
+		output.accept(GARLIC_CLOVE);
 		output.accept(GINGER);
-		output.accept(LEMONGRASS_SEEDS);
 		output.accept(LEMONGRASS);
 		output.accept(LEMONGRASS_LEAF);
-		output.accept(GALANGAL_SEEDS);
 		output.accept(GALANGAL);
-		output.accept(TURMERIC_SEEDS);
 		output.accept(TURMERIC);
-		output.accept(CHIVES_SEEDS);
 		output.accept(CHIVES);
 		output.accept(LIME_SEEDS);
 		output.accept(LIME_SAPLING);
+		output.accept(MANGO_SAPLING_ITEM);
+		output.accept(GREEN_MANGO);
+		output.accept(RIPE_MANGO);
+		output.accept(MANGO_LOG_ITEM);
+		output.accept(STRIPPED_MANGO_LOG_ITEM);
+		output.accept(MANGO_PLANKS_ITEM);
+		output.accept(MANGO_SLAB_ITEM);
+		output.accept(MANGO_STAIRS_ITEM);
+		output.accept(MANGO_FENCE_ITEM);
+		output.accept(MANGO_FENCE_GATE_ITEM);
+		output.accept(MANGO_DOOR_ITEM);
+		output.accept(MANGO_TRAPDOOR_ITEM);
+		output.accept(MANGO_LEAVES_ITEM);
 		output.accept(LIME);
 		output.accept(LIME_LEAF);
 		output.accept(PEPPER_SEEDS);
 		output.accept(GREEN_PEPPERCORN);
 		output.accept(RED_PEPPERCORN);
 		output.accept(BLACK_PEPPER);
-		output.accept(PINK_PEPPER_SEEDS);
+		output.accept(GROUND_PEPPER);
 		output.accept(PINK_PEPPERCORN);
 		output.accept(YELLOW_SWEET_POTATO);
 		output.accept(PURPLE_SWEET_POTATO);
@@ -751,62 +964,96 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(HONEY_SWEET_POTATO);
 		output.accept(SWEET_POTATO_LEAVES);
 		output.accept(CORN_SEEDS);
+		output.accept(CORN);
 		output.accept(RICE_SEEDS);
 		output.accept(RICE_PANICLE);
-		output.accept(BROWN_RICE);
-		output.accept(WHITE_RICE);
-		output.accept(RoastedRiceItem.createHot(1));
-		output.accept(RoastedRiceItem.createCooled(1));
-		output.accept(RoastedRiceItem.createBurnt(1));
-		output.accept(ROASTED_RICE_POWDER);
-		output.accept(GROUND_PEPPER);
+		output.accept(SOYBEAN);
+		output.accept(PEANUT);
+		output.accept(PEANUT_KERNEL);
+		output.accept(MUNG_BEAN);
+		output.accept(BLACK_BEAN);
+		output.accept(RED_BEAN);
+		output.accept(ARROWROOT);
+		output.accept(WOOD_EAR_MUSHROOM);
 		output.accept(SALT_ORE_ITEM);
 		output.accept(DEEPSLATE_SALT_ORE_ITEM);
 		output.accept(RAW_SALT);
 		output.accept(COARSE_SALT);
 		output.accept(SALT);
-		output.accept(FISH_SAUCE_JAR_ITEM);
+		output.accept(MSG);
+		output.accept(CHILI_SALT);
+		output.accept(SHRIMP_CHILI_SALT);
+		output.accept(KitchenJarItem.createChiliSaltJar(KitchenJarItem.CHILI_SALT_MAX_USES));
+		output.accept(KitchenJarItem.createShrimpChiliSaltJar(KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES));
 		output.accept(FISH_SAUCE_BOTTLE);
 		output.accept(KitchenJarItem.createShrimpPasteJar(KitchenJarItem.SHRIMP_PASTE_MAX_USES));
-		output.accept(RAW_SHRIMP);
-		output.accept(SHRIMP_SPAWN_EGG);
-		output.accept(SOYBEAN_SEEDS);
-		output.accept(SOYBEAN);
-		output.accept(PEANUT_SEEDS);
-		output.accept(PEANUT);
-		output.accept(MUNG_BEAN_SEEDS);
-		output.accept(MUNG_BEAN);
-		output.accept(BLACK_BEAN_SEEDS);
-		output.accept(BLACK_BEAN);
-		output.accept(RED_BEAN_SEEDS);
-		output.accept(RED_BEAN);
-		output.accept(ROASTED_PEANUT);
-		output.accept(GROUND_SOYBEAN);
+		output.accept(KitchenJarItem.createOilJar(KitchenJarItem.OIL_MAX_USES));
+		output.accept(KitchenJarItem.createScallionOilJar(KitchenJarItem.SCALLION_OIL_MAX_USES));
 		output.accept(KitchenJarItem.createSoyMilkJar(KitchenJarItem.SOY_MILK_MAX_USES));
-		output.accept(TOFU_PRESS_ITEM);
+		output.accept(KitchenJarItem.createChiliSauceJar(KitchenJarItem.CHILI_SAUCE_MAX_USES));
+		output.accept(SqueezeBottleItem.createChiliSauceBottle(SqueezeBottleItem.CHILI_SAUCE_MAX_USES));
+		output.accept(SHRIMP_SPAWN_EGG);
+	}
+
+	public void appendPreppedTabItems(CreativeModeTab.Output output) {
+		// Tab 3: Nguyên Liệu Sơ Chế
+		output.accept(CHOPPED_SCALLION);
+		output.accept(MINCED_GARLIC);
+		output.accept(SLICED_CUCUMBER);
+		output.accept(SLICED_TOMATO);
+		output.accept(DRIED_CHILI);
+		output.accept(CHILI_POWDER);
+		output.accept(GROUND_CHILI);
+		output.accept(LEAN_PORK);
+		output.accept(MINCED_PORK);
+		output.accept(PORK_FAT);
+		output.accept(PORK_SKIN);
+		output.accept(BOILED_PORK_SKIN);
+		output.accept(SHREDDED_PORK_SKIN);
+		output.accept(PORK_RIBS);
+		output.accept(RAW_SHRIMP);
+		output.accept(BOILED_SHRIMP);
+		output.accept(DRIED_SHRIMP);
+		output.accept(RAW_MSG);
+		output.accept(RAW_SHRIMP_CHILI_SALT);
+		output.accept(BROWN_RICE);
+		output.accept(WHITE_RICE);
+		output.accept(BROKEN_RICE);
+		output.accept(RICE_FLOUR);
+		output.accept(WET_RICE_PAPER);
+		output.accept(RICE_PAPER);
+		output.accept(RoastedRiceItem.createHot(1));
+		output.accept(RoastedRiceItem.createCooled(1));
+		output.accept(RoastedRiceItem.createBurnt(1));
+		output.accept(ROASTED_RICE_POWDER);
+		output.accept(GROUND_SOYBEAN);
 		output.accept(TofuItem.createRaw(1));
-		output.accept(TofuItem.createFried(1));
-		output.accept(WOOD_EAR_MUSHROOM);
 		output.accept(DRIED_WOOD_EAR_MUSHROOM);
 		output.accept(SLICED_WOOD_EAR_MUSHROOM);
-		output.accept(ARROWROOT_SEEDS);
-		output.accept(ARROWROOT);
 		output.accept(ARROWROOT_STARCH);
 		output.accept(GLASS_NOODLES);
-		output.accept(COOKED_GLASS_NOODLES);
 		output.accept(CHOPPED_GLASS_NOODLES);
-		output.accept(PORK_RIBS);
-		output.accept(GRILLED_PORK_RIBS);
 		output.accept(RAW_EGG_MEATLOAF);
-		output.accept(STEAMED_EGG_MEATLOAF);
-		output.accept(CHARCOAL_GRILL_ITEM);
-		output.accept(STEAMER_ITEM);
-		output.accept(GlassCupItem.createStack(0, GlassLiquid.HOT_SOY_MILK));
-		output.accept(GlassCupItem.createStack(3, GlassLiquid.COLD_SOY_MILK));
-		output.accept(CORN);
 	}
 
 	public void appendFoodTabItems(CreativeModeTab.Output output) {
+		// Tab 4: Món Ăn & Thức Uống
+		output.accept(COM_TAM_SUON_BI_CHA);
+		output.accept(COOKED_BROKEN_RICE);
+		output.accept(GRILLED_PORK_RIBS);
+		output.accept(BI_HEO);
+		output.accept(STEAMED_EGG_MEATLOAF);
+		output.accept(TofuItem.createFried(1));
+		output.accept(COOKED_LEAN_PORK);
+		output.accept(PORK_CRACKLINGS);
+		output.accept(BOILED_PEANUT);
+		output.accept(BOILED_PEANUT_KERNEL);
+		output.accept(ROASTED_PEANUT);
+		output.accept(COOKED_GLASS_NOODLES);
+		output.accept(BOILED_CORN);
+		output.accept(ROASTED_CORN);
+		output.accept(SCALLION_OIL_ROASTED_CORN);
+		output.accept(BURNT_CORN);
 		output.accept(ROASTED_YELLOW_SWEET_POTATO);
 		output.accept(ROASTED_PURPLE_SWEET_POTATO);
 		output.accept(ROASTED_WHITE_SWEET_POTATO);
@@ -816,30 +1063,31 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(BOILED_PURPLE_SWEET_POTATO);
 		output.accept(BOILED_WHITE_SWEET_POTATO);
 		output.accept(BOILED_HONEY_SWEET_POTATO);
-		output.accept(BOILED_CORN);
-		output.accept(ROASTED_CORN);
-		output.accept(SCALLION_OIL_ROASTED_CORN);
-		output.accept(BURNT_CORN);
-		output.accept(LEAN_PORK);
-		output.accept(COOKED_LEAN_PORK);
-		output.accept(PORK_FAT);
-		output.accept(PORK_SKIN);
-		output.accept(BOILED_PORK_SKIN);
-		output.accept(SHREDDED_PORK_SKIN);
-		output.accept(BI_HEO);
-		output.accept(PORK_CRACKLINGS);
+		output.accept(GlassCupItem.createStack(0, GlassLiquid.HOT_SOY_MILK));
+		output.accept(GlassCupItem.createStack(3, GlassLiquid.COLD_SOY_MILK));
 	}
 
 	public void appendKitchenwareTabItems(CreativeModeTab.Output output) {
+		// Tab 5: Dụng Cụ Chế Biến
 		output.accept(COOKING_POT_ITEM);
 		output.accept(FRYING_PAN_ITEM);
-		output.accept(GLASS_JAR_ITEM);
-		output.accept(KitchenJarItem.createOilJar(KitchenJarItem.OIL_MAX_USES));
-		output.accept(KitchenJarItem.createScallionOilJar(KitchenJarItem.SCALLION_OIL_MAX_USES));
-		output.accept(BASTING_BRUSH);
+		output.accept(CHARCOAL_GRILL_ITEM);
+		output.accept(STEAMER_ITEM);
+		output.accept(STEAMER_CLOTH);
+		output.accept(RICE_PAPER_STEAMER_ITEM);
+		output.accept(RICE_PAPER_RACK_ITEM);
+		output.accept(PLASTIC_PLATE_ITEM);
+		output.accept(MEATLOAF_BOWL_ITEM);
+		output.accept(MANGO_PICKER);
+		output.accept(TOFU_PRESS_ITEM);
 		output.accept(RICE_MORTAR_ITEM);
 		output.accept(GRINDING_MILL_ITEM);
 		output.accept(WOODEN_PESTLE);
+		output.accept(FISH_SAUCE_JAR_ITEM);
+		output.accept(TeaSetFeature.DRYING_TRAY);
+		output.accept(GLASS_JAR_ITEM);
+		output.accept(SQUEEZE_BOTTLE_ITEM);
+		output.accept(BASTING_BRUSH);
 		output.accept(RICE_SACK_ITEM);
 		output.accept(RiceSackItem.createWithRice(RiceSackBlock.SackContent.BROWN_RICE, RiceSackItem.MAX_CAPACITY));
 		output.accept(RiceSackItem.createWithRice(RiceSackBlock.SackContent.WHITE_RICE, RiceSackItem.MAX_CAPACITY));

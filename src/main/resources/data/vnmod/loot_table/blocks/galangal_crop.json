@@ -22,7 +22,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:galangal_seeds"
+              "name": "vnmod:galangal"
             }
           ]
         }
@@ -74,7 +74,7 @@
               "probability": 0.5
             }
           },
-          "name": "vnmod:galangal_seeds"
+          "name": "vnmod:galangal"
         }
       ],
       "rolls": 1

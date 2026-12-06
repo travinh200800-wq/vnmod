@@ -26,7 +26,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:peanut_seeds"
+              "name": "vnmod:peanut_kernel"
             }
           ]
         }
@@ -86,7 +86,7 @@
               }
             }
           ],
-          "name": "vnmod:peanut_seeds"
+          "name": "vnmod:peanut_kernel"
         }
       ],
       "rolls": 1

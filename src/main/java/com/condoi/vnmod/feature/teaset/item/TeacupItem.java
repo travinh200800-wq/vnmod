@@ -131,9 +131,9 @@ public class TeacupItem extends BlockItem {
 
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		if (isFilled(stack)) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.teacup.filled"));
+			// lore removed
 		} else {
-			tooltip.accept(Component.translatable("tooltip.vnmod.teacup.empty"));
+			// lore removed
 		}
 	}
 

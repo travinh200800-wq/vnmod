@@ -1,184 +1,1327 @@
 {
-  "variants": {
-    "facing=north,lid=false,stage=empty": {
-      "model": "vnmod:block/cooking_pot_empty"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_lid"
+      }
     },
-    "facing=north,lid=true,stage=empty": {
-      "model": "vnmod:block/cooking_pot_lid"
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty"
+      }
     },
-    "facing=north,lid=false,stage=water": {
-      "model": "vnmod:block/cooking_pot_water"
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "true",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty"
+      }
     },
-    "facing=north,lid=true,stage=water": {
-      "model": "vnmod:block/cooking_pot_lid"
+    {
+      "when": {
+        "facing": "north",
+        "cloth": "true",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty"
+      }
     },
-    "facing=north,lid=false,stage=boiling": {
-      "model": "vnmod:block/cooking_pot_boiling"
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water"
+      }
     },
-    "facing=north,lid=true,stage=boiling": {
-      "model": "vnmod:block/cooking_pot_lid"
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "true",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water"
+      }
     },
-    "facing=north,lid=false,stage=ready": {
-      "model": "vnmod:block/cooking_pot_ready"
+    {
+      "when": {
+        "facing": "north",
+        "cloth": "true",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water"
+      }
     },
-    "facing=north,lid=true,stage=ready": {
-      "model": "vnmod:block/cooking_pot_lid"
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling"
+      }
     },
-    "facing=north,lid=false,stage=dry_salt": {
-      "model": "vnmod:block/cooking_pot_empty"
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "true",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling"
+      }
     },
-    "facing=north,lid=true,stage=dry_salt": {
-      "model": "vnmod:block/cooking_pot_lid"
+    {
+      "when": {
+        "facing": "north",
+        "cloth": "true",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling"
+      }
     },
-    "facing=north,lid=false,stage=soy_milk": {
-      "model": "vnmod:block/cooking_pot_soy_milk"
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready"
+      }
     },
-    "facing=north,lid=true,stage=soy_milk": {
-      "model": "vnmod:block/cooking_pot_lid"
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "true",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready"
+      }
     },
-    "facing=east,lid=false,stage=empty": {
-      "model": "vnmod:block/cooking_pot_empty",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "cloth": "true",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready"
+      }
     },
-    "facing=east,lid=true,stage=empty": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty"
+      }
     },
-    "facing=east,lid=false,stage=water": {
-      "model": "vnmod:block/cooking_pot_water",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "true",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty"
+      }
     },
-    "facing=east,lid=true,stage=water": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "cloth": "true",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty"
+      }
     },
-    "facing=east,lid=false,stage=boiling": {
-      "model": "vnmod:block/cooking_pot_boiling",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk"
+      }
     },
-    "facing=east,lid=true,stage=boiling": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "true",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk"
+      }
     },
-    "facing=east,lid=false,stage=ready": {
-      "model": "vnmod:block/cooking_pot_ready",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "cloth": "true",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk"
+      }
     },
-    "facing=east,lid=true,stage=ready": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice"
+      }
     },
-    "facing=east,lid=false,stage=dry_salt": {
-      "model": "vnmod:block/cooking_pot_empty",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "true",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice"
+      }
     },
-    "facing=east,lid=true,stage=dry_salt": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "cloth": "true",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice"
+      }
     },
-    "facing=east,lid=false,stage=soy_milk": {
-      "model": "vnmod:block/cooking_pot_soy_milk",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce"
+      }
     },
-    "facing=east,lid=true,stage=soy_milk": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "true",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce"
+      }
     },
-    "facing=south,lid=false,stage=empty": {
-      "model": "vnmod:block/cooking_pot_empty",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "cloth": "true",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce"
+      }
     },
-    "facing=south,lid=true,stage=empty": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling"
+      }
     },
-    "facing=south,lid=false,stage=water": {
-      "model": "vnmod:block/cooking_pot_water",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "steamer": "true",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling"
+      }
     },
-    "facing=south,lid=true,stage=water": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "cloth": "true",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling"
+      }
     },
-    "facing=south,lid=false,stage=boiling": {
-      "model": "vnmod:block/cooking_pot_boiling",
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_lid",
+        "y": 90
+      }
     },
-    "facing=south,lid=true,stage=boiling": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 90
+      }
     },
-    "facing=south,lid=false,stage=ready": {
-      "model": "vnmod:block/cooking_pot_ready",
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "true",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 90
+      }
     },
-    "facing=south,lid=true,stage=ready": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "cloth": "true",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 90
+      }
     },
-    "facing=south,lid=false,stage=dry_salt": {
-      "model": "vnmod:block/cooking_pot_empty",
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water",
+        "y": 90
+      }
     },
-    "facing=south,lid=true,stage=dry_salt": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "true",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water",
+        "y": 90
+      }
     },
-    "facing=south,lid=false,stage=soy_milk": {
-      "model": "vnmod:block/cooking_pot_soy_milk",
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "cloth": "true",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water",
+        "y": 90
+      }
     },
-    "facing=south,lid=true,stage=soy_milk": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 90
+      }
     },
-    "facing=west,lid=false,stage=empty": {
-      "model": "vnmod:block/cooking_pot_empty",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "true",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 90
+      }
     },
-    "facing=west,lid=true,stage=empty": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "cloth": "true",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 90
+      }
     },
-    "facing=west,lid=false,stage=water": {
-      "model": "vnmod:block/cooking_pot_water",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready",
+        "y": 90
+      }
     },
-    "facing=west,lid=true,stage=water": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "true",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready",
+        "y": 90
+      }
     },
-    "facing=west,lid=false,stage=boiling": {
-      "model": "vnmod:block/cooking_pot_boiling",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "cloth": "true",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready",
+        "y": 90
+      }
     },
-    "facing=west,lid=true,stage=boiling": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 90
+      }
     },
-    "facing=west,lid=false,stage=ready": {
-      "model": "vnmod:block/cooking_pot_ready",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "true",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 90
+      }
     },
-    "facing=west,lid=true,stage=ready": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "cloth": "true",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 90
+      }
     },
-    "facing=west,lid=false,stage=dry_salt": {
-      "model": "vnmod:block/cooking_pot_empty",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk",
+        "y": 90
+      }
     },
-    "facing=west,lid=true,stage=dry_salt": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "true",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk",
+        "y": 90
+      }
     },
-    "facing=west,lid=false,stage=soy_milk": {
-      "model": "vnmod:block/cooking_pot_soy_milk",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "cloth": "true",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk",
+        "y": 90
+      }
     },
-    "facing=west,lid=true,stage=soy_milk": {
-      "model": "vnmod:block/cooking_pot_lid",
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "true",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cloth": "true",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "true",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cloth": "true",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "steamer": "true",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cloth": "true",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_lid",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "true",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cloth": "true",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "true",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cloth": "true",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "true",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cloth": "true",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "true",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cloth": "true",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "true",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cloth": "true",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "true",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cloth": "true",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "true",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cloth": "true",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "true",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cloth": "true",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steamer": "true",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cloth": "true",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_lid",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "true",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cloth": "true",
+        "stage": "empty"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "true",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cloth": "true",
+        "stage": "water"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_water",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "true",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cloth": "true",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "true",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cloth": "true",
+        "stage": "ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_ready",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "true",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cloth": "true",
+        "stage": "dry_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_empty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "true",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cloth": "true",
+        "stage": "soy_milk"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_soy_milk",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "true",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cloth": "true",
+        "stage": "broken_rice"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_broken_rice",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "true",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cloth": "true",
+        "stage": "chili_sauce"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_chili_sauce",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "false",
+        "cloth": "false",
+        "lid": "false",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steamer": "true",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cloth": "true",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/cooking_pot_boiling",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "steamer": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/steamer_pot_basket"
+      }
+    },
+    {
+      "when": {
+        "steamer": "true",
+        "lid": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/steamer_pot_lid"
+      }
+    },
+    {
+      "when": {
+        "cloth": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/steamer_pot_cloth"
+      }
+    },
+    {
+      "when": {
+        "cloth": "true",
+        "stage": "boiling"
+      },
+      "apply": {
+        "model": "vnmod:block/steamer_pot_cloth_batter"
+      }
+    },
+    {
+      "when": {
+        "cloth": "true",
+        "stage": "rice_paper_ready"
+      },
+      "apply": {
+        "model": "vnmod:block/steamer_pot_cloth_ready"
+      }
     }
-  }
+  ]
 }

@@ -1,0 +1,244 @@
+{
+  "credit": "VN Mod - Grilled Pork Rib Chop on Plate",
+  "textures": {
+    "particle": "vnmod:block/plate_rib_grilled",
+    "rib": "vnmod:block/plate_rib_grilled",
+    "bone": "vnmod:block/rice_mortar_stone"
+  },
+  "elements": [
+    {
+      "name": "rib_main",
+      "from": [
+        8.2,
+        0.95,
+        4.2
+      ],
+      "to": [
+        12.8,
+        1.95,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          1.4,
+          7.0
+        ],
+        "axis": "y",
+        "angle": -15
+      }
+    },
+    {
+      "name": "rib_thick",
+      "from": [
+        8.8,
+        1.95,
+        5.0
+      ],
+      "to": [
+        12.1,
+        2.35,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rib"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          1.4,
+          7.0
+        ],
+        "axis": "y",
+        "angle": -15
+      }
+    },
+    {
+      "name": "rib_bone",
+      "from": [
+        12.2,
+        1.1,
+        3.4
+      ],
+      "to": [
+        13.2,
+        1.7,
+        5.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.5,
+          1.4,
+          4.4
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

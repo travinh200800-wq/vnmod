@@ -112,7 +112,7 @@
       "id": "roast_peanut_pan",
       "inputs": [
         {
-          "item": "vnmod:peanut"
+          "item": "vnmod:peanut_kernel"
         }
       ],
       "outputs": [
@@ -122,6 +122,40 @@
         }
       ],
       "note": "jei.vnmod.note.frying_pan_heat"
+    },
+    {
+      "id": "roast_shrimp_chili_salt",
+      "inputs": [
+        {
+          "item": "vnmod:raw_shrimp_chili_salt"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:shrimp_chili_salt",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.frying_pan_shrimp_salt"
+    },
+    {
+      "id": "roast_shrimp_chili_salt_jar",
+      "inputs": [
+        {
+          "item": "vnmod:raw_shrimp_chili_salt"
+        },
+        {
+          "item": "vnmod:glass_jar"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_jar",
+          "state": "shrimp_chili_salt",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.frying_pan_shrimp_salt_jar"
     }
   ]
 }

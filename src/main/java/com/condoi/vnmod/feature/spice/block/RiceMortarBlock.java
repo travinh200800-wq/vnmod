@@ -20,6 +20,8 @@ import net.minecraft.world.InteractionResult;
 *///?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import java.util.List;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -45,6 +47,8 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 		PADDY("paddy"),
 		BROWN_RICE("brown_rice"),
 		WHITE_RICE("white_rice"),
+		BROKEN_RICE("broken_rice"),
+		RICE_FLOUR("rice_flour"),
 		ROASTED_RICE("roasted_rice"),
 		THINH("thinh"),
 		PEPPER("pepper"),
@@ -52,7 +56,18 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 		COARSE_SALT("coarse_salt"),
 		SALT("salt"),
 		SOYBEAN("soybean"),
-		GROUND_SOYBEAN("ground_soybean");
+		GROUND_SOYBEAN("ground_soybean"),
+		DRIED_CHILI("dried_chili"),
+		CHILI_POWDER("chili_powder"),
+		FRESH_CHILI("fresh_chili"),
+		GROUND_CHILI("ground_chili"),
+		CHILI_SALT_MIX("chili_salt_mix"),
+		CHILI_SALT("chili_salt"),
+		SHRIMP_SALT_MIX("shrimp_salt_mix"),
+		RAW_SHRIMP_CHILI_SALT("raw_shrimp_chili_salt"),
+		SHRIMP_CHILI_SALT("shrimp_chili_salt"),
+		PEANUT_SHELL("peanut_shell"),
+		PEANUT_KERNEL("peanut_kernel");
 
 		private final String name;
 
@@ -110,7 +125,7 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 		// 1. Pound with Wooden Pestle!
 		if (stack.is(SpiceFeature.WOODEN_PESTLE)) {
 			MortarContent cur = be.getContent();
-			if (cur == MortarContent.PADDY || cur == MortarContent.BROWN_RICE || cur == MortarContent.ROASTED_RICE || cur == MortarContent.PEPPER || cur == MortarContent.COARSE_SALT || cur == MortarContent.SOYBEAN) {
+			if (cur == MortarContent.PADDY || cur == MortarContent.BROWN_RICE || cur == MortarContent.WHITE_RICE || cur == MortarContent.BROKEN_RICE || cur == MortarContent.ROASTED_RICE || cur == MortarContent.PEPPER || cur == MortarContent.COARSE_SALT || cur == MortarContent.SOYBEAN || cur == MortarContent.DRIED_CHILI || cur == MortarContent.FRESH_CHILI || cur == MortarContent.CHILI_SALT_MIX || cur == MortarContent.SHRIMP_SALT_MIX || cur == MortarContent.PEANUT_SHELL) {
 				if (!level.isClientSide()) {
 					int res = be.poundOnce();
 					level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.9f, 0.85f + level.getRandom().nextFloat() * 0.2f);
@@ -148,6 +163,45 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 						if (player instanceof ServerPlayer sp) {
 							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.soybean_ready", be.getCount()), true);
 						}
+					} else if (res == 7) {
+						level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6f, 1.35f);
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.broken_rice_ready", be.getCount()), true);
+						}
+					} else if (res == 8) {
+						level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6f, 1.5f);
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.rice_flour_ready", be.getCount()), true);
+						}
+					} else if (res == 9) {
+						level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6f, 1.45f);
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.chili_powder_ready", be.getCount()), true);
+						}
+					} else if (res == 10) {
+						level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6f, 1.45f);
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.ground_chili_ready", be.getCount()), true);
+						}
+					} else if (res == 11) {
+						level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6f, 1.45f);
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.chili_salt_ready", be.getCount()), true);
+						}
+					} else if (res == 12) {
+						level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6f, 1.5f);
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.shrimp_chili_salt_ready", be.getCount()), true);
+						}
+					} else if (res == 13) {
+						level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.6f, 1.45f);
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.peanut_shelled", be.getCount()), true);
+						}
+					} else if (res == -2) {
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.shrimp_salt_missing", be.getMissingShrimpSaltText()), true);
+						}
 					} else if (player instanceof ServerPlayer sp) {
 						sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.pounding",
 								be.getPounds(), RiceMortarBlockEntity.POUNDS_PER_STAGE), true);
@@ -165,9 +219,31 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 			return InteractionResult.SUCCESS;
 		}
 
+		// 1c. Multi-ingredient Muối Ớt (Muối + Ớt) & Muối Ớt Tôm (Tôm Khô + Muối + Ớt + Đường + Bột Ngọt)!
+		if (be.canAcceptSpiceSaltMix(stack)) {
+			if (!level.isClientSide() && be.tryAddSpiceSaltMix(stack, consume)) {
+				level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.7f, 1.25f);
+				if (player instanceof ServerPlayer sp) {
+					MortarContent now = be.getContent();
+					if (now == MortarContent.CHILI_SALT_MIX) {
+						sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.chili_salt_mix_ready"), true);
+					} else if (now == MortarContent.SHRIMP_SALT_MIX) {
+						if (be.isShrimpSaltReadyToPound()) {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.shrimp_salt_mix_ready"), true);
+						} else {
+							sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.shrimp_salt_missing", be.getMissingShrimpSaltText()), true);
+						}
+					}
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
 		// 2. Add Paddy (Rice Seeds / Panicle), Brown Rice, or Cooled Roasted Rice to pound!
 		if (stack.is(SpiceFeature.RICE_SEEDS) || stack.is(SpiceFeature.RICE_PANICLE)
-				|| stack.is(SpiceFeature.BROWN_RICE) || RoastedRiceItem.isCooled(stack) || stack.is(SpiceFeature.BLACK_PEPPER) || stack.is(SpiceFeature.PINK_PEPPERCORN)) {
+				|| stack.is(SpiceFeature.BROWN_RICE) || stack.is(SpiceFeature.WHITE_RICE) || stack.is(SpiceFeature.BROKEN_RICE)
+				|| RoastedRiceItem.isCooled(stack) || stack.is(SpiceFeature.BLACK_PEPPER) || stack.is(SpiceFeature.PINK_PEPPERCORN)
+				|| stack.is(SpiceFeature.COARSE_SALT) || stack.is(SpiceFeature.SOYBEAN) || stack.is(SpiceFeature.DRIED_CHILI) || stack.is(SpiceFeature.CHILI_PEPPER) || stack.is(SpiceFeature.SALT) || stack.is(SpiceFeature.DRIED_SHRIMP) || stack.is(SpiceFeature.PEANUT)) {
 			if (!level.isClientSide() && be.tryAddInput(stack, consume)) {
 				level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.7f, 1.2f);
 				if (player instanceof ServerPlayer sp) {
@@ -187,9 +263,11 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 			return InteractionResult.PASS;
 		}
 		if (!level.isClientSide()) {
-			ItemStack taken = be.takeAll();
-			if (!taken.isEmpty()) {
-				ModRegistry.giveItem(player, taken);
+			List<ItemStack> items = be.takeAllItems();
+			if (!items.isEmpty()) {
+				for (ItemStack taken : items) {
+					if (!taken.isEmpty()) ModRegistry.giveItem(player, taken);
+				}
 				level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.7f, 1.15f);
 			}
 		}
@@ -200,9 +278,10 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 	/*@Override
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
 		if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof RiceMortarBlockEntity be && !be.isEmpty()) {
-			ItemStack drop = be.takeAll();
-			if (!drop.isEmpty()) {
-				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop);
+			for (ItemStack drop : be.takeAllItems()) {
+				if (!drop.isEmpty()) {
+					Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop);
+				}
 			}
 		}
 		super.onRemove(state, level, pos, newState, movedByPiston);

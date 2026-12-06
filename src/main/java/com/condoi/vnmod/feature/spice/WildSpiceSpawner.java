@@ -59,7 +59,7 @@ public final class WildSpiceSpawner {
 		}
 
 		// Sparse natural Wood Ear Mushrooms (Nấm Mèo) growing on Overworld tree trunks (~1 in 5 chunks)
-		if (SpiceFeature.WOOD_EAR_MUSHROOM_CROP != null && random.nextInt(5) == 0) {
+		if (SpiceFeature.WOOD_EAR_MUSHROOM_CROP != null && random.nextInt(2) == 0) {
 			spawnWildWoodEarMushrooms(chunk, random);
 		}
 
@@ -337,36 +337,49 @@ public final class WildSpiceSpawner {
 		int minX = chunk.getPos().getMinBlockX();
 		int minZ = chunk.getPos().getMinBlockZ();
 		int placed = 0;
-		int maxClusters = 1 + random.nextInt(3); // 1-3 clusters on logs in this chunk
-		Direction[] horizontals = { Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST };
-		for (int attempt = 0; attempt < 28 && placed < maxClusters; attempt++) {
+		int maxClusters = 2 + random.nextInt(3); // 2-4 clusters on wild tree trunks in forested chunks
+		Direction[] sides = new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.UP, Direction.DOWN};
+		for (int attempt = 0; attempt < 64 && placed < maxClusters; attempt++) {
 			int lx = 1 + random.nextInt(14);
 			int lz = 1 + random.nextInt(14);
 			int wx = minX + lx;
 			int wz = minZ + lz;
-			int surfaceY = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, lx, lz);
-			for (int dy = 1; dy <= 4 && placed < maxClusters; dy++) {
-				BlockPos logPos = new BlockPos(wx, surfaceY + dy - 2, wz);
+			int topY = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, lx, lz);
+			// Scan downwards along the exposed vertical tree trunk (below canopy leaves!)
+			for (int dy = 1; dy <= 7 && placed < maxClusters; dy++) {
+				BlockPos logPos = new BlockPos(wx, topY - dy, wz);
 				if (!chunk.getBlockState(logPos).is(BlockTags.LOGS)) {
 					continue;
 				}
-				Direction side = horizontals[random.nextInt(4)];
-				BlockPos attachPos = logPos.relative(side);
-				int ax = attachPos.getX() - minX;
-				int az = attachPos.getZ() - minZ;
-				if (ax < 0 || ax > 15 || az < 0 || az > 15) continue;
-				if (!chunk.getBlockState(attachPos).isAir()) continue;
-				BlockState mushroom = SpiceFeature.WOOD_EAR_MUSHROOM_CROP.defaultBlockState()
-						.setValue(WoodEarMushroomBlock.FACING, side.getOpposite())
-						.setValue(WoodEarMushroomBlock.AGE, WoodEarMushroomBlock.MAX_AGE);
-				//? if >=1.21.5 {
-				chunk.setBlockState(attachPos, mushroom, 0);
-				//?} else {
-				/*chunk.setBlockState(attachPos, mushroom, false);
-				*///?}
-				placed++;
+				// Try a random starting direction and cycle through all 6 faces until an open air side is found
+				int start = random.nextInt(sides.length);
+				for (int d = 0; d < sides.length; d++) {
+					Direction side = sides[(start + d) % sides.length];
+					BlockPos attachPos = logPos.relative(side);
+					int ax = attachPos.getX() - minX;
+					int az = attachPos.getZ() - minZ;
+					if (ax < 0 || ax > 15 || az < 0 || az > 15) continue;
+					if (!chunk.getBlockState(attachPos).isAir()) continue;
+					BlockState mushroom = SpiceFeature.WOOD_EAR_MUSHROOM_CROP.defaultBlockState()
+							.setValue(WoodEarMushroomBlock.FACING, side.getOpposite())
+							.setValue(WoodEarMushroomBlock.AGE, WoodEarMushroomBlock.MAX_AGE);
+					//? if >=1.21.5 {
+					chunk.setBlockState(attachPos, mushroom, 0);
+					//?} else {
+					/*chunk.setBlockState(attachPos, mushroom, false);
+					*///?}
+					placed++;
+					break;
+				}
 				break;
 			}
+		}
+		if (placed > 0) {
+			//? if >=1.21.2 {
+			chunk.markUnsaved();
+			//?} else {
+			/*chunk.setUnsaved(true);
+			*///?}
 		}
 	}
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "vnmod:ripe_mango"
+    }
+  ],
+  "result": {
+    "id": "vnmod:mango_sapling",
+    "count": 1
+  }
+}

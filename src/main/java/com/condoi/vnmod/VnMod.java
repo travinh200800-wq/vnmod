@@ -6,6 +6,8 @@ import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
+import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
 import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
 import com.condoi.vnmod.feature.trader.TraderFeature;
 import com.condoi.vnmod.feature.xiangqi.XiangqiFeature;
@@ -25,9 +27,9 @@ public final class VnMod {
 	public static final String MOD_ID = "vnmod";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static final List<ModFeature> MAIN_FEATURES = List.of(
-			TobaccoFeature.INSTANCE,
+	public static final List<ModFeature> TEA_STALL_FEATURES = List.of(
 			TeaSetFeature.INSTANCE,
+			TobaccoFeature.INSTANCE,
 			TraderFeature.INSTANCE,
 			XiangqiFeature.INSTANCE
 	);
@@ -40,8 +42,9 @@ public final class VnMod {
 			SpiceFeature.INSTANCE
 	);
 
-	public static CreativeModeTab mainCreativeTab;
+	public static CreativeModeTab teaStallCreativeTab;
 	public static CreativeModeTab plantsCreativeTab;
+	public static CreativeModeTab preppedCreativeTab;
 	public static CreativeModeTab foodCreativeTab;
 	public static CreativeModeTab kitchenwareCreativeTab;
 	private static boolean featuresInitialized = false;
@@ -70,13 +73,13 @@ public final class VnMod {
 			LOGGER.info("Registered feature: {}", feature.id());
 		}
 
-		mainCreativeTab = ModRegistry.registerCreativeTab(
-				ModRegistry.id("main"),
+		teaStallCreativeTab = ModRegistry.registerCreativeTab(
+				ModRegistry.id("tea_stall"),
 				ModRegistry.platform().createCreativeTabBuilder()
-						.title(Component.translatable("itemGroup.vnmod.main"))
-						.icon(() -> new ItemStack(TobaccoFeature.CIGARETTE))
+						.title(Component.translatable("itemGroup.vnmod.tea_stall"))
+						.icon(() -> GlassCupItem.createStack(3, GlassLiquid.TEA))
 						.displayItems((params, output) -> {
-							for (ModFeature feature : MAIN_FEATURES) {
+							for (ModFeature feature : TEA_STALL_FEATURES) {
 								feature.appendCreativeTabItems(output);
 							}
 						})
@@ -92,11 +95,20 @@ public final class VnMod {
 						.build()
 		);
 
+		preppedCreativeTab = ModRegistry.registerCreativeTab(
+				ModRegistry.id("prepped"),
+				ModRegistry.platform().createCreativeTabBuilder()
+						.title(Component.translatable("itemGroup.vnmod.prepped"))
+						.icon(() -> new ItemStack(SpiceFeature.RAW_EGG_MEATLOAF))
+						.displayItems((params, output) -> SpiceFeature.INSTANCE.appendPreppedTabItems(output))
+						.build()
+		);
+
 		foodCreativeTab = ModRegistry.registerCreativeTab(
 				ModRegistry.id("food"),
 				ModRegistry.platform().createCreativeTabBuilder()
 						.title(Component.translatable("itemGroup.vnmod.food"))
-						.icon(() -> new ItemStack(SpiceFeature.ROASTED_HONEY_SWEET_POTATO))
+						.icon(() -> new ItemStack(SpiceFeature.GRILLED_PORK_RIBS))
 						.displayItems((params, output) -> SpiceFeature.INSTANCE.appendFoodTabItems(output))
 						.build()
 		);

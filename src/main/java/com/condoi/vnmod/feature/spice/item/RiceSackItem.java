@@ -106,9 +106,9 @@ public class RiceSackItem extends BlockItem {
 	private void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		SackContent c = getContent(stack);
 		if (c == SackContent.BROWN_RICE) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.rice_sack.brown", getCount(stack), MAX_CAPACITY));
+			// lore removed
 		} else if (c == SackContent.WHITE_RICE) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.rice_sack.white", getCount(stack), MAX_CAPACITY));
+			// lore removed
 		}
 	}
 }

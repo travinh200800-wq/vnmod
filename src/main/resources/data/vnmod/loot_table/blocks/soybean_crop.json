@@ -22,7 +22,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:soybean_seeds"
+              "name": "vnmod:soybean"
             }
           ]
         }
@@ -74,7 +74,7 @@
               "probability": 0.5
             }
           },
-          "name": "vnmod:soybean_seeds"
+          "name": "vnmod:soybean"
         }
       ],
       "rolls": 1

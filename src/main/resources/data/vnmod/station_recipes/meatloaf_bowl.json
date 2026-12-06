@@ -1,0 +1,31 @@
+{
+  "recipes": [
+    {
+      "id": "mix_raw_egg_meatloaf",
+      "inputs": [
+        {
+          "item": "vnmod:minced_pork"
+        },
+        {
+          "item": "vnmod:sliced_wood_ear_mushroom"
+        },
+        {
+          "item": "vnmod:chopped_glass_noodles"
+        },
+        {
+          "item": "vnmod:chopped_scallion"
+        },
+        {
+          "item": "minecraft:egg"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:raw_egg_meatloaf",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.meatloaf_bowl_mix"
+    }
+  ]
+}

@@ -35,6 +35,45 @@
     },
     "content=ground_soybean": {
       "model": "vnmod:block/rice_mortar_thinh"
+    },
+    "content=broken_rice": {
+      "model": "vnmod:block/rice_mortar_white_rice"
+    },
+    "content=rice_flour": {
+      "model": "vnmod:block/rice_mortar_white_rice"
+    },
+    "content=dried_chili": {
+      "model": "vnmod:block/rice_mortar_dried_chili"
+    },
+    "content=chili_powder": {
+      "model": "vnmod:block/rice_mortar_chili_powder"
+    },
+    "content=fresh_chili": {
+      "model": "vnmod:block/rice_mortar_fresh_chili"
+    },
+    "content=ground_chili": {
+      "model": "vnmod:block/rice_mortar_ground_chili"
+    },
+    "content=chili_salt_mix": {
+      "model": "vnmod:block/rice_mortar_chili_salt_mix"
+    },
+    "content=chili_salt": {
+      "model": "vnmod:block/rice_mortar_chili_salt"
+    },
+    "content=shrimp_salt_mix": {
+      "model": "vnmod:block/rice_mortar_shrimp_salt_mix"
+    },
+    "content=shrimp_chili_salt": {
+      "model": "vnmod:block/rice_mortar_shrimp_chili_salt"
+    },
+    "content=raw_shrimp_chili_salt": {
+      "model": "vnmod:block/rice_mortar_raw_shrimp_salt"
+    },
+    "content=peanut_shell": {
+      "model": "vnmod:block/rice_mortar_brown_rice"
+    },
+    "content=peanut_kernel": {
+      "model": "vnmod:block/rice_mortar_paddy"
     }
   }
 }

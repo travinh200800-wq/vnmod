@@ -1,0 +1,351 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "vnmod:block/plastic_plate_base"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "has_rice": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_rice"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "has_ribs": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_ribs"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "has_bi": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_bi"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "has_cha": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_cha"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "has_cucumber": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_cucumber"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "has_tomato": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_tomato"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "has_scallion_oil": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_scallion_oil"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "has_chili_sauce": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_chili_sauce"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "vnmod:block/plastic_plate_base",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "has_rice": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_rice",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "has_ribs": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_ribs",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "has_bi": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_bi",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "has_cha": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_cha",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "has_cucumber": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_cucumber",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "has_tomato": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_tomato",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "has_scallion_oil": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_scallion_oil",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "has_chili_sauce": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_chili_sauce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "vnmod:block/plastic_plate_base",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "has_rice": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_rice",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "has_ribs": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_ribs",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "has_bi": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_bi",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "has_cha": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_cha",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "has_cucumber": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_cucumber",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "has_tomato": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_tomato",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "has_scallion_oil": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_scallion_oil",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "has_chili_sauce": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_chili_sauce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "vnmod:block/plastic_plate_base",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "has_rice": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_rice",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "has_ribs": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_ribs",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "has_bi": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_bi",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "has_cha": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_cha",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "has_cucumber": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_cucumber",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "has_tomato": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_tomato",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "has_scallion_oil": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_scallion_oil",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "has_chili_sauce": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_chili_sauce",
+        "y": 270
+      }
+    }
+  ]
+}

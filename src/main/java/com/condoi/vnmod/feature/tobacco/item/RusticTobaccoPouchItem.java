@@ -223,7 +223,7 @@ public class RusticTobaccoPouchItem extends Item {
 	*///?}
 
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
-		tooltip.accept(Component.translatable("tooltip.vnmod.pouch.stored", getStored(stack), MAX_CAPACITY));
+		// lore removed
 	}
 
 	private static int packFromInventory(Player player, ItemStack pouch) {

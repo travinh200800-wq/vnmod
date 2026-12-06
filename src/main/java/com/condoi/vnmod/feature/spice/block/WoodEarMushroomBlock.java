@@ -45,7 +45,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
  *   and regrows from age 1 when right-click harvested at maturity!
  */
 public class WoodEarMushroomBlock extends Block {
-	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+	public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 	public static final int MAX_AGE = 3;
 
@@ -53,6 +53,8 @@ public class WoodEarMushroomBlock extends Block {
 	private static final VoxelShape SHAPE_SOUTH = Block.box(2.0, 2.0, 10.0, 14.0, 14.0, 16.0);
 	private static final VoxelShape SHAPE_WEST = Block.box(0.0, 2.0, 2.0, 6.0, 14.0, 14.0);
 	private static final VoxelShape SHAPE_EAST = Block.box(10.0, 2.0, 2.0, 16.0, 14.0, 14.0);
+	private static final VoxelShape SHAPE_DOWN = Block.box(2.0, 0.0, 2.0, 14.0, 6.0, 14.0);
+	private static final VoxelShape SHAPE_UP = Block.box(2.0, 10.0, 2.0, 14.0, 16.0, 14.0);
 
 	public WoodEarMushroomBlock(Properties properties) {
 		super(properties);
@@ -90,12 +92,16 @@ public class WoodEarMushroomBlock extends Block {
 		BlockState state = this.defaultBlockState();
 		LevelReader level = context.getLevel();
 		BlockPos pos = context.getClickedPos();
+		// Prefer the exact log face the player clicked (side, top, or bottom!)
+		Direction clickedSupport = context.getClickedFace().getOpposite();
+		BlockState direct = state.setValue(FACING, clickedSupport);
+		if (direct.canSurvive(level, pos)) {
+			return direct;
+		}
 		for (Direction dir : context.getNearestLookingDirections()) {
-			if (dir.getAxis().isHorizontal()) {
-				BlockState candidate = state.setValue(FACING, dir);
-				if (candidate.canSurvive(level, pos)) {
-					return candidate;
-				}
+			BlockState candidate = state.setValue(FACING, dir);
+			if (candidate.canSurvive(level, pos)) {
+				return candidate;
 			}
 		}
 		return null;
@@ -141,6 +147,8 @@ public class WoodEarMushroomBlock extends Block {
 			case SOUTH -> SHAPE_SOUTH;
 			case WEST -> SHAPE_WEST;
 			case EAST -> SHAPE_EAST;
+			case DOWN -> SHAPE_DOWN;
+			case UP -> SHAPE_UP;
 			default -> SHAPE_NORTH;
 		};
 	}

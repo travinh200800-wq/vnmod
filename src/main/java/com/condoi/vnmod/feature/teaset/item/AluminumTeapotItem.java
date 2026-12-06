@@ -226,13 +226,13 @@ public class AluminumTeapotItem extends BlockItem {
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		int servings = getServings(stack);
 		if (servings > 0) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.teapot.brewed", servings, MAX_SERVINGS));
+			// lore removed
 		} else if (hasBoilingWater(stack)) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.teapot.has_boiling_water"));
+			// lore removed
 		} else if (hasWater(stack)) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.teapot.has_water"));
+			// lore removed
 		} else {
-			tooltip.accept(Component.translatable("tooltip.vnmod.teapot.empty"));
+			// lore removed
 		}
 	}
 

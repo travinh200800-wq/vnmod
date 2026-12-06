@@ -49,20 +49,24 @@ public class GlassCupItem extends BlockItem {
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
 		BlockState clickedState = context.getLevel().getBlockState(context.getClickedPos());
+		Player player = context.getPlayer();
+		// Shift + Right-Click ALWAYS places the cup (including Soy Milk & Tea on red plastic tables!)
+		if (player != null && player.isShiftKeyDown()) {
+			return super.useOn(context);
+		}
 		if (clickedState.is(TeaSetFeature.WATER_JUG_20L)
 				|| clickedState.is(TeaSetFeature.PLATE)
 				|| clickedState.is(TeaSetFeature.TEA_TRAY)
-				|| clickedState.is(TeaSetFeature.PLASTIC_TABLE_RED)
 				|| clickedState.is(TeaSetFeature.TEA_CART)
 				|| clickedState.is(SpiceFeature.COOKING_POT)
 				|| clickedState.is(SpiceFeature.GLASS_JAR)) {
 			return InteractionResult.PASS;
 		}
+		// Placing directly on red plastic table works even without Shift!
+		if (clickedState.is(TeaSetFeature.PLASTIC_TABLE_RED)) {
+			return super.useOn(context);
+		}
 		if (isDrinkable(context.getItemInHand())) {
-			Player player = context.getPlayer();
-			if (player != null && player.isShiftKeyDown()) {
-				return super.useOn(context);
-			}
 			return InteractionResult.PASS;
 		}
 		return super.useOn(context);

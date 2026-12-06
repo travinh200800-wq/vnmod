@@ -26,7 +26,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:ginger_seeds"
+              "name": "vnmod:ginger"
             }
           ]
         }
@@ -86,7 +86,7 @@
               }
             }
           ],
-          "name": "vnmod:ginger_seeds"
+          "name": "vnmod:ginger"
         }
       ],
       "rolls": 1

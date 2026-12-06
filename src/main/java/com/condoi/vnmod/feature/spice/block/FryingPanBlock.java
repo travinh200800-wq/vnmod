@@ -173,7 +173,19 @@ public class FryingPanBlock extends BaseEntityBlock {
 		if (stack.is(SpiceFeature.GLASS_JAR_ITEM)) {
 			JarContents contents = KitchenJarItem.getContents(stack);
 			if (contents == JarContents.EMPTY) {
-				if (pan.hasLardOil()) {
+				if (pan.tryTakeRoastedShrimpSalt()) {
+				if (!level.isClientSide()) {
+					if (consume) stack.shrink(1);
+					ModRegistry.giveItem(player, KitchenJarItem.createShrimpChiliSaltJar(KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES));
+					onSync.run();
+					level.playSound(null, soundPos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.75f, 1.25f);
+					if (player instanceof ServerPlayer sp) {
+						sp.sendSystemMessage(Component.translatable("message.vnmod.jar.filled_shrimp_chili_salt"), true);
+					}
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (contents == JarContents.EMPTY && pan.hasScallionOil()) {
 					if (!level.isClientSide()) {
 						pan.setHasLardOil(false);
 						ItemStack oilJar = KitchenJarItem.createOilJar(KitchenJarItem.OIL_MAX_USES);

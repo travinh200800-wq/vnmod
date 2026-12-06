@@ -1,0 +1,25 @@
+{
+  "recipes": [
+    {
+      "id": "steam_rice_paper_on_cloth_pot",
+      "inputs": [
+        {
+          "item": "vnmod:rice_flour"
+        },
+        {
+          "item": "vnmod:steamer_cloth"
+        },
+        {
+          "item": "vnmod:cooking_pot"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:wet_rice_paper",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.steamer_cloth_pot"
+    }
+  ]
+}

@@ -34,6 +34,8 @@ public class FishSauceJarBlockEntity extends BlockEntity {
 	public static final int BATCH_NONE = 0;
 	public static final int BATCH_FISH_SAUCE = 1;
 	public static final int BATCH_SHRIMP_PASTE = 2;
+	public static final int BATCH_MSG = 3;
+	public static final int MSG_RAW_BATCH = 8;
 
 	public static final int REQUIRED_MAIN = 6;
 	public static final int REQUIRED_SALT = 2;
@@ -73,9 +75,13 @@ public class FishSauceJarBlockEntity extends BlockEntity {
 		return stack.is(SpiceFeature.RAW_SHRIMP);
 	}
 
+	public static boolean isMsgStarch(ItemStack stack) {
+		return stack.is(SpiceFeature.RICE_FLOUR) || stack.is(SpiceFeature.ARROWROOT_STARCH);
+	}
+
 	public boolean tryAddIngredient(ItemStack stack, boolean consume) {
 		JarStage stage = getStage();
-		if (stage == JarStage.FERMENTING || stage == JarStage.READY || stage == JarStage.READY_SHRIMP_PASTE) {
+		if (stage == JarStage.FERMENTING || stage == JarStage.READY || stage == JarStage.READY_SHRIMP_PASTE || stage == JarStage.READY_MSG) {
 			return false;
 		}
 		boolean added = false;
@@ -93,7 +99,21 @@ public class FishSauceJarBlockEntity extends BlockEntity {
 				if (consume) stack.shrink(1);
 				added = true;
 			}
-		} else if (stack.is(SpiceFeature.COARSE_SALT) && saltCount < REQUIRED_SALT) {
+		} else if (stack.is(Items.SUGAR)) {
+			if ((batchType == BATCH_NONE || batchType == BATCH_MSG) && mainCount < REQUIRED_MAIN) {
+				batchType = BATCH_MSG;
+				mainCount++;
+				if (consume) stack.shrink(1);
+				added = true;
+			}
+		} else if (isMsgStarch(stack)) {
+			if ((batchType == BATCH_NONE || batchType == BATCH_MSG) && saltCount < REQUIRED_SALT) {
+				batchType = BATCH_MSG;
+				saltCount++;
+				if (consume) stack.shrink(1);
+				added = true;
+			}
+		} else if (stack.is(SpiceFeature.COARSE_SALT) && batchType != BATCH_MSG && saltCount < REQUIRED_SALT) {
 			saltCount++;
 			if (consume) stack.shrink(1);
 			added = true;
@@ -111,12 +131,14 @@ public class FishSauceJarBlockEntity extends BlockEntity {
 
 	public ItemStack tryCollectOutput() {
 		JarStage stage = getStage();
-		if ((stage != JarStage.READY && stage != JarStage.READY_SHRIMP_PASTE) || outputRemaining <= 0) {
+		if ((stage != JarStage.READY && stage != JarStage.READY_SHRIMP_PASTE && stage != JarStage.READY_MSG) || outputRemaining <= 0) {
 			return ItemStack.EMPTY;
 		}
-		ItemStack result = (stage == JarStage.READY_SHRIMP_PASTE || batchType == BATCH_SHRIMP_PASTE)
-				? KitchenJarItem.createShrimpPasteJar(KitchenJarItem.SHRIMP_PASTE_MAX_USES)
-				: new ItemStack(SpiceFeature.FISH_SAUCE_BOTTLE);
+		ItemStack result = (stage == JarStage.READY_MSG || batchType == BATCH_MSG)
+				? new ItemStack(SpiceFeature.RAW_MSG)
+				: ((stage == JarStage.READY_SHRIMP_PASTE || batchType == BATCH_SHRIMP_PASTE)
+						? KitchenJarItem.createShrimpPasteJar(KitchenJarItem.SHRIMP_PASTE_MAX_USES)
+						: new ItemStack(SpiceFeature.FISH_SAUCE_BOTTLE));
 		outputRemaining--;
 		if (outputRemaining <= 0) {
 			batchType = BATCH_NONE;
@@ -148,6 +170,9 @@ public class FishSauceJarBlockEntity extends BlockEntity {
 			if (be.batchType == BATCH_SHRIMP_PASTE) {
 				be.outputRemaining = SHRIMP_PASTE_JARS;
 				be.updateStage(JarStage.READY_SHRIMP_PASTE);
+			} else if (be.batchType == BATCH_MSG) {
+				be.outputRemaining = MSG_RAW_BATCH;
+				be.updateStage(JarStage.READY_MSG);
 			} else {
 				be.outputRemaining = FISH_SAUCE_BOTTLES;
 				be.updateStage(JarStage.READY);

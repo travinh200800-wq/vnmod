@@ -16,6 +16,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -46,6 +48,11 @@ public class GrindingMillBlockEntity extends BlockEntity {
 	public static final int TYPE_COARSE_SALT = 5;  // -> Refined Salt (2x)
 	public static final int TYPE_SOYBEAN = 6;      // -> Ground Soybean (1x)
 	public static final int TYPE_ARROWROOT = 7;    // -> Arrowroot Starch (2x)
+	public static final int TYPE_BROKEN_RICE = 8;  // -> Rice Flour (1x)
+	public static final int TYPE_DRIED_CHILI = 9;  // -> Chili Powder (2x)
+	public static final int TYPE_FRESH_CHILI = 10;     // -> Ground Chili (2x)
+	public static final int TYPE_CHILI_SALT_MIX = 11;  // Salt + Fresh Chili -> 2x Chili Salt
+	public static final int TYPE_SHRIMP_SALT_MIX = 12; // Dried Shrimp + Salt + Chili + Sugar + MSG -> 4x Raw Shrimp Chili Salt
 
 	private int inputType = TYPE_NONE;
 	private int inputCount = 0;
@@ -53,6 +60,8 @@ public class GrindingMillBlockEntity extends BlockEntity {
 	private int outputCount = 0;
 	private int redstoneCharge = 0;
 	private int grindTicks = 0;
+	// Pending mix flags before grinding starts: 1=Salt, 2=Chili, 4=Sugar, 8=MSG, 16=DriedShrimp
+	private int pendingMixFlags = 0;
 
 	public GrindingMillBlockEntity(BlockPos pos, BlockState state) {
 		super(SpiceFeature.GRINDING_MILL_BE, pos, state);
@@ -77,6 +86,8 @@ public class GrindingMillBlockEntity extends BlockEntity {
 						case TYPE_COARSE_SALT -> MillContent.WHITE_RICE;
 						case TYPE_SOYBEAN -> MillContent.THINH;
 						case TYPE_ARROWROOT -> MillContent.WHITE_RICE;
+						case TYPE_BROKEN_RICE -> MillContent.WHITE_RICE;
+						case TYPE_DRIED_CHILI, TYPE_FRESH_CHILI, TYPE_CHILI_SALT_MIX, TYPE_SHRIMP_SALT_MIX -> MillContent.GROUND_PEPPER;
 						default -> MillContent.EMPTY;
 					};
 				} else if (inputCount > 0) {
@@ -88,6 +99,8 @@ public class GrindingMillBlockEntity extends BlockEntity {
 						case TYPE_COARSE_SALT -> MillContent.WHITE_RICE;
 						case TYPE_SOYBEAN -> MillContent.THINH;
 						case TYPE_ARROWROOT -> MillContent.WHITE_RICE;
+						case TYPE_BROKEN_RICE -> MillContent.WHITE_RICE;
+						case TYPE_DRIED_CHILI, TYPE_FRESH_CHILI, TYPE_CHILI_SALT_MIX, TYPE_SHRIMP_SALT_MIX -> MillContent.PEPPER;
 						default -> MillContent.EMPTY;
 					};
 				}
@@ -98,6 +111,74 @@ public class GrindingMillBlockEntity extends BlockEntity {
 		}
 	}
 
+	private static boolean isFreshChili(ItemStack stack) {
+		return stack.is(SpiceFeature.CHILI_PEPPER) || stack.is(SpiceFeature.GROUND_CHILI);
+	}
+
+	public boolean isPendingShrimpMix() {
+		return (pendingMixFlags & 16) != 0 && (pendingMixFlags & 15) != 15;
+	}
+
+	public String getMissingShrimpSaltText() {
+		List<String> miss = new ArrayList<>();
+		if ((pendingMixFlags & 1) == 0) miss.add("Muối");
+		if ((pendingMixFlags & 2) == 0) miss.add("Ớt Tươi");
+		if ((pendingMixFlags & 4) == 0) miss.add("Đường");
+		if ((pendingMixFlags & 8) == 0) miss.add("Bột Ngọt");
+		return String.join(", ", miss);
+	}
+
+	public boolean canAcceptSpiceSaltMix(ItemStack stack) {
+		if (outputCount > 0) return false;
+		if (pendingMixFlags == 0) {
+			if (inputCount == 0 && (stack.is(SpiceFeature.SALT) || stack.is(SpiceFeature.DRIED_SHRIMP))) return true;
+			if (inputCount > 0 && inputType == TYPE_FRESH_CHILI && stack.is(SpiceFeature.SALT)) return true;
+			return false;
+		}
+		if (stack.is(SpiceFeature.DRIED_SHRIMP) && (pendingMixFlags & 16) == 0) return true;
+		if (stack.is(SpiceFeature.SALT) && (pendingMixFlags & 1) == 0) return true;
+		if (isFreshChili(stack) && (pendingMixFlags & 2) == 0) return true;
+		if ((pendingMixFlags & 16) != 0) {
+			if (stack.is(Items.SUGAR) && (pendingMixFlags & 4) == 0) return true;
+			if (stack.is(SpiceFeature.MSG) && (pendingMixFlags & 8) == 0) return true;
+		}
+		return false;
+	}
+
+	public boolean tryAddSpiceSaltMix(ItemStack stack, boolean consume) {
+		if (!canAcceptSpiceSaltMix(stack)) return false;
+		if (pendingMixFlags == 0 && inputCount > 0 && inputType == TYPE_FRESH_CHILI && stack.is(SpiceFeature.SALT)) {
+			// Convert loaded fresh chili + salt into ready TYPE_CHILI_SALT_MIX!
+			if (consume) stack.shrink(1);
+			inputType = TYPE_CHILI_SALT_MIX;
+			inputCount = Math.max(1, inputCount);
+			syncVisualState();
+			return true;
+		}
+		int bit = 0;
+		if (stack.is(SpiceFeature.SALT)) bit = 1;
+		else if (isFreshChili(stack)) bit = 2;
+		else if (stack.is(Items.SUGAR)) bit = 4;
+		else if (stack.is(SpiceFeature.MSG)) bit = 8;
+		else if (stack.is(SpiceFeature.DRIED_SHRIMP)) bit = 16;
+		if (bit == 0) return false;
+		pendingMixFlags |= bit;
+		if (consume) stack.shrink(1);
+
+		// Check completion!
+		if ((pendingMixFlags & 16) == 0 && (pendingMixFlags & 3) == 3) {
+			pendingMixFlags = 0;
+			inputType = TYPE_CHILI_SALT_MIX;
+			inputCount++;
+		} else if ((pendingMixFlags & 31) == 31) {
+			pendingMixFlags = 0;
+			inputType = TYPE_SHRIMP_SALT_MIX;
+			inputCount++;
+		}
+		syncVisualState();
+		return true;
+	}
+
 	public static int resolveInputType(ItemStack stack) {
 		if (stack.is(SpiceFeature.RICE_SEEDS) || stack.is(SpiceFeature.RICE_PANICLE)) return TYPE_PADDY;
 		if (stack.is(SpiceFeature.BROWN_RICE)) return TYPE_BROWN_RICE;
@@ -106,6 +187,9 @@ public class GrindingMillBlockEntity extends BlockEntity {
 		if (stack.is(SpiceFeature.COARSE_SALT)) return TYPE_COARSE_SALT;
 		if (stack.is(SpiceFeature.SOYBEAN)) return TYPE_SOYBEAN;
 		if (stack.is(SpiceFeature.ARROWROOT)) return TYPE_ARROWROOT;
+		if (stack.is(SpiceFeature.BROKEN_RICE)) return TYPE_BROKEN_RICE;
+		if (stack.is(SpiceFeature.DRIED_CHILI)) return TYPE_DRIED_CHILI;
+		if (stack.is(SpiceFeature.CHILI_PEPPER)) return TYPE_FRESH_CHILI;
 		return TYPE_NONE;
 	}
 
@@ -138,7 +222,8 @@ public class GrindingMillBlockEntity extends BlockEntity {
 
 	private static int getYieldForType(int type) {
 		if (type == TYPE_ROASTED_RICE) return 8;
-		if (type == TYPE_PEPPER || type == TYPE_COARSE_SALT || type == TYPE_ARROWROOT) return 2;
+		if (type == TYPE_SHRIMP_SALT_MIX) return 4;
+		if (type == TYPE_PEPPER || type == TYPE_COARSE_SALT || type == TYPE_ARROWROOT || type == TYPE_DRIED_CHILI || type == TYPE_FRESH_CHILI || type == TYPE_CHILI_SALT_MIX) return 2;
 		return 1;
 	}
 
@@ -165,6 +250,11 @@ public class GrindingMillBlockEntity extends BlockEntity {
 			case TYPE_COARSE_SALT -> new ItemStack(SpiceFeature.SALT, count);
 			case TYPE_SOYBEAN -> new ItemStack(SpiceFeature.GROUND_SOYBEAN, count);
 			case TYPE_ARROWROOT -> new ItemStack(SpiceFeature.ARROWROOT_STARCH, count);
+			case TYPE_BROKEN_RICE -> new ItemStack(SpiceFeature.RICE_FLOUR, count);
+			case TYPE_DRIED_CHILI -> new ItemStack(SpiceFeature.CHILI_POWDER, count);
+			case TYPE_FRESH_CHILI -> new ItemStack(SpiceFeature.GROUND_CHILI, count);
+			case TYPE_CHILI_SALT_MIX -> new ItemStack(SpiceFeature.CHILI_SALT, count);
+			case TYPE_SHRIMP_SALT_MIX -> new ItemStack(SpiceFeature.RAW_SHRIMP_CHILI_SALT, count);
 			default -> ItemStack.EMPTY;
 		};
 	}
@@ -179,6 +269,11 @@ public class GrindingMillBlockEntity extends BlockEntity {
 			case TYPE_COARSE_SALT -> new ItemStack(SpiceFeature.COARSE_SALT, count);
 			case TYPE_SOYBEAN -> new ItemStack(SpiceFeature.SOYBEAN, count);
 			case TYPE_ARROWROOT -> new ItemStack(SpiceFeature.ARROWROOT, count);
+			case TYPE_BROKEN_RICE -> new ItemStack(SpiceFeature.BROKEN_RICE, count);
+			case TYPE_DRIED_CHILI -> new ItemStack(SpiceFeature.DRIED_CHILI, count);
+			case TYPE_FRESH_CHILI -> new ItemStack(SpiceFeature.CHILI_PEPPER, count);
+			case TYPE_CHILI_SALT_MIX -> new ItemStack(SpiceFeature.SALT, count);
+			case TYPE_SHRIMP_SALT_MIX -> new ItemStack(SpiceFeature.DRIED_SHRIMP, count);
 			default -> ItemStack.EMPTY;
 		};
 	}

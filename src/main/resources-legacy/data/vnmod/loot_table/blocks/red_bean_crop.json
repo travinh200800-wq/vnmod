@@ -26,7 +26,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:red_bean_seeds"
+              "name": "vnmod:red_bean"
             }
           ]
         }
@@ -86,7 +86,7 @@
               }
             }
           ],
-          "name": "vnmod:red_bean_seeds"
+          "name": "vnmod:red_bean"
         }
       ],
       "rolls": 1

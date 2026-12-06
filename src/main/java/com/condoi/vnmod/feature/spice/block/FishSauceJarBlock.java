@@ -52,7 +52,8 @@ public class FishSauceJarBlock extends BaseEntityBlock {
 		LOADING("loading"),
 		FERMENTING("fermenting"),
 		READY("ready"),
-		READY_SHRIMP_PASTE("ready_shrimp_paste");
+		READY_SHRIMP_PASTE("ready_shrimp_paste"),
+		READY_MSG("ready_msg");
 
 		private final String name;
 		JarStage(String name) { this.name = name; }
@@ -144,7 +145,7 @@ public class FishSauceJarBlock extends BaseEntityBlock {
 		}
 
 		// 2. Add raw fish, raw shrimp, or coarse salt
-		if (FishSauceJarBlockEntity.isFish(stack) || FishSauceJarBlockEntity.isShrimp(stack) || stack.is(SpiceFeature.COARSE_SALT)) {
+		if (FishSauceJarBlockEntity.isFish(stack) || FishSauceJarBlockEntity.isShrimp(stack) || stack.is(SpiceFeature.COARSE_SALT) || stack.is(Items.SUGAR) || FishSauceJarBlockEntity.isMsgStarch(stack)) {
 			if (!level.isClientSide()) {
 				if (be.tryAddIngredient(stack, consume)) {
 					level.playSound(null, pos, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.BLOCKS, 0.65f, 1.15f);
@@ -152,7 +153,9 @@ public class FishSauceJarBlock extends BaseEntityBlock {
 						if (be.getStage() == JarStage.FERMENTING) {
 							String key = (be.getBatchType() == FishSauceJarBlockEntity.BATCH_SHRIMP_PASTE)
 									? "message.vnmod.fish_sauce_jar.shrimp_paste_started"
-									: "message.vnmod.fish_sauce_jar.started";
+									: (be.getBatchType() == FishSauceJarBlockEntity.BATCH_MSG
+											? "message.vnmod.fish_sauce_jar.msg_started"
+											: "message.vnmod.fish_sauce_jar.started");
 							sp.sendSystemMessage(Component.translatable(key), true);
 						} else {
 							sendStatus(sp, be);
@@ -172,6 +175,19 @@ public class FishSauceJarBlock extends BaseEntityBlock {
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (!(level.getBlockEntity(pos) instanceof FishSauceJarBlockEntity be)) {
 			return InteractionResult.PASS;
+		}
+		if (state.getValue(STAGE) == JarStage.READY_MSG) {
+			if (!level.isClientSide()) {
+				ItemStack collected = be.tryCollectOutput();
+				if (!collected.isEmpty()) {
+					ModRegistry.giveItem(player, collected);
+					level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.75f, 1.15f);
+					if (player instanceof ServerPlayer sp) {
+						sp.sendSystemMessage(Component.translatable("message.vnmod.fish_sauce_jar.msg_collected", be.getOutputRemaining()), true);
+					}
+				}
+			}
+			return InteractionResult.SUCCESS;
 		}
 		if (!level.isClientSide() && player instanceof ServerPlayer sp) {
 			sendStatus(sp, be);
@@ -197,6 +213,7 @@ public class FishSauceJarBlock extends BaseEntityBlock {
 			}
 			case READY -> sp.sendSystemMessage(Component.translatable("message.vnmod.fish_sauce_jar.ready",
 					be.getOutputRemaining()), true);
+			case READY_MSG -> sp.sendSystemMessage(Component.translatable("message.vnmod.fish_sauce_jar.msg_ready", be.getOutputRemaining()), true);
 			case READY_SHRIMP_PASTE -> sp.sendSystemMessage(Component.translatable("message.vnmod.fish_sauce_jar.ready_shrimp_paste",
 					be.getOutputRemaining()), true);
 		}

@@ -40,6 +40,16 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 	public static final int CODE_COOKED_GLASS_NOODLES = 11;
 	public static final int CODE_DRY_GLASS_NOODLES = 12;
 	public static final int CODE_CHOPPED_GLASS_NOODLES = 13;
+	public static final int CODE_CUCUMBER = 14;
+	public static final int CODE_SLICED_CUCUMBER = 15;
+	public static final int CODE_TOMATO = 16;
+	public static final int CODE_SLICED_TOMATO = 17;
+	public static final int CODE_GARLIC = 18;
+	public static final int CODE_MINCED_GARLIC = 19;
+	public static final int CODE_LEAN_PORK = 20;
+	public static final int CODE_MINCED_PORK = 21;
+	public static final int CODE_PEANUT = 22;
+	public static final int CODE_PEANUT_KERNEL = 23;
 
 	private int itemCode = CODE_EMPTY;
 	private int itemCount = 0;
@@ -53,7 +63,7 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 	}
 
 	public boolean canChop() {
-		return (itemCode == CODE_SCALLION || itemCode == CODE_PORKCHOP || itemCode == CODE_BOILED_PORK_SKIN || itemCode == CODE_WOOD_EAR || itemCode == CODE_DRIED_WOOD_EAR || itemCode == CODE_COOKED_GLASS_NOODLES || itemCode == CODE_DRY_GLASS_NOODLES) && itemCount > 0;
+		return (itemCode == CODE_SCALLION || itemCode == CODE_PORKCHOP || itemCode == CODE_BOILED_PORK_SKIN || itemCode == CODE_WOOD_EAR || itemCode == CODE_DRIED_WOOD_EAR || itemCode == CODE_COOKED_GLASS_NOODLES || itemCode == CODE_DRY_GLASS_NOODLES || itemCode == CODE_CUCUMBER || itemCode == CODE_TOMATO || itemCode == CODE_GARLIC || itemCode == CODE_LEAN_PORK || itemCode == CODE_PEANUT) && itemCount > 0;
 	}
 
 	public boolean canBrushCorn() {
@@ -61,7 +71,7 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 	}
 
 	public static boolean isPlaceable(ItemStack stack) {
-		return stack.is(SpiceFeature.SCALLION) || stack.is(Items.PORKCHOP) || stack.is(SpiceFeature.ROASTED_CORN) || stack.is(SpiceFeature.BOILED_PORK_SKIN) || stack.is(SpiceFeature.WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.DRIED_WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.COOKED_GLASS_NOODLES) || stack.is(SpiceFeature.GLASS_NOODLES);
+		return stack.is(SpiceFeature.SCALLION) || stack.is(Items.PORKCHOP) || stack.is(SpiceFeature.ROASTED_CORN) || stack.is(SpiceFeature.BOILED_PORK_SKIN) || stack.is(SpiceFeature.WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.DRIED_WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.COOKED_GLASS_NOODLES) || stack.is(SpiceFeature.GLASS_NOODLES) || stack.is(SpiceFeature.CUCUMBER) || stack.is(SpiceFeature.TOMATO) || stack.is(SpiceFeature.GARLIC) || stack.is(SpiceFeature.LEAN_PORK) || stack.is(SpiceFeature.PEANUT);
 	}
 
 	public boolean tryPlace(ItemStack stack) {
@@ -116,6 +126,36 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 			sync();
 			return true;
 		}
+		if (stack.is(SpiceFeature.CUCUMBER)) {
+			itemCode = CODE_CUCUMBER;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(SpiceFeature.TOMATO)) {
+			itemCode = CODE_TOMATO;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(SpiceFeature.GARLIC)) {
+			itemCode = CODE_GARLIC;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(SpiceFeature.LEAN_PORK)) {
+			itemCode = CODE_LEAN_PORK;
+			itemCount = 1;
+			sync();
+			return true;
+		}
+		if (stack.is(SpiceFeature.PEANUT)) {
+			itemCode = CODE_PEANUT;
+			itemCount = 1;
+			sync();
+			return true;
+		}
 		return false;
 	}
 
@@ -145,6 +185,36 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 		}
 		if ((itemCode == CODE_COOKED_GLASS_NOODLES || itemCode == CODE_DRY_GLASS_NOODLES) && itemCount > 0) {
 			itemCode = CODE_CHOPPED_GLASS_NOODLES;
+			itemCount = 2;
+			sync();
+			return List.of();
+		}
+		if (itemCode == CODE_CUCUMBER && itemCount > 0) {
+			itemCode = CODE_SLICED_CUCUMBER;
+			itemCount = 3;
+			sync();
+			return List.of();
+		}
+		if (itemCode == CODE_TOMATO && itemCount > 0) {
+			itemCode = CODE_SLICED_TOMATO;
+			itemCount = 3;
+			sync();
+			return List.of();
+		}
+		if (itemCode == CODE_GARLIC && itemCount > 0) {
+			itemCode = CODE_MINCED_GARLIC;
+			itemCount = 2;
+			sync();
+			return List.of();
+		}
+		if (itemCode == CODE_LEAN_PORK && itemCount > 0) {
+			itemCode = CODE_MINCED_PORK;
+			itemCount = 2;
+			sync();
+			return List.of();
+		}
+		if (itemCode == CODE_PEANUT && itemCount > 0) {
+			itemCode = CODE_PEANUT_KERNEL;
 			itemCount = 2;
 			sync();
 			return List.of();
@@ -219,6 +289,36 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 		}
 		if (itemCode == CODE_CHOPPED_GLASS_NOODLES && itemCount > 0) {
 			return new ItemStack(SpiceFeature.CHOPPED_GLASS_NOODLES, itemCount);
+		}
+		if (itemCode == CODE_CUCUMBER && itemCount > 0) {
+			return new ItemStack(SpiceFeature.CUCUMBER, itemCount);
+		}
+		if (itemCode == CODE_SLICED_CUCUMBER && itemCount > 0) {
+			return new ItemStack(SpiceFeature.SLICED_CUCUMBER, itemCount);
+		}
+		if (itemCode == CODE_TOMATO && itemCount > 0) {
+			return new ItemStack(SpiceFeature.TOMATO, itemCount);
+		}
+		if (itemCode == CODE_SLICED_TOMATO && itemCount > 0) {
+			return new ItemStack(SpiceFeature.SLICED_TOMATO, itemCount);
+		}
+		if (itemCode == CODE_GARLIC && itemCount > 0) {
+			return new ItemStack(SpiceFeature.GARLIC, itemCount);
+		}
+		if (itemCode == CODE_MINCED_GARLIC && itemCount > 0) {
+			return new ItemStack(SpiceFeature.MINCED_GARLIC, itemCount);
+		}
+		if (itemCode == CODE_LEAN_PORK && itemCount > 0) {
+			return new ItemStack(SpiceFeature.LEAN_PORK, itemCount);
+		}
+		if (itemCode == CODE_MINCED_PORK && itemCount > 0) {
+			return new ItemStack(SpiceFeature.MINCED_PORK, itemCount);
+		}
+		if (itemCode == CODE_PEANUT && itemCount > 0) {
+			return new ItemStack(SpiceFeature.PEANUT, itemCount);
+		}
+		if (itemCode == CODE_PEANUT_KERNEL && itemCount > 0) {
+			return new ItemStack(SpiceFeature.PEANUT_KERNEL, itemCount);
 		}
 		return ItemStack.EMPTY;
 	}

@@ -277,11 +277,11 @@ public class CookingPotItem extends BlockItem {
 
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		if (hasBoilingWater(stack)) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.cooking_pot.has_boiling_water"));
+			// lore removed
 		} else if (hasWater(stack)) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.cooking_pot.has_water"));
+			// lore removed
 		} else {
-			tooltip.accept(Component.translatable("tooltip.vnmod.cooking_pot.empty"));
+			// lore removed
 		}
 	}
 

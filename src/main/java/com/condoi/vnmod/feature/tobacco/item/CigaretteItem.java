@@ -195,7 +195,7 @@ public class CigaretteItem extends Item {
 	*///?}
 
 	private void addTooltipLines(Consumer<Component> tooltip) {
-		tooltip.accept(Component.translatable(profile.effectTooltipKey()));
+		// lore removed
 	}
 
 	private static Vec3 getMouthParticleOrigin(LivingEntity entity, double forwardOffset) {

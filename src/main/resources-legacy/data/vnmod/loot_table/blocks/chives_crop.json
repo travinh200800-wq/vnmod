@@ -26,7 +26,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:chives_seeds"
+              "name": "vnmod:chives"
             }
           ]
         }
@@ -86,7 +86,7 @@
               }
             }
           ],
-          "name": "vnmod:chives_seeds"
+          "name": "vnmod:chives"
         }
       ],
       "rolls": 1

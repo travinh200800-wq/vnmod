@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "vnmod:stripped_mango_log"
+    }
+  ],
+  "result": {
+    "id": "vnmod:mango_planks",
+    "count": 4
+  }
+}

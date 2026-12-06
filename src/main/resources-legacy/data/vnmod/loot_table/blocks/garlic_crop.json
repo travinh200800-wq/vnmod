@@ -26,7 +26,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:garlic_seeds"
+              "name": "vnmod:garlic_clove"
             }
           ]
         }
@@ -86,7 +86,7 @@
               }
             }
           ],
-          "name": "vnmod:garlic_seeds"
+          "name": "vnmod:garlic_clove"
         }
       ],
       "rolls": 1

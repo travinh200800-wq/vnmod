@@ -1,0 +1,475 @@
+{
+  "credit": "VN Mod - 3D Dried Chili Pepper (Ot Phoi Kho)",
+  "textures": {
+    "particle": "vnmod:block/dried_chili_pod",
+    "pod": "vnmod:block/dried_chili_pod",
+    "stem": "vnmod:block/dried_chili_stem"
+  },
+  "elements": [
+    {
+      "name": "stem",
+      "from": [
+        7.5,
+        11.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        14.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            2,
+            5
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            2,
+            5
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            2,
+            5
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            1,
+            2,
+            2,
+            5
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": "#stem"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          11.5,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "calyx",
+      "from": [
+        7.0,
+        10.5,
+        7.0
+      ],
+      "to": [
+        9.0,
+        11.5,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#stem"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "name": "pod_upper",
+      "from": [
+        6.5,
+        6.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        10.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            4,
+            5
+          ],
+          "texture": "#pod"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            4,
+            5
+          ],
+          "texture": "#pod"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            4,
+            5
+          ],
+          "texture": "#pod"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            4,
+            5
+          ],
+          "texture": "#pod"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#pod"
+        },
+        "down": {
+          "uv": [
+            1,
+            5,
+            4,
+            8
+          ],
+          "texture": "#pod"
+        }
+      }
+    },
+    {
+      "name": "pod_mid",
+      "from": [
+        7.0,
+        4.0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        6.8,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            3,
+            7
+          ],
+          "texture": "#pod"
+        },
+        "east": {
+          "uv": [
+            1,
+            4,
+            3,
+            7
+          ],
+          "texture": "#pod"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            3,
+            7
+          ],
+          "texture": "#pod"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            3,
+            7
+          ],
+          "texture": "#pod"
+        },
+        "up": {
+          "uv": [
+            1,
+            4,
+            3,
+            6
+          ],
+          "texture": "#pod"
+        },
+        "down": {
+          "uv": [
+            1,
+            6,
+            3,
+            8
+          ],
+          "texture": "#pod"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.5,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "pod_tip",
+      "from": [
+        7.5,
+        2.2,
+        7.5
+      ],
+      "to": [
+        8.5,
+        4.2,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6,
+            3,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            3,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            3,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            3,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            3,
+            8
+          ],
+          "texture": "#pod"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.5,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        -0.5
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        12,
+        35,
+        -8
+      ],
+      "translation": [
+        0.5,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "gui": {
+      "rotation": [
+        26,
+        38,
+        -20
+      ],
+      "translation": [
+        0,
+        0.2,
+        0
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ]
+    }
+  }
+}

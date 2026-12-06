@@ -65,6 +65,18 @@ public class KitchenJarBlockEntity extends BlockEntity {
 			int u = uses > 0 ? uses : KitchenJarItem.SOY_MILK_MAX_USES;
 			return KitchenJarItem.createSoyMilkJar(u);
 		}
+		if (contents == JarContents.CHILI_SAUCE) {
+			int u = uses > 0 ? uses : KitchenJarItem.CHILI_SAUCE_MAX_USES;
+			return KitchenJarItem.createChiliSauceJar(u);
+		}
+		if (contents == JarContents.CHILI_SALT) {
+			int u = uses > 0 ? uses : KitchenJarItem.CHILI_SALT_MAX_USES;
+			return KitchenJarItem.createChiliSaltJar(u);
+		}
+		if (contents == JarContents.SHRIMP_CHILI_SALT) {
+			int u = uses > 0 ? uses : KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES;
+			return KitchenJarItem.createShrimpChiliSaltJar(u);
+		}
 		return new ItemStack(SpiceFeature.GLASS_JAR_ITEM, 1);
 	}
 

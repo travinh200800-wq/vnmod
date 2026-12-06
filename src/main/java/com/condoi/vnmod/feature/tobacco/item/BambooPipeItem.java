@@ -260,10 +260,8 @@ public class BambooPipeItem extends BlockItem {
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		int water = getWater(stack);
 		boolean loaded = isLoaded(stack);
-		tooltip.accept(Component.translatable("tooltip.vnmod.bamboo_pipe.water", water, MAX_WATER));
-		tooltip.accept(Component.translatable(loaded
-				? "tooltip.vnmod.bamboo_pipe.loaded_yes"
-				: "tooltip.vnmod.bamboo_pipe.loaded_no"));
+		// lore removed
+		// lore removed
 	}
 
 	private static boolean hasTobaccoAvailable(Player player, ItemStack preferredStack) {

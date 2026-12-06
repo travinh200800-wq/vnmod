@@ -70,8 +70,9 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 			CrumblingOverlay crumblingOverlay
 	) {
 		BlockEntityRenderer.super.extractRenderState(be, state, partialTick, cameraPos, crumblingOverlay);
+		state.hasSteamer = be.getBlockState().hasProperty(CookingPotBlock.STEAMER) && be.getBlockState().getValue(CookingPotBlock.STEAMER);
 		boolean hasLid = (be.getBlockState().hasProperty(CookingPotBlock.LID) && be.getBlockState().getValue(CookingPotBlock.LID))
-				|| (be.getBlockState().hasProperty(CookingPotBlock.STAGE) && be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.SOY_MILK);
+				|| (be.getBlockState().hasProperty(CookingPotBlock.STAGE) && (be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.SOY_MILK || be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.BROKEN_RICE));
 		int filled = 0;
 		for (int i = 0; !hasLid && i < CookingPotBlockEntity.MAX_SLOTS && filled < VISIBLE_SLOTS; i++) {
 			ItemStack stack = be.getDisplayStack(i);
@@ -98,7 +99,8 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 		for (int i = 0; i < VISIBLE_SLOTS; i++) {
 			if (!state.present[i] || state.items[i].isEmpty()) continue;
 			poseStack.pushPose();
-			poseStack.translate(SLOTS[i][0], SLOTS[i][1] + 0.5f * SCALE, SLOTS[i][2]);
+			float yOff = state.hasSteamer ? 0.43f : 0.0f;
+			poseStack.translate(SLOTS[i][0], SLOTS[i][1] + yOff + 0.5f * SCALE, SLOTS[i][2]);
 			poseStack.rotateAround(Axis.YP.rotationDegrees(SLOTS[i][3]), 0.0f, 0.0f, 0.0f);
 			poseStack.scale(SCALE, SCALE, SCALE);
 			state.items[i].submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -107,6 +109,7 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 	}
 
 	public static class State extends BlockEntityRenderState {
+		public boolean hasSteamer = false;
 		public final boolean[] present = new boolean[VISIBLE_SLOTS];
 		public final ItemStackRenderState[] items = new ItemStackRenderState[]{
 				new ItemStackRenderState(), new ItemStackRenderState(),
@@ -137,13 +140,14 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 	public void render(CookingPotBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay, Vec3 cameraPos) {
 		var renderer = Minecraft.getInstance().getItemRenderer();
 		boolean hasLid = (be.getBlockState().hasProperty(CookingPotBlock.LID) && be.getBlockState().getValue(CookingPotBlock.LID))
-				|| (be.getBlockState().hasProperty(CookingPotBlock.STAGE) && be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.SOY_MILK);
+				|| (be.getBlockState().hasProperty(CookingPotBlock.STAGE) && (be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.SOY_MILK || be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.BROKEN_RICE));
 		int filled = 0;
 		for (int i = 0; !hasLid && i < CookingPotBlockEntity.MAX_SLOTS && filled < VISIBLE_SLOTS; i++) {
 			ItemStack stack = be.getDisplayStack(i);
 			if (stack.isEmpty()) continue;
 			poseStack.pushPose();
-			poseStack.translate(SLOTS[filled][0], SLOTS[filled][1] + 0.5f * SCALE, SLOTS[filled][2]);
+			float yOff = (be.getBlockState().hasProperty(CookingPotBlock.STEAMER) && be.getBlockState().getValue(CookingPotBlock.STEAMER)) ? 0.43f : 0.0f;
+			poseStack.translate(SLOTS[filled][0], SLOTS[filled][1] + yOff + 0.5f * SCALE, SLOTS[filled][2]);
 			poseStack.rotateAround(Axis.YP.rotationDegrees(SLOTS[filled][3]), 0.0f, 0.0f, 0.0f);
 			poseStack.scale(SCALE, SCALE, SCALE);
 			renderer.renderStatic(stack, ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, be.getLevel(), filled);
@@ -173,13 +177,14 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 	public void render(CookingPotBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
 		var renderer = Minecraft.getInstance().getItemRenderer();
 		boolean hasLid = (be.getBlockState().hasProperty(CookingPotBlock.LID) && be.getBlockState().getValue(CookingPotBlock.LID))
-				|| (be.getBlockState().hasProperty(CookingPotBlock.STAGE) && be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.SOY_MILK);
+				|| (be.getBlockState().hasProperty(CookingPotBlock.STAGE) && (be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.SOY_MILK || be.getBlockState().getValue(CookingPotBlock.STAGE) == CookingPotBlock.PotStage.BROKEN_RICE));
 		int filled = 0;
 		for (int i = 0; !hasLid && i < CookingPotBlockEntity.MAX_SLOTS && filled < VISIBLE_SLOTS; i++) {
 			ItemStack stack = be.getDisplayStack(i);
 			if (stack.isEmpty()) continue;
 			poseStack.pushPose();
-			poseStack.translate(SLOTS[filled][0], SLOTS[filled][1] + 0.5f * SCALE, SLOTS[filled][2]);
+			float yOff = (be.getBlockState().hasProperty(CookingPotBlock.STEAMER) && be.getBlockState().getValue(CookingPotBlock.STEAMER)) ? 0.43f : 0.0f;
+			poseStack.translate(SLOTS[filled][0], SLOTS[filled][1] + yOff + 0.5f * SCALE, SLOTS[filled][2]);
 			poseStack.rotateAround(Axis.YP.rotationDegrees(SLOTS[filled][3]), 0.0f, 0.0f, 0.0f);
 			poseStack.scale(SCALE, SCALE, SCALE);
 			renderer.renderStatic(stack, ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, be.getLevel(), filled);

@@ -57,8 +57,7 @@ public class TeaCartItem extends BlockItem {
 		ItemContainerContents contents = stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
 		long occupiedSlots = com.condoi.vnmod.core.ModRegistry.nonEmptyItems(contents).count();
 		if (occupiedSlots > 0) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.tea_cart.stored",
-					occupiedSlots, TeaCartBlockEntity.CHEST_SLOTS));
+			// lore removed
 		}
 	}
 }

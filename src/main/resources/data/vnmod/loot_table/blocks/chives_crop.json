@@ -22,7 +22,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:chives_seeds"
+              "name": "vnmod:chives"
             }
           ]
         }
@@ -74,7 +74,7 @@
               "probability": 0.5
             }
           },
-          "name": "vnmod:chives_seeds"
+          "name": "vnmod:chives"
         }
       ],
       "rolls": 1

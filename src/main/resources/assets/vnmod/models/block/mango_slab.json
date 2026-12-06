@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "vnmod:block/mango_planks",
+    "top": "vnmod:block/mango_planks",
+    "side": "vnmod:block/mango_planks"
+  }
+}

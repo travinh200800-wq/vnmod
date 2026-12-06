@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "vnmod:cucumber"
+    }
+  ],
+  "result": {
+    "id": "vnmod:cucumber_seeds",
+    "count": 2
+  }
+}

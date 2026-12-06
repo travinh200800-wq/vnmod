@@ -118,7 +118,7 @@ public class BastingBrushItem extends Item {
 	) {
 		int uses = getUses(stack);
 		if (uses > 0) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.basting_brush.uses", uses, getMaxUses(stack)));
+			// lore removed
 		}
 	}
 	//?} else {
@@ -131,7 +131,7 @@ public class BastingBrushItem extends Item {
 	) {
 		int uses = getUses(stack);
 		if (uses > 0) {
-			tooltip.add(Component.translatable("tooltip.vnmod.basting_brush.uses", uses, getMaxUses(stack)));
+			// lore removed
 		}
 	}
 	*///?}

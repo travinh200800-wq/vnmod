@@ -25,6 +25,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -117,8 +118,9 @@ public class CookingPotBlockEntity extends BlockEntity {
 
 	public static int getMaxCapacityForCode(int code) {
 		return switch (code) {
-			case 6, 7, 9, 10 -> MAX_PORK_SKIN;
+			case 6, 7, 9, 10, 11, 12, 15, 16, 17 -> MAX_PORK_SKIN;
 			case 5 -> MAX_CORN;
+			case 13, 14 -> 1;
 			case 1, 2, 3, 4 -> MAX_SWEET_POTATO;
 			default -> MAX_SWEET_POTATO;
 		};
@@ -130,6 +132,13 @@ public class CookingPotBlockEntity extends BlockEntity {
 			case 7 -> "message.vnmod.cooking_pot.item.raw_salt";
 			case 9 -> "message.vnmod.cooking_pot.item.soybean";
 			case 10 -> "message.vnmod.cooking_pot.item.glass_noodles";
+			case 11 -> "message.vnmod.cooking_pot.item.broken_rice";
+			case 12 -> "message.vnmod.cooking_pot.item.egg_meatloaf";
+			case 13 -> "message.vnmod.cooking_pot.item.ground_chili";
+			case 14 -> "message.vnmod.cooking_pot.item.rice_flour";
+			case 15 -> "message.vnmod.cooking_pot.item.raw_shrimp";
+			case 16 -> "message.vnmod.cooking_pot.item.raw_msg";
+			case 17 -> "message.vnmod.cooking_pot.item.peanut";
 			case 5 -> "message.vnmod.cooking_pot.item.corn";
 			case 1, 2, 3, 4 -> "message.vnmod.cooking_pot.item.sweet_potato";
 			default -> "message.vnmod.cooking_pot.item.generic";
@@ -149,6 +158,27 @@ public class CookingPotBlockEntity extends BlockEntity {
 		if (stack.is(SpiceFeature.GLASS_NOODLES)) {
 			return 10;
 		}
+		if (stack.is(SpiceFeature.BROKEN_RICE)) {
+			return 11;
+		}
+		if (stack.is(SpiceFeature.RAW_EGG_MEATLOAF)) {
+			return 12;
+		}
+		if (stack.is(SpiceFeature.GROUND_CHILI)) {
+			return 13;
+		}
+		if (stack.is(SpiceFeature.RICE_FLOUR)) {
+			return 14;
+		}
+		if (stack.is(SpiceFeature.RAW_SHRIMP)) {
+			return 15;
+		}
+		if (stack.is(SpiceFeature.RAW_MSG)) {
+			return 16;
+		}
+		if (stack.is(SpiceFeature.PEANUT)) {
+			return 17;
+		}
 		return FirewoodPileBlockEntity.getTypeCode(stack);
 	}
 
@@ -163,10 +193,27 @@ public class CookingPotBlockEntity extends BlockEntity {
 				case 6 -> SpiceFeature.BOILED_PORK_SKIN;
 				case 7 -> SpiceFeature.COARSE_SALT;
 				case 10 -> SpiceFeature.COOKED_GLASS_NOODLES;
+				case 11 -> SpiceFeature.COOKED_BROKEN_RICE;
+				case 12 -> SpiceFeature.STEAMED_EGG_MEATLOAF;
 				default -> SpiceFeature.BOILED_YELLOW_SWEET_POTATO;
 			};
 			if (code == 9) {
 				return KitchenJarItem.createSoyMilkJar(KitchenJarItem.SOY_MILK_MAX_USES);
+			}
+			if (code == 13) {
+				return KitchenJarItem.createChiliSauceJar(KitchenJarItem.CHILI_SAUCE_MAX_USES);
+			}
+			if (code == 14) {
+				return new ItemStack(SpiceFeature.WET_RICE_PAPER, 2);
+			}
+			if (code == 15) {
+				return new ItemStack(SpiceFeature.BOILED_SHRIMP, 1);
+			}
+			if (code == 16) {
+				return new ItemStack(SpiceFeature.MSG, 2);
+			}
+			if (code == 17) {
+				return new ItemStack(SpiceFeature.BOILED_PEANUT, 1);
 			}
 			return new ItemStack(item);
 		}
@@ -180,6 +227,13 @@ public class CookingPotBlockEntity extends BlockEntity {
 			case 7 -> SpiceFeature.RAW_SALT;
 			case 9 -> SpiceFeature.GROUND_SOYBEAN;
 			case 10 -> SpiceFeature.GLASS_NOODLES;
+			case 11 -> SpiceFeature.BROKEN_RICE;
+			case 12 -> SpiceFeature.RAW_EGG_MEATLOAF;
+			case 13 -> SpiceFeature.GROUND_CHILI;
+			case 14 -> SpiceFeature.RICE_FLOUR;
+			case 15 -> SpiceFeature.RAW_SHRIMP;
+			case 16 -> SpiceFeature.RAW_MSG;
+			case 17 -> SpiceFeature.PEANUT;
 			default -> SpiceFeature.YELLOW_SWEET_POTATO;
 		};
 		return new ItemStack(raw);
@@ -325,7 +379,15 @@ public class CookingPotBlockEntity extends BlockEntity {
 	public static final class PotState {
 		private PotStage stage = PotStage.EMPTY;
 		private boolean boilingWater = false;
+		public static final int FLAG_GARLIC = 1;
+		public static final int FLAG_TOMATO = 2;
+		public static final int FLAG_SALT = 4;
+		public static final int FLAG_SUGAR = 8;
+		public static final int ALL_CHILI_FLAGS = 15;
+		public static final int RICE_PAPER_TICKS = 80;
 		private int boilProgress = 0;
+		private int chiliFlags = 0;
+		private boolean shrimpSalted = false;
 		private boolean cooked = false;
 		private final int[] slots = new int[MAX_SLOTS];
 
@@ -378,11 +440,43 @@ public class CookingPotBlockEntity extends BlockEntity {
 		}
 
 		public int getCookPercent() {
-			return cooked ? 100 : Math.min(100, Math.round(boilProgress * 100.0f / BOIL_TICKS));
+			int target = getPrimaryCode() == 14 ? RICE_PAPER_TICKS : BOIL_TICKS;
+			return cooked ? 100 : Math.min(100, Math.round(boilProgress * 100.0f / target));
+		}
+
+		public boolean isShrimpSalted() { return shrimpSalted; }
+		public void markShrimpSalted() { this.shrimpSalted = true; }
+
+		public boolean isChiliReadyToSimmer() {
+			return chiliFlags == ALL_CHILI_FLAGS;
+		}
+
+		public boolean tryAddChiliSeasoning(ItemStack stack) {
+			if (cooked || getPrimaryCode() != 13) return false;
+			int bit = 0;
+			if (stack.is(SpiceFeature.MINCED_GARLIC)) bit = FLAG_GARLIC;
+			else if (stack.is(SpiceFeature.SLICED_TOMATO)) bit = FLAG_TOMATO;
+			else if (stack.is(SpiceFeature.SALT)) bit = FLAG_SALT;
+			else if (stack.is(Items.SUGAR)) bit = FLAG_SUGAR;
+			if (bit == 0 || (chiliFlags & bit) != 0) return false;
+			chiliFlags |= bit;
+			return true;
+		}
+
+		public String getMissingChiliText() {
+			List<String> miss = new ArrayList<>();
+			if ((chiliFlags & FLAG_GARLIC) == 0) miss.add("Tỏi Băm");
+			if ((chiliFlags & FLAG_TOMATO) == 0) miss.add("Cà Chua Cắt Lát");
+			if ((chiliFlags & FLAG_SALT) == 0) miss.add("Muối");
+			if ((chiliFlags & FLAG_SUGAR) == 0) miss.add("Đường");
+			return String.join(", ", miss);
 		}
 
 		public ItemStack getDisplayStack(int slot) {
 			if (slot < 0 || slot >= MAX_SLOTS || slots[slot] <= 0) {
+				return ItemStack.EMPTY;
+			}
+			if (slots[slot] == 14 || (cooked && (slots[slot] == 9 || slots[slot] == 13))) {
 				return ItemStack.EMPTY;
 			}
 			return toResultStack(slots[slot], cooked);
@@ -435,13 +529,17 @@ public class CookingPotBlockEntity extends BlockEntity {
 		public ItemStack tryTakeOne() {
 			for (int i = MAX_SLOTS - 1; i >= 0; i--) {
 				if (slots[i] > 0) {
-					ItemStack out = toResultStack(slots[i], cooked);
+					ItemStack out = (cooked && slots[i] == 15 && shrimpSalted) ? new ItemStack(SpiceFeature.BOILED_SHRIMP, 2) : toResultStack(slots[i], cooked);
 					slots[i] = 0;
 					if (isEmpty()) {
-						stage = (stage == PotStage.READY || stage == PotStage.DRY_SALT || stage == PotStage.SOY_MILK || cooked) ? PotStage.EMPTY : PotStage.WATER;
+						boolean wasRicePaper = (stage == PotStage.RICE_PAPER_READY);
+						stage = wasRicePaper ? PotStage.WATER
+								: ((stage == PotStage.READY || stage == PotStage.DRY_SALT || stage == PotStage.SOY_MILK || stage == PotStage.BROKEN_RICE || stage == PotStage.CHILI_SAUCE || cooked) ? PotStage.EMPTY : PotStage.WATER);
 						cooked = false;
 						boilProgress = 0;
-						boilingWater = false;
+						boilingWater = wasRicePaper;
+						chiliFlags = 0;
+						shrimpSalted = false;
 					}
 					return out;
 				}
@@ -460,6 +558,8 @@ public class CookingPotBlockEntity extends BlockEntity {
 			cooked = false;
 			boilProgress = 0;
 			boilingWater = false;
+			chiliFlags = 0;
+						shrimpSalted = false;
 			stage = PotStage.EMPTY;
 			return list;
 		}
@@ -471,6 +571,8 @@ public class CookingPotBlockEntity extends BlockEntity {
 			cooked = false;
 			boilProgress = 0;
 			boilingWater = false;
+			chiliFlags = 0;
+						shrimpSalted = false;
 			stage = PotStage.EMPTY;
 		}
 
@@ -514,6 +616,10 @@ public class CookingPotBlockEntity extends BlockEntity {
 			if (stage != PotStage.BOILING || isEmpty() || cooked || !heated) {
 				return;
 			}
+			int activeCode = getPrimaryCode();
+			if (activeCode == 13 && chiliFlags != ALL_CHILI_FLAGS) {
+				return; // Wait until Minced Garlic, Sliced Tomato, Salt, and Sugar are all added!
+			}
 
 			boilProgress++;
 			if (serverLevel.getGameTime() % 14L == 0L) {
@@ -524,11 +630,16 @@ public class CookingPotBlockEntity extends BlockEntity {
 				serverLevel.playSound(null, BlockPos.containing(px, py, pz), SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 0.20f, 1.15f);
 			}
 
-			if (boilProgress >= BOIL_TICKS) {
+			int targetTicks = (activeCode == 14) ? RICE_PAPER_TICKS : BOIL_TICKS;
+			if (boilProgress >= targetTicks) {
 				cooked = true;
 				boilingWater = false;
-				int pcode = getPrimaryCode();
-				stage = (pcode == 7) ? PotStage.DRY_SALT : (pcode == 9 ? PotStage.SOY_MILK : PotStage.READY);
+				int pcode = activeCode;
+				if (pcode == 13) {
+					// 1 full authentic Chili Sauce batch yields 4 squeeze bottles / jars!
+					for (int i = 0; i < 4; i++) slots[i] = 13;
+				}
+				stage = (pcode == 7 || pcode == 16) ? PotStage.DRY_SALT : (pcode == 9 ? PotStage.SOY_MILK : (pcode == 11 ? PotStage.BROKEN_RICE : (pcode == 13 ? PotStage.CHILI_SAUCE : (pcode == 14 ? PotStage.RICE_PAPER_READY : PotStage.READY))));
 				BlockPos soundPos = BlockPos.containing(px, py, pz);
 				serverLevel.playSound(null, soundPos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.28f, 1.45f);
 				serverLevel.playSound(null, soundPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.48f, 1.12f);
@@ -545,6 +656,8 @@ public class CookingPotBlockEntity extends BlockEntity {
 			cooked = input.getBooleanOr(cookedKey, false);
 			boilingWater = input.getBooleanOr(boilingKey, false);
 			stage = parseStage(input.getStringOr(stageKey, ""));
+			chiliFlags = input.getIntOr(slotPrefix + "ChiliFlags", 0);
+			shrimpSalted = input.getBooleanOr(slotPrefix + "ShrimpSalted", false);
 			for (int i = 0; i < MAX_SLOTS; i++) {
 				slots[i] = input.getIntOr(slotPrefix + i, 0);
 			}
@@ -555,6 +668,8 @@ public class CookingPotBlockEntity extends BlockEntity {
 			output.putBoolean(cookedKey, cooked);
 			output.putBoolean(boilingKey, boilingWater);
 			output.putString(stageKey, stage.getSerializedName());
+			output.putInt(slotPrefix + "ChiliFlags", chiliFlags);
+			output.putBoolean(slotPrefix + "ShrimpSalted", shrimpSalted);
 			for (int i = 0; i < MAX_SLOTS; i++) {
 				output.putInt(slotPrefix + i, slots[i]);
 			}
@@ -565,6 +680,8 @@ public class CookingPotBlockEntity extends BlockEntity {
 			cooked = ModRegistry.getBool(tag, cookedKey, false);
 			boilingWater = ModRegistry.getBool(tag, boilingKey, false);
 			stage = parseStage(ModRegistry.getString(tag, stageKey, ""));
+			chiliFlags = ModRegistry.getInt(tag, slotPrefix + "ChiliFlags", 0);
+			shrimpSalted = ModRegistry.getBool(tag, slotPrefix + "ShrimpSalted", false);
 			for (int i = 0; i < MAX_SLOTS; i++) {
 				slots[i] = ModRegistry.getInt(tag, slotPrefix + i, 0);
 			}
@@ -575,6 +692,8 @@ public class CookingPotBlockEntity extends BlockEntity {
 			tag.putBoolean(cookedKey, cooked);
 			tag.putBoolean(boilingKey, boilingWater);
 			tag.putString(stageKey, stage.getSerializedName());
+			tag.putInt(slotPrefix + "ChiliFlags", chiliFlags);
+			tag.putBoolean(slotPrefix + "ShrimpSalted", shrimpSalted);
 			for (int i = 0; i < MAX_SLOTS; i++) {
 				tag.putInt(slotPrefix + i, slots[i]);
 			}

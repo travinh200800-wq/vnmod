@@ -7,7 +7,6 @@
   ],
   "pools": [
     {
-      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:alternatives",
@@ -27,14 +26,14 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:arrowroot_seeds"
+              "name": "vnmod:arrowroot"
             }
           ]
         }
-      ]
+      ],
+      "rolls": 1
     },
     {
-      "rolls": 1,
       "conditions": [
         {
           "condition": "minecraft:block_state_property",
@@ -47,7 +46,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "vnmod:arrowroot",
           "functions": [
             {
               "function": "minecraft:apply_bonus",
@@ -58,12 +56,13 @@
                 "probability": 0.5
               }
             }
-          ]
+          ],
+          "name": "vnmod:arrowroot"
         }
-      ]
+      ],
+      "rolls": 1
     },
     {
-      "rolls": 1,
       "conditions": [
         {
           "condition": "minecraft:block_state_property",
@@ -76,7 +75,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "vnmod:arrowroot_seeds",
           "functions": [
             {
               "function": "minecraft:apply_bonus",
@@ -87,9 +85,11 @@
                 "probability": 0.5
               }
             }
-          ]
+          ],
+          "name": "vnmod:arrowroot"
         }
-      ]
+      ],
+      "rolls": 1
     }
   ],
   "random_sequence": "vnmod:blocks/arrowroot_crop"

@@ -14,6 +14,9 @@
     },
     "stage=ready_shrimp_paste": {
       "model": "vnmod:block/fish_sauce_jar_ready_shrimp_paste"
+    },
+    "stage=ready_msg": {
+      "model": "vnmod:block/fish_sauce_jar_ready"
     }
   }
 }

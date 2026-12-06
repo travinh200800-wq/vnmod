@@ -61,9 +61,9 @@ public class XiangqiBoardItem extends BlockItem {
                 else if (XiangqiPiece.isBlack(p)) black++;
             }
             boolean redTurn = com.condoi.vnmod.core.ModRegistry.getBool(tag, "RedTurn", true);
-            tooltip.accept(Component.literal("§cĐỏ: §f" + red + "/16 §8| §7Đen: §f" + black + "/16 §8| " + (redTurn ? "§cLượt Đỏ" : "§fLượt Đen")));
+            // lore removed
         } else {
-            tooltip.accept(Component.literal("§aBàn cờ mới (32/32)"));
+            // lore removed
         }
     }
 

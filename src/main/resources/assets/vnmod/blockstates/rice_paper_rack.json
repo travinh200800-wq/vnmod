@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,sheets=0,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_0"
+    },
+    "facing=east,sheets=0,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_0",
+      "y": 90
+    },
+    "facing=south,sheets=0,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_0",
+      "y": 180
+    },
+    "facing=west,sheets=0,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_0",
+      "y": 270
+    },
+    "facing=north,sheets=0,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_0"
+    },
+    "facing=east,sheets=0,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_0",
+      "y": 90
+    },
+    "facing=south,sheets=0,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_0",
+      "y": 180
+    },
+    "facing=west,sheets=0,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_0",
+      "y": 270
+    },
+    "facing=north,sheets=1,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_1_wet"
+    },
+    "facing=east,sheets=1,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_1_wet",
+      "y": 90
+    },
+    "facing=south,sheets=1,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_1_wet",
+      "y": 180
+    },
+    "facing=west,sheets=1,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_1_wet",
+      "y": 270
+    },
+    "facing=north,sheets=1,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_1_dry"
+    },
+    "facing=east,sheets=1,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_1_dry",
+      "y": 90
+    },
+    "facing=south,sheets=1,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_1_dry",
+      "y": 180
+    },
+    "facing=west,sheets=1,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_1_dry",
+      "y": 270
+    },
+    "facing=north,sheets=2,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_2_wet"
+    },
+    "facing=east,sheets=2,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_2_wet",
+      "y": 90
+    },
+    "facing=south,sheets=2,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_2_wet",
+      "y": 180
+    },
+    "facing=west,sheets=2,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_2_wet",
+      "y": 270
+    },
+    "facing=north,sheets=2,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_2_dry"
+    },
+    "facing=east,sheets=2,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_2_dry",
+      "y": 90
+    },
+    "facing=south,sheets=2,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_2_dry",
+      "y": 180
+    },
+    "facing=west,sheets=2,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_2_dry",
+      "y": 270
+    },
+    "facing=north,sheets=3,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_3_wet"
+    },
+    "facing=east,sheets=3,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_3_wet",
+      "y": 90
+    },
+    "facing=south,sheets=3,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_3_wet",
+      "y": 180
+    },
+    "facing=west,sheets=3,dried=false": {
+      "model": "vnmod:block/rice_paper_rack_3_wet",
+      "y": 270
+    },
+    "facing=north,sheets=3,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_3_dry"
+    },
+    "facing=east,sheets=3,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_3_dry",
+      "y": 90
+    },
+    "facing=south,sheets=3,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_3_dry",
+      "y": 180
+    },
+    "facing=west,sheets=3,dried=true": {
+      "model": "vnmod:block/rice_paper_rack_3_dry",
+      "y": 270
+    }
+  }
+}

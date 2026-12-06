@@ -37,6 +37,9 @@ public class KitchenJarItem extends BlockItem {
 	public static final int SCALLION_OIL_MAX_USES = 100;
 	public static final int SHRIMP_PASTE_MAX_USES = 32;
 	public static final int SOY_MILK_MAX_USES = 8;
+	public static final int CHILI_SAUCE_MAX_USES = 32;
+	public static final int CHILI_SALT_MAX_USES = 32;
+	public static final int SHRIMP_CHILI_SALT_MAX_USES = 32;
 	public static final int SCALLION_OIL_PER_PAN = 20;      // 5 pans = 100 uses (1 full jar)
 	public static final int OIL_COST_PER_SCALLION_PAN = 4;  // 4/40 oil to fry scallion oil
 
@@ -62,6 +65,9 @@ public class KitchenJarItem extends BlockItem {
 			case SCALLION_OIL -> SCALLION_OIL_MAX_USES;
 			case SHRIMP_PASTE -> SHRIMP_PASTE_MAX_USES;
 			case SOY_MILK -> SOY_MILK_MAX_USES;
+			case CHILI_SAUCE -> CHILI_SAUCE_MAX_USES;
+			case CHILI_SALT -> CHILI_SALT_MAX_USES;
+			case SHRIMP_CHILI_SALT -> SHRIMP_CHILI_SALT_MAX_USES;
 			case EMPTY -> 0;
 		};
 	}
@@ -98,7 +104,17 @@ public class KitchenJarItem extends BlockItem {
 		stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(KitchenJarBlock.CONTENTS, contents));
 		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(TAG_USES, clamped));
 		//? if <1.21.4 {
-		/*stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(contents == JarContents.OIL ? 1 : 2));
+		/*int cmd = switch (contents) {
+			case OIL -> 1;
+			case SCALLION_OIL -> 2;
+			case SHRIMP_PASTE -> 3;
+			case SOY_MILK -> 4;
+			case CHILI_SAUCE -> 5;
+			case CHILI_SALT -> 6;
+			case SHRIMP_CHILI_SALT -> 7;
+			default -> 0;
+		};
+		stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(cmd));
 		*///?}
 	}
 
@@ -129,6 +145,24 @@ public class KitchenJarItem extends BlockItem {
 		return stack;
 	}
 
+	public static ItemStack createChiliSauceJar(int uses) {
+		ItemStack stack = new ItemStack(SpiceFeature.GLASS_JAR_ITEM);
+		setState(stack, JarContents.CHILI_SAUCE, uses);
+		return stack;
+	}
+
+	public static ItemStack createChiliSaltJar(int uses) {
+		ItemStack stack = new ItemStack(SpiceFeature.GLASS_JAR_ITEM);
+		setState(stack, JarContents.CHILI_SALT, uses);
+		return stack;
+	}
+
+	public static ItemStack createShrimpChiliSaltJar(int uses) {
+		ItemStack stack = new ItemStack(SpiceFeature.GLASS_JAR_ITEM);
+		setState(stack, JarContents.SHRIMP_CHILI_SALT, uses);
+		return stack;
+	}
+
 	public static void consumeUses(ItemStack stack, Player player, InteractionHand hand, int amount) {
 		JarContents contents = getContents(stack);
 		int cur = getUses(stack);
@@ -150,6 +184,9 @@ public class KitchenJarItem extends BlockItem {
 			case SCALLION_OIL -> Component.translatable("item.vnmod.scallion_oil_jar");
 			case SHRIMP_PASTE -> Component.translatable("item.vnmod.shrimp_paste_jar");
 			case SOY_MILK -> Component.translatable("item.vnmod.soy_milk_jar");
+			case CHILI_SAUCE -> Component.translatable("item.vnmod.chili_sauce_jar");
+			case CHILI_SALT -> Component.translatable("item.vnmod.chili_salt_jar");
+			case SHRIMP_CHILI_SALT -> Component.translatable("item.vnmod.shrimp_chili_salt_jar");
 			case EMPTY -> Component.translatable("item.vnmod.glass_jar");
 		};
 	}
@@ -180,13 +217,13 @@ public class KitchenJarItem extends BlockItem {
 	private void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		JarContents contents = getContents(stack);
 		if (contents == JarContents.OIL) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.oil_jar.uses", getUses(stack), getEffectiveMaxUses(stack, JarContents.OIL)));
+			// lore removed
 		} else if (contents == JarContents.SCALLION_OIL) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.scallion_oil_jar.uses", getUses(stack), getEffectiveMaxUses(stack, JarContents.SCALLION_OIL)));
+			// lore removed
 		} else if (contents == JarContents.SHRIMP_PASTE) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.shrimp_paste_jar.uses", getUses(stack), getEffectiveMaxUses(stack, JarContents.SHRIMP_PASTE)));
+			// lore removed
 		} else if (contents == JarContents.SOY_MILK) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.soy_milk_jar.uses", getUses(stack), getEffectiveMaxUses(stack, JarContents.SOY_MILK)));
+			// lore removed
 		}
 	}
 }

@@ -20,9 +20,17 @@ dependencies {
     minecraft("com.mojang:minecraft:$mcVersion")
     implementation("net.fabricmc:fabric-loader:$loaderVersion")
     implementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
+    val jeiCoords = when (mcVersion) {
+        "26.1.2" -> "26.1.2" to "29.19.0.52"
+        "26.2" -> "26.2" to "30.20.0.154"
+        "26.3" -> "26.3" to "31.17.0.108"
+        else -> null
+    }
+    if (jeiCoords != null) {
+        compileOnly("mezz.jei:jei-${jeiCoords.first}-common-api:${jeiCoords.second}")
+        compileOnly("mezz.jei:jei-${jeiCoords.first}-fabric-api:${jeiCoords.second}")
+    }
     if (mcVersion == "26.3") {
-        compileOnly("mezz.jei:jei-26.3-common-api:31.17.0.108")
-        compileOnly("mezz.jei:jei-26.3-fabric-api:31.17.0.108")
         compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:26.3.824")
         compileOnly("me.shedaniel.cloth:basic-math:0.6.1")
         compileOnly("dev.architectury:architectury-fabric:22.0.3")

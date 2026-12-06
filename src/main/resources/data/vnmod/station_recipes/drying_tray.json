@@ -106,6 +106,66 @@
         }
       ],
       "note": "jei.vnmod.note.drying_tray_sun"
+    },
+    {
+      "id": "dry_chili_pepper",
+      "inputs": [
+        {
+          "item": "vnmod:chili_pepper"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:dried_chili",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
+    },
+    {
+      "id": "dry_wet_rice_paper",
+      "inputs": [
+        {
+          "item": "vnmod:wet_rice_paper"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:rice_paper",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
+    },
+    {
+      "id": "dry_boiled_shrimp",
+      "inputs": [
+        {
+          "item": "vnmod:boiled_shrimp"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:dried_shrimp",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
+    },
+    {
+      "id": "dry_green_pepper_to_black",
+      "inputs": [
+        {
+          "item": "vnmod:green_peppercorn"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:black_pepper",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.drying_tray_sun"
     }
   ]
 }

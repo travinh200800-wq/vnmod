@@ -179,6 +179,21 @@ public class GrindingMillBlock extends BaseEntityBlock {
 			return InteractionResult.SUCCESS;
 		}
 
+		// 3b. Load multi-ingredient Muối Ớt / Muối Tôm into Electric Mill!
+		if (be.canAcceptSpiceSaltMix(stack)) {
+			if (!level.isClientSide() && be.tryAddSpiceSaltMix(stack, consume)) {
+				level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.7f, 1.25f);
+				if (player instanceof ServerPlayer sp) {
+					if (be.isPendingShrimpMix()) {
+						sp.sendSystemMessage(Component.translatable("message.vnmod.mortar.shrimp_salt_missing", be.getMissingShrimpSaltText()), true);
+					} else {
+						sp.sendSystemMessage(Component.translatable("message.vnmod.mill.mix_ready"), true);
+					}
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
 		// 4. Load any grindable input (Paddy, Brown Rice, Cooled Roasted Rice, Black/Pink Pepper)
 		if (GrindingMillBlockEntity.resolveInputType(stack) != GrindingMillBlockEntity.TYPE_NONE) {
 			if (!level.isClientSide()) {

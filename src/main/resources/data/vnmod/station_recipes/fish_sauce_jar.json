@@ -50,6 +50,32 @@
         }
       ],
       "note": "jei.vnmod.note.shrimp_paste_jar"
+    },
+    {
+      "id": "ferment_raw_msg",
+      "inputs": [
+        {
+          "item": "minecraft:sugar",
+          "count": 6
+        },
+        [
+          {
+            "item": "vnmod:rice_flour",
+            "count": 2
+          },
+          {
+            "item": "vnmod:arrowroot_starch",
+            "count": 2
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:raw_msg",
+          "count": 8
+        }
+      ],
+      "note": "jei.vnmod.note.fish_sauce_jar_msg"
     }
   ]
 }

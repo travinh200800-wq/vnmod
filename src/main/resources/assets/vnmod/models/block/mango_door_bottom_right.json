@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "textures": {
+    "bottom": "vnmod:block/mango_door_bottom",
+    "top": "vnmod:block/mango_door_top"
+  }
+}

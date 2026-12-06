@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vnmod:block/mango_slab"
+    },
+    "type=double": {
+      "model": "vnmod:block/mango_planks"
+    },
+    "type=top": {
+      "model": "vnmod:block/mango_slab_top"
+    }
+  }
+}

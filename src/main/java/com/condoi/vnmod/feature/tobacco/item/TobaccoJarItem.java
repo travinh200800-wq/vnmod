@@ -55,6 +55,6 @@ public class TobaccoJarItem extends BlockItem {
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		ItemContainerContents contents = stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
 		int total = com.condoi.vnmod.core.ModRegistry.nonEmptyItems(contents).mapToInt(ItemStack::getCount).sum();
-		tooltip.accept(Component.translatable("tooltip.vnmod.tobacco_jar.stored", total, TobaccoJarBlockEntity.MAX_CAPACITY));
+		// lore removed
 	}
 }

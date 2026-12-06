@@ -25,9 +25,16 @@ dependencies {
     mappings(loom.officialMojangMappings())
     modImplementation("net.fabricmc:fabric-loader:$loaderVersion")
     modImplementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
-    if (mcVersion == "1.21.1" || mcVersion == "1.21") {
-        compileOnly("mezz.jei:jei-1.21.1-common-api:19.21.1.311")
-        compileOnly("mezz.jei:jei-1.21.1-fabric-api:19.21.1.311")
+    val jeiCoords = when (mcVersion) {
+        "1.21", "1.21.1" -> "1.21.1" to "19.21.1.311"
+        "1.21.5" -> "1.21.5" to "21.4.0.25"
+        "1.21.8" -> "1.21.8" to "24.2.0.6"
+        "1.21.11" -> "1.21.11" to "27.17.0.53"
+        else -> null
+    }
+    if (jeiCoords != null) {
+        compileOnly("mezz.jei:jei-${jeiCoords.first}-common-api:${jeiCoords.second}")
+        compileOnly("mezz.jei:jei-${jeiCoords.first}-fabric-api:${jeiCoords.second}")
     }
 }
 

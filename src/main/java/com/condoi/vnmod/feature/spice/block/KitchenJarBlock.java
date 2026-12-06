@@ -51,7 +51,10 @@ public class KitchenJarBlock extends Block implements EntityBlock {
 		OIL("oil"),
 		SCALLION_OIL("scallion_oil"),
 		SHRIMP_PASTE("shrimp_paste"),
-		SOY_MILK("soy_milk");
+		SOY_MILK("soy_milk"),
+		CHILI_SAUCE("chili_sauce"),
+		CHILI_SALT("chili_salt"),
+		SHRIMP_CHILI_SALT("shrimp_chili_salt");
 
 		private final String name;
 
@@ -113,6 +116,25 @@ public class KitchenJarBlock extends Block implements EntityBlock {
 	*///?}
 
 	private InteractionResult handleItemUse(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+		// Fill placed Empty Glass Jar with Muối Ớt or Muối Ớt Tôm!
+		if (state.getValue(CONTENTS) == JarContents.EMPTY && (stack.is(SpiceFeature.CHILI_SALT) || stack.is(SpiceFeature.SHRIMP_CHILI_SALT))) {
+			if (!level.isClientSide() && level.getBlockEntity(pos) instanceof KitchenJarBlockEntity be) {
+				boolean isShrimp = stack.is(SpiceFeature.SHRIMP_CHILI_SALT);
+				JarContents target = isShrimp ? JarContents.SHRIMP_CHILI_SALT : JarContents.CHILI_SALT;
+				int maxUses = isShrimp ? KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES : KitchenJarItem.CHILI_SALT_MAX_USES;
+				if (!ModRegistry.isCreative(player)) stack.shrink(1);
+				level.setBlock(pos, state.setValue(CONTENTS, target), Block.UPDATE_ALL);
+				be.setUses(maxUses);
+				level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.7f, 1.25f);
+				if (player instanceof ServerPlayer sp) {
+					sp.sendSystemMessage(Component.translatable(isShrimp
+							? "message.vnmod.jar.filled_shrimp_chili_salt"
+							: "message.vnmod.jar.filled_chili_salt"), true);
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
 		// Pour Cold Soy Milk Cup from placed Soy Milk Jar using an empty Glass Cup!
 		if (state.getValue(CONTENTS) == JarContents.SOY_MILK
 				&& stack.is(TeaSetFeature.GLASS_CUP.asItem())

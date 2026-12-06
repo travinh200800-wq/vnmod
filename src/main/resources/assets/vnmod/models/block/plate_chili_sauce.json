@@ -1,0 +1,147 @@
+{
+  "credit": "VN Mod - Glossy Chili Sauce Swirl on Plate",
+  "textures": {
+    "particle": "vnmod:block/chili_sauce_liquid",
+    "sauce": "vnmod:block/chili_sauce_liquid"
+  },
+  "elements": [
+    {
+      "name": "sauce_dot1",
+      "from": [
+        9.8,
+        2.87,
+        9.7
+      ],
+      "to": [
+        11.6,
+        3.05,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        }
+      }
+    },
+    {
+      "name": "sauce_dot2",
+      "from": [
+        10.6,
+        2.87,
+        10.6
+      ],
+      "to": [
+        12.2,
+        3.05,
+        11.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sauce"
+        }
+      }
+    }
+  ]
+}

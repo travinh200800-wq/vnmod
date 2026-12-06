@@ -1,0 +1,11 @@
+{
+  "parent": "vnmod:block/squeeze_bottle_empty",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "vnmod:block/squeeze_bottle_chili_sauce"
+    }
+  ]
+}

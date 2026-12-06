@@ -1,0 +1,148 @@
+{
+  "credit": "VN Mod - 2 Juicy Sliced Tomatoes Garnish on Plate",
+  "textures": {
+    "particle": "vnmod:block/garnish_tomato",
+    "tom": "vnmod:block/garnish_tomato",
+    "skin": "vnmod:block/tomato_skin"
+  },
+  "elements": [
+    {
+      "name": "tom_1",
+      "from": [
+        2.4,
+        1.0,
+        4.8
+      ],
+      "to": [
+        4.6,
+        1.52,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tom"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tom"
+        }
+      }
+    },
+    {
+      "name": "tom_2",
+      "from": [
+        2.5,
+        1.25,
+        6.4
+      ],
+      "to": [
+        4.7,
+        1.77,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tom"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tom"
+        }
+      }
+    }
+  ]
+}

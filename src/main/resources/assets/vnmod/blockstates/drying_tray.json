@@ -116,6 +116,70 @@
       "apply": {
         "model": "vnmod:block/drying_glass_noodles"
       }
+    },
+    {
+      "when": {
+        "content": "chili_fresh"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_chili_fresh"
+      }
+    },
+    {
+      "when": {
+        "content": "chili_dried"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_chili_dried"
+      }
+    },
+    {
+      "when": {
+        "content": "rice_paper_wet"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_rice_paper_wet"
+      }
+    },
+    {
+      "when": {
+        "content": "rice_paper_dried"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_rice_paper_dried"
+      }
+    },
+    {
+      "when": {
+        "content": "shrimp_boiled"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_shrimp_boiled"
+      }
+    },
+    {
+      "when": {
+        "content": "shrimp_dried"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_shrimp_dried"
+      }
+    },
+    {
+      "when": {
+        "content": "pepper_green"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_tea_fresh"
+      }
+    },
+    {
+      "when": {
+        "content": "pepper_black"
+      },
+      "apply": {
+        "model": "vnmod:block/drying_wood_ear_dried"
+      }
     }
   ]
 }

@@ -1,4 +1,4 @@
-//? if fabric && >=26.3 || neoforge && >=26.3 || <=1.21.1 {
+//? if <=1.21.1 || (fabric || neoforge) && (==1.21.5 || ==1.21.8 || ==1.21.11 || ==26.1.2 || ==26.2 || >=26.3) {
 package com.condoi.vnmod.compat.jei;
 
 import com.condoi.vnmod.VnMod;
@@ -10,7 +10,7 @@ import java.util.Map;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
-//? if >=26.3 {
+//? if >=1.21.11 {
 import mezz.jei.api.recipe.types.IRecipeType;
 //?} else {
 /*import mezz.jei.api.recipe.RecipeType;
@@ -26,7 +26,7 @@ import net.minecraft.world.level.ItemLike;
 public final class VnModJeiPlugin implements IModPlugin {
 
 	private static final Identifier UID = Identifier.fromNamespaceAndPath(VnMod.MOD_ID, "jei_plugin");
-	//? if >=26.3 {
+	//? if >=1.21.11 {
 	private static final Map<StationId, IRecipeType<StationRecipe>> TYPES = new EnumMap<>(StationId.class);
 
 	static {
@@ -67,7 +67,7 @@ public final class VnModJeiPlugin implements IModPlugin {
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		for (StationId station : StationId.values()) {
-			//? if >=26.3 {
+			//? if >=1.21.11 {
 			IRecipeType<StationRecipe> type = TYPES.get(station);
 			for (ItemLike workstation : VnModStationRecipes.getWorkstations(station)) {
 				registration.addCraftingStation(type, workstation);

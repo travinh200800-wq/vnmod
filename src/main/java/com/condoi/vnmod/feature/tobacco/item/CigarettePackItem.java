@@ -117,6 +117,6 @@ public class CigarettePackItem extends Item {
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
 		int max = stack.getMaxDamage();
 		int remaining = Math.max(0, max - stack.getDamageValue());
-		tooltip.accept(Component.translatable("tooltip.vnmod.pack.remaining", remaining, max));
+		// lore removed
 	}
 }

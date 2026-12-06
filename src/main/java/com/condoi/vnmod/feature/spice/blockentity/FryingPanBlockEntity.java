@@ -78,7 +78,8 @@ public class FryingPanBlockEntity extends BlockEntity {
 		if (stack.is(SpiceFeature.PORK_FAT)) return 15;
 		if (stack.is(SpiceFeature.WHITE_RICE) || stack.is(SpiceFeature.BROWN_RICE)) return 17;
 		if (stack.is(SpiceFeature.TOFU) && !TofuItem.isFried(stack)) return 18;
-		if (stack.is(SpiceFeature.PEANUT)) return 19;
+		if (stack.is(SpiceFeature.PEANUT_KERNEL)) return 19;
+		if (stack.is(SpiceFeature.RAW_SHRIMP_CHILI_SALT)) return 20;
 		return 0;
 	}
 
@@ -113,6 +114,7 @@ public class FryingPanBlockEntity extends BlockEntity {
 			case 17 -> SpiceFeature.ROASTED_RICE;
 			case 18 -> SpiceFeature.TOFU;
 			case 19 -> SpiceFeature.ROASTED_PEANUT;
+			case 20 -> SpiceFeature.SHRIMP_CHILI_SALT;
 			default -> Items.AIR;
 		} : switch (code) {
 			case 1 -> Items.BEEF;
@@ -133,7 +135,8 @@ public class FryingPanBlockEntity extends BlockEntity {
 			case 16 -> SpiceFeature.CORN;
 			case 17 -> SpiceFeature.WHITE_RICE;
 			case 18 -> SpiceFeature.TOFU;
-			case 19 -> SpiceFeature.PEANUT;
+			case 19 -> SpiceFeature.PEANUT_KERNEL;
+			case 20 -> SpiceFeature.RAW_SHRIMP_CHILI_SALT;
 			default -> Items.AIR;
 		};
 		if (code == 18) return cooked ? TofuItem.createFried(1) : TofuItem.createRaw(1);
@@ -278,6 +281,17 @@ public class FryingPanBlockEntity extends BlockEntity {
 			if (best < 0) return false;
 			codes[best] = 16;
 			return true;
+		}
+
+		public boolean tryTakeRoastedShrimpSalt() {
+			for (int i = MAX_SLOTS - 1; i >= 0; i--) {
+				if (codes[i] == 20 && ticks[i] >= FRY_TICKS) {
+					codes[i] = 0;
+					ticks[i] = 0;
+					return true;
+				}
+			}
+			return false;
 		}
 
 		public ItemStack tryTakeOne() {

@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "contents",
+    "cases": [
+      {
+        "when": "chili_sauce",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:block/squeeze_bottle_chili_sauce"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "vnmod:block/squeeze_bottle_empty"
+    }
+  }
+}

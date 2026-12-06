@@ -109,6 +109,32 @@ public class DryingTrayBlockEntity extends BlockEntity {
 						SpiceFeature.GLASS_NOODLES,
 						DryingContent.ARROWROOT_STARCH,
 						DryingContent.GLASS_NOODLES
+				),
+				new DryingSpec(
+						SpiceFeature.CHILI_PEPPER,
+						SpiceFeature.DRIED_CHILI,
+						DryingContent.CHILI_FRESH,
+						DryingContent.CHILI_DRIED
+				),
+				new DryingSpec(
+						SpiceFeature.WET_RICE_PAPER,
+						SpiceFeature.RICE_PAPER,
+						DryingContent.RICE_PAPER_WET,
+						DryingContent.RICE_PAPER_DRIED,
+						300,
+						true
+				),
+				new DryingSpec(
+						SpiceFeature.BOILED_SHRIMP,
+						SpiceFeature.DRIED_SHRIMP,
+						DryingContent.SHRIMP_BOILED,
+						DryingContent.SHRIMP_DRIED
+				),
+				new DryingSpec(
+						SpiceFeature.GREEN_PEPPERCORN,
+						SpiceFeature.BLACK_PEPPER,
+						DryingContent.PEPPER_GREEN,
+						DryingContent.PEPPER_BLACK
 				)
 		);
 	}

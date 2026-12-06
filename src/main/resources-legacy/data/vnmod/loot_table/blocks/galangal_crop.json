@@ -26,7 +26,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:galangal_seeds"
+              "name": "vnmod:galangal"
             }
           ]
         }
@@ -86,7 +86,7 @@
               }
             }
           ],
-          "name": "vnmod:galangal_seeds"
+          "name": "vnmod:galangal"
         }
       ],
       "rolls": 1

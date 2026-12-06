@@ -14,6 +14,15 @@
     },
     "contents=soy_milk": {
       "model": "vnmod:block/soy_milk_jar"
+    },
+    "contents=chili_sauce": {
+      "model": "vnmod:block/chili_sauce_jar"
+    },
+    "contents=chili_salt": {
+      "model": "vnmod:block/chili_salt_jar"
+    },
+    "contents=shrimp_chili_salt": {
+      "model": "vnmod:block/shrimp_chili_salt_jar"
     }
   }
 }

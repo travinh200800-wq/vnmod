@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " SI",
+    " B ",
+    "B  "
+  ],
+  "key": {
+    "B": "minecraft:stick",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "vnmod:mango_picker",
+    "count": 1
+  }
+}

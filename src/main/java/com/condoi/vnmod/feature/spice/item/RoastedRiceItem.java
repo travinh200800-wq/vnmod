@@ -105,9 +105,9 @@ public class RoastedRiceItem extends Item {
 	private static void addTooltip(ItemStack stack, Consumer<Component> tooltip) {
 		int s = getState(stack);
 		if (s == STATE_HOT) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.roasted_rice.hot"));
+			// lore removed
 		} else if (s == STATE_COOLED) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.roasted_rice.cooled"));
+			// lore removed
 		}
 	}
 }

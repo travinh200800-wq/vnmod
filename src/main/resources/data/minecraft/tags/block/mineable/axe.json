@@ -1,7 +1,14 @@
 {
   "replace": false,
   "values": [
-    "vnmod:trading_counter",
-    "vnmod:xiangqi_board"
+    "vnmod:mango_log",
+    "vnmod:stripped_mango_log",
+    "vnmod:mango_planks",
+    "vnmod:mango_slab",
+    "vnmod:mango_stairs",
+    "vnmod:mango_fence",
+    "vnmod:mango_fence_gate",
+    "vnmod:mango_door",
+    "vnmod:mango_trapdoor"
   ]
 }

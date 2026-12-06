@@ -26,7 +26,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:mung_bean_seeds"
+              "name": "vnmod:mung_bean"
             }
           ]
         }
@@ -86,7 +86,7 @@
               }
             }
           ],
-          "name": "vnmod:mung_bean_seeds"
+          "name": "vnmod:mung_bean"
         }
       ],
       "rolls": 1

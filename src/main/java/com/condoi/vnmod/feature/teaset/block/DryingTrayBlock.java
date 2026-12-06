@@ -62,7 +62,15 @@ public class DryingTrayBlock extends BaseEntityBlock {
 		WOOD_EAR_FRESH("wood_ear_fresh"),
 		WOOD_EAR_DRIED("wood_ear_dried"),
 		ARROWROOT_STARCH("arrowroot_starch"),
-		GLASS_NOODLES("glass_noodles");
+		GLASS_NOODLES("glass_noodles"),
+		CHILI_FRESH("chili_fresh"),
+		CHILI_DRIED("chili_dried"),
+		RICE_PAPER_WET("rice_paper_wet"),
+		RICE_PAPER_DRIED("rice_paper_dried"),
+		SHRIMP_BOILED("shrimp_boiled"),
+		SHRIMP_DRIED("shrimp_dried"),
+		PEPPER_GREEN("pepper_green"),
+		PEPPER_BLACK("pepper_black");
 
 		private final String name;
 

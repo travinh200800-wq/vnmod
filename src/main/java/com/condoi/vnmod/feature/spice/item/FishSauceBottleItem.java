@@ -42,14 +42,12 @@ public class FishSauceBottleItem extends BlockItem {
 	//? if >=1.21.5 {
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-		tooltip.accept(Component.translatable("tooltip.vnmod.fish_sauce_bottle.uses", getRemainingUses(stack), getMaxUses(stack))
-				.withStyle(ChatFormatting.GOLD));
+		// lore removed
 	}
 	//?} else {
 	/*@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("tooltip.vnmod.fish_sauce_bottle.uses", getRemainingUses(stack), getMaxUses(stack))
-				.withStyle(ChatFormatting.GOLD));
+		// lore removed
 	}
 	*///?}
 }

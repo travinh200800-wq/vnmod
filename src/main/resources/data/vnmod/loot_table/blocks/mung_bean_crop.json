@@ -22,7 +22,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:mung_bean_seeds"
+              "name": "vnmod:mung_bean"
             }
           ]
         }
@@ -74,7 +74,7 @@
               "probability": 0.5
             }
           },
-          "name": "vnmod:mung_bean_seeds"
+          "name": "vnmod:mung_bean"
         }
       ],
       "rolls": 1

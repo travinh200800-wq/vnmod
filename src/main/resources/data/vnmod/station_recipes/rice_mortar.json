@@ -118,6 +118,142 @@
         }
       ],
       "note": "jei.vnmod.note.mortar_pestle"
+    },
+    {
+      "id": "crack_broken_rice",
+      "inputs": [
+        {
+          "item": "vnmod:white_rice"
+        },
+        {
+          "item": "vnmod:wooden_pestle"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:broken_rice",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.rice_mortar_broken_rice"
+    },
+    {
+      "id": "pound_rice_flour",
+      "inputs": [
+        {
+          "item": "vnmod:broken_rice"
+        },
+        {
+          "item": "vnmod:wooden_pestle"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:rice_flour",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.rice_mortar_rice_flour"
+    },
+    {
+      "id": "pound_dried_chili",
+      "inputs": [
+        {
+          "item": "vnmod:dried_chili"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:chili_powder",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.mortar_pound_4"
+    },
+    {
+      "id": "pound_fresh_chili",
+      "inputs": [
+        {
+          "item": "vnmod:chili_pepper"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:ground_chili",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.mortar_pound_4"
+    },
+    {
+      "id": "pound_chili_salt",
+      "inputs": [
+        {
+          "item": "vnmod:salt"
+        },
+        [
+          {
+            "item": "vnmod:chili_pepper"
+          },
+          {
+            "item": "vnmod:ground_chili"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:chili_salt",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.mortar_pound_4"
+    },
+    {
+      "id": "pound_raw_shrimp_chili_salt",
+      "inputs": [
+        {
+          "item": "vnmod:dried_shrimp"
+        },
+        {
+          "item": "vnmod:salt"
+        },
+        [
+          {
+            "item": "vnmod:chili_pepper"
+          },
+          {
+            "item": "vnmod:ground_chili"
+          }
+        ],
+        {
+          "item": "minecraft:sugar"
+        },
+        {
+          "item": "vnmod:msg"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:raw_shrimp_chili_salt",
+          "count": 4
+        }
+      ],
+      "note": "jei.vnmod.note.mortar_shrimp_salt"
+    },
+    {
+      "id": "shell_raw_peanut",
+      "inputs": [
+        {
+          "item": "vnmod:peanut"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:peanut_kernel",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.mortar_peanut"
     }
   ]
 }

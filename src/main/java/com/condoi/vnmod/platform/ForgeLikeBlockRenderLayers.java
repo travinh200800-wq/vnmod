@@ -30,6 +30,7 @@ public final class ForgeLikeBlockRenderLayers {
 				TeaSetFeature.TEA_CART,
 				SpiceFeature.COOKING_POT,
 				SpiceFeature.GLASS_JAR,
+				SpiceFeature.SQUEEZE_BOTTLE,
 				SpiceFeature.GRINDING_MILL
 		};
 		for (Block b : translucent) {
@@ -44,6 +45,8 @@ public final class ForgeLikeBlockRenderLayers {
 				TobaccoFeature.TOBACCO_CROP,
 				TobaccoFeature.RUSTIC_TOBACCO_CROP,
 				SpiceFeature.CHILI_CROP,
+				SpiceFeature.CUCUMBER_CROP,
+				SpiceFeature.TOMATO_CROP,
 				SpiceFeature.SHALLOT_CROP,
 				SpiceFeature.GARLIC_CROP,
 				SpiceFeature.GINGER_CROP,
@@ -52,6 +55,11 @@ public final class ForgeLikeBlockRenderLayers {
 				SpiceFeature.TURMERIC_CROP,
 				SpiceFeature.CHIVES_CROP,
 				SpiceFeature.LIME_TREE,
+				SpiceFeature.MANGO_LEAVES,
+				SpiceFeature.MANGO_SAPLING,
+				SpiceFeature.MANGO_FRUIT,
+				SpiceFeature.MANGO_DOOR,
+				SpiceFeature.MANGO_TRAPDOOR,
 				SpiceFeature.PEPPER_CROP,
 				SpiceFeature.PINK_PEPPER_CROP,
 				SpiceFeature.YELLOW_SWEET_POTATO_CROP,
@@ -69,6 +77,9 @@ public final class ForgeLikeBlockRenderLayers {
 				SpiceFeature.ARROWROOT_CROP,
 				SpiceFeature.CHARCOAL_GRILL,
 				SpiceFeature.STEAMER,
+				SpiceFeature.RICE_PAPER_STEAMER,
+				SpiceFeature.RICE_PAPER_RACK,
+				SpiceFeature.PLASTIC_PLATE,
 				SpiceFeature.FIREWOOD_PILE,
 				TeaSetFeature.PLASTIC_STOOL_RED,
 				TeaSetFeature.PLASTIC_TABLE_RED
@@ -102,6 +113,7 @@ public final class ForgeLikeBlockRenderLayers {
 				TeaSetFeature.TEA_CART,
 				SpiceFeature.COOKING_POT,
 				SpiceFeature.GLASS_JAR,
+				SpiceFeature.SQUEEZE_BOTTLE,
 				SpiceFeature.GRINDING_MILL
 		};
 		for (Block b : translucent) {
@@ -116,6 +128,8 @@ public final class ForgeLikeBlockRenderLayers {
 				TobaccoFeature.TOBACCO_CROP,
 				TobaccoFeature.RUSTIC_TOBACCO_CROP,
 				SpiceFeature.CHILI_CROP,
+				SpiceFeature.CUCUMBER_CROP,
+				SpiceFeature.TOMATO_CROP,
 				SpiceFeature.SHALLOT_CROP,
 				SpiceFeature.GARLIC_CROP,
 				SpiceFeature.GINGER_CROP,
@@ -124,6 +138,11 @@ public final class ForgeLikeBlockRenderLayers {
 				SpiceFeature.TURMERIC_CROP,
 				SpiceFeature.CHIVES_CROP,
 				SpiceFeature.LIME_TREE,
+				SpiceFeature.MANGO_LEAVES,
+				SpiceFeature.MANGO_SAPLING,
+				SpiceFeature.MANGO_FRUIT,
+				SpiceFeature.MANGO_DOOR,
+				SpiceFeature.MANGO_TRAPDOOR,
 				SpiceFeature.PEPPER_CROP,
 				SpiceFeature.PINK_PEPPER_CROP,
 				SpiceFeature.YELLOW_SWEET_POTATO_CROP,

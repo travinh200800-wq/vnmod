@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=empty": {
+      "model": "vnmod:block/rice_paper_steamer_empty"
+    },
+    "stage=water": {
+      "model": "vnmod:block/rice_paper_steamer_empty"
+    },
+    "stage=batter": {
+      "model": "vnmod:block/rice_paper_steamer_batter"
+    },
+    "stage=ready": {
+      "model": "vnmod:block/rice_paper_steamer_ready"
+    }
+  }
+}
