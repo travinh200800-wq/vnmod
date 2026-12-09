@@ -1,0 +1,596 @@
+{
+  "credit": "VN Mod - Ke U Mam & Hai San Kho (v18)",
+  "textures": {
+    "particle": "vnmod:block/job_wood_dark",
+    "wood": "vnmod:block/job_wood_dark",
+    "bamboo": "vnmod:block/job_bamboo_mat",
+    "clay": "vnmod:block/job_clay_jar",
+    "shrimp": "vnmod:block/job_shrimp_pile",
+    "salt": "vnmod:block/job_salt_pile"
+  },
+  "elements": [
+    {
+      "name": "rack_base",
+      "from": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "to": [
+        15.5,
+        1.8,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "post_fl",
+      "from": [
+        0.8,
+        1.8,
+        0.8
+      ],
+      "to": [
+        2.4,
+        12.0,
+        2.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "post_fr",
+      "from": [
+        13.6,
+        1.8,
+        0.8
+      ],
+      "to": [
+        15.2,
+        12.0,
+        2.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "post_bl",
+      "from": [
+        0.8,
+        1.8,
+        13.6
+      ],
+      "to": [
+        2.4,
+        12.0,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "post_br",
+      "from": [
+        13.6,
+        1.8,
+        13.6
+      ],
+      "to": [
+        15.2,
+        12.0,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "top_plank",
+      "from": [
+        0.0,
+        11.5,
+        0.0
+      ],
+      "to": [
+        16.0,
+        13.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "jar_l",
+      "from": [
+        2.6,
+        1.8,
+        4.0
+      ],
+      "to": [
+        7.4,
+        9.8,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "down": {
+          "texture": "#clay"
+        }
+      }
+    },
+    {
+      "name": "jar_l_lid",
+      "from": [
+        3.4,
+        9.8,
+        4.8
+      ],
+      "to": [
+        6.6,
+        10.8,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "jar_r",
+      "from": [
+        8.6,
+        1.8,
+        4.0
+      ],
+      "to": [
+        13.4,
+        9.8,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "down": {
+          "texture": "#clay"
+        }
+      }
+    },
+    {
+      "name": "jar_r_lid",
+      "from": [
+        9.4,
+        9.8,
+        4.8
+      ],
+      "to": [
+        12.6,
+        10.8,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "shrimp_rim",
+      "from": [
+        1.0,
+        13.0,
+        2.0
+      ],
+      "to": [
+        7.6,
+        14.3,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bamboo"
+        },
+        "south": {
+          "texture": "#bamboo"
+        },
+        "east": {
+          "texture": "#bamboo"
+        },
+        "west": {
+          "texture": "#bamboo"
+        },
+        "up": {
+          "texture": "#bamboo"
+        },
+        "down": {
+          "texture": "#bamboo"
+        }
+      }
+    },
+    {
+      "name": "shrimp_mound1",
+      "from": [
+        1.6,
+        14.0,
+        2.6
+      ],
+      "to": [
+        7.0,
+        15.2,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shrimp"
+        },
+        "south": {
+          "texture": "#shrimp"
+        },
+        "east": {
+          "texture": "#shrimp"
+        },
+        "west": {
+          "texture": "#shrimp"
+        },
+        "up": {
+          "texture": "#shrimp"
+        },
+        "down": {
+          "texture": "#shrimp"
+        }
+      }
+    },
+    {
+      "name": "shrimp_mound2",
+      "from": [
+        2.4,
+        15.2,
+        3.4
+      ],
+      "to": [
+        6.199999999999999,
+        15.9,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shrimp"
+        },
+        "south": {
+          "texture": "#shrimp"
+        },
+        "east": {
+          "texture": "#shrimp"
+        },
+        "west": {
+          "texture": "#shrimp"
+        },
+        "up": {
+          "texture": "#shrimp"
+        },
+        "down": {
+          "texture": "#shrimp"
+        }
+      }
+    },
+    {
+      "name": "salt_rim",
+      "from": [
+        8.4,
+        13.0,
+        2.0
+      ],
+      "to": [
+        15.0,
+        14.3,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bamboo"
+        },
+        "south": {
+          "texture": "#bamboo"
+        },
+        "east": {
+          "texture": "#bamboo"
+        },
+        "west": {
+          "texture": "#bamboo"
+        },
+        "up": {
+          "texture": "#bamboo"
+        },
+        "down": {
+          "texture": "#bamboo"
+        }
+      }
+    },
+    {
+      "name": "salt_mound1",
+      "from": [
+        9.0,
+        14.0,
+        2.6
+      ],
+      "to": [
+        14.4,
+        15.2,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#salt"
+        },
+        "south": {
+          "texture": "#salt"
+        },
+        "east": {
+          "texture": "#salt"
+        },
+        "west": {
+          "texture": "#salt"
+        },
+        "up": {
+          "texture": "#salt"
+        },
+        "down": {
+          "texture": "#salt"
+        }
+      }
+    },
+    {
+      "name": "salt_mound2",
+      "from": [
+        9.8,
+        15.2,
+        3.4
+      ],
+      "to": [
+        13.6,
+        15.9,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#salt"
+        },
+        "south": {
+          "texture": "#salt"
+        },
+        "east": {
+          "texture": "#salt"
+        },
+        "west": {
+          "texture": "#salt"
+        },
+        "up": {
+          "texture": "#salt"
+        },
+        "down": {
+          "texture": "#salt"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

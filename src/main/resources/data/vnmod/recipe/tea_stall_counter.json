@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GTG",
+    "IRI",
+    "I I"
+  ],
+  "key": {
+    "G": "vnmod:glass_cup",
+    "T": "vnmod:dried_tea_leaves",
+    "I": "minecraft:iron_ingot",
+    "R": "vnmod:plastic_stool_red"
+  },
+  "result": {
+    "id": "vnmod:tea_stall_counter",
+    "count": 1
+  }
+}

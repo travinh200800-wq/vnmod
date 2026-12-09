@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 4
+  },
+  "gives": {
+    "id": "vnmod:com_tam_suon_bi_cha"
+  },
+  "max_uses": 10,
+  "xp": 20,
+  "reputation_discount": 0.05
+}

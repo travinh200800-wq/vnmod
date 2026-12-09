@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "vnmod:tea_tobacco_trader"
+    "vnmod:tea_tobacco_trader",
+    "vnmod:spice_merchant",
+    "vnmod:com_tam_chef",
+    "vnmod:orchard_gardener",
+    "vnmod:rice_tofu_artisan",
+    "vnmod:seafood_sauce_brewer",
+    "vnmod:street_tea_vendor"
   ]
 }

@@ -9,6 +9,11 @@
     "vnmod:mango_fence",
     "vnmod:mango_fence_gate",
     "vnmod:mango_door",
-    "vnmod:mango_trapdoor"
+    "vnmod:mango_trapdoor",
+    "vnmod:trading_counter",
+    "vnmod:spice_stall",
+    "vnmod:fruit_stand",
+    "vnmod:artisan_workbench",
+    "vnmod:sauce_barrel_rack"
   ]
 }

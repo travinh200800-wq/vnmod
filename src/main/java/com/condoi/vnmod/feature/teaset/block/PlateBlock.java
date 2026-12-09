@@ -4,7 +4,13 @@ import com.condoi.vnmod.core.ModRegistry;
 //? if <26.3 {
 /*import com.mojang.serialization.MapCodec;
 *///?}
+import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.block.KitchenJarBlock.JarContents;
+import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import com.condoi.vnmod.feature.teaset.blockentity.PlateBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -42,19 +48,38 @@ public class PlateBlock extends BaseEntityBlock {
 		return CODEC;
 	}
 	*///?}
+	public enum MangoSliceType implements StringRepresentable {
+		NONE("none"),
+		GREEN("green"),
+		RIPE("ripe");
+		private final String n;
+		MangoSliceType(String n) { this.n = n; }
+		@Override public String getSerializedName() { return n; }
+	}
+	public enum SaltDipType implements StringRepresentable {
+		NONE("none"),
+		CHILI_SALT("chili_salt"),
+		SHRIMP_CHILI_SALT("shrimp_chili_salt");
+		private final String n;
+		SaltDipType(String n) { this.n = n; }
+		@Override public String getSerializedName() { return n; }
+	}
 	public static final BooleanProperty FILLED = BooleanProperty.create("filled");
+	public static final EnumProperty<MangoSliceType> MANGO = EnumProperty.create("mango", MangoSliceType.class);
+	public static final IntegerProperty MANGO_COUNT = IntegerProperty.create("mango_count", 0, 4);
+	public static final EnumProperty<SaltDipType> SALT_DIP = EnumProperty.create("salt_dip", SaltDipType.class);
 	private static final VoxelShape SHAPE_EMPTY = Block.box(4.2, 0.0, 4.2, 11.8, 0.9, 11.8);
 	private static final VoxelShape SHAPE_FILLED = Block.box(4.2, 0.0, 4.2, 11.8, 1.9, 11.8);
 	private static final VoxelShape SHAPE_WITH_GLASS = Block.box(4.2, 0.0, 4.2, 11.8, 4.9, 11.8);
 
 	public PlateBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(FILLED, false));
+		registerDefaultState(stateDefinition.any().setValue(FILLED, false).setValue(MANGO, MangoSliceType.NONE).setValue(MANGO_COUNT, 0).setValue(SALT_DIP, SaltDipType.NONE));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FILLED);
+		builder.add(FILLED, MANGO, MANGO_COUNT, SALT_DIP);
 	}
 
 	@Override
@@ -115,6 +140,50 @@ public class PlateBlock extends BaseEntityBlock {
 			return InteractionResult.SUCCESS;
 		}
 
+		// Serve Green/Ripe Mango Slices (up to 4) + Chili Salt / Shrimp Chili Salt dip on Ceramic Plate (Đĩa Sứ)!
+		if (!state.getValue(FILLED) && !plateBe.hasGlassCup()) {
+			MangoSliceType curType = state.getValue(MANGO);
+			int curCount = state.getValue(MANGO_COUNT);
+			if (stack.is(SpiceFeature.SLICED_GREEN_MANGO) && (curType == MangoSliceType.NONE || curType == MangoSliceType.GREEN) && curCount < 4) {
+				if (!level.isClientSide()) {
+					level.setBlock(pos, state.setValue(MANGO, MangoSliceType.GREEN).setValue(MANGO_COUNT, curCount + 1), Block.UPDATE_ALL);
+					if (!ModRegistry.isCreative(player)) stack.shrink(1);
+					level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.7f, 1.2f);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (stack.is(SpiceFeature.SLICED_RIPE_MANGO) && (curType == MangoSliceType.NONE || curType == MangoSliceType.RIPE) && curCount < 4) {
+				if (!level.isClientSide()) {
+					level.setBlock(pos, state.setValue(MANGO, MangoSliceType.RIPE).setValue(MANGO_COUNT, curCount + 1), Block.UPDATE_ALL);
+					if (!ModRegistry.isCreative(player)) stack.shrink(1);
+					level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.7f, 1.2f);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			// Add Chili Salt or Shrimp Chili Salt dip (from item or Glass Jar!)
+			if (state.getValue(SALT_DIP) == SaltDipType.NONE) {
+				boolean isChiliSalt = stack.is(SpiceFeature.CHILI_SALT)
+						|| (stack.is(SpiceFeature.GLASS_JAR_ITEM) && KitchenJarItem.getContents(stack) == JarContents.CHILI_SALT && KitchenJarItem.getUses(stack) > 0);
+				boolean isShrimpSalt = stack.is(SpiceFeature.SHRIMP_CHILI_SALT)
+						|| (stack.is(SpiceFeature.GLASS_JAR_ITEM) && KitchenJarItem.getContents(stack) == JarContents.SHRIMP_CHILI_SALT && KitchenJarItem.getUses(stack) > 0);
+				if (isChiliSalt || isShrimpSalt) {
+					if (!level.isClientSide()) {
+						SaltDipType dip = isShrimpSalt ? SaltDipType.SHRIMP_CHILI_SALT : SaltDipType.CHILI_SALT;
+						level.setBlock(pos, state.setValue(SALT_DIP, dip), Block.UPDATE_ALL);
+						if (!ModRegistry.isCreative(player)) {
+							if (stack.is(SpiceFeature.GLASS_JAR_ITEM)) KitchenJarItem.consumeUses(stack, player, hand, 1);
+							else stack.shrink(1);
+						}
+						level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.7f, 1.3f);
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable(isShrimpSalt ? "message.vnmod.plate.added_shrimp_salt" : "message.vnmod.plate.added_chili_salt"), true);
+						}
+					}
+					return InteractionResult.SUCCESS;
+				}
+			}
+		}
+
 		if (stack.is(TeaSetFeature.GLASS_CUP.asItem())) {
 			if (!level.isClientSide() && plateBe.tryPlaceGlassCup(stack, !ModRegistry.isCreative(player))) {
 				level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 0.7f, 1.25f);
@@ -149,6 +218,28 @@ public class PlateBlock extends BaseEntityBlock {
 			Player player,
 			BlockHitResult hitResult
 	) {
+		int mCount = state.getValue(MANGO_COUNT);
+		if (mCount > 0) {
+			if (!level.isClientSide() && player.canEat(false)) {
+				SaltDipType dip = state.getValue(SALT_DIP);
+				boolean ripe = state.getValue(MANGO) == MangoSliceType.RIPE;
+				int food = (ripe ? 3 : 2) + (dip == SaltDipType.SHRIMP_CHILI_SALT ? 3 : (dip == SaltDipType.CHILI_SALT ? 2 : 0));
+				float sat = 0.4f + (dip != SaltDipType.NONE ? 0.3f : 0.0f);
+				player.getFoodData().eat(food, sat);
+				int rem = mCount - 1;
+				BlockState next = state.setValue(MANGO_COUNT, rem);
+				if (rem <= 0) {
+					next = next.setValue(MANGO, MangoSliceType.NONE).setValue(SALT_DIP, SaltDipType.NONE);
+				}
+				level.setBlock(pos, next, Block.UPDATE_ALL);
+				level.playSound(null, pos, SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.7f, 1.15f);
+				if (player instanceof ServerPlayer sp && dip != SaltDipType.NONE) {
+					sp.sendSystemMessage(Component.translatable("message.vnmod.plate.ate_mango_dip"), true);
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
 		if (!(level.getBlockEntity(pos) instanceof PlateBlockEntity plateBe) || !plateBe.hasAnyContent()) {
 			return InteractionResult.PASS;
 		}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vnmod:block/sauce_barrel_rack"
+    },
+    "facing=east": {
+      "model": "vnmod:block/sauce_barrel_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vnmod:block/sauce_barrel_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vnmod:block/sauce_barrel_rack",
+      "y": 270
+    }
+  }
+}

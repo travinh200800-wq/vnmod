@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "###",
+    "# #"
+  ],
+  "key": {
+    "S": {
+      "item": "vnmod:salt"
+    },
+    "F": {
+      "item": "vnmod:fish_sauce_bottle"
+    },
+    "#": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "vnmod:sauce_barrel_rack",
+    "count": 1
+  }
+}

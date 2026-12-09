@@ -3,8 +3,8 @@ package com.condoi.vnmod.compat;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.item.BastingBrushItem;
 import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
-import com.condoi.vnmod.feature.spice.item.SqueezeBottleItem;
 import com.condoi.vnmod.feature.spice.item.RoastedRiceItem;
+import com.condoi.vnmod.feature.spice.item.SqueezeBottleItem;
 import com.condoi.vnmod.feature.spice.item.TofuItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
@@ -31,11 +31,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Bo doc cong thuc JSON trung tam cho 7 khoi chuc nang cua VNMOD:
+ * Central JSON recipe registry for all 17 VNMOD custom workstations & preparation guides:
  *   src/main/resources/data/vnmod/station_recipes/<station>.json
- *
- * Sau nay ban chi can them item moi va them 1 muc JSON trong thu muc station_recipes/,
- * ca JEI, REI lan tra cuu cong thuc deu tu dong cap nhat ma khong can sua code Java!
  */
 public final class VnModStationRecipes {
 
@@ -50,12 +47,16 @@ public final class VnModStationRecipes {
 		DRYING_TRAY("drying_tray", "jei.vnmod.category.drying_tray", () -> TeaSetFeature.DRYING_TRAY),
 		COOKING_POT("cooking_pot", "jei.vnmod.category.cooking_pot", () -> SpiceFeature.COOKING_POT),
 		FIREWOOD_PILE("firewood_pile", "jei.vnmod.category.firewood_pile", () -> SpiceFeature.FIREWOOD_PILE),
-		FISH_SAUCE_JAR("fish_sauce_jar", "jei.vnmod.category.fish_sauce_jar", () -> SpiceFeature.FISH_SAUCE_JAR),
-		TOFU_PRESS("tofu_press", "jei.vnmod.category.tofu_press", () -> SpiceFeature.TOFU_PRESS),
+		FISH_SAUCE_JAR("fish_sauce_jar", "jei.vnmod.category.fish_sauce_jar", () -> SpiceFeature.FISH_SAUCE_JAR_ITEM),
+		TOFU_PRESS("tofu_press", "jei.vnmod.category.tofu_press", () -> SpiceFeature.TOFU_PRESS_ITEM),
 		CHARCOAL_GRILL("charcoal_grill", "jei.vnmod.category.charcoal_grill", () -> SpiceFeature.CHARCOAL_GRILL),
-		STEAMER("steamer", "jei.vnmod.category.steamer", () -> SpiceFeature.STEAMER),
-		RICE_PAPER_STEAMER("rice_paper_steamer", "jei.vnmod.category.rice_paper_steamer", () -> SpiceFeature.RICE_PAPER_STEAMER),
-		RICE_PAPER_RACK("rice_paper_rack", "jei.vnmod.category.rice_paper_rack", () -> SpiceFeature.RICE_PAPER_RACK);
+		STEAMER("steamer", "jei.vnmod.category.steamer", () -> SpiceFeature.STEAMER_ITEM),
+		RICE_PAPER_STEAMER("rice_paper_steamer", "jei.vnmod.category.rice_paper_steamer", () -> SpiceFeature.RICE_PAPER_STEAMER_ITEM),
+		RICE_PAPER_RACK("rice_paper_rack", "jei.vnmod.category.rice_paper_rack", () -> SpiceFeature.RICE_PAPER_RACK),
+		MEATLOAF_BOWL("meatloaf_bowl", "jei.vnmod.category.meatloaf_bowl", () -> SpiceFeature.MEATLOAF_BOWL_ITEM),
+		PEELER_KNIFE("peeler_knife", "jei.vnmod.category.peeler_knife", () -> SpiceFeature.PEELER_KNIFE),
+		COM_TAM_PLATE("com_tam_plate", "jei.vnmod.category.com_tam_plate", () -> SpiceFeature.PLASTIC_PLATE_ITEM),
+		TEA_DRINKS("tea_drinks", "jei.vnmod.category.tea_drinks", () -> TeaSetFeature.GLASS_CUP);
 
 		private final String path;
 		private final String titleKey;
@@ -103,12 +104,27 @@ public final class VnModStationRecipes {
 			case DRYING_TRAY -> List.of(TeaSetFeature.DRYING_TRAY);
 			case COOKING_POT -> List.of(SpiceFeature.COOKING_POT);
 			case FIREWOOD_PILE -> List.of(SpiceFeature.FIREWOOD_PILE, TeaSetFeature.TEA_CART);
-			case FISH_SAUCE_JAR -> List.of(SpiceFeature.FISH_SAUCE_JAR);
-			case TOFU_PRESS -> List.of(SpiceFeature.TOFU_PRESS);
+			case FISH_SAUCE_JAR -> List.of(SpiceFeature.FISH_SAUCE_JAR_ITEM);
+			case TOFU_PRESS -> List.of(SpiceFeature.TOFU_PRESS_ITEM);
 			case CHARCOAL_GRILL -> List.of(SpiceFeature.CHARCOAL_GRILL);
-			case STEAMER -> List.of(SpiceFeature.STEAMER);
-			case RICE_PAPER_STEAMER -> List.of(SpiceFeature.RICE_PAPER_STEAMER);
+			case STEAMER -> List.of(SpiceFeature.STEAMER_ITEM, SpiceFeature.COOKING_POT);
+			case RICE_PAPER_STEAMER -> List.of(SpiceFeature.RICE_PAPER_STEAMER_ITEM, SpiceFeature.STEAMER_CLOTH, SpiceFeature.COOKING_POT);
 			case RICE_PAPER_RACK -> List.of(SpiceFeature.RICE_PAPER_RACK);
+			case MEATLOAF_BOWL -> List.of(SpiceFeature.MEATLOAF_BOWL_ITEM);
+			case PEELER_KNIFE -> List.of(
+					SpiceFeature.PEELER_KNIFE,
+					SpiceFeature.SMALL_KITCHEN_KNIFE,
+					SpiceFeature.SLICING_KNIFE,
+					SpiceFeature.CLEAVER_KNIFE
+			);
+			case COM_TAM_PLATE -> List.of(SpiceFeature.PLASTIC_PLATE_ITEM, TeaSetFeature.PLATE);
+			case TEA_DRINKS -> List.of(
+					TeaSetFeature.GLASS_CUP,
+					TeaSetFeature.ALUMINUM_TEAPOT,
+					TeaSetFeature.WATER_JUG_20L,
+					TeaSetFeature.THERMOS_FLASK,
+					TeaSetFeature.TEA_CART
+			);
 		};
 	}
 
@@ -120,9 +136,6 @@ public final class VnModStationRecipes {
 		return CACHE.computeIfAbsent(station, VnModStationRecipes::loadFromJson);
 	}
 
-	/**
-	 * Tra cuu nhanh cong thuc phu hop voi vat pham dau vao (ho tro cho cac BlockEntity sau nay).
-	 */
 	public static StationRecipe findFirstMatch(StationId station, ItemStack primaryInput) {
 		if (primaryInput.isEmpty()) {
 			return null;
@@ -267,7 +280,7 @@ public final class VnModStationRecipes {
 				};
 			}
 			if (item == SpiceFeature.GLASS_JAR_ITEM) {
-				return switch (state) {
+				ItemStack jar = switch (state) {
 					case "oil" -> KitchenJarItem.createOilJar(KitchenJarItem.OIL_MAX_USES);
 					case "scallion_oil" -> KitchenJarItem.createScallionOilJar(KitchenJarItem.SCALLION_OIL_MAX_USES);
 					case "shrimp_paste" -> KitchenJarItem.createShrimpPasteJar(KitchenJarItem.SHRIMP_PASTE_MAX_USES);
@@ -277,19 +290,34 @@ public final class VnModStationRecipes {
 					case "shrimp_chili_salt" -> KitchenJarItem.createShrimpChiliSaltJar(KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES);
 					default -> new ItemStack(item, count);
 				};
+				jar.setCount(count);
+				return jar;
 			}
 			if (item == SpiceFeature.SQUEEZE_BOTTLE_ITEM) {
-				return switch (state) {
+				ItemStack bottle = switch (state) {
 					case "chili_sauce" -> SqueezeBottleItem.createChiliSauceBottle(SqueezeBottleItem.CHILI_SAUCE_MAX_USES);
 					default -> new ItemStack(item, count);
 				};
+				bottle.setCount(count);
+				return bottle;
 			}
 			if (item == TeaSetFeature.GLASS_CUP.asItem()) {
-				return switch (state) {
+				ItemStack cup = switch (state) {
+					case "ice_only" -> GlassCupItem.createStack(3, GlassLiquid.NONE);
+					case "water" -> GlassCupItem.createStack(0, GlassLiquid.WATER);
+					case "iced_water" -> GlassCupItem.createStack(3, GlassLiquid.WATER);
+					case "sugar" -> GlassCupItem.createStack(0, GlassLiquid.SUGAR);
+					case "iced_sugar" -> GlassCupItem.createStack(3, GlassLiquid.SUGAR);
+					case "tea" -> GlassCupItem.createStack(0, GlassLiquid.TEA);
+					case "iced_tea" -> GlassCupItem.createStack(3, GlassLiquid.TEA);
+					case "sweet_tea" -> GlassCupItem.createStack(0, GlassLiquid.SWEET_TEA);
+					case "iced_sweet_tea" -> GlassCupItem.createStack(3, GlassLiquid.SWEET_TEA);
 					case "hot_soy_milk" -> GlassCupItem.createStack(0, GlassLiquid.HOT_SOY_MILK);
 					case "cold_soy_milk" -> GlassCupItem.createStack(3, GlassLiquid.COLD_SOY_MILK);
 					default -> new ItemStack(item, count);
 				};
+				cup.setCount(count);
+				return cup;
 			}
 			if (item == SpiceFeature.TOFU && "fried".equals(state)) {
 				return TofuItem.createFried(count);
@@ -303,7 +331,7 @@ public final class VnModStationRecipes {
 		return new ItemStack(item, count);
 	}
 
-	private static Item lookupItem(String idStr) {
+	public static Item lookupItem(String idStr) {
 		Identifier id = Identifier.parse(idStr);
 		//? if >=1.21.2 {
 		return BuiltInRegistries.ITEM.getValue(id);

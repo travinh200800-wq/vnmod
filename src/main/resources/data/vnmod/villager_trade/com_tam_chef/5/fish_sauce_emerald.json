@@ -1,0 +1,13 @@
+{
+  "wants": {
+    "id": "vnmod:fish_sauce_bottle",
+    "count": 2
+  },
+  "gives": {
+    "id": "minecraft:emerald",
+    "count": 3
+  },
+  "max_uses": 10,
+  "xp": 30,
+  "reputation_discount": 0.05
+}

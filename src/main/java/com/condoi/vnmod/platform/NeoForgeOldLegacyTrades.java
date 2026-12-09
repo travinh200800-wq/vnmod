@@ -17,11 +17,12 @@ public final class NeoForgeOldLegacyTrades {
 		}
 		registered = true;
 		NeoForge.EVENT_BUS.addListener((VillagerTradesEvent event) -> {
-			if (event.getType() != TraderFeature.TEA_TOBACCO_TRADER) {
+			var key = TraderFeature.keyForProfession(event.getType());
+			if (key == null) {
 				return;
 			}
 			for (int level = 1; level <= 5; level++) {
-				event.getTrades().get(level).addAll(TraderFeature.getLegacyTradesForLevel(level));
+				event.getTrades().get(level).addAll(TraderFeature.getLegacyTradesForLevel(key, level));
 			}
 		});
 	}

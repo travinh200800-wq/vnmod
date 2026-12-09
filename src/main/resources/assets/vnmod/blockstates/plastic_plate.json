@@ -346,6 +346,54 @@
         "model": "vnmod:block/plate_chili_sauce",
         "y": 270
       }
+    },
+    {
+      "when": {
+        "mango_snack": "green"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_green_4"
+      }
+    },
+    {
+      "when": {
+        "mango_snack": "green_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_green_4"
+      }
+    },
+    {
+      "when": {
+        "mango_snack": "green_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_dip_chili_salt"
+      }
+    },
+    {
+      "when": {
+        "mango_snack": "ripe"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_ripe_4"
+      }
+    },
+    {
+      "when": {
+        "mango_snack": "ripe_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_ripe_4"
+      }
+    },
+    {
+      "when": {
+        "mango_snack": "ripe_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_dip_chili_salt"
+      }
     }
   ]
 }

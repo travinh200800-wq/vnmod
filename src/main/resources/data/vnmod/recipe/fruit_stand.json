@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MRM",
+    "###",
+    "S S"
+  ],
+  "key": {
+    "M": "vnmod:green_mango",
+    "R": "vnmod:ripe_mango",
+    "#": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "vnmod:fruit_stand",
+    "count": 1
+  }
+}

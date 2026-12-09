@@ -1,10 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "pattern": [
-    "I I",
-    " I "
+    "N N",
+    "III"
   ],
   "key": {
+    "N": "minecraft:iron_nugget",
     "I": "minecraft:iron_ingot"
   },
   "result": {

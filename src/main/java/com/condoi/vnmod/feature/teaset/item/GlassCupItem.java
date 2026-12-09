@@ -176,11 +176,7 @@ public class GlassCupItem extends BlockItem {
 	*///?}
 
 	private static void addTooltipLines(ItemStack stack, Consumer<Component> tooltip) {
-		int iceUses = getIceUses(stack);
-		if (iceUses > 0) {
-			tooltip.accept(Component.translatable("tooltip.vnmod.glass_cup.ice_uses", iceUses, GlassCupBlock.MAX_ICE_USES));
-		}
-		tooltip.accept(Component.translatable("tooltip.vnmod.glass_cup.guide"));
+		// lore removed
 	}
 
 	public static int getIceUses(ItemStack stack) {

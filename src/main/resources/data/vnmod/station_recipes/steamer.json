@@ -1,6 +1,22 @@
 {
   "recipes": [
     {
+      "id": "steam_broken_rice",
+      "inputs": [
+        {
+          "item": "vnmod:broken_rice",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:cooked_broken_rice",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.steam_broken_rice"
+    },
+    {
       "id": "steam_egg_meatloaf",
       "inputs": [
         {
@@ -40,6 +56,66 @@
       "outputs": [
         {
           "item": "vnmod:boiled_corn",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.steamer"
+    },
+    {
+      "id": "steam_yellow_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:yellow_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_yellow_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.steamer"
+    },
+    {
+      "id": "steam_purple_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:purple_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_purple_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.steamer"
+    },
+    {
+      "id": "steam_white_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:white_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_white_sweet_potato",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.steamer"
+    },
+    {
+      "id": "steam_honey_sweet_potato",
+      "inputs": [
+        {
+          "item": "vnmod:honey_sweet_potato"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_honey_sweet_potato",
           "count": 1
         }
       ],

@@ -246,32 +246,6 @@
       "note": "jei.vnmod.note.cutting_board_knife"
     },
     {
-      "id": "mince_lean_pork",
-      "inputs": [
-        {
-          "item": "vnmod:lean_pork"
-        },
-        [
-          {
-            "item": "vnmod:small_kitchen_knife"
-          },
-          {
-            "item": "vnmod:slicing_knife"
-          },
-          {
-            "item": "vnmod:cleaver_knife"
-          }
-        ]
-      ],
-      "outputs": [
-        {
-          "item": "vnmod:minced_pork",
-          "count": 2
-        }
-      ],
-      "note": "jei.vnmod.note.cutting_board_knife"
-    },
-    {
       "id": "shell_raw_peanut_board",
       "inputs": [
         {

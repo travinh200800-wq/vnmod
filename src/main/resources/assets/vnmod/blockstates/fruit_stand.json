@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vnmod:block/fruit_stand"
+    },
+    "facing=east": {
+      "model": "vnmod:block/fruit_stand",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vnmod:block/fruit_stand",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vnmod:block/fruit_stand",
+      "y": 270
+    }
+  }
+}

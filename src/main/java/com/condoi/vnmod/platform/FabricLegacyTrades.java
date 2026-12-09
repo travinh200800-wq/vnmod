@@ -9,11 +9,13 @@ public final class FabricLegacyTrades {
 	}
 
 	public static void register() {
-		for (int lvl = 1; lvl <= 5; lvl++) {
-			final int level = lvl;
-			TradeOfferHelper.registerVillagerOffers(TraderFeature.TRADER_PROFESSION_KEY, level, factories ->
-					factories.addAll(TraderFeature.getLegacyTradesForLevel(level))
-			);
+		for (var profKey : TraderFeature.ALL_PROFESSION_KEYS) {
+			for (int lvl = 1; lvl <= 5; lvl++) {
+				final int level = lvl;
+				TradeOfferHelper.registerVillagerOffers(profKey, level, factories ->
+						factories.addAll(TraderFeature.getLegacyTradesForLevel(profKey, level))
+				);
+			}
 		}
 	}
 }

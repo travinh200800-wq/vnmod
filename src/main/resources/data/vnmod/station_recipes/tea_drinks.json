@@ -1,0 +1,119 @@
+{
+  "recipes": [
+    {
+      "id": "brew_hot_tea",
+      "inputs": [
+        {
+          "item": "vnmod:aluminum_teapot",
+          "count": 1
+        },
+        {
+          "item": "vnmod:dried_tea_leaves",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:teacup",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.brew_hot_tea"
+    },
+    {
+      "id": "mix_iced_water",
+      "inputs": [
+        {
+          "item": "vnmod:glass_cup",
+          "count": 1
+        },
+        {
+          "item": "minecraft:ice",
+          "count": 1
+        },
+        {
+          "item": "vnmod:water_jug_20l",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_cup",
+          "state": "iced_water",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.mix_iced_water"
+    },
+    {
+      "id": "mix_iced_tea",
+      "inputs": [
+        {
+          "item": "vnmod:glass_cup",
+          "state": "iced_water",
+          "count": 1
+        },
+        {
+          "item": "vnmod:teacup",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_cup",
+          "state": "iced_tea",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.mix_iced_tea"
+    },
+    {
+      "id": "mix_sweet_iced_tea",
+      "inputs": [
+        {
+          "item": "vnmod:glass_cup",
+          "state": "iced_water",
+          "count": 1
+        },
+        {
+          "item": "minecraft:sugar",
+          "count": 1
+        },
+        {
+          "item": "vnmod:teacup",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_cup",
+          "state": "iced_sweet_tea",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.mix_sweet_iced_tea"
+    },
+    {
+      "id": "pour_cold_soy_milk",
+      "inputs": [
+        {
+          "item": "vnmod:glass_cup",
+          "count": 1
+        },
+        {
+          "item": "vnmod:glass_jar",
+          "state": "soy_milk",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_cup",
+          "state": "cold_soy_milk",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.pour_cold_soy_milk"
+    }
+  ]
+}

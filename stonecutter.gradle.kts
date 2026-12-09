@@ -12,6 +12,9 @@ stonecutter parameters {
     val loader = current.project.substringAfterLast('-')
     constants.match(loader, "fabric", "neoforge", "forge")
     constants["forgelike"] = loader != "fabric"
+    val mcVer = current.version
+    constants["jei"] = (mcVer == "1.21" || mcVer == "1.21.1") ||
+        (loader != "forge" && mcVer in setOf("1.21.5", "1.21.8", "1.21.11", "26.1.2", "26.2", "26.3"))
 
     replacements {
         string(current.parsed < "1.21.11") {
@@ -63,5 +66,11 @@ allprojects {
         maven("https://maven.minecraftforge.net/")
         maven("https://maven.blamejared.com/") { name = "Jared's Maven (JEI)" }
         maven("https://maven.shedaniel.me/") { name = "Shedaniel Maven (REI)" }
+    }
+}
+
+subprojects {
+    tasks.withType<org.gradle.language.jvm.tasks.ProcessResources>().configureEach {
+        duplicatesStrategy = org.gradle.api.file.DuplicatesStrategy.INCLUDE
     }
 }

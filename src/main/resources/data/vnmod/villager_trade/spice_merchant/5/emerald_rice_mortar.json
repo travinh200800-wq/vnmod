@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 6
+  },
+  "gives": {
+    "id": "vnmod:rice_mortar"
+  },
+  "max_uses": 4,
+  "xp": 25,
+  "reputation_discount": 0.05
+}

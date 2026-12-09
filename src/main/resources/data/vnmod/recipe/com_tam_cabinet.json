@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "IPI",
+    "III"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "P": "vnmod:plastic_plate"
+  },
+  "result": {
+    "id": "vnmod:com_tam_cabinet",
+    "count": 1
+  }
+}

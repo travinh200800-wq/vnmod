@@ -52,7 +52,8 @@ public class GrindingMillBlockEntity extends BlockEntity {
 	public static final int TYPE_DRIED_CHILI = 9;  // -> Chili Powder (2x)
 	public static final int TYPE_FRESH_CHILI = 10;     // -> Ground Chili (2x)
 	public static final int TYPE_CHILI_SALT_MIX = 11;  // Salt + Fresh Chili -> 2x Chili Salt
-	public static final int TYPE_SHRIMP_SALT_MIX = 12; // Dried Shrimp + Salt + Chili + Sugar + MSG -> 4x Raw Shrimp Chili Salt
+	public static final int TYPE_SHRIMP_SALT_MIX = 12;
+	public static final int TYPE_LEAN_PORK = 13; // -> 2x Minced Pork (Thịt Xay) // Dried Shrimp + Salt + Chili + Sugar + MSG -> 4x Raw Shrimp Chili Salt
 
 	private int inputType = TYPE_NONE;
 	private int inputCount = 0;
@@ -87,7 +88,11 @@ public class GrindingMillBlockEntity extends BlockEntity {
 						case TYPE_SOYBEAN -> MillContent.THINH;
 						case TYPE_ARROWROOT -> MillContent.WHITE_RICE;
 						case TYPE_BROKEN_RICE -> MillContent.WHITE_RICE;
-						case TYPE_DRIED_CHILI, TYPE_FRESH_CHILI, TYPE_CHILI_SALT_MIX, TYPE_SHRIMP_SALT_MIX -> MillContent.GROUND_PEPPER;
+						case TYPE_DRIED_CHILI -> MillContent.CHILI_POWDER;
+						case TYPE_FRESH_CHILI -> MillContent.GROUND_CHILI;
+						case TYPE_CHILI_SALT_MIX -> MillContent.CHILI_SALT;
+						case TYPE_SHRIMP_SALT_MIX -> MillContent.SHRIMP_CHILI_SALT;
+						case TYPE_LEAN_PORK -> MillContent.PORK;
 						default -> MillContent.EMPTY;
 					};
 				} else if (inputCount > 0) {
@@ -100,7 +105,11 @@ public class GrindingMillBlockEntity extends BlockEntity {
 						case TYPE_SOYBEAN -> MillContent.THINH;
 						case TYPE_ARROWROOT -> MillContent.WHITE_RICE;
 						case TYPE_BROKEN_RICE -> MillContent.WHITE_RICE;
-						case TYPE_DRIED_CHILI, TYPE_FRESH_CHILI, TYPE_CHILI_SALT_MIX, TYPE_SHRIMP_SALT_MIX -> MillContent.PEPPER;
+						case TYPE_DRIED_CHILI -> MillContent.DRIED_CHILI;
+						case TYPE_FRESH_CHILI -> MillContent.FRESH_CHILI;
+						case TYPE_CHILI_SALT_MIX -> MillContent.CHILI_SALT;
+						case TYPE_SHRIMP_SALT_MIX -> MillContent.SHRIMP_CHILI_SALT;
+						case TYPE_LEAN_PORK -> MillContent.PORK;
 						default -> MillContent.EMPTY;
 					};
 				}
@@ -190,6 +199,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 		if (stack.is(SpiceFeature.BROKEN_RICE)) return TYPE_BROKEN_RICE;
 		if (stack.is(SpiceFeature.DRIED_CHILI)) return TYPE_DRIED_CHILI;
 		if (stack.is(SpiceFeature.CHILI_PEPPER)) return TYPE_FRESH_CHILI;
+		if (stack.is(SpiceFeature.LEAN_PORK)) return TYPE_LEAN_PORK;
 		return TYPE_NONE;
 	}
 
@@ -223,7 +233,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 	private static int getYieldForType(int type) {
 		if (type == TYPE_ROASTED_RICE) return 8;
 		if (type == TYPE_SHRIMP_SALT_MIX) return 4;
-		if (type == TYPE_PEPPER || type == TYPE_COARSE_SALT || type == TYPE_ARROWROOT || type == TYPE_DRIED_CHILI || type == TYPE_FRESH_CHILI || type == TYPE_CHILI_SALT_MIX) return 2;
+		if (type == TYPE_PEPPER || type == TYPE_COARSE_SALT || type == TYPE_ARROWROOT || type == TYPE_DRIED_CHILI || type == TYPE_FRESH_CHILI || type == TYPE_CHILI_SALT_MIX || type == TYPE_LEAN_PORK) return 2;
 		return 1;
 	}
 
@@ -255,6 +265,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 			case TYPE_FRESH_CHILI -> new ItemStack(SpiceFeature.GROUND_CHILI, count);
 			case TYPE_CHILI_SALT_MIX -> new ItemStack(SpiceFeature.CHILI_SALT, count);
 			case TYPE_SHRIMP_SALT_MIX -> new ItemStack(SpiceFeature.RAW_SHRIMP_CHILI_SALT, count);
+			case TYPE_LEAN_PORK -> new ItemStack(SpiceFeature.MINCED_PORK, count);
 			default -> ItemStack.EMPTY;
 		};
 	}
@@ -274,6 +285,7 @@ public class GrindingMillBlockEntity extends BlockEntity {
 			case TYPE_FRESH_CHILI -> new ItemStack(SpiceFeature.CHILI_PEPPER, count);
 			case TYPE_CHILI_SALT_MIX -> new ItemStack(SpiceFeature.SALT, count);
 			case TYPE_SHRIMP_SALT_MIX -> new ItemStack(SpiceFeature.DRIED_SHRIMP, count);
+			case TYPE_LEAN_PORK -> new ItemStack(SpiceFeature.LEAN_PORK, count);
 			default -> ItemStack.EMPTY;
 		};
 	}

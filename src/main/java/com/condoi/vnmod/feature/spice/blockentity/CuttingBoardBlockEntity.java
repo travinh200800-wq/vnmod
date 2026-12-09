@@ -63,7 +63,7 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 	}
 
 	public boolean canChop() {
-		return (itemCode == CODE_SCALLION || itemCode == CODE_PORKCHOP || itemCode == CODE_BOILED_PORK_SKIN || itemCode == CODE_WOOD_EAR || itemCode == CODE_DRIED_WOOD_EAR || itemCode == CODE_COOKED_GLASS_NOODLES || itemCode == CODE_DRY_GLASS_NOODLES || itemCode == CODE_CUCUMBER || itemCode == CODE_TOMATO || itemCode == CODE_GARLIC || itemCode == CODE_LEAN_PORK || itemCode == CODE_PEANUT) && itemCount > 0;
+		return (itemCode == CODE_SCALLION || itemCode == CODE_PORKCHOP || itemCode == CODE_BOILED_PORK_SKIN || itemCode == CODE_WOOD_EAR || itemCode == CODE_DRIED_WOOD_EAR || itemCode == CODE_COOKED_GLASS_NOODLES || itemCode == CODE_DRY_GLASS_NOODLES || itemCode == CODE_CUCUMBER || itemCode == CODE_TOMATO || itemCode == CODE_GARLIC || itemCode == CODE_PEANUT) && itemCount > 0;
 	}
 
 	public boolean canBrushCorn() {
@@ -71,7 +71,7 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 	}
 
 	public static boolean isPlaceable(ItemStack stack) {
-		return stack.is(SpiceFeature.SCALLION) || stack.is(Items.PORKCHOP) || stack.is(SpiceFeature.ROASTED_CORN) || stack.is(SpiceFeature.BOILED_PORK_SKIN) || stack.is(SpiceFeature.WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.DRIED_WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.COOKED_GLASS_NOODLES) || stack.is(SpiceFeature.GLASS_NOODLES) || stack.is(SpiceFeature.CUCUMBER) || stack.is(SpiceFeature.TOMATO) || stack.is(SpiceFeature.GARLIC) || stack.is(SpiceFeature.LEAN_PORK) || stack.is(SpiceFeature.PEANUT);
+		return stack.is(SpiceFeature.SCALLION) || stack.is(Items.PORKCHOP) || stack.is(SpiceFeature.ROASTED_CORN) || stack.is(SpiceFeature.BOILED_PORK_SKIN) || stack.is(SpiceFeature.WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.DRIED_WOOD_EAR_MUSHROOM) || stack.is(SpiceFeature.COOKED_GLASS_NOODLES) || stack.is(SpiceFeature.GLASS_NOODLES) || stack.is(SpiceFeature.CUCUMBER) || stack.is(SpiceFeature.TOMATO) || stack.is(SpiceFeature.GARLIC) || stack.is(SpiceFeature.PEANUT);
 	}
 
 	public boolean tryPlace(ItemStack stack) {

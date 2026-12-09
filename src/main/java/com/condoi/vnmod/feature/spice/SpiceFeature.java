@@ -29,6 +29,7 @@ import com.condoi.vnmod.feature.spice.block.MangoFruitBlock;
 import com.condoi.vnmod.feature.spice.block.MangoSaplingBlock;
 import com.condoi.vnmod.feature.spice.blockentity.MangoFruitBlockEntity;
 import com.condoi.vnmod.feature.spice.item.MangoPickerItem;
+import com.condoi.vnmod.feature.spice.item.PeelerKnifeItem;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
@@ -351,6 +352,13 @@ public final class SpiceFeature implements ModFeature {
 	public static Item GREEN_MANGO;
 	public static Item RIPE_MANGO;
 	public static Item MANGO_PICKER;
+	public static Item PEELER_KNIFE;
+	public static Item PEELED_GREEN_MANGO;
+	public static Item PEELED_RIPE_MANGO;
+	public static Item SLICED_GREEN_MANGO;
+	public static Item SLICED_RIPE_MANGO;
+	public static Item SHREDDED_GREEN_MANGO;
+	public static Item SHREDDED_RIPE_MANGO;
 	public static Item COM_TAM_SUON_BI_CHA;
 	public static Block TOFU_PRESS;
 	public static Item TOFU_PRESS_ITEM;
@@ -746,6 +754,13 @@ public final class SpiceFeature implements ModFeature {
 		GREEN_MANGO = registerFood("green_mango", 3, 0.35f, false);
 		RIPE_MANGO = registerFood("ripe_mango", 5, 0.6f, false);
 		MANGO_PICKER = ModRegistry.registerItem("mango_picker", props -> new MangoPickerItem(props.stacksTo(1)));
+		PEELER_KNIFE = ModRegistry.registerItem("peeler_knife", props -> new PeelerKnifeItem(props.stacksTo(1)));
+		PEELED_GREEN_MANGO = registerFood("peeled_green_mango", 3, 0.35f, false);
+		PEELED_RIPE_MANGO = registerFood("peeled_ripe_mango", 5, 0.6f, false);
+		SLICED_GREEN_MANGO = registerFood("sliced_green_mango", 2, 0.25f, false);
+		SLICED_RIPE_MANGO = registerFood("sliced_ripe_mango", 3, 0.4f, false);
+		SHREDDED_GREEN_MANGO = registerFood("shredded_green_mango", 2, 0.3f, false);
+		SHREDDED_RIPE_MANGO = registerFood("shredded_ripe_mango", 3, 0.45f, false);
 		COM_TAM_SUON_BI_CHA = ModRegistry.registerItem("com_tam_suon_bi_cha", props -> new ComTamPlateItem(
 				props.stacksTo(16).food(new FoodProperties.Builder().nutrition(14).saturationModifier(1.2f).build())));
 		TOFU_PRESS = ModRegistry.registerBlock("tofu_press", TofuPressBlock::new,
@@ -1001,6 +1016,12 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(MINCED_GARLIC);
 		output.accept(SLICED_CUCUMBER);
 		output.accept(SLICED_TOMATO);
+		output.accept(PEELED_GREEN_MANGO);
+		output.accept(PEELED_RIPE_MANGO);
+		output.accept(SLICED_GREEN_MANGO);
+		output.accept(SLICED_RIPE_MANGO);
+		output.accept(SHREDDED_GREEN_MANGO);
+		output.accept(SHREDDED_RIPE_MANGO);
 		output.accept(DRIED_CHILI);
 		output.accept(CHILI_POWDER);
 		output.accept(GROUND_CHILI);
@@ -1079,6 +1100,7 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(PLASTIC_PLATE_ITEM);
 		output.accept(MEATLOAF_BOWL_ITEM);
 		output.accept(MANGO_PICKER);
+		output.accept(PEELER_KNIFE);
 		output.accept(TOFU_PRESS_ITEM);
 		output.accept(RICE_MORTAR_ITEM);
 		output.accept(GRINDING_MILL_ITEM);

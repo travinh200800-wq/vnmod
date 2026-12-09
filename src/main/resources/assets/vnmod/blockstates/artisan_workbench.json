@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vnmod:block/artisan_workbench"
+    },
+    "facing=east": {
+      "model": "vnmod:block/artisan_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vnmod:block/artisan_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vnmod:block/artisan_workbench",
+      "y": 270
+    }
+  }
+}

@@ -135,6 +135,62 @@
       "apply": {
         "model": "vnmod:block/grinding_mill_fill_ground_pepper"
       }
+    },
+    {
+      "when": {
+        "content": "fresh_chili"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_fresh_chili"
+      }
+    },
+    {
+      "when": {
+        "content": "ground_chili"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_ground_chili"
+      }
+    },
+    {
+      "when": {
+        "content": "dried_chili"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_dried_chili"
+      }
+    },
+    {
+      "when": {
+        "content": "chili_powder"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_chili_powder"
+      }
+    },
+    {
+      "when": {
+        "content": "chili_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_chili_salt"
+      }
+    },
+    {
+      "when": {
+        "content": "shrimp_chili_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_shrimp_chili_salt"
+      }
+    },
+    {
+      "when": {
+        "content": "pork"
+      },
+      "apply": {
+        "model": "vnmod:block/grinding_mill_fill_pork"
+      }
     }
   ]
 }

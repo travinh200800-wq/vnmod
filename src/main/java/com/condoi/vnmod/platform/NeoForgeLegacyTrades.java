@@ -17,11 +17,11 @@ public final class NeoForgeLegacyTrades {
 		}
 		registered = true;
 		NeoForge.EVENT_BUS.addListener((VillagerTradesEvent event) -> {
-			if (!event.getType().equals(TraderFeature.TRADER_PROFESSION_KEY)) {
+			if (!TraderFeature.ALL_PROFESSION_KEYS.contains(event.getType())) {
 				return;
 			}
 			for (int level = 1; level <= 5; level++) {
-				event.getTrades().get(level).addAll(TraderFeature.getLegacyTradesForLevel(level));
+				event.getTrades().get(level).addAll(TraderFeature.getLegacyTradesForLevel(event.getType(), level));
 			}
 		});
 	}

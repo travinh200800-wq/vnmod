@@ -20,6 +20,10 @@
         {
           "item": "vnmod:coarse_salt",
           "count": 2
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
         }
       ],
       "outputs": [
@@ -40,6 +44,10 @@
         {
           "item": "vnmod:coarse_salt",
           "count": 2
+        },
+        {
+          "item": "vnmod:glass_jar",
+          "count": 1
         }
       ],
       "outputs": [

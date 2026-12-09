@@ -69,7 +69,14 @@ public class GrindingMillBlock extends BaseEntityBlock {
 		ROASTED_RICE("roasted_rice"),
 		THINH("thinh"),
 		PEPPER("pepper"),
-		GROUND_PEPPER("ground_pepper");
+		GROUND_PEPPER("ground_pepper"),
+		FRESH_CHILI("fresh_chili"),
+		GROUND_CHILI("ground_chili"),
+		DRIED_CHILI("dried_chili"),
+		CHILI_POWDER("chili_powder"),
+		CHILI_SALT("chili_salt"),
+		SHRIMP_CHILI_SALT("shrimp_chili_salt"),
+		PORK("pork");
 
 		private final String name;
 		MillContent(String name) { this.name = name; }

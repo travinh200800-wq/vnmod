@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "gives": {
+    "id": "vnmod:gas_lighter"
+  },
+  "max_uses": 10,
+  "xp": 20,
+  "reputation_discount": 0.05
+}

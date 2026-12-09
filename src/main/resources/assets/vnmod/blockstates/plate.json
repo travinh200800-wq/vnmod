@@ -1,6 +1,105 @@
 {
   "multipart": [
-    { "apply": { "model": "vnmod:block/plate_empty" } },
-    { "when": { "filled": "true" }, "apply": { "model": "vnmod:block/plate_sunflower_seeds" } }
+    {
+      "apply": {
+        "model": "vnmod:block/plate_empty"
+      }
+    },
+    {
+      "when": {
+        "filled": "true"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_sunflower_seeds"
+      }
+    },
+    {
+      "when": {
+        "salt_dip": "chili_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_dip_chili_salt"
+      }
+    },
+    {
+      "when": {
+        "salt_dip": "shrimp_chili_salt"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_dip_shrimp_chili_salt"
+      }
+    },
+    {
+      "when": {
+        "mango": "green",
+        "mango_count": "1"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_green_1"
+      }
+    },
+    {
+      "when": {
+        "mango": "green",
+        "mango_count": "2"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_green_2"
+      }
+    },
+    {
+      "when": {
+        "mango": "green",
+        "mango_count": "3"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_green_3"
+      }
+    },
+    {
+      "when": {
+        "mango": "green",
+        "mango_count": "4"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_green_4"
+      }
+    },
+    {
+      "when": {
+        "mango": "ripe",
+        "mango_count": "1"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_ripe_1"
+      }
+    },
+    {
+      "when": {
+        "mango": "ripe",
+        "mango_count": "2"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_ripe_2"
+      }
+    },
+    {
+      "when": {
+        "mango": "ripe",
+        "mango_count": "3"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_ripe_3"
+      }
+    },
+    {
+      "when": {
+        "mango": "ripe",
+        "mango_count": "4"
+      },
+      "apply": {
+        "model": "vnmod:block/plate_mango_ripe_4"
+      }
+    }
   ]
 }

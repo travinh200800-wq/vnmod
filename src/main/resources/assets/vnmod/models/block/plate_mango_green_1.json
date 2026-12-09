@@ -1,0 +1,87 @@
+{
+  "credit": "VN Mod - 1 green Mango Slices on Plate",
+  "textures": {
+    "particle": "vnmod:block/mango_green_flesh",
+    "flesh": "vnmod:block/mango_green_flesh"
+  },
+  "elements": [
+    {
+      "name": "m_0",
+      "from": [
+        5.2,
+        0.9,
+        5.2
+      ],
+      "to": [
+        8.2,
+        1.65,
+        6.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.699999999999999,
+          1.275,
+          5.95
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

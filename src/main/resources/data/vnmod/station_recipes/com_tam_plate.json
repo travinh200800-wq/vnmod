@@ -1,0 +1,72 @@
+{
+  "recipes": [
+    {
+      "id": "assemble_com_tam_suon_bi_cha",
+      "inputs": [
+        {
+          "item": "vnmod:cooked_broken_rice",
+          "count": 1
+        },
+        {
+          "item": "vnmod:grilled_pork_ribs",
+          "count": 1
+        },
+        {
+          "item": "vnmod:shredded_pork_skin",
+          "count": 1
+        },
+        {
+          "item": "vnmod:steamed_egg_meatloaf",
+          "count": 1
+        },
+        {
+          "item": "vnmod:sliced_cucumber",
+          "count": 1
+        },
+        {
+          "item": "vnmod:sliced_tomato",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:com_tam_suon_bi_cha",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.com_tam_plate"
+    },
+    {
+      "id": "dip_mango_chili_salt",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:sliced_green_mango",
+            "count": 1
+          },
+          {
+            "item": "vnmod:sliced_ripe_mango",
+            "count": 1
+          }
+        ],
+        [
+          {
+            "item": "vnmod:chili_salt",
+            "count": 1
+          },
+          {
+            "item": "vnmod:shrimp_chili_salt",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:sliced_green_mango",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.mango_dip_plate"
+    }
+  ]
+}

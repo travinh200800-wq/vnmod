@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 5
+  },
+  "gives": {
+    "id": "vnmod:frying_pan"
+  },
+  "max_uses": 6,
+  "xp": 25,
+  "reputation_discount": 0.05
+}

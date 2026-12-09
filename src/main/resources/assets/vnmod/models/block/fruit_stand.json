@@ -1,0 +1,496 @@
+{
+  "credit": "VN Mod - Sap Trai Cay Miet Vuon (v18)",
+  "textures": {
+    "particle": "vnmod:block/job_wood_warm",
+    "wood": "vnmod:block/job_wood_warm",
+    "bamboo": "vnmod:block/job_bamboo_mat",
+    "green_m": "vnmod:block/job_mango_green_pile",
+    "ripe_m": "vnmod:block/job_mango_ripe_pile"
+  },
+  "elements": [
+    {
+      "name": "base_body",
+      "from": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        15.0,
+        9.5,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "crate_floor",
+      "from": [
+        0.0,
+        9.5,
+        0.0
+      ],
+      "to": [
+        16.0,
+        11.2,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "crate_n",
+      "from": [
+        0.0,
+        11.2,
+        0.0
+      ],
+      "to": [
+        16.0,
+        13.4,
+        1.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "crate_s",
+      "from": [
+        0.0,
+        11.2,
+        14.6
+      ],
+      "to": [
+        16.0,
+        13.4,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "crate_w",
+      "from": [
+        0.0,
+        11.2,
+        1.4
+      ],
+      "to": [
+        1.4,
+        13.4,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "crate_e",
+      "from": [
+        14.6,
+        11.2,
+        1.4
+      ],
+      "to": [
+        16.0,
+        13.4,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "divider",
+      "from": [
+        7.4,
+        11.2,
+        1.4
+      ],
+      "to": [
+        8.6,
+        13.2,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "liner_l",
+      "from": [
+        1.4,
+        11.2,
+        1.4
+      ],
+      "to": [
+        7.4,
+        11.8,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bamboo"
+        },
+        "south": {
+          "texture": "#bamboo"
+        },
+        "east": {
+          "texture": "#bamboo"
+        },
+        "west": {
+          "texture": "#bamboo"
+        },
+        "up": {
+          "texture": "#bamboo"
+        },
+        "down": {
+          "texture": "#bamboo"
+        }
+      }
+    },
+    {
+      "name": "liner_r",
+      "from": [
+        8.6,
+        11.2,
+        1.4
+      ],
+      "to": [
+        14.6,
+        11.8,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bamboo"
+        },
+        "south": {
+          "texture": "#bamboo"
+        },
+        "east": {
+          "texture": "#bamboo"
+        },
+        "west": {
+          "texture": "#bamboo"
+        },
+        "up": {
+          "texture": "#bamboo"
+        },
+        "down": {
+          "texture": "#bamboo"
+        }
+      }
+    },
+    {
+      "name": "green_1",
+      "from": [
+        1.7,
+        11.8,
+        1.8
+      ],
+      "to": [
+        7.1,
+        13.8,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#green_m"
+        },
+        "south": {
+          "texture": "#green_m"
+        },
+        "east": {
+          "texture": "#green_m"
+        },
+        "west": {
+          "texture": "#green_m"
+        },
+        "up": {
+          "texture": "#green_m"
+        },
+        "down": {
+          "texture": "#green_m"
+        }
+      }
+    },
+    {
+      "name": "green_2",
+      "from": [
+        2.4,
+        13.8,
+        2.8
+      ],
+      "to": [
+        6.4,
+        15.0,
+        13.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#green_m"
+        },
+        "south": {
+          "texture": "#green_m"
+        },
+        "east": {
+          "texture": "#green_m"
+        },
+        "west": {
+          "texture": "#green_m"
+        },
+        "up": {
+          "texture": "#green_m"
+        },
+        "down": {
+          "texture": "#green_m"
+        }
+      }
+    },
+    {
+      "name": "ripe_1",
+      "from": [
+        8.9,
+        11.8,
+        1.8
+      ],
+      "to": [
+        14.3,
+        13.8,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ripe_m"
+        },
+        "south": {
+          "texture": "#ripe_m"
+        },
+        "east": {
+          "texture": "#ripe_m"
+        },
+        "west": {
+          "texture": "#ripe_m"
+        },
+        "up": {
+          "texture": "#ripe_m"
+        },
+        "down": {
+          "texture": "#ripe_m"
+        }
+      }
+    },
+    {
+      "name": "ripe_2",
+      "from": [
+        9.6,
+        13.8,
+        2.8
+      ],
+      "to": [
+        13.6,
+        15.0,
+        13.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ripe_m"
+        },
+        "south": {
+          "texture": "#ripe_m"
+        },
+        "east": {
+          "texture": "#ripe_m"
+        },
+        "west": {
+          "texture": "#ripe_m"
+        },
+        "up": {
+          "texture": "#ripe_m"
+        },
+        "down": {
+          "texture": "#ripe_m"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

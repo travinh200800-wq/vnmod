@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 6
+  },
+  "gives": {
+    "id": "vnmod:cooking_pot"
+  },
+  "max_uses": 6,
+  "xp": 25,
+  "reputation_discount": 0.05
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "###",
+    "# #"
+  ],
+  "key": {
+    "C": "vnmod:chili_pepper",
+    "P": "vnmod:black_pepper",
+    "#": "#minecraft:planks"
+  },
+  "result": {
+    "id": "vnmod:spice_stall",
+    "count": 1
+  }
+}

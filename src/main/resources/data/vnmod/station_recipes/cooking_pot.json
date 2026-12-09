@@ -300,6 +300,22 @@
         }
       ],
       "note": "jei.vnmod.note.cooking_pot_peanut"
+    },
+    {
+      "id": "boil_peanut_kernel",
+      "inputs": [
+        {
+          "item": "vnmod:peanut_kernel",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:boiled_peanut_kernel",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.boil_peanut_kernel"
     }
   ]
 }

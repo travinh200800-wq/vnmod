@@ -7,6 +7,7 @@ import com.condoi.vnmod.feature.spice.block.SqueezeBottleBlock.BottleContents;
 import com.condoi.vnmod.feature.spice.item.BastingBrushItem;
 import com.condoi.vnmod.feature.spice.item.KitchenJarItem;
 import com.condoi.vnmod.feature.spice.item.SqueezeBottleItem;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -50,7 +51,18 @@ public class PlasticPlateBlock extends Block {
 	public static final BooleanProperty HAS_CUCUMBER = BooleanProperty.create("has_cucumber");
 	public static final BooleanProperty HAS_TOMATO = BooleanProperty.create("has_tomato");
 	public static final BooleanProperty HAS_SCALLION_OIL = BooleanProperty.create("has_scallion_oil");
+	public enum MangoSnack implements StringRepresentable {
+		NONE("none"),
+		GREEN("green"),
+		GREEN_SALT("green_salt"),
+		RIPE("ripe"),
+		RIPE_SALT("ripe_salt");
+		private final String n;
+		MangoSnack(String n) { this.n = n; }
+		@Override public String getSerializedName() { return n; }
+	}
 	public static final BooleanProperty HAS_CHILI_SAUCE = BooleanProperty.create("has_chili_sauce");
+	public static final EnumProperty<MangoSnack> MANGO_SNACK = EnumProperty.create("mango_snack", MangoSnack.class);
 
 	private static final VoxelShape SHAPE = Block.box(1.8, 0.0, 1.8, 14.2, 2.8, 14.2);
 
@@ -65,12 +77,13 @@ public class PlasticPlateBlock extends Block {
 				.setValue(HAS_CUCUMBER, false)
 				.setValue(HAS_TOMATO, false)
 				.setValue(HAS_SCALLION_OIL, false)
-				.setValue(HAS_CHILI_SAUCE, false));
+				.setValue(HAS_CHILI_SAUCE, false)
+				.setValue(MANGO_SNACK, MangoSnack.NONE));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, HAS_RICE, HAS_RIBS, HAS_BI, HAS_CHA, HAS_CUCUMBER, HAS_TOMATO, HAS_SCALLION_OIL, HAS_CHILI_SAUCE);
+		builder.add(FACING, HAS_RICE, HAS_RIBS, HAS_BI, HAS_CHA, HAS_CUCUMBER, HAS_TOMATO, HAS_SCALLION_OIL, HAS_CHILI_SAUCE, MANGO_SNACK);
 	}
 
 	@Override
@@ -115,6 +128,41 @@ public class PlasticPlateBlock extends Block {
 
 	private boolean handleItemUse(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
 		boolean creative = ModRegistry.isCreative(player);
+
+		// 0. Serve Mango Slices + Chili Salt / Shrimp Chili Salt dip on Plastic Plate!
+		if (!hasAnyFood(state)) {
+			MangoSnack cur = state.getValue(MANGO_SNACK);
+			if (cur == MangoSnack.NONE && (stack.is(SpiceFeature.SLICED_GREEN_MANGO) || stack.is(SpiceFeature.SLICED_RIPE_MANGO))) {
+				if (!level.isClientSide()) {
+					MangoSnack next = stack.is(SpiceFeature.SLICED_RIPE_MANGO) ? MangoSnack.RIPE : MangoSnack.GREEN;
+					level.setBlock(pos, state.setValue(MANGO_SNACK, next), Block.UPDATE_ALL);
+					if (!creative) stack.shrink(1);
+					level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.75f, 1.2f);
+				}
+				return true;
+			}
+			if ((cur == MangoSnack.GREEN || cur == MangoSnack.RIPE)) {
+				boolean isChili = stack.is(SpiceFeature.CHILI_SALT)
+						|| (stack.is(SpiceFeature.GLASS_JAR_ITEM) && KitchenJarItem.getContents(stack) == JarContents.CHILI_SALT && KitchenJarItem.getUses(stack) > 0);
+				boolean isShrimp = stack.is(SpiceFeature.SHRIMP_CHILI_SALT)
+						|| (stack.is(SpiceFeature.GLASS_JAR_ITEM) && KitchenJarItem.getContents(stack) == JarContents.SHRIMP_CHILI_SALT && KitchenJarItem.getUses(stack) > 0);
+				if (isChili || isShrimp) {
+					if (!level.isClientSide()) {
+						MangoSnack next = cur == MangoSnack.RIPE ? MangoSnack.RIPE_SALT : MangoSnack.GREEN_SALT;
+						level.setBlock(pos, state.setValue(MANGO_SNACK, next), Block.UPDATE_ALL);
+						if (!creative) {
+							if (stack.is(SpiceFeature.GLASS_JAR_ITEM)) KitchenJarItem.consumeUses(stack, player, hand, 1);
+							else stack.shrink(1);
+						}
+						level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.7f, 1.3f);
+						if (player instanceof ServerPlayer sp) {
+							sp.sendSystemMessage(Component.translatable(isShrimp ? "message.vnmod.plate.added_shrimp_salt" : "message.vnmod.plate.added_chili_salt"), true);
+						}
+					}
+					return true;
+				}
+			}
+		}
 
 		// 1. Drizzle Scallion Oil (Mỡ Hành) via Hũ Mỡ Hành or Cọ Phết Mỡ Hành!
 		if (hasAnyFood(state) && !state.getValue(HAS_SCALLION_OIL)) {
@@ -197,6 +245,20 @@ public class PlasticPlateBlock extends Block {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+		MangoSnack snack = state.getValue(MANGO_SNACK);
+		if (snack != MangoSnack.NONE) {
+			if (!level.isClientSide() && player.canEat(false)) {
+				boolean dipped = snack == MangoSnack.GREEN_SALT || snack == MangoSnack.RIPE_SALT;
+				int food = (snack == MangoSnack.RIPE || snack == MangoSnack.RIPE_SALT ? 3 : 2) + (dipped ? 3 : 0);
+				player.getFoodData().eat(food, dipped ? 0.7f : 0.4f);
+				level.setBlock(pos, state.setValue(MANGO_SNACK, MangoSnack.NONE), Block.UPDATE_ALL);
+				level.playSound(null, pos, SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.6f, 1.15f);
+				if (player instanceof ServerPlayer sp && dipped) {
+					sp.sendSystemMessage(Component.translatable("message.vnmod.plate.ate_mango_dip"), true);
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
 		if (!isCompleteComTam(state)) {
 			return InteractionResult.PASS;
 		}

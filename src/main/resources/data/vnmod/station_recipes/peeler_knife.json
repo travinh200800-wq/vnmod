@@ -1,0 +1,134 @@
+{
+  "recipes": [
+    {
+      "id": "peel_green_mango",
+      "inputs": [
+        {
+          "item": "vnmod:green_mango"
+        },
+        {
+          "item": "vnmod:peeler_knife"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:peeled_green_mango",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.peeler_peel"
+    },
+    {
+      "id": "peel_ripe_mango",
+      "inputs": [
+        {
+          "item": "vnmod:ripe_mango"
+        },
+        {
+          "item": "vnmod:peeler_knife"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:peeled_ripe_mango",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.peeler_peel"
+    },
+    {
+      "id": "slice_green_mango",
+      "inputs": [
+        {
+          "item": "vnmod:peeled_green_mango"
+        },
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          },
+          {
+            "item": "vnmod:peeler_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:sliced_green_mango",
+          "count": 4
+        }
+      ],
+      "note": "jei.vnmod.note.peeler_slice"
+    },
+    {
+      "id": "slice_ripe_mango",
+      "inputs": [
+        {
+          "item": "vnmod:peeled_ripe_mango"
+        },
+        [
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          },
+          {
+            "item": "vnmod:peeler_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:sliced_ripe_mango",
+          "count": 4
+        }
+      ],
+      "note": "jei.vnmod.note.peeler_slice"
+    },
+    {
+      "id": "shred_green_mango",
+      "inputs": [
+        {
+          "item": "vnmod:sliced_green_mango"
+        },
+        {
+          "item": "vnmod:peeler_knife"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:shredded_green_mango",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.peeler_shred"
+    },
+    {
+      "id": "shred_ripe_mango",
+      "inputs": [
+        {
+          "item": "vnmod:sliced_ripe_mango"
+        },
+        {
+          "item": "vnmod:peeler_knife"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:shredded_ripe_mango",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.peeler_shred"
+    }
+  ]
+}

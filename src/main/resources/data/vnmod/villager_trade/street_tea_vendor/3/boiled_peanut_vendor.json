@@ -1,0 +1,13 @@
+{
+  "wants": {
+    "id": "vnmod:boiled_peanut",
+    "count": 12
+  },
+  "gives": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "max_uses": 14,
+  "xp": 20,
+  "reputation_discount": 0.05
+}

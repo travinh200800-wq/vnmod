@@ -215,6 +215,22 @@
         }
       ],
       "note": "jei.vnmod.note.grinding_mill"
+    },
+    {
+      "id": "mill_lean_pork",
+      "inputs": [
+        {
+          "item": "vnmod:lean_pork",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:minced_pork",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.mill_lean_pork"
     }
   ]
 }

@@ -1,0 +1,564 @@
+{
+  "credit": "VN Mod - Sap Gia Vi Cho Que (v18)",
+  "textures": {
+    "particle": "vnmod:block/job_wood_warm",
+    "wood": "vnmod:block/job_wood_warm",
+    "bamboo": "vnmod:block/job_bamboo_mat",
+    "chili": "vnmod:block/job_chili_pile",
+    "turmeric": "vnmod:block/job_turmeric_pile",
+    "pepper": "vnmod:block/job_pepper_pile",
+    "salt": "vnmod:block/job_salt_pile"
+  },
+  "elements": [
+    {
+      "name": "base_body",
+      "from": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        15.0,
+        11.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "table_top",
+      "from": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        12.8,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "back_rail",
+      "from": [
+        0.5,
+        12.8,
+        14.8
+      ],
+      "to": [
+        15.5,
+        15.5,
+        15.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "chili_rim",
+      "from": [
+        1.0,
+        12.8,
+        1.0
+      ],
+      "to": [
+        7.6,
+        14.100000000000001,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bamboo"
+        },
+        "south": {
+          "texture": "#bamboo"
+        },
+        "east": {
+          "texture": "#bamboo"
+        },
+        "west": {
+          "texture": "#bamboo"
+        },
+        "up": {
+          "texture": "#bamboo"
+        },
+        "down": {
+          "texture": "#bamboo"
+        }
+      }
+    },
+    {
+      "name": "chili_mound1",
+      "from": [
+        1.6,
+        13.8,
+        1.6
+      ],
+      "to": [
+        7.0,
+        15.0,
+        6.800000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chili"
+        },
+        "south": {
+          "texture": "#chili"
+        },
+        "east": {
+          "texture": "#chili"
+        },
+        "west": {
+          "texture": "#chili"
+        },
+        "up": {
+          "texture": "#chili"
+        },
+        "down": {
+          "texture": "#chili"
+        }
+      }
+    },
+    {
+      "name": "chili_mound2",
+      "from": [
+        2.4,
+        15.0,
+        2.4
+      ],
+      "to": [
+        6.199999999999999,
+        15.700000000000001,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chili"
+        },
+        "south": {
+          "texture": "#chili"
+        },
+        "east": {
+          "texture": "#chili"
+        },
+        "west": {
+          "texture": "#chili"
+        },
+        "up": {
+          "texture": "#chili"
+        },
+        "down": {
+          "texture": "#chili"
+        }
+      }
+    },
+    {
+      "name": "turmeric_rim",
+      "from": [
+        8.4,
+        12.8,
+        1.0
+      ],
+      "to": [
+        15.0,
+        14.100000000000001,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bamboo"
+        },
+        "south": {
+          "texture": "#bamboo"
+        },
+        "east": {
+          "texture": "#bamboo"
+        },
+        "west": {
+          "texture": "#bamboo"
+        },
+        "up": {
+          "texture": "#bamboo"
+        },
+        "down": {
+          "texture": "#bamboo"
+        }
+      }
+    },
+    {
+      "name": "turmeric_mound1",
+      "from": [
+        9.0,
+        13.8,
+        1.6
+      ],
+      "to": [
+        14.4,
+        15.0,
+        6.800000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#turmeric"
+        },
+        "south": {
+          "texture": "#turmeric"
+        },
+        "east": {
+          "texture": "#turmeric"
+        },
+        "west": {
+          "texture": "#turmeric"
+        },
+        "up": {
+          "texture": "#turmeric"
+        },
+        "down": {
+          "texture": "#turmeric"
+        }
+      }
+    },
+    {
+      "name": "turmeric_mound2",
+      "from": [
+        9.8,
+        15.0,
+        2.4
+      ],
+      "to": [
+        13.6,
+        15.700000000000001,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#turmeric"
+        },
+        "south": {
+          "texture": "#turmeric"
+        },
+        "east": {
+          "texture": "#turmeric"
+        },
+        "west": {
+          "texture": "#turmeric"
+        },
+        "up": {
+          "texture": "#turmeric"
+        },
+        "down": {
+          "texture": "#turmeric"
+        }
+      }
+    },
+    {
+      "name": "pepper_rim",
+      "from": [
+        1.0,
+        12.8,
+        8.0
+      ],
+      "to": [
+        7.6,
+        14.100000000000001,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bamboo"
+        },
+        "south": {
+          "texture": "#bamboo"
+        },
+        "east": {
+          "texture": "#bamboo"
+        },
+        "west": {
+          "texture": "#bamboo"
+        },
+        "up": {
+          "texture": "#bamboo"
+        },
+        "down": {
+          "texture": "#bamboo"
+        }
+      }
+    },
+    {
+      "name": "pepper_mound1",
+      "from": [
+        1.6,
+        13.8,
+        8.6
+      ],
+      "to": [
+        7.0,
+        15.0,
+        13.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pepper"
+        },
+        "south": {
+          "texture": "#pepper"
+        },
+        "east": {
+          "texture": "#pepper"
+        },
+        "west": {
+          "texture": "#pepper"
+        },
+        "up": {
+          "texture": "#pepper"
+        },
+        "down": {
+          "texture": "#pepper"
+        }
+      }
+    },
+    {
+      "name": "pepper_mound2",
+      "from": [
+        2.4,
+        15.0,
+        9.4
+      ],
+      "to": [
+        6.199999999999999,
+        15.700000000000001,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pepper"
+        },
+        "south": {
+          "texture": "#pepper"
+        },
+        "east": {
+          "texture": "#pepper"
+        },
+        "west": {
+          "texture": "#pepper"
+        },
+        "up": {
+          "texture": "#pepper"
+        },
+        "down": {
+          "texture": "#pepper"
+        }
+      }
+    },
+    {
+      "name": "salt_rim",
+      "from": [
+        8.4,
+        12.8,
+        8.0
+      ],
+      "to": [
+        15.0,
+        14.100000000000001,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bamboo"
+        },
+        "south": {
+          "texture": "#bamboo"
+        },
+        "east": {
+          "texture": "#bamboo"
+        },
+        "west": {
+          "texture": "#bamboo"
+        },
+        "up": {
+          "texture": "#bamboo"
+        },
+        "down": {
+          "texture": "#bamboo"
+        }
+      }
+    },
+    {
+      "name": "salt_mound1",
+      "from": [
+        9.0,
+        13.8,
+        8.6
+      ],
+      "to": [
+        14.4,
+        15.0,
+        13.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#salt"
+        },
+        "south": {
+          "texture": "#salt"
+        },
+        "east": {
+          "texture": "#salt"
+        },
+        "west": {
+          "texture": "#salt"
+        },
+        "up": {
+          "texture": "#salt"
+        },
+        "down": {
+          "texture": "#salt"
+        }
+      }
+    },
+    {
+      "name": "salt_mound2",
+      "from": [
+        9.8,
+        15.0,
+        9.4
+      ],
+      "to": [
+        13.6,
+        15.700000000000001,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#salt"
+        },
+        "south": {
+          "texture": "#salt"
+        },
+        "east": {
+          "texture": "#salt"
+        },
+        "west": {
+          "texture": "#salt"
+        },
+        "up": {
+          "texture": "#salt"
+        },
+        "down": {
+          "texture": "#salt"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

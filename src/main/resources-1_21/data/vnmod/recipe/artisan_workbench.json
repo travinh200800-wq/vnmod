@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RTR",
+    "###",
+    "B B"
+  ],
+  "key": {
+    "R": {
+      "item": "vnmod:rice_paper"
+    },
+    "T": {
+      "item": "vnmod:tofu"
+    },
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "minecraft:bamboo"
+    }
+  },
+  "result": {
+    "id": "vnmod:artisan_workbench",
+    "count": 1
+  }
+}
