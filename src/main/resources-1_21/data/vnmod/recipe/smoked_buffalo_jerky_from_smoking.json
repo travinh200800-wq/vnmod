@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.55,
+  "ingredient": {
+    "item": "vnmod:marinated_buffalo_meat"
+  },
+  "result": {
+    "id": "vnmod:smoked_buffalo_jerky"
+  }
+}

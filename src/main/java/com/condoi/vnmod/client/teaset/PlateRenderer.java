@@ -31,6 +31,11 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 //? if >=1.21.9 {
 public class PlateRenderer implements BlockEntityRenderer<PlateBlockEntity, PlateRenderer.PlateRenderState> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	private static final float CUP_OFFSET_Y = 0.4f / 16.0f;
 
 	//? if >=26.1 {
@@ -115,6 +120,11 @@ public class PlateRenderer implements BlockEntityRenderer<PlateBlockEntity, Plat
 }
 //?} else if >=1.21.5 {
 /*public class PlateRenderer implements BlockEntityRenderer<PlateBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public PlateRenderer(BlockEntityRendererProvider.Context context) {
 	}
 
@@ -133,6 +143,11 @@ public class PlateRenderer implements BlockEntityRenderer<PlateBlockEntity, Plat
 }
 *///?} else {
 /*public class PlateRenderer implements BlockEntityRenderer<PlateBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public PlateRenderer(BlockEntityRendererProvider.Context context) {
 	}
 

@@ -34,6 +34,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
  */
 //? if >=1.21.9 {
 public class CharcoalGrillRenderer implements BlockEntityRenderer<CharcoalGrillBlockEntity, CharcoalGrillRenderer.State> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final float SCALE = 0.44f;
 	public static final float GRATE_Y = 0.8125f;
 	public static final float[][] SLOTS = {
@@ -99,6 +104,11 @@ public class CharcoalGrillRenderer implements BlockEntityRenderer<CharcoalGrillB
 }
 //?} else if >=1.21.5 {
 /*public class CharcoalGrillRenderer implements BlockEntityRenderer<CharcoalGrillBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final float SCALE = 0.44f;
 	public static final float GRATE_Y = 0.8125f;
 	public static final float[][] SLOTS = {
@@ -127,6 +137,11 @@ public class CharcoalGrillRenderer implements BlockEntityRenderer<CharcoalGrillB
 }
 *///?} else {
 /*public class CharcoalGrillRenderer implements BlockEntityRenderer<CharcoalGrillBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final float SCALE = 0.44f;
 	public static final float GRATE_Y = 0.8125f;
 	public static final float[][] SLOTS = {

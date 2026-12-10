@@ -36,6 +36,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
  */
 //? if >=1.21.9 {
 public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEntity, CookingPotRenderer.State> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final int VISIBLE_SLOTS = 8;
 	public static final float SCALE = 0.42f;
 	// { x, bottomSurfaceY, z, yRot } — bottomSurfaceY is converted via +0.5f * SCALE so y=0 of 3D model rests inside pot water!
@@ -121,6 +126,11 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 }
 //?} else if >=1.21.5 {
 /*public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final int VISIBLE_SLOTS = 8;
 	public static final float SCALE = 0.42f;
 	public static final float[][] SLOTS = {
@@ -158,6 +168,11 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
 }
 *///?} else {
 /*public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final int VISIBLE_SLOTS = 8;
 	public static final float SCALE = 0.42f;
 	public static final float[][] SLOTS = {

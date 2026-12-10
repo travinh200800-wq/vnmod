@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "vnmod:mango_leaves",
+    "vnmod:banana_leaves",
+    "vnmod:banana_trunk"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 300,
+  "experience": 0.35,
+  "ingredient": "vnmod:raw_buffalo_meat",
+  "result": {
+    "id": "vnmod:cooked_buffalo_meat"
+  }
+}

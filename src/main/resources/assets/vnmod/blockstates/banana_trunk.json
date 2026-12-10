@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "vnmod:block/banana_trunk",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "vnmod:block/banana_trunk"
+    },
+    "axis=z": {
+      "model": "vnmod:block/banana_trunk",
+      "x": 90
+    }
+  }
+}

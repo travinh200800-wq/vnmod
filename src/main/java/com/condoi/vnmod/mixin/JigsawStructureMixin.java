@@ -46,10 +46,10 @@ public abstract class JigsawStructureMixin {
 			LiquidSettings liquidSettings
 	) {
 		if (VillageStructureManager.isExpandableVillage(startPool)) {
-			maxDepth = Math.max(maxDepth, 9);
+			maxDepth = Math.max(maxDepth, 7);
 			maxDistanceFromCenter = new JigsawStructure.MaxDistance(
-					Math.max(maxDistanceFromCenter.horizontal(), 112),
-					Math.max(maxDistanceFromCenter.vertical(), 96)
+					Math.max(maxDistanceFromCenter.horizontal(), 92),
+					Math.max(maxDistanceFromCenter.vertical(), 84)
 			);
 		}
 		return JigsawPlacement.addPieces(
@@ -80,8 +80,8 @@ public abstract class JigsawStructureMixin {
 			LiquidSettings liquidSettings
 	) {
 		if (VillageStructureManager.isExpandableVillage(startPool)) {
-			maxDepth = Math.max(maxDepth, 9);
-			maxDistanceFromCenter = Math.max(maxDistanceFromCenter, 112);
+			maxDepth = Math.max(maxDepth, 7);
+			maxDistanceFromCenter = Math.max(maxDistanceFromCenter, 92);
 		}
 		return JigsawPlacement.addPieces(
 				context, startPool, startJigsawName, maxDepth, startPos,

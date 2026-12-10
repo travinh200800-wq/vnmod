@@ -51,9 +51,10 @@ public final class VnModStationRecipes {
 		TOFU_PRESS("tofu_press", "jei.vnmod.category.tofu_press", () -> SpiceFeature.TOFU_PRESS_ITEM),
 		CHARCOAL_GRILL("charcoal_grill", "jei.vnmod.category.charcoal_grill", () -> SpiceFeature.CHARCOAL_GRILL),
 		STEAMER("steamer", "jei.vnmod.category.steamer", () -> SpiceFeature.STEAMER_ITEM),
-		RICE_PAPER_STEAMER("rice_paper_steamer", "jei.vnmod.category.rice_paper_steamer", () -> SpiceFeature.RICE_PAPER_STEAMER_ITEM),
+		RICE_PAPER_STEAMER("rice_paper_steamer", "jei.vnmod.category.rice_paper_steamer", () -> SpiceFeature.STEAMER_CLOTH),
 		RICE_PAPER_RACK("rice_paper_rack", "jei.vnmod.category.rice_paper_rack", () -> SpiceFeature.RICE_PAPER_RACK),
 		MEATLOAF_BOWL("meatloaf_bowl", "jei.vnmod.category.meatloaf_bowl", () -> SpiceFeature.MEATLOAF_BOWL_ITEM),
+		SMOKING_RACK("smoking_rack", "jei.vnmod.category.smoking_rack", () -> SpiceFeature.SMOKING_RACK_ITEM),
 		PEELER_KNIFE("peeler_knife", "jei.vnmod.category.peeler_knife", () -> SpiceFeature.PEELER_KNIFE),
 		COM_TAM_PLATE("com_tam_plate", "jei.vnmod.category.com_tam_plate", () -> SpiceFeature.PLASTIC_PLATE_ITEM),
 		TEA_DRINKS("tea_drinks", "jei.vnmod.category.tea_drinks", () -> TeaSetFeature.GLASS_CUP);
@@ -108,9 +109,10 @@ public final class VnModStationRecipes {
 			case TOFU_PRESS -> List.of(SpiceFeature.TOFU_PRESS_ITEM);
 			case CHARCOAL_GRILL -> List.of(SpiceFeature.CHARCOAL_GRILL);
 			case STEAMER -> List.of(SpiceFeature.STEAMER_ITEM, SpiceFeature.COOKING_POT);
-			case RICE_PAPER_STEAMER -> List.of(SpiceFeature.RICE_PAPER_STEAMER_ITEM, SpiceFeature.STEAMER_CLOTH, SpiceFeature.COOKING_POT);
+			case RICE_PAPER_STEAMER -> List.of(SpiceFeature.STEAMER_CLOTH, SpiceFeature.COOKING_POT);
 			case RICE_PAPER_RACK -> List.of(SpiceFeature.RICE_PAPER_RACK);
 			case MEATLOAF_BOWL -> List.of(SpiceFeature.MEATLOAF_BOWL_ITEM);
+			case SMOKING_RACK -> List.of(SpiceFeature.SMOKING_RACK_ITEM);
 			case PEELER_KNIFE -> List.of(
 					SpiceFeature.PEELER_KNIFE,
 					SpiceFeature.SMALL_KITCHEN_KNIFE,

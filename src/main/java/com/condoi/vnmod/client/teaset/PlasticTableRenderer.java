@@ -34,6 +34,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
  */
 //? if >=1.21.9 {
 public class PlasticTableRenderer implements BlockEntityRenderer<PlasticTableBlockEntity, TeaTrayRenderState> {
+	@Override
+	public int getViewDistance() {
+		return 36;
+	}
+
 	private static final float[][] DIRECT_DRINK_OFFSETS = {
 			{ -4.2f / 16.0f, -4.0f / 16.0f },
 			{  3.8f / 16.0f, -4.0f / 16.0f },
@@ -233,6 +238,11 @@ public class PlasticTableRenderer implements BlockEntityRenderer<PlasticTableBlo
 }
 //?} else if >=1.21.5 {
 /*public class PlasticTableRenderer implements BlockEntityRenderer<PlasticTableBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 36;
+	}
+
 	public PlasticTableRenderer(BlockEntityRendererProvider.Context context) {
 	}
 
@@ -251,6 +261,11 @@ public class PlasticTableRenderer implements BlockEntityRenderer<PlasticTableBlo
 }
 *///?} else {
 /*public class PlasticTableRenderer implements BlockEntityRenderer<PlasticTableBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 36;
+	}
+
 	public PlasticTableRenderer(BlockEntityRendererProvider.Context context) {
 	}
 

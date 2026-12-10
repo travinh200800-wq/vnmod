@@ -7,12 +7,20 @@
 		"JigsawPlacementPlacerMixin",
 		"JigsawStructureMixin",
 		"ShowTradesToPlayerMixin",
-		"VillagerMixin"
+		"VillagerMixin",
+		"MobAiThrottleMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
 	},
 	"overwrites": {
 		"requireAnnotations": true
-	}
+	},
+	"client": [
+		"client.BlockEntityCullMixin",
+		"client.ClientPerfTickMixin",
+		"client.EntityRenderCullMixin",
+		"client.LeavesCullMixin",
+		"client.ParticleCullMixin"
+	]
 }

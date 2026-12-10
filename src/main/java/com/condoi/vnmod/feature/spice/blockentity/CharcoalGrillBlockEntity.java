@@ -170,7 +170,7 @@ public class CharcoalGrillBlockEntity extends BlockEntity {
 		}
 		if (dirty) {
 			be.sync();
-		} else {
+		} else if (level.getGameTime() % 20L == 0L) {
 			be.setChanged();
 		}
 	}

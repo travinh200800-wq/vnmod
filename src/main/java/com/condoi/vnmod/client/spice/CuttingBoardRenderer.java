@@ -40,6 +40,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
  */
 //? if >=1.21.9 {
 public class CuttingBoardRenderer implements BlockEntityRenderer<CuttingBoardBlockEntity, CuttingBoardRenderer.State> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	private static final float SCALE_3D = 0.68f;
 	private static final float SCALE_2D = 0.56f;
 
@@ -117,6 +122,11 @@ public class CuttingBoardRenderer implements BlockEntityRenderer<CuttingBoardBlo
 }
 //?} else if >=1.21.5 {
 /*public class CuttingBoardRenderer implements BlockEntityRenderer<CuttingBoardBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	private static final float SCALE_3D = 0.68f;
 	private static final float SCALE_2D = 0.56f;
 
@@ -156,6 +166,11 @@ public class CuttingBoardRenderer implements BlockEntityRenderer<CuttingBoardBlo
 }
 *///?} else {
 /*public class CuttingBoardRenderer implements BlockEntityRenderer<CuttingBoardBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	private static final float SCALE_3D = 0.68f;
 	private static final float SCALE_2D = 0.56f;
 

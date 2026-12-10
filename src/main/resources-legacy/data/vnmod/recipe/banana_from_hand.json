@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "vnmod:banana_hand"
+    }
+  ],
+  "result": {
+    "id": "vnmod:banana",
+    "count": 9
+  }
+}

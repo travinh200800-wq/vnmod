@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "vnmod:raw_buffalo_meat",
+    "vnmod:raw_buffalo_meat",
+    "vnmod:chili_pepper",
+    "vnmod:garlic",
+    "vnmod:ginger",
+    "vnmod:black_pepper",
+    "vnmod:salt"
+  ],
+  "result": {
+    "id": "vnmod:marinated_buffalo_meat",
+    "count": 2
+  }
+}

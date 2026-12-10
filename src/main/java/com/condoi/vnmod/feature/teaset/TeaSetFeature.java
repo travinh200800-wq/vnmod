@@ -27,6 +27,7 @@ import com.condoi.vnmod.feature.teaset.blockentity.WaterJugBlockEntity;
 import com.condoi.vnmod.feature.teaset.entity.SeatEntity;
 import com.condoi.vnmod.feature.teaset.item.AluminumTeapotItem;
 import com.condoi.vnmod.feature.teaset.item.FireStarterItem;
+import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
 import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
 import com.condoi.vnmod.feature.teaset.item.TeaBoxItem;
 import com.condoi.vnmod.feature.teaset.item.TeaCartItem;
@@ -424,6 +425,13 @@ public final class TeaSetFeature implements ModFeature {
 		output.accept(THERMOS_FLASK);
 		output.accept(WATER_JUG_20L);
 		output.accept(GLASS_CUP);
+		output.accept(GlassCupItem.createStack(3, GlassLiquid.NONE));
+		output.accept(GlassCupItem.createStack(0, GlassLiquid.WATER));
+		output.accept(GlassCupItem.createStack(3, GlassLiquid.WATER));
+		output.accept(GlassCupItem.createStack(0, GlassLiquid.TEA));
+		output.accept(GlassCupItem.createStack(3, GlassLiquid.TEA));
+		output.accept(GlassCupItem.createStack(0, GlassLiquid.SWEET_TEA));
+		output.accept(GlassCupItem.createStack(3, GlassLiquid.SWEET_TEA));
 		output.accept(PLATE);
 
 		output.accept(PLASTIC_STOOL_RED);

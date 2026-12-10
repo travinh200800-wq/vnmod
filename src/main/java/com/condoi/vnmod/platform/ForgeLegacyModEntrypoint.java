@@ -6,7 +6,12 @@ import com.condoi.vnmod.client.VnModClient;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
+import com.condoi.vnmod.client.spice.ShrimpRenderer;
+import com.condoi.vnmod.client.spice.WaterBuffaloRenderer;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
+import com.condoi.vnmod.feature.spice.entity.ShrimpEntity;
+import com.condoi.vnmod.feature.spice.entity.WaterBuffaloEntity;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.spice.block.KitchenJarBlock;
 import com.condoi.vnmod.feature.tobacco.block.BambooPipeBlock;
@@ -42,6 +47,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.LootTableLoadEvent;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -127,6 +133,11 @@ public final class ForgeLegacyModEntrypoint implements VnModPlatform {
 		} else if (key.equals(Registries.CREATIVE_MODE_TAB)) {
 			event.register(Registries.CREATIVE_MODE_TAB, helper -> pendingTabs.forEach(helper::register));
 		}
+	}
+
+	private void onEntityAttributes(EntityAttributeCreationEvent event) {
+		event.put(SpiceFeature.SHRIMP_ENTITY, ShrimpEntity.createAttributes().build());
+		event.put(SpiceFeature.WATER_BUFFALO_ENTITY, WaterBuffaloEntity.createAttributes().build());
 	}
 
 	private void onCommonSetup(FMLCommonSetupEvent event) {
@@ -288,6 +299,8 @@ public final class ForgeLegacyModEntrypoint implements VnModPlatform {
 		@SubscribeEvent
 		public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
 			event.registerEntityRenderer(TeaSetFeature.SEAT_ENTITY, NoopRenderer::new);
+			event.registerEntityRenderer(SpiceFeature.SHRIMP_ENTITY, ShrimpRenderer::new);
+			event.registerEntityRenderer(SpiceFeature.WATER_BUFFALO_ENTITY, WaterBuffaloRenderer::new);
 			VnModClient.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
 			ForgeLikeBlockRenderLayers.register();
 		}

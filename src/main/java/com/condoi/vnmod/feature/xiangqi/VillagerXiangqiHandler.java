@@ -16,6 +16,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -102,7 +103,7 @@ public final class VillagerXiangqiHandler {
             session.cooldownTicks--;
             return;
         }
-        if ((villager.getId() + level.getGameTime()) % 20 != 0) return;
+        if ((villager.getId() + level.getGameTime()) % 25 != 0 || !level.hasNearbyAlivePlayer(villager.getX(), villager.getY(), villager.getZ(), 56.0)) return;
 
         List<BlockPos> boards = XiangqiBoardRegistry.findNearbyBoards(level, villager.blockPosition(), BOARD_SEARCH_RADIUS);
         if (boards.isEmpty()) {
@@ -121,7 +122,16 @@ public final class VillagerXiangqiHandler {
             if (!be.hasOpenAiSlot()) continue;
 
             boolean hasWaitingHuman = be.hasHumanPlayer() || hasNearbyPlayer(level, boardPos, 4.5);
-            if (!hasWaitingHuman && villager.getRandom().nextFloat() > 0.65f) continue;
+            //? if >=26.1 {
+            long clockTime = level.getOverworldClockTime();
+            //?} else {
+            /*long clockTime = level.getDayTime();
+            *///?}
+            long tod = Math.floorMod(clockTime, 24000L);
+            boolean isNoonPeak = tod >= 4500L && tod < 8500L;
+            boolean isAfternoon = tod >= 8500L && tod <= 13800L;
+            float chessChance = isNoonPeak ? 0.75f : (isAfternoon ? 0.35f : 0.10f);
+            if (!hasWaitingHuman && villager.getRandom().nextFloat() > chessChance) continue;
 
             BlockPos freeStool = findFreeStoolNearBoard(level, boardPos, now);
             session.phase = Phase.WALKING_TO_BOARD;

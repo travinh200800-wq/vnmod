@@ -5,7 +5,10 @@ import com.condoi.vnmod.VnMod;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
+import com.condoi.vnmod.feature.spice.entity.ShrimpEntity;
+import com.condoi.vnmod.feature.spice.entity.WaterBuffaloEntity;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.spice.block.KitchenJarBlock;
 import com.condoi.vnmod.feature.tobacco.block.BambooPipeBlock;
@@ -43,6 +46,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -74,6 +78,7 @@ public final class NeoForgeModEntrypoint implements VnModPlatform {
 		modEventBus.addListener(this::onRegister);
 		modEventBus.addListener(this::onCommonSetup);
 		modEventBus.addListener(this::onRegisterPayloads);
+		modEventBus.addListener(this::onEntityAttributes);
 	}
 
 	private void onRegister(RegisterEvent event) {
@@ -94,6 +99,11 @@ public final class NeoForgeModEntrypoint implements VnModPlatform {
 		} else if (key.equals(Registries.CREATIVE_MODE_TAB)) {
 			event.register(Registries.CREATIVE_MODE_TAB, helper -> pendingTabs.forEach(helper::register));
 		}
+	}
+
+	private void onEntityAttributes(EntityAttributeCreationEvent event) {
+		event.put(SpiceFeature.SHRIMP_ENTITY, ShrimpEntity.createAttributes().build());
+		event.put(SpiceFeature.WATER_BUFFALO_ENTITY, WaterBuffaloEntity.createAttributes().build());
 	}
 
 	private void onCommonSetup(FMLCommonSetupEvent event) {

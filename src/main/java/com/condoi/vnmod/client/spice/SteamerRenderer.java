@@ -35,6 +35,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
  */
 //? if >=1.21.9 {
 public class SteamerRenderer implements BlockEntityRenderer<SteamerBlockEntity, SteamerRenderer.State> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final float SCALE = 0.36f;
 	public static final float RACK_Y = 0.14f;
 	public static final float[][] SLOTS = {
@@ -101,6 +106,11 @@ public class SteamerRenderer implements BlockEntityRenderer<SteamerBlockEntity, 
 }
 //?} else if >=1.21.5 {
 /*public class SteamerRenderer implements BlockEntityRenderer<SteamerBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final float SCALE = 0.36f;
 	public static final float RACK_Y = 0.14f;
 	public static final float[][] SLOTS = {
@@ -130,6 +140,11 @@ public class SteamerRenderer implements BlockEntityRenderer<SteamerBlockEntity, 
 }
 *///?} else {
 /*public class SteamerRenderer implements BlockEntityRenderer<SteamerBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final float SCALE = 0.36f;
 	public static final float RACK_Y = 0.14f;
 	public static final float[][] SLOTS = {

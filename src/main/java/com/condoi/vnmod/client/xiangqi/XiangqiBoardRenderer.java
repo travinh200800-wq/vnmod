@@ -37,6 +37,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 
 //? if >=1.21.9 {
 public class XiangqiBoardRenderer implements BlockEntityRenderer<XiangqiBoardBlockEntity, XiangqiBoardRenderer.XiangqiRenderState> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
     private static final Identifier PIECES_TEX = Identifier.fromNamespaceAndPath(VnMod.MOD_ID, "textures/block/xiangqi_pieces.png");
 
     public XiangqiBoardRenderer(BlockEntityRendererProvider.Context context) {}
@@ -86,6 +91,11 @@ public class XiangqiBoardRenderer implements BlockEntityRenderer<XiangqiBoardBlo
     }
 //?} else {
 /*public class XiangqiBoardRenderer implements BlockEntityRenderer<XiangqiBoardBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	private static final Identifier PIECES_TEX = Identifier.fromNamespaceAndPath(VnMod.MOD_ID, "textures/block/xiangqi_pieces.png");
 
 	public XiangqiBoardRenderer(BlockEntityRendererProvider.Context context) {}

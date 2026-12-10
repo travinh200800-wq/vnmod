@@ -34,6 +34,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
  */
 //? if >=1.21.9 {
 public class FryingPanRenderer implements BlockEntityRenderer<FryingPanBlockEntity, FryingPanRenderer.State> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final float SCALE = 0.34f;
 	public static final float[][] SLOTS = {
 			{ 0.38f, 0.11f, 0.38f,  15.0f },
@@ -99,6 +104,11 @@ public class FryingPanRenderer implements BlockEntityRenderer<FryingPanBlockEnti
 }
 //?} else if >=1.21.5 {
 /*public class FryingPanRenderer implements BlockEntityRenderer<FryingPanBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final float SCALE = 0.34f;
 	public static final float[][] SLOTS = {
 			{ 0.38f, 0.11f, 0.38f,  15.0f },
@@ -127,6 +137,11 @@ public class FryingPanRenderer implements BlockEntityRenderer<FryingPanBlockEnti
 }
 *///?} else {
 /*public class FryingPanRenderer implements BlockEntityRenderer<FryingPanBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public static final float SCALE = 0.34f;
 	public static final float[][] SLOTS = {
 			{ 0.38f, 0.11f, 0.38f,  15.0f },

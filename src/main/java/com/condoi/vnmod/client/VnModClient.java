@@ -10,6 +10,7 @@ import com.condoi.vnmod.client.spice.CuttingBoardRenderer;
 import com.condoi.vnmod.client.spice.FryingPanRenderer;
 import com.condoi.vnmod.client.spice.FirewoodPileRenderer;
 import com.condoi.vnmod.client.spice.CharcoalGrillRenderer;
+import com.condoi.vnmod.client.spice.SmokingRackRenderer;
 import com.condoi.vnmod.client.spice.SteamerRenderer;
 import com.condoi.vnmod.client.xiangqi.XiangqiBoardRenderer;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
@@ -66,16 +67,21 @@ public final class VnModClient {
 		registrar.register(SpiceFeature.FRYING_PAN_BE, FryingPanRenderer::new);
 		registrar.register(SpiceFeature.CUTTING_BOARD_BE, CuttingBoardRenderer::new);
 		registrar.register(SpiceFeature.CHARCOAL_GRILL_BE, CharcoalGrillRenderer::new);
+		registrar.register(SpiceFeature.SMOKING_RACK_BE, SmokingRackRenderer::new);
 		registrar.register(SpiceFeature.STEAMER_BE, SteamerRenderer::new);
 	}
 
-	public static boolean hasControlDown() {
+	public static boolean isKeyDown(int key) {
 		//? if >=26.3 {
-		return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL);
+		return InputConstants.isKeyDown(key);
 		//?} else if >=1.21.9 {
-		/*return InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), InputConstants.KEY_LCONTROL);
+		/*return InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), key);
 		*///?} else {
-		/*return InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), InputConstants.KEY_LCONTROL);
+		/*return InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), key);
 		*///?}
+	}
+
+	public static boolean hasControlDown() {
+		return isKeyDown(InputConstants.KEY_LCONTROL);
 	}
 }

@@ -128,12 +128,12 @@ public class MeatloafBowlBlock extends Block implements EntityBlock {
 		}
 		if (!level.isClientSide()) {
 			if (state.getValue(MIXED)) {
-				// Collect 2x Chả Trứng Sống and leave the clean bowl ready for reuse!
-				be.clearAll();
-				ModRegistry.giveItem(player, new ItemStack(SpiceFeature.RAW_EGG_MEATLOAF, 2));
+				boolean isBuffalo = be.getMode() == MeatloafBowlBlockEntity.MODE_BUFFALO_MARINADE;
+				ModRegistry.giveItem(player, be.collectOutput());
 				level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.8f, 1.1f);
 				if (player instanceof ServerPlayer sp) {
-					sp.sendSystemMessage(Component.translatable("message.vnmod.meatloaf_bowl.collected"), true);
+					sp.sendSystemMessage(Component.translatable(
+							isBuffalo ? "message.vnmod.meatloaf_bowl.collected_buffalo" : "message.vnmod.meatloaf_bowl.collected"), true);
 				}
 			} else if (be.isComplete()) {
 				// Beat & mix all 5 ingredients evenly!

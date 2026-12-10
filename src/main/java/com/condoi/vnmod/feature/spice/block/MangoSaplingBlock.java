@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -41,7 +42,18 @@ public class MangoSaplingBlock extends Block {
 	@Override
 	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
 		BlockState below = level.getBlockState(pos.below());
-		return below.is(BlockTags.DIRT) || below.is(Blocks.FARMLAND);
+		return below.is(BlockTags.DIRT)
+				|| below.is(Blocks.GRASS_BLOCK)
+				|| below.is(Blocks.DIRT)
+				|| below.is(Blocks.COARSE_DIRT)
+				|| below.is(Blocks.PODZOL)
+				|| below.is(Blocks.ROOTED_DIRT)
+				|| below.is(Blocks.MYCELIUM)
+				|| below.is(Blocks.MUD)
+				|| below.is(Blocks.MUDDY_MANGROVE_ROOTS)
+				|| below.is(Blocks.MOSS_BLOCK)
+				|| below.is(Blocks.FARMLAND)
+				|| below.is(Blocks.CLAY);
 	}
 
 	@Override
@@ -96,7 +108,7 @@ public class MangoSaplingBlock extends Block {
 		BlockState logY = SpiceFeature.MANGO_LOG.defaultBlockState();
 		BlockState logX = logY.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
 		BlockState logZ = logY.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
-		BlockState leaves = SpiceFeature.MANGO_LEAVES.defaultBlockState();
+		BlockState leaves = SpiceFeature.MANGO_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 2);
 
 		// 1. Sturdy main trunk
 		for (int y = 0; y < trunkH; y++) {
@@ -134,7 +146,7 @@ public class MangoSaplingBlock extends Block {
 					if (level.getBlockState(leafPos).is(SpiceFeature.MANGO_LEAVES)
 							&& level.getBlockState(hangPos).isAir()
 							&& level.getBlockState(hangPos.below()).isAir()
-							&& random.nextInt(6) == 0) {
+							&& random.nextInt(10) == 0) {
 						int age = 1 + random.nextInt(2);
 						level.setBlock(hangPos, SpiceFeature.MANGO_FRUIT.defaultBlockState().setValue(MangoFruitBlock.AGE, age), Block.UPDATE_ALL);
 					}

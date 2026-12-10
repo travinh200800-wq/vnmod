@@ -1,0 +1,344 @@
+{
+  "credit": "VN Mod - Botanical 3D Baby Banana Shoot",
+  "textures": {
+    "particle": "vnmod:block/banana_frond_cutout",
+    "frond": "vnmod:block/banana_frond_cutout",
+    "stem": "vnmod:block/banana_stem",
+    "trunk": "vnmod:block/banana_trunk"
+  },
+  "elements": [
+    {
+      "name": "baby_stem",
+      "from": [
+        6.6,
+        0,
+        6.6
+      ],
+      "to": [
+        9.4,
+        5.5,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#trunk"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#trunk"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#trunk"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#trunk"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#trunk"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#trunk"
+        }
+      }
+    },
+    {
+      "name": "baby_heart",
+      "from": [
+        7.4,
+        5.0,
+        7.4
+      ],
+      "to": [
+        8.6,
+        10.5,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "name": "sap_n",
+      "shade": false,
+      "from": [
+        4.2,
+        5.8,
+        -0.5
+      ],
+      "to": [
+        11.8,
+        5.8,
+        8.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frond"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frond"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          5.8,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    },
+    {
+      "name": "sap_s",
+      "shade": false,
+      "from": [
+        4.2,
+        5.8,
+        8.0
+      ],
+      "to": [
+        11.8,
+        5.8,
+        16.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#frond"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#frond"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          5.8,
+          8
+        ],
+        "axis": "x",
+        "angle": -45
+      }
+    },
+    {
+      "name": "sap_e",
+      "shade": false,
+      "from": [
+        8.0,
+        6.4,
+        4.2
+      ],
+      "to": [
+        16.5,
+        6.4,
+        11.8
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frond",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frond",
+          "rotation": 90
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.4,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "sap_w",
+      "shade": false,
+      "from": [
+        -0.5,
+        6.4,
+        4.2
+      ],
+      "to": [
+        8.0,
+        6.4,
+        11.8
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frond",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frond",
+          "rotation": 270
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.4,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  }
+}

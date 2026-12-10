@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vnmod:block/smoking_rack"
+    },
+    "facing=east": {
+      "model": "vnmod:block/smoking_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vnmod:block/smoking_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vnmod:block/smoking_rack",
+      "y": 270
+    }
+  }
+}

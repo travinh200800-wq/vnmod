@@ -1,5 +1,6 @@
 package com.condoi.vnmod.mixin;
 
+import com.condoi.vnmod.feature.trader.VillagerBuffaloSummonHandler;
 import com.condoi.vnmod.feature.trader.VillagerTeaSocialHandler;
 import com.condoi.vnmod.feature.xiangqi.VillagerXiangqiHandler;
 import net.minecraft.server.level.ServerLevel;
@@ -22,6 +23,7 @@ public abstract class VillagerMixin {
 		Villager villager = (Villager) (Object) this;
 		VillagerTeaSocialHandler.tickVillager(villager, level);
 		VillagerXiangqiHandler.tickVillager(villager, level);
+		VillagerBuffaloSummonHandler.tickVillager(villager, level);
 	}
 	//?} else {
 	/*@Inject(method = "customServerAiStep", at = @At("TAIL"))
@@ -30,6 +32,8 @@ public abstract class VillagerMixin {
 		if (villager.level() instanceof ServerLevel level) {
 			VillagerTeaSocialHandler.tickVillager(villager, level);
 			VillagerXiangqiHandler.tickVillager(villager, level);
+			VillagerBuffaloSummonHandler.tickVillager(villager, level);
+		VillagerBuffaloSummonHandler.tickVillager(villager, level);
 		}
 	}
 	*///?}
@@ -48,5 +52,6 @@ public abstract class VillagerMixin {
 		Villager villager = (Villager) (Object) this;
 		VillagerTeaSocialHandler.endSession(villager);
 		VillagerXiangqiHandler.endSession(villager);
+		VillagerBuffaloSummonHandler.cleanup(villager);
 	}
 }

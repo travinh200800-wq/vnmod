@@ -68,7 +68,7 @@ public class MangoFruitBlock extends Block implements EntityBlock {
 			return;
 		}
 		int age = state.getValue(AGE);
-		if (age < 2 && random.nextInt(4) == 0) {
+		if (age < 2 && random.nextInt(8) == 0) {
 			level.setBlock(pos, state.setValue(AGE, age + 1), Block.UPDATE_ALL);
 		}
 	}

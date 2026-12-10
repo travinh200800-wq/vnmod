@@ -131,7 +131,6 @@ public final class VnModJeiPlugin implements IModPlugin {
 		addInfo(registration, "vnmod:black_bean", "jei.vnmod.info.beans_peanuts");
 		addInfo(registration, "vnmod:peanut", "jei.vnmod.info.beans_peanuts");
 		addInfo(registration, "vnmod:arrowroot", "jei.vnmod.info.arrowroot");
-		addInfo(registration, "vnmod:arrowroot_seeds", "jei.vnmod.info.arrowroot");
 		addInfo(registration, "vnmod:white_sweet_potato", "jei.vnmod.info.sweet_potato");
 		addInfo(registration, "vnmod:yellow_sweet_potato", "jei.vnmod.info.sweet_potato");
 		addInfo(registration, "vnmod:purple_sweet_potato", "jei.vnmod.info.sweet_potato");

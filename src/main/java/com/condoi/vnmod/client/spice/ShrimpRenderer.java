@@ -36,6 +36,8 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
  */
 //? if >=1.21.9 {
 public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.State> {
+	private static ItemStack cachedShrimpStack;
+	private static ItemStack getShrimpStack() { return cachedShrimpStack != null ? cachedShrimpStack : (cachedShrimpStack = new ItemStack(SpiceFeature.RAW_SHRIMP)); }
 	private final ItemModelResolver itemModelResolver;
 
 	public ShrimpRenderer(EntityRendererProvider.Context context) {
@@ -58,7 +60,7 @@ public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.
 		state.baby = entity.isShrimpBaby();
 		itemModelResolver.updateForTopItem(
 				state.model,
-				new ItemStack(SpiceFeature.RAW_SHRIMP),
+				getShrimpStack(),
 				ItemDisplayContext.NONE,
 				entity.level(),
 				entity,
@@ -94,6 +96,8 @@ public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.
 }
 //?} else if >=1.21.2 {
 /*public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.State> {
+	private static ItemStack cachedShrimpStack;
+	private static ItemStack getShrimpStack() { return cachedShrimpStack != null ? cachedShrimpStack : (cachedShrimpStack = new ItemStack(SpiceFeature.RAW_SHRIMP)); }
 	public ShrimpRenderer(EntityRendererProvider.Context context) {
 		super(context);
 		this.shadowRadius = 0.22f;
@@ -129,7 +133,7 @@ public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.
 		poseStack.scale(sc, sc, sc);
 		Minecraft mc = Minecraft.getInstance();
 		mc.getItemRenderer().renderStatic(
-				new ItemStack(SpiceFeature.RAW_SHRIMP), ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY,
+				getShrimpStack(), ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY,
 				poseStack, bufferSource, mc.level, state.entityId);
 		poseStack.popPose();
 	}
@@ -144,6 +148,8 @@ public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.
 }
 *///?} else {
 /*public class ShrimpRenderer extends EntityRenderer<ShrimpEntity> {
+	private static ItemStack cachedShrimpStack;
+	private static ItemStack getShrimpStack() { return cachedShrimpStack != null ? cachedShrimpStack : (cachedShrimpStack = new ItemStack(SpiceFeature.RAW_SHRIMP)); }
 	public ShrimpRenderer(EntityRendererProvider.Context context) {
 		super(context);
 		this.shadowRadius = 0.22f;
@@ -170,7 +176,7 @@ public class ShrimpRenderer extends EntityRenderer<ShrimpEntity, ShrimpRenderer.
 		float sc = entity.isShrimpBaby() ? 0.48f : 0.85f;
 		poseStack.scale(sc, sc, sc);
 		Minecraft.getInstance().getItemRenderer().renderStatic(
-				new ItemStack(SpiceFeature.RAW_SHRIMP), ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY,
+				getShrimpStack(), ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY,
 				poseStack, bufferSource, entity.level(), entity.getId());
 		poseStack.popPose();
 	}

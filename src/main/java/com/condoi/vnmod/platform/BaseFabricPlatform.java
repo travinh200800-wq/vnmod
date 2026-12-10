@@ -4,9 +4,11 @@ package com.condoi.vnmod.platform;
 import com.condoi.vnmod.VnMod;
 import com.condoi.vnmod.client.VnModClient;
 import com.condoi.vnmod.client.spice.ShrimpRenderer;
+import com.condoi.vnmod.client.spice.WaterBuffaloRenderer;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
 import com.condoi.vnmod.feature.spice.entity.ShrimpEntity;
+import com.condoi.vnmod.feature.spice.entity.WaterBuffaloEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.MobCategory;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
@@ -64,6 +66,7 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 	public void onInitialize() {
 		VnMod.init(this);
 		FabricDefaultAttributeRegistry.register(SpiceFeature.SHRIMP_ENTITY, ShrimpEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SpiceFeature.WATER_BUFFALO_ENTITY, WaterBuffaloEntity.createAttributes());
 	}
 
 	@Override
@@ -156,7 +159,12 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 		var shrimpBiomes = BiomeSelectors.tag(BiomeTags.IS_RIVER)
 				.or(BiomeSelectors.tag(BiomeTags.IS_OCEAN))
 				.or(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.BEACH));
-		BiomeModifications.addSpawn(shrimpBiomes, MobCategory.WATER_AMBIENT, SpiceFeature.SHRIMP_ENTITY, 14, 3, 6);
+		BiomeModifications.addSpawn(shrimpBiomes, MobCategory.WATER_AMBIENT, SpiceFeature.SHRIMP_ENTITY, 8, 2, 4);
+		var buffaloBiomes = BiomeSelectors.includeByKey(
+						Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.MEADOW)
+				.or(BiomeSelectors.tag(BiomeTags.IS_RIVER))
+				.or(BiomeSelectors.tag(BiomeTags.IS_SAVANNA));
+		BiomeModifications.addSpawn(buffaloBiomes, MobCategory.CREATURE, SpiceFeature.WATER_BUFFALO_ENTITY, 12, 2, 4);
 	}
 
 	protected abstract void registerServerboundPayloads();
@@ -201,6 +209,7 @@ public abstract class BaseFabricPlatform implements ModInitializer, ClientModIni
 		FabricBlockRenderLayers.register();
 		EntityRendererRegistry.register(TeaSetFeature.SEAT_ENTITY, NoopRenderer::new);
 		EntityRendererRegistry.register(SpiceFeature.SHRIMP_ENTITY, ShrimpRenderer::new);
+		EntityRendererRegistry.register(SpiceFeature.WATER_BUFFALO_ENTITY, WaterBuffaloRenderer::new);
 		VnModClient.registerBlockEntityRenderers(BlockEntityRenderers::register);
 
 		ClientPreAttackCallback.EVENT.register((client, player, clickCount) -> {

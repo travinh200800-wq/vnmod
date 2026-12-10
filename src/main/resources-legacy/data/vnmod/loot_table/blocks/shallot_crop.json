@@ -26,7 +26,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:shallot_seeds"
+              "name": "vnmod:shallot"
             }
           ]
         }
@@ -58,35 +58,6 @@
             }
           ],
           "name": "vnmod:shallot"
-        }
-      ],
-      "rolls": 1
-    },
-    {
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "vnmod:shallot_crop",
-          "properties": {
-            "age": "4"
-          }
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:apply_bonus",
-              "enchantment": "minecraft:fortune",
-              "formula": "minecraft:binomial_with_bonus_count",
-              "parameters": {
-                "extra": 2,
-                "probability": 0.5
-              }
-            }
-          ],
-          "name": "vnmod:shallot_seeds"
         }
       ],
       "rolls": 1

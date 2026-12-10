@@ -30,6 +30,11 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverl
  */
 //? if >=1.21.9 {
 public class TeaTrayRenderer implements BlockEntityRenderer<TeaTrayBlockEntity, TeaTrayRenderState> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	//? if >=26.1 {
 	private final BlockModelResolver blockModelResolver;
 	//?}
@@ -76,6 +81,11 @@ public class TeaTrayRenderer implements BlockEntityRenderer<TeaTrayBlockEntity, 
 }
 //?} else if >=1.21.5 {
 /*public class TeaTrayRenderer implements BlockEntityRenderer<TeaTrayBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public TeaTrayRenderer(BlockEntityRendererProvider.Context context) {
 	}
 
@@ -94,6 +104,11 @@ public class TeaTrayRenderer implements BlockEntityRenderer<TeaTrayBlockEntity, 
 }
 *///?} else {
 /*public class TeaTrayRenderer implements BlockEntityRenderer<TeaTrayBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 28;
+	}
+
 	public TeaTrayRenderer(BlockEntityRendererProvider.Context context) {
 	}
 

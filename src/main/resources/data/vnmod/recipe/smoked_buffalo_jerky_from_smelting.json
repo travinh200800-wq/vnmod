@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.55,
+  "ingredient": "vnmod:marinated_buffalo_meat",
+  "result": {
+    "id": "vnmod:smoked_buffalo_jerky"
+  }
+}

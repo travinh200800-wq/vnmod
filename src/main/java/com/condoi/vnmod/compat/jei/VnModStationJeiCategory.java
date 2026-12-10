@@ -44,6 +44,7 @@ public final class VnModStationJeiCategory extends AbstractRecipeCategory<Statio
 	}
 
 	@Override
+	@SuppressWarnings("removal")
 	public void setRecipe(IRecipeLayoutBuilder builder, StationRecipe recipe, IFocusGroup focuses) {
 		List<List<ItemStack>> inputs = recipe.inputs();
 		if (inputs.size() <= 2) {

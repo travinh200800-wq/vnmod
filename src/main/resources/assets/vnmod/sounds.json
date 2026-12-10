@@ -1,0 +1,102 @@
+{
+  "entity.water_buffalo.ambient": {
+    "subtitle": "subtitles.vnmod.entity.water_buffalo.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/cow/say1",
+        "pitch": 0.58,
+        "volume": 1.15,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:mob/cow/say2",
+        "pitch": 0.62,
+        "volume": 1.15,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:mob/cow/say3",
+        "pitch": 0.56,
+        "volume": 1.15,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:mob/cow/say4",
+        "pitch": 0.6,
+        "volume": 1.15,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:mob/sniffer/idle1",
+        "pitch": 0.76,
+        "volume": 0.9,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:mob/sniffer/idle2",
+        "pitch": 0.74,
+        "volume": 0.9,
+        "weight": 1
+      }
+    ]
+  },
+  "entity.water_buffalo.hurt": {
+    "subtitle": "subtitles.vnmod.entity.water_buffalo.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/cow/hurt1",
+        "pitch": 0.58,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:mob/cow/hurt2",
+        "pitch": 0.62,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:mob/cow/hurt3",
+        "pitch": 0.56,
+        "volume": 1.2
+      }
+    ]
+  },
+  "entity.water_buffalo.death": {
+    "subtitle": "subtitles.vnmod.entity.water_buffalo.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/cow/hurt1",
+        "pitch": 0.48,
+        "volume": 1.25
+      },
+      {
+        "name": "minecraft:mob/cow/hurt2",
+        "pitch": 0.5,
+        "volume": 1.25
+      }
+    ]
+  },
+  "entity.water_buffalo.step": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/step1",
+        "pitch": 0.76,
+        "volume": 0.48
+      },
+      {
+        "name": "minecraft:mob/ravager/step2",
+        "pitch": 0.8,
+        "volume": 0.48
+      },
+      {
+        "name": "minecraft:mob/ravager/step3",
+        "pitch": 0.74,
+        "volume": 0.48
+      },
+      {
+        "name": "minecraft:mob/ravager/step4",
+        "pitch": 0.78,
+        "volume": 0.48
+      }
+    ]
+  }
+}

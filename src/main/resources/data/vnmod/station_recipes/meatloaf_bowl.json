@@ -26,6 +26,57 @@
         }
       ],
       "note": "jei.vnmod.note.meatloaf_bowl_mix"
+    },
+    {
+      "id": "marinate_buffalo_meat",
+      "inputs": [
+        {
+          "item": "vnmod:raw_buffalo_meat"
+        },
+        {
+          "item": "vnmod:chili_pepper"
+        },
+        {
+          "item": "vnmod:garlic"
+        },
+        {
+          "item": "vnmod:ginger"
+        },
+        {
+          "item": "vnmod:salt"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:marinated_buffalo_meat",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.meatloaf_bowl_buffalo"
+    },
+    {
+      "id": "marinate_buffalo_meat_chili_salt",
+      "inputs": [
+        {
+          "item": "vnmod:raw_buffalo_meat"
+        },
+        {
+          "item": "vnmod:chili_salt"
+        },
+        {
+          "item": "vnmod:garlic"
+        },
+        {
+          "item": "vnmod:ginger"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:marinated_buffalo_meat",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.meatloaf_bowl_buffalo"
     }
   ]
 }

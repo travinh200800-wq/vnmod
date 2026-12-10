@@ -27,7 +27,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:pink_pepper_seeds"
+              "name": "vnmod:pink_peppercorn"
             }
           ]
         }
@@ -59,24 +59,6 @@
             }
           ],
           "name": "vnmod:pink_peppercorn"
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "vnmod:pink_pepper_crop",
-          "properties": {
-            "age": "4"
-          }
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "vnmod:pink_pepper_seeds"
         }
       ]
     }

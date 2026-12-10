@@ -230,8 +230,10 @@ public class FirewoodPileBlockEntity extends BlockEntity {
 			if (next == PileStage.EMBERS_HIGH || next == PileStage.ASH) {
 				serverLevel.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.35f, 1.1f);
 			}
+			be.setChanged();
+		} else if (serverLevel.getGameTime() % 20L == 0L) {
+			be.setChanged();
 		}
-		be.setChanged();
 	}
 
 	private void cookBuriedPotatoes(ServerLevel level, BlockPos pos, int step) {

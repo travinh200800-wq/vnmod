@@ -3,6 +3,7 @@
 
 import com.condoi.vnmod.client.VnModClient;
 import com.condoi.vnmod.client.spice.ShrimpRenderer;
+import com.condoi.vnmod.client.spice.WaterBuffaloRenderer;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
 import net.minecraft.client.renderer.entity.NoopRenderer;
@@ -18,6 +19,7 @@ final class ForgeClientSupport {
 	static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
 		event.registerEntityRenderer(TeaSetFeature.SEAT_ENTITY, NoopRenderer::new);
 		event.registerEntityRenderer(SpiceFeature.SHRIMP_ENTITY, ShrimpRenderer::new);
+		event.registerEntityRenderer(SpiceFeature.WATER_BUFFALO_ENTITY, WaterBuffaloRenderer::new);
 		VnModClient.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
 	}
 

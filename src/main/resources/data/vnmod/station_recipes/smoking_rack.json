@@ -1,0 +1,19 @@
+{
+  "recipes": [
+    {
+      "id": "smoke_buffalo_jerky",
+      "inputs": [
+        {
+          "item": "vnmod:marinated_buffalo_meat"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:smoked_buffalo_jerky",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.smoking_rack"
+    }
+  ]
+}

@@ -46,6 +46,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
  */
 //? if >=1.21.9 {
 public class TeaCartRenderer implements BlockEntityRenderer<TeaCartBlockEntity, TeaCartRenderer.CartRenderState> {
+	@Override
+	public int getViewDistance() {
+		return 36;
+	}
+
 	private record CupPos(float dx, float dz) {
 	}
 
@@ -420,6 +425,11 @@ public class TeaCartRenderer implements BlockEntityRenderer<TeaCartBlockEntity, 
 }
 //?} else if >=1.21.5 {
 /*public class TeaCartRenderer implements BlockEntityRenderer<TeaCartBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 36;
+	}
+
 	public TeaCartRenderer(BlockEntityRendererProvider.Context context) {
 	}
 
@@ -438,6 +448,11 @@ public class TeaCartRenderer implements BlockEntityRenderer<TeaCartBlockEntity, 
 }
 *///?} else {
 /*public class TeaCartRenderer implements BlockEntityRenderer<TeaCartBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 36;
+	}
+
 	public TeaCartRenderer(BlockEntityRendererProvider.Context context) {
 	}
 

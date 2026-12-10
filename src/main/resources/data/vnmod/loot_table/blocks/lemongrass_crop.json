@@ -22,7 +22,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "vnmod:lemongrass_seeds"
+              "name": "vnmod:lemongrass"
             }
           ]
         }
@@ -75,31 +75,6 @@
             }
           },
           "name": "vnmod:lemongrass_leaf"
-        }
-      ],
-      "rolls": 1
-    },
-    {
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "vnmod:lemongrass_crop",
-        "state": {
-          "age": "4"
-        }
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:apply_bonus",
-            "enchantment": "minecraft:fortune",
-            "formula": "minecraft:binomial_with_bonus_count",
-            "parameters": {
-              "extra": 2,
-              "probability": 0.5
-            }
-          },
-          "name": "vnmod:lemongrass_seeds"
         }
       ],
       "rolls": 1

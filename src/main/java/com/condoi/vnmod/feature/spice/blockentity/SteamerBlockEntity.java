@@ -125,9 +125,12 @@ public class SteamerBlockEntity extends BlockEntity {
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState state, SteamerBlockEntity be) {
-		boolean steam = hasSteamSource(level, pos);
-		if (state.hasProperty(SteamerBlock.STEAMING) && state.getValue(SteamerBlock.STEAMING) != steam) {
-			level.setBlock(pos, state.setValue(SteamerBlock.STEAMING, steam), Block.UPDATE_ALL);
+		boolean steam = state.hasProperty(SteamerBlock.STEAMING) && state.getValue(SteamerBlock.STEAMING);
+		if (level.getGameTime() % 10L == 0L) {
+			steam = hasSteamSource(level, pos);
+			if (state.hasProperty(SteamerBlock.STEAMING) && state.getValue(SteamerBlock.STEAMING) != steam) {
+				level.setBlock(pos, state.setValue(SteamerBlock.STEAMING, steam), Block.UPDATE_ALL);
+			}
 		}
 		if (!steam) return;
 
@@ -154,7 +157,7 @@ public class SteamerBlockEntity extends BlockEntity {
 		}
 		if (dirty) {
 			be.sync();
-		} else {
+		} else if (level.getGameTime() % 20L == 0L) {
 			be.setChanged();
 		}
 	}

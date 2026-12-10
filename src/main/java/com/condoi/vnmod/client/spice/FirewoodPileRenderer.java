@@ -35,6 +35,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
  */
 //? if >=1.21.9 {
 public class FirewoodPileRenderer implements BlockEntityRenderer<FirewoodPileBlockEntity, FirewoodPileRenderer.State> {
+	@Override
+	public int getViewDistance() {
+		return 36;
+	}
+
 	private static final float SCALE = 0.44f;
 	private static final float[][] SLOTS = {
 			{ 0.36f, 0.17f, 0.38f,  25.0f },
@@ -105,6 +110,11 @@ public class FirewoodPileRenderer implements BlockEntityRenderer<FirewoodPileBlo
 }
 //?} else if >=1.21.5 {
 /*public class FirewoodPileRenderer implements BlockEntityRenderer<FirewoodPileBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 36;
+	}
+
 	private static final float SCALE = 0.44f;
 	private static final float[][] SLOTS = {
 			{ 0.36f, 0.17f, 0.38f,  25.0f },
@@ -133,6 +143,11 @@ public class FirewoodPileRenderer implements BlockEntityRenderer<FirewoodPileBlo
 }
 *///?} else {
 /*public class FirewoodPileRenderer implements BlockEntityRenderer<FirewoodPileBlockEntity> {
+	@Override
+	public int getViewDistance() {
+		return 36;
+	}
+
 	private static final float SCALE = 0.44f;
 	private static final float[][] SLOTS = {
 			{ 0.36f, 0.17f, 0.38f,  25.0f },

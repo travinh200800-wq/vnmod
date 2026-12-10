@@ -5,7 +5,10 @@ import com.condoi.vnmod.VnMod;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.core.VnModLootModifiers;
 import com.condoi.vnmod.core.VnModWorldgen;
+import com.condoi.vnmod.feature.spice.SpiceFeature;
 import com.condoi.vnmod.feature.spice.WildSpiceSpawner;
+import com.condoi.vnmod.feature.spice.entity.ShrimpEntity;
+import com.condoi.vnmod.feature.spice.entity.WaterBuffaloEntity;
 import com.condoi.vnmod.feature.spice.block.FirewoodPileBlock;
 import com.condoi.vnmod.feature.spice.block.KitchenJarBlock;
 import com.condoi.vnmod.feature.tobacco.block.BambooPipeBlock;
@@ -37,6 +40,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.LootTableLoadEvent;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
@@ -90,6 +94,7 @@ public final class ForgeModEntrypoint implements VnModPlatform {
 		BusGroup modBus = context.getModBusGroup();
 		RegisterEvent.getBus(modBus).addListener(this::onRegister);
 		FMLCommonSetupEvent.getBus(modBus).addListener(this::onCommonSetup);
+		EntityAttributeCreationEvent.getBus(modBus).addListener(this::onEntityAttributes);
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			ForgeClientEvents.register(modBus);
 		}
@@ -113,6 +118,11 @@ public final class ForgeModEntrypoint implements VnModPlatform {
 		} else if (key.equals(Registries.CREATIVE_MODE_TAB)) {
 			event.register(Registries.CREATIVE_MODE_TAB, helper -> pendingTabs.forEach(helper::register));
 		}
+	}
+
+	private void onEntityAttributes(EntityAttributeCreationEvent event) {
+		event.put(SpiceFeature.SHRIMP_ENTITY, ShrimpEntity.createAttributes().build());
+		event.put(SpiceFeature.WATER_BUFFALO_ENTITY, WaterBuffaloEntity.createAttributes().build());
 	}
 
 	private void onCommonSetup(FMLCommonSetupEvent event) {

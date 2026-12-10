@@ -24,6 +24,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -78,7 +79,7 @@ public final class VillagerTeaSocialHandler {
 		boolean returnEmptyCup = false;
 		int phaseTicks = 0;
 		int waitWarmupTicks = 0;
-		int cooldownTicks = 100;
+		int cooldownTicks = 220;
 		boolean canPaySmokeTip = false;
 		ItemStack savedMainHand = ItemStack.EMPTY;
 		boolean holdingProp = false;
@@ -114,8 +115,8 @@ public final class VillagerTeaSocialHandler {
 		/*long clockTime = level.getDayTime();
 		*///?}
 		long timeOfDay = Math.floorMod(clockTime, 24000L);
-		boolean activeSocialHours = timeOfDay >= 400L && timeOfDay <= 14600L;
-		boolean peakEvening = timeOfDay >= 9000L && timeOfDay <= 14600L;
+		boolean activeSocialHours = timeOfDay >= 500L && timeOfDay <= 14400L;
+		boolean peakEvening = timeOfDay >= 8500L && timeOfDay <= 14400L;
 
 		if (villager.isSleeping()
 				|| villager.getTradingPlayer() != null
@@ -149,8 +150,8 @@ public final class VillagerTeaSocialHandler {
 			session.cooldownTicks--;
 			return;
 		}
-		int interval = peakEvening ? 25 : 40;
-		if ((villager.getId() + level.getGameTime()) % interval != 0) {
+		int interval = peakEvening ? 28 : 65;
+		if ((villager.getId() + level.getGameTime()) % interval != 0 || !level.hasNearbyAlivePlayer(villager.getX(), villager.getY(), villager.getZ(), 56.0)) {
 			return;
 		}
 
@@ -172,7 +173,13 @@ public final class VillagerTeaSocialHandler {
 		sortedAnchors.sort((a, b) -> Double.compare(a.distSqr(villager.blockPosition()), b.distSqr(villager.blockPosition())));
 
 		for (BlockPos anchorPos : sortedAnchors) {
-			float chance = peakEvening ? 0.88f : 0.38f;
+			//? if >=26.1 {
+			long todNow = Math.floorMod(level.getOverworldClockTime(), 24000L);
+			//?} else {
+			/*long todNow = Math.floorMod(level.getDayTime(), 24000L);
+			*///?}
+			boolean isNoon = todNow >= 4500L && todNow < 8500L;
+			float chance = peakEvening ? 0.85f : (isNoon ? 0.26f : 0.12f);
 			if (villager.getRandom().nextFloat() > chance) {
 				continue;
 			}
@@ -461,7 +468,7 @@ public final class VillagerTeaSocialHandler {
 		}
 
 		// 5. Tea Cart showcase or chest — ONLY when this stool is actually seated right by the cart (<= 4 blocks)
-		for (BlockPos pos : BlockPos.betweenClosed(stoolPos.offset(-4, -1, -4), stoolPos.offset(4, 1, 4))) {
+		for (BlockPos pos : BlockPos.betweenClosed(stoolPos.offset(-3, -1, -3), stoolPos.offset(3, 1, 3))) {
 			BlockState state = level.getBlockState(pos);
 			if (!state.is(TeaSetFeature.TEA_CART)) {
 				continue;
@@ -550,7 +557,7 @@ public final class VillagerTeaSocialHandler {
 		double bestDist = Double.MAX_VALUE;
 		boolean jarOnTable = false;
 
-		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-10, -2, -10), origin.offset(10, 2, 10))) {
+		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-5, -1, -5), origin.offset(5, 2, 5))) {
 			var be = level.getBlockEntity(pos);
 			if (be instanceof TobaccoJarBlockEntity jar && !jar.isEmpty()) {
 				double d = pos.distSqr(origin);
@@ -639,7 +646,7 @@ public final class VillagerTeaSocialHandler {
 	}
 
 	private static boolean consumeNearbySunflowerSeed(ServerLevel level, BlockPos stoolPos, BlockPos anchorPos) {
-		for (BlockPos pos : BlockPos.betweenClosed(stoolPos.offset(-4, -1, -4), stoolPos.offset(4, 1, 4))) {
+		for (BlockPos pos : BlockPos.betweenClosed(stoolPos.offset(-3, -1, -3), stoolPos.offset(3, 1, 3))) {
 			var be = level.getBlockEntity(pos);
 			if (be instanceof PlateBlockEntity plate && plate.tryEatOne()) {
 				return true;
@@ -649,7 +656,7 @@ public final class VillagerTeaSocialHandler {
 			}
 		}
 		if (anchorPos != null) {
-			for (BlockPos pos : BlockPos.betweenClosed(anchorPos.offset(-4, -1, -4), anchorPos.offset(4, 1, 4))) {
+			for (BlockPos pos : BlockPos.betweenClosed(anchorPos.offset(-3, -1, -3), anchorPos.offset(3, 1, 3))) {
 				var be = level.getBlockEntity(pos);
 				if (be instanceof PlateBlockEntity plate && plate.tryEatOne()) {
 					return true;

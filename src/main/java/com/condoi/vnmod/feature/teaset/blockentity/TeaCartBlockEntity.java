@@ -565,7 +565,7 @@ public class TeaCartBlockEntity extends BlockEntity implements Container, MenuPr
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState state, TeaCartBlockEntity cart) {
-		if (level instanceof ServerLevel serverLevel && level.getGameTime() % 20 == 0) {
+		if (level instanceof ServerLevel serverLevel && level.getGameTime() % 200 == 0) {
 			TeaStallRegistry.trackCart(serverLevel, pos);
 		}
 		if (cart.stoveMode == StoveMode.POT && level instanceof ServerLevel serverLevel) {
