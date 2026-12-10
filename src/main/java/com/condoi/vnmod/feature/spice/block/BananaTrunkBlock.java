@@ -1,5 +1,5 @@
 package com.condoi.vnmod.feature.spice.block;
-
+import net.minecraft.server.level.ServerPlayer;
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
 import net.minecraft.core.BlockPos;
@@ -41,9 +41,15 @@ public class BananaTrunkBlock extends RotatedPillarBlock {
 		return SHAPE_Y;
 	}
 
+	//? if >=26.3 {
 	@Override
+	public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack tool) {
+		super.playerDestroy(level, player, pos, state, blockEntity, tool);
+		//?} else {
+	/*@Override
 	public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack tool) {
 		super.playerDestroy(level, player, pos, state, blockEntity, tool);
+	*///?}
 		if (!level.isClientSide() && !ModRegistry.isCreative(player) && BananaLeavesBlock.hasSilkTouch(level, tool)) {
 			Block.popResource(level, pos, new ItemStack(SpiceFeature.BANANA_TRUNK_ITEM, 1));
 		}
