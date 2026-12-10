@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "vnmod:block/pandan_plant_0"
+    },
+    "age=1": {
+      "model": "vnmod:block/pandan_plant_1"
+    },
+    "age=2": {
+      "model": "vnmod:block/pandan_plant_2"
+    }
+  }
+}

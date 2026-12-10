@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "vnmod:mango_sapling"
+    "vnmod:mango_sapling",
+    "vnmod:coconut_sapling"
   ]
 }

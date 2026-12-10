@@ -23,6 +23,9 @@
     },
     "contents=shrimp_chili_salt": {
       "model": "vnmod:block/shrimp_chili_salt_jar"
+    },
+    "contents=coconut_milk": {
+      "model": "vnmod:block/coconut_milk_jar"
     }
   }
 }

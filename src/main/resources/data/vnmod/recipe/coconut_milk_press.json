@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "PBP",
+    "PPP"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "B": "minecraft:bowl",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "vnmod:coconut_milk_press",
+    "count": 1
+  }
+}

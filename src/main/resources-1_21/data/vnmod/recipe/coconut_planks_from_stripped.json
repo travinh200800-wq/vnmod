@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "vnmod:stripped_coconut_log"
+    }
+  ],
+  "result": {
+    "id": "vnmod:coconut_planks",
+    "count": 4
+  }
+}

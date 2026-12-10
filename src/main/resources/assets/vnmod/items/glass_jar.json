@@ -52,6 +52,13 @@
           "type": "minecraft:model",
           "model": "vnmod:block/shrimp_chili_salt_jar"
         }
+      },
+      {
+        "when": "coconut_milk",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vnmod:block/coconut_milk_jar"
+        }
       }
     ],
     "fallback": {

@@ -3,6 +3,14 @@
   "values": [
     "vnmod:mango_leaves",
     "vnmod:banana_leaves",
-    "vnmod:banana_trunk"
+    "vnmod:banana_trunk",
+    "vnmod:coconut_leaves",
+    "vnmod:coconut_leaf_block",
+    "vnmod:coconut_leaf_slab",
+    "vnmod:coconut_leaf_stairs",
+    "vnmod:coconut_leaf_fence",
+    "vnmod:coconut_leaf_fence_gate",
+    "vnmod:coconut_leaf_door",
+    "vnmod:coconut_leaf_trapdoor"
   ]
 }

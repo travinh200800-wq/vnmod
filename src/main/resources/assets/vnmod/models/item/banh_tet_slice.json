@@ -1,0 +1,388 @@
+{
+  "textures": {
+    "particle": "vnmod:block/banh_tet_pandan_rice",
+    "leaf": "vnmod:block/banh_tet_leaf_cooked",
+    "rice": "vnmod:block/banh_tet_pandan_rice",
+    "bean": "vnmod:block/banh_tet_bean",
+    "meat": "vnmod:block/banh_tet_meat"
+  },
+  "elements": [
+    {
+      "from": [
+        7.1,
+        4.9,
+        6.1
+      ],
+      "to": [
+        8.9,
+        5.6,
+        9.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        },
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        7.1,
+        5.6,
+        5.3
+      ],
+      "to": [
+        8.9,
+        6.6,
+        10.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        },
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        7.1,
+        6.6,
+        4.8
+      ],
+      "to": [
+        8.9,
+        9.4,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        },
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        7.1,
+        9.4,
+        5.3
+      ],
+      "to": [
+        8.9,
+        10.4,
+        10.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        },
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        7.1,
+        10.4,
+        6.1
+      ],
+      "to": [
+        8.9,
+        11.1,
+        9.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        },
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        7.04,
+        5.35,
+        6.15
+      ],
+      "to": [
+        8.96,
+        6.2,
+        9.85
+      ],
+      "faces": {
+        "east": {
+          "texture": "#rice"
+        },
+        "west": {
+          "texture": "#rice"
+        }
+      }
+    },
+    {
+      "from": [
+        7.04,
+        6.2,
+        5.35
+      ],
+      "to": [
+        8.96,
+        9.8,
+        10.65
+      ],
+      "faces": {
+        "east": {
+          "texture": "#rice"
+        },
+        "west": {
+          "texture": "#rice"
+        }
+      }
+    },
+    {
+      "from": [
+        7.04,
+        9.8,
+        6.15
+      ],
+      "to": [
+        8.96,
+        10.65,
+        9.85
+      ],
+      "faces": {
+        "east": {
+          "texture": "#rice"
+        },
+        "west": {
+          "texture": "#rice"
+        }
+      }
+    },
+    {
+      "from": [
+        6.98,
+        6.25,
+        6.75
+      ],
+      "to": [
+        9.02,
+        6.9,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "texture": "#bean"
+        },
+        "west": {
+          "texture": "#bean"
+        }
+      }
+    },
+    {
+      "from": [
+        6.98,
+        6.9,
+        6.2
+      ],
+      "to": [
+        9.02,
+        9.1,
+        9.8
+      ],
+      "faces": {
+        "east": {
+          "texture": "#bean"
+        },
+        "west": {
+          "texture": "#bean"
+        }
+      }
+    },
+    {
+      "from": [
+        6.98,
+        9.1,
+        6.75
+      ],
+      "to": [
+        9.02,
+        9.75,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "texture": "#bean"
+        },
+        "west": {
+          "texture": "#bean"
+        }
+      }
+    },
+    {
+      "from": [
+        6.92,
+        7.25,
+        7.25
+      ],
+      "to": [
+        9.08,
+        8.75,
+        8.75
+      ],
+      "faces": {
+        "east": {
+          "texture": "#meat"
+        },
+        "west": {
+          "texture": "#meat"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        62,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.55,
+        1.55,
+        1.55
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        70,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        1
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        70,
+        0
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    }
+  }
+}

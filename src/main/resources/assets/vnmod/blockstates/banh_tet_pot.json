@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "facing=north,lid=false,stage=empty": {
+      "model": "vnmod:block/banh_tet_pot_empty"
+    },
+    "facing=east,lid=false,stage=empty": {
+      "model": "vnmod:block/banh_tet_pot_empty",
+      "y": 90
+    },
+    "facing=south,lid=false,stage=empty": {
+      "model": "vnmod:block/banh_tet_pot_empty",
+      "y": 180
+    },
+    "facing=west,lid=false,stage=empty": {
+      "model": "vnmod:block/banh_tet_pot_empty",
+      "y": 270
+    },
+    "facing=north,lid=true,stage=empty": {
+      "model": "vnmod:block/banh_tet_pot_empty_lid"
+    },
+    "facing=east,lid=true,stage=empty": {
+      "model": "vnmod:block/banh_tet_pot_empty_lid",
+      "y": 90
+    },
+    "facing=south,lid=true,stage=empty": {
+      "model": "vnmod:block/banh_tet_pot_empty_lid",
+      "y": 180
+    },
+    "facing=west,lid=true,stage=empty": {
+      "model": "vnmod:block/banh_tet_pot_empty_lid",
+      "y": 270
+    },
+    "facing=north,lid=false,stage=loaded": {
+      "model": "vnmod:block/banh_tet_pot_loaded"
+    },
+    "facing=east,lid=false,stage=loaded": {
+      "model": "vnmod:block/banh_tet_pot_loaded",
+      "y": 90
+    },
+    "facing=south,lid=false,stage=loaded": {
+      "model": "vnmod:block/banh_tet_pot_loaded",
+      "y": 180
+    },
+    "facing=west,lid=false,stage=loaded": {
+      "model": "vnmod:block/banh_tet_pot_loaded",
+      "y": 270
+    },
+    "facing=north,lid=true,stage=loaded": {
+      "model": "vnmod:block/banh_tet_pot_loaded_lid"
+    },
+    "facing=east,lid=true,stage=loaded": {
+      "model": "vnmod:block/banh_tet_pot_loaded_lid",
+      "y": 90
+    },
+    "facing=south,lid=true,stage=loaded": {
+      "model": "vnmod:block/banh_tet_pot_loaded_lid",
+      "y": 180
+    },
+    "facing=west,lid=true,stage=loaded": {
+      "model": "vnmod:block/banh_tet_pot_loaded_lid",
+      "y": 270
+    },
+    "facing=north,lid=false,stage=water": {
+      "model": "vnmod:block/banh_tet_pot_water"
+    },
+    "facing=east,lid=false,stage=water": {
+      "model": "vnmod:block/banh_tet_pot_water",
+      "y": 90
+    },
+    "facing=south,lid=false,stage=water": {
+      "model": "vnmod:block/banh_tet_pot_water",
+      "y": 180
+    },
+    "facing=west,lid=false,stage=water": {
+      "model": "vnmod:block/banh_tet_pot_water",
+      "y": 270
+    },
+    "facing=north,lid=true,stage=water": {
+      "model": "vnmod:block/banh_tet_pot_water_lid"
+    },
+    "facing=east,lid=true,stage=water": {
+      "model": "vnmod:block/banh_tet_pot_water_lid",
+      "y": 90
+    },
+    "facing=south,lid=true,stage=water": {
+      "model": "vnmod:block/banh_tet_pot_water_lid",
+      "y": 180
+    },
+    "facing=west,lid=true,stage=water": {
+      "model": "vnmod:block/banh_tet_pot_water_lid",
+      "y": 270
+    },
+    "facing=north,lid=false,stage=boiling": {
+      "model": "vnmod:block/banh_tet_pot_boiling"
+    },
+    "facing=east,lid=false,stage=boiling": {
+      "model": "vnmod:block/banh_tet_pot_boiling",
+      "y": 90
+    },
+    "facing=south,lid=false,stage=boiling": {
+      "model": "vnmod:block/banh_tet_pot_boiling",
+      "y": 180
+    },
+    "facing=west,lid=false,stage=boiling": {
+      "model": "vnmod:block/banh_tet_pot_boiling",
+      "y": 270
+    },
+    "facing=north,lid=true,stage=boiling": {
+      "model": "vnmod:block/banh_tet_pot_boiling_lid"
+    },
+    "facing=east,lid=true,stage=boiling": {
+      "model": "vnmod:block/banh_tet_pot_boiling_lid",
+      "y": 90
+    },
+    "facing=south,lid=true,stage=boiling": {
+      "model": "vnmod:block/banh_tet_pot_boiling_lid",
+      "y": 180
+    },
+    "facing=west,lid=true,stage=boiling": {
+      "model": "vnmod:block/banh_tet_pot_boiling_lid",
+      "y": 270
+    },
+    "facing=north,lid=false,stage=done": {
+      "model": "vnmod:block/banh_tet_pot_done"
+    },
+    "facing=east,lid=false,stage=done": {
+      "model": "vnmod:block/banh_tet_pot_done",
+      "y": 90
+    },
+    "facing=south,lid=false,stage=done": {
+      "model": "vnmod:block/banh_tet_pot_done",
+      "y": 180
+    },
+    "facing=west,lid=false,stage=done": {
+      "model": "vnmod:block/banh_tet_pot_done",
+      "y": 270
+    },
+    "facing=north,lid=true,stage=done": {
+      "model": "vnmod:block/banh_tet_pot_done_lid"
+    },
+    "facing=east,lid=true,stage=done": {
+      "model": "vnmod:block/banh_tet_pot_done_lid",
+      "y": 90
+    },
+    "facing=south,lid=true,stage=done": {
+      "model": "vnmod:block/banh_tet_pot_done_lid",
+      "y": 180
+    },
+    "facing=west,lid=true,stage=done": {
+      "model": "vnmod:block/banh_tet_pot_done_lid",
+      "y": 270
+    }
+  }
+}

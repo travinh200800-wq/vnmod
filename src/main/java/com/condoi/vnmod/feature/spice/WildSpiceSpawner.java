@@ -5,6 +5,9 @@ import com.condoi.vnmod.core.block.PepperCropBlock;
 import com.condoi.vnmod.core.block.VnCropBlock;
 import com.condoi.vnmod.feature.spice.block.BananaBunchBlock;
 import com.condoi.vnmod.feature.spice.block.BananaSaplingBlock;
+import com.condoi.vnmod.feature.spice.block.CoconutFruitBlock;
+import com.condoi.vnmod.feature.spice.block.CoconutSaplingBlock;
+import com.condoi.vnmod.feature.spice.block.PandanPlantBlock;
 import com.condoi.vnmod.feature.spice.block.DongLeafPlantBlock;
 import com.condoi.vnmod.feature.spice.block.MangoFruitBlock;
 import com.condoi.vnmod.feature.spice.block.RiceCropBlock;
@@ -103,8 +106,14 @@ public final class WildSpiceSpawner {
 		if (SpiceFeature.BANANA_TRUNK != null && SpiceFeature.BANANA_LEAVES != null && SpiceFeature.BANANA_BUNCH != null) {
 			spawnWildBananaTree(level, chunk, random);
 		}
+		if (SpiceFeature.COCONUT_LOG != null && SpiceFeature.COCONUT_LEAVES != null && SpiceFeature.COCONUT_FRUIT != null) {
+			spawnWildCoconutTree(level, chunk, random);
+		}
 		if (SpiceFeature.DONG_LEAF_PLANT != null) {
 			spawnWildDongPatch(level, chunk, random);
+		}
+		if (SpiceFeature.PANDAN_PLANT != null) {
+			spawnWildPandanPatch(level, chunk, random);
 		}
 
 		// 5. Wild Wood Ear Mushrooms on tree trunks (~1 in 2 forested chunks)
@@ -476,7 +485,7 @@ public final class WildSpiceSpawner {
 	private static void spawnWildRicePatch(LevelChunk chunk, RandomSource random) {
 		int minX = chunk.getPos().getMinBlockX();
 		int minZ = chunk.getPos().getMinBlockZ();
-		BlockState ripeRice = SpiceFeature.RICE_CROP.defaultBlockState()
+		BlockState ripeRice = ((SpiceFeature.GLUTINOUS_RICE_CROP != null && random.nextInt(100) < 35) ? SpiceFeature.GLUTINOUS_RICE_CROP : SpiceFeature.RICE_CROP).defaultBlockState()
 				.setValue(VnCropBlock.AGE, VnCropBlock.MAX_AGE)
 				.setValue(RiceCropBlock.WATERLOGGED, true);
 		int placed = 0;
@@ -719,6 +728,93 @@ public final class WildSpiceSpawner {
 		}
 	}
 
+	private static void spawnWildCoconutTree(ServerLevel level, LevelChunk chunk, RandomSource random) {
+		// Natural wild Coconut Palms (Cây Dừa tự nhiên) along beaches, warm coasts & riverbanks (~1 in 6 chunks)
+		if (random.nextInt(6) != 0) return;
+		ChunkPos cp = chunk.getPos();
+		int minX = cp.getMinBlockX();
+		int minZ = cp.getMinBlockZ();
+		boolean placedAny = false;
+		int treesToPlace = 1 + (random.nextInt(3) == 0 ? 1 : 0);
+
+		for (int attempt = 0; attempt < 6 && treesToPlace > 0; attempt++) {
+			int lx = 3 + random.nextInt(10);
+			int lz = 3 + random.nextInt(10);
+			int wx = minX + lx;
+			int wz = minZ + lz;
+			int y = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, lx, lz);
+			if (y < 60 || y > 96) continue;
+
+			BlockPos basePos = new BlockPos(wx, y, wz);
+			if (CoconutSaplingBlock.isValidCoconutSoil(chunk.getBlockState(basePos))) {
+				basePos = basePos.above();
+			}
+			BlockPos ground = basePos.below();
+			if (!CoconutSaplingBlock.isValidCoconutSoil(chunk.getBlockState(ground))) continue;
+			if (!isReplaceableForPlant(chunk.getBlockState(basePos))) continue;
+
+			int trunkH = 6 + random.nextInt(3);
+			Direction[] dirs = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
+			Direction leanDir = dirs[random.nextInt(dirs.length)];
+			int lean1 = 3;
+			int lean2 = trunkH - 2;
+			BlockState trunk = SpiceFeature.COCONUT_LOG.defaultBlockState();
+			BlockState leaf1 = SpiceFeature.COCONUT_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1);
+			BlockState leaf2 = SpiceFeature.COCONUT_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 2);
+
+			BlockPos topTrunk = basePos;
+			for (int dy = 0; dy < trunkH; dy++) {
+				BlockPos cur = basePos.above(dy);
+				if (dy >= lean1) cur = cur.relative(leanDir);
+				if (dy >= lean2) cur = cur.relative(leanDir);
+				if (!inChunk(cur, minX, minZ)) break;
+				setBlockInChunk(chunk, cur, trunk, minX, minZ);
+				topTrunk = cur;
+			}
+
+			BlockPos crownPos = topTrunk.above();
+			setLeafInChunk(chunk, crownPos, leaf1, minX, minZ);
+			setLeafInChunk(chunk, crownPos.above(), leaf1, minX, minZ);
+			for (Direction d : dirs) {
+				setLeafInChunk(chunk, crownPos.relative(d, 1), leaf1, minX, minZ);
+				setLeafInChunk(chunk, crownPos.relative(d, 1).above(), leaf2, minX, minZ);
+				setLeafInChunk(chunk, crownPos.relative(d, 2), leaf2, minX, minZ);
+				setLeafInChunk(chunk, crownPos.relative(d, 3), leaf2, minX, minZ);
+				setLeafInChunk(chunk, crownPos.relative(d, 3).below(), leaf2, minX, minZ);
+				setLeafInChunk(chunk, crownPos.relative(d, 4).below(), leaf2, minX, minZ);
+			}
+			int[][] diags = {{1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+			for (int[] dg : diags) {
+				int dx = dg[0], dz = dg[1];
+				setLeafInChunk(chunk, crownPos.offset(dx, 0, dz), leaf1, minX, minZ);
+				setLeafInChunk(chunk, crownPos.offset(dx * 2, 0, dz * 2), leaf2, minX, minZ);
+				setLeafInChunk(chunk, crownPos.offset(dx * 2, -1, dz * 2), leaf2, minX, minZ);
+				setLeafInChunk(chunk, crownPos.offset(dx * 3, -1, dz * 3), leaf2, minX, minZ);
+			}
+
+			int clusters = 1 + random.nextInt(2);
+			int placed = 0;
+			int startIdx = random.nextInt(4);
+			for (int i = 0; i < 4 && placed < clusters; i++) {
+				Direction d = dirs[(startIdx + i) % 4];
+				BlockPos hangPos = topTrunk.relative(d);
+				if (inChunk(hangPos, minX, minZ) && isReplaceableForPlant(chunk.getBlockState(hangPos))) {
+					int age = random.nextInt(3);
+					setBlockInChunk(chunk, hangPos, SpiceFeature.COCONUT_FRUIT.defaultBlockState()
+							.setValue(CoconutFruitBlock.AGE, age)
+							.setValue(CoconutFruitBlock.COUNT, 1 + random.nextInt(3))
+							.setValue(CoconutFruitBlock.FACING, d), minX, minZ);
+					placed++;
+				}
+			}
+			placedAny = true;
+			treesToPlace--;
+		}
+		if (placedAny) {
+			markDirty(chunk);
+		}
+	}
+
 	private static void spawnWildDongPatch(ServerLevel level, LevelChunk chunk, RandomSource random) {
 		// Natural Wild Dong Leaf Patches (Bụi Lá Dong tự nhiên): ~1 in 4 Overworld green chunks!
 		if (random.nextInt(4) != 0) return;
@@ -751,6 +847,47 @@ public final class WildSpiceSpawner {
 			}
 			BlockPos g = p.below();
 			if (BananaSaplingBlock.isValidBananaSoil(chunk.getBlockState(g))
+					&& isReplaceableForPlant(chunk.getBlockState(p))) {
+				setBlockInChunk(chunk, p, random.nextInt(3) == 0 ? medium : mature, minX, minZ);
+				placed++;
+			}
+		}
+		if (placed > 0) {
+			markDirty(chunk);
+		}
+	}
+
+	private static void spawnWildPandanPatch(ServerLevel level, LevelChunk chunk, RandomSource random) {
+		if (random.nextInt(4) != 0) return;
+		ChunkPos cp = chunk.getPos();
+		int minX = cp.getMinBlockX();
+		int minZ = cp.getMinBlockZ();
+		int clx = 3 + random.nextInt(10);
+		int clz = 3 + random.nextInt(10);
+		int cx = minX + clx;
+		int cz = minZ + clz;
+		int cy = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, clx, clz);
+		if (cy < 58 || cy > 140) return;
+
+		BlockPos center = new BlockPos(cx, cy - 1, cz);
+		if (!isWarmOrGreenBiome(level.getBiome(center))) return;
+
+		BlockState mature = SpiceFeature.PANDAN_PLANT.defaultBlockState().setValue(PandanPlantBlock.AGE, 2);
+		BlockState medium = SpiceFeature.PANDAN_PLANT.defaultBlockState().setValue(PandanPlantBlock.AGE, 1);
+		int targetCount = 3 + random.nextInt(4);
+		int placed = 0;
+		for (int tries = 0; tries < 14 && placed < targetCount; tries++) {
+			int px = cx + random.nextInt(7) - 3;
+			int pz = cz + random.nextInt(7) - 3;
+			if (px < minX || px > minX + 15 || pz < minZ || pz > minZ + 15) continue;
+			int py = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, px & 15, pz & 15);
+			if (py < 58 || py > 140) continue;
+			BlockPos p = new BlockPos(px, py, pz);
+			if (CoconutSaplingBlock.isValidCoconutSoil(chunk.getBlockState(p))) {
+				p = p.above();
+			}
+			BlockPos g = p.below();
+			if (CoconutSaplingBlock.isValidCoconutSoil(chunk.getBlockState(g))
 					&& isReplaceableForPlant(chunk.getBlockState(p))) {
 				setBlockInChunk(chunk, p, random.nextInt(3) == 0 ? medium : mature, minX, minZ);
 				placed++;

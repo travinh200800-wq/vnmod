@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "vnmod:mango_fence_gate"
+    "vnmod:mango_fence_gate",
+    "vnmod:coconut_fence_gate",
+    "vnmod:coconut_leaf_fence_gate"
   ]
 }

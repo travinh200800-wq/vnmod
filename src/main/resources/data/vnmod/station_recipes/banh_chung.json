@@ -1,0 +1,33 @@
+{
+  "recipes": [
+    {
+      "id": "slice_placed_banh_chung",
+      "inputs": [
+        {
+          "item": "vnmod:banh_chung"
+        },
+        [
+          {
+            "item": "vnmod:cleaver_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:peeler_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:banh_chung_piece",
+          "count": 8
+        }
+      ],
+      "note": "jei.vnmod.note.banh_chung"
+    }
+  ]
+}

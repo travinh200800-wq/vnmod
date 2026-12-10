@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,stage=empty": {
+      "model": "vnmod:block/coconut_grater_empty"
+    },
+    "facing=east,stage=empty": {
+      "model": "vnmod:block/coconut_grater_empty",
+      "y": 90
+    },
+    "facing=south,stage=empty": {
+      "model": "vnmod:block/coconut_grater_empty",
+      "y": 180
+    },
+    "facing=west,stage=empty": {
+      "model": "vnmod:block/coconut_grater_empty",
+      "y": 270
+    },
+    "facing=north,stage=grating": {
+      "model": "vnmod:block/coconut_grater_grating"
+    },
+    "facing=east,stage=grating": {
+      "model": "vnmod:block/coconut_grater_grating",
+      "y": 90
+    },
+    "facing=south,stage=grating": {
+      "model": "vnmod:block/coconut_grater_grating",
+      "y": 180
+    },
+    "facing=west,stage=grating": {
+      "model": "vnmod:block/coconut_grater_grating",
+      "y": 270
+    },
+    "facing=north,stage=ready": {
+      "model": "vnmod:block/coconut_grater_ready"
+    },
+    "facing=east,stage=ready": {
+      "model": "vnmod:block/coconut_grater_ready",
+      "y": 90
+    },
+    "facing=south,stage=ready": {
+      "model": "vnmod:block/coconut_grater_ready",
+      "y": 180
+    },
+    "facing=west,stage=ready": {
+      "model": "vnmod:block/coconut_grater_ready",
+      "y": 270
+    }
+  }
+}

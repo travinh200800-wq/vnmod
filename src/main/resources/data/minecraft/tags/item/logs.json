@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "vnmod:mango_log",
-    "vnmod:stripped_mango_log"
+    "vnmod:stripped_mango_log",
+    "vnmod:coconut_log",
+    "vnmod:stripped_coconut_log"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "recipes": [
+    {
+      "id": "harvest_dong_leaf",
+      "inputs": [
+        {
+          "item": "vnmod:dong_leaf_plant"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:dong_leaf",
+          "count": 3
+        }
+      ],
+      "note": "jei.vnmod.note.dong_leaf_plant"
+    }
+  ]
+}

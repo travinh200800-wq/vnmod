@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "vnmod:glutinous_rice_panicle"
+  ],
+  "result": {
+    "id": "vnmod:glutinous_rice_seeds",
+    "count": 3
+  }
+}

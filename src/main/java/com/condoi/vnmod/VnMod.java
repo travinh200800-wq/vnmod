@@ -47,6 +47,7 @@ public final class VnMod {
 	public static CreativeModeTab preppedCreativeTab;
 	public static CreativeModeTab foodCreativeTab;
 	public static CreativeModeTab kitchenwareCreativeTab;
+	public static CreativeModeTab buildingCreativeTab;
 	private static boolean featuresInitialized = false;
 
 	private VnMod() {
@@ -119,6 +120,15 @@ public final class VnMod {
 						.title(Component.translatable("itemGroup.vnmod.kitchenware"))
 						.icon(() -> new ItemStack(SpiceFeature.COOKING_POT_ITEM))
 						.displayItems((params, output) -> SpiceFeature.INSTANCE.appendKitchenwareTabItems(output))
+						.build()
+		);
+
+		buildingCreativeTab = ModRegistry.registerCreativeTab(
+				ModRegistry.id("building"),
+				ModRegistry.platform().createCreativeTabBuilder()
+						.title(Component.translatable("itemGroup.vnmod.building"))
+						.icon(() -> new ItemStack(SpiceFeature.COCONUT_LEAF_BLOCK_ITEM))
+						.displayItems((params, output) -> SpiceFeature.INSTANCE.appendBuildingTabItems(output))
 						.build()
 		);
 	}

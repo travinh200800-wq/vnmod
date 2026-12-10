@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "vnmod:mango_trapdoor"
+    "vnmod:mango_trapdoor",
+    "vnmod:coconut_trapdoor",
+    "vnmod:coconut_leaf_trapdoor"
   ]
 }

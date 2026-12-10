@@ -1,0 +1,23 @@
+{
+  "recipes": [
+    {
+      "id": "harvest_banana_tree",
+      "inputs": [
+        {
+          "item": "vnmod:banana_sapling"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:banana",
+          "count": 4
+        },
+        {
+          "item": "vnmod:banana_leaf",
+          "count": 3
+        }
+      ],
+      "note": "jei.vnmod.note.banana_tree"
+    }
+  ]
+}

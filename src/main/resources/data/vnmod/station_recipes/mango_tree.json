@@ -1,0 +1,23 @@
+{
+  "recipes": [
+    {
+      "id": "harvest_mango_tree",
+      "inputs": [
+        {
+          "item": "vnmod:mango_sapling"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:green_mango",
+          "count": 2
+        },
+        {
+          "item": "vnmod:ripe_mango",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.mango_tree"
+    }
+  ]
+}

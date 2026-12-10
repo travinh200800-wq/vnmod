@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "vnmod:coconut"
+    }
+  ],
+  "result": {
+    "id": "vnmod:coconut_sapling",
+    "count": 1
+  }
+}

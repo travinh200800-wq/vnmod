@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,stage=empty": {
+      "model": "vnmod:block/banh_tet_mat_empty"
+    },
+    "facing=east,stage=empty": {
+      "model": "vnmod:block/banh_tet_mat_empty",
+      "y": 90
+    },
+    "facing=south,stage=empty": {
+      "model": "vnmod:block/banh_tet_mat_empty",
+      "y": 180
+    },
+    "facing=west,stage=empty": {
+      "model": "vnmod:block/banh_tet_mat_empty",
+      "y": 270
+    },
+    "facing=north,stage=leaf": {
+      "model": "vnmod:block/banh_tet_mat_leaf"
+    },
+    "facing=east,stage=leaf": {
+      "model": "vnmod:block/banh_tet_mat_leaf",
+      "y": 90
+    },
+    "facing=south,stage=leaf": {
+      "model": "vnmod:block/banh_tet_mat_leaf",
+      "y": 180
+    },
+    "facing=west,stage=leaf": {
+      "model": "vnmod:block/banh_tet_mat_leaf",
+      "y": 270
+    },
+    "facing=north,stage=rice": {
+      "model": "vnmod:block/banh_tet_mat_rice"
+    },
+    "facing=east,stage=rice": {
+      "model": "vnmod:block/banh_tet_mat_rice",
+      "y": 90
+    },
+    "facing=south,stage=rice": {
+      "model": "vnmod:block/banh_tet_mat_rice",
+      "y": 180
+    },
+    "facing=west,stage=rice": {
+      "model": "vnmod:block/banh_tet_mat_rice",
+      "y": 270
+    },
+    "facing=north,stage=pandan_rice": {
+      "model": "vnmod:block/banh_tet_mat_pandan_rice"
+    },
+    "facing=east,stage=pandan_rice": {
+      "model": "vnmod:block/banh_tet_mat_pandan_rice",
+      "y": 90
+    },
+    "facing=south,stage=pandan_rice": {
+      "model": "vnmod:block/banh_tet_mat_pandan_rice",
+      "y": 180
+    },
+    "facing=west,stage=pandan_rice": {
+      "model": "vnmod:block/banh_tet_mat_pandan_rice",
+      "y": 270
+    },
+    "facing=north,stage=filling": {
+      "model": "vnmod:block/banh_tet_mat_filling"
+    },
+    "facing=east,stage=filling": {
+      "model": "vnmod:block/banh_tet_mat_filling",
+      "y": 90
+    },
+    "facing=south,stage=filling": {
+      "model": "vnmod:block/banh_tet_mat_filling",
+      "y": 180
+    },
+    "facing=west,stage=filling": {
+      "model": "vnmod:block/banh_tet_mat_filling",
+      "y": 270
+    }
+  }
+}

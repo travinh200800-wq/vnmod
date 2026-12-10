@@ -1,0 +1,23 @@
+{
+  "recipes": [
+    {
+      "id": "grate_halved_coconut",
+      "inputs": [
+        {
+          "item": "vnmod:halved_coconut"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:grated_coconut",
+          "count": 1
+        },
+        {
+          "item": "vnmod:coconut_shell",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.coconut_grater"
+    }
+  ]
+}

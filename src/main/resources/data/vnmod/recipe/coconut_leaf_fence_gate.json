@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SBS",
+    "SBS"
+  ],
+  "key": {
+    "B": "vnmod:coconut_leaf_block",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "vnmod:coconut_leaf_fence_gate",
+    "count": 1
+  }
+}

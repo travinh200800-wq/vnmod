@@ -29,6 +29,22 @@ import com.condoi.vnmod.feature.spice.block.BananaBunchBlock;
 import com.condoi.vnmod.feature.spice.block.BananaLeavesBlock;
 import com.condoi.vnmod.feature.spice.block.BananaSaplingBlock;
 import com.condoi.vnmod.feature.spice.block.BananaTrunkBlock;
+import com.condoi.vnmod.feature.spice.block.BanhChungBlock;
+import com.condoi.vnmod.feature.spice.block.BanhChungMoldBlock;
+import com.condoi.vnmod.feature.spice.block.BanhTetBlock;
+import com.condoi.vnmod.feature.spice.block.BanhTetMatBlock;
+import com.condoi.vnmod.feature.spice.block.BanhTetPotBlock;
+import com.condoi.vnmod.feature.spice.block.PandanPlantBlock;
+import com.condoi.vnmod.feature.spice.blockentity.BanhTetMatBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.BanhTetPotBlockEntity;
+import com.condoi.vnmod.feature.spice.block.CoconutFruitBlock;
+import com.condoi.vnmod.feature.spice.block.CoconutGraterBlock;
+import com.condoi.vnmod.feature.spice.block.CoconutLeavesBlock;
+import com.condoi.vnmod.feature.spice.block.CoconutLogBlock;
+import com.condoi.vnmod.feature.spice.block.CoconutMilkPressBlock;
+import com.condoi.vnmod.feature.spice.block.CoconutSaplingBlock;
+import com.condoi.vnmod.feature.spice.blockentity.CoconutGraterBlockEntity;
+import com.condoi.vnmod.feature.spice.blockentity.CoconutMilkPressBlockEntity;
 import com.condoi.vnmod.feature.spice.block.DongLeafPlantBlock;
 import com.condoi.vnmod.feature.spice.block.MangoSaplingBlock;
 import com.condoi.vnmod.feature.spice.block.SmokingRackBlock;
@@ -88,6 +104,7 @@ import com.condoi.vnmod.feature.spice.item.RiceSeedItem;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -229,6 +246,10 @@ public final class SpiceFeature implements ModFeature {
 	public static Item RICE_PANICLE;
 	public static Item BROWN_RICE;
 	public static Item WHITE_RICE;
+	public static Block GLUTINOUS_RICE_CROP;
+	public static Item GLUTINOUS_RICE_SEEDS;
+	public static Item GLUTINOUS_RICE_PANICLE;
+	public static Item GLUTINOUS_RICE;
 	public static Item BROKEN_RICE;
 	public static Item COOKED_BROKEN_RICE;
 	public static Item ROASTED_RICE;
@@ -360,6 +381,81 @@ public final class SpiceFeature implements ModFeature {
 	public static Item BANANA_LEAF;
 	public static Item BANANA_HAND;
 	public static Item BANANA;
+
+	// Coconut Tree, 3D Crown, Fruit, Halved Coconut, Coconut Milk Tools & Coconut Leaf Building Set
+	public static Block COCONUT_LOG;
+	public static Item COCONUT_LOG_ITEM;
+	public static Block STRIPPED_COCONUT_LOG;
+	public static Item STRIPPED_COCONUT_LOG_ITEM;
+	public static Block COCONUT_PLANKS;
+	public static Item COCONUT_PLANKS_ITEM;
+	public static Block COCONUT_SLAB;
+	public static Item COCONUT_SLAB_ITEM;
+	public static Block COCONUT_STAIRS;
+	public static Item COCONUT_STAIRS_ITEM;
+	public static Block COCONUT_FENCE;
+	public static Item COCONUT_FENCE_ITEM;
+	public static Block COCONUT_FENCE_GATE;
+	public static Item COCONUT_FENCE_GATE_ITEM;
+	public static Block COCONUT_DOOR;
+	public static Item COCONUT_DOOR_ITEM;
+	public static Block COCONUT_TRAPDOOR;
+	public static Item COCONUT_TRAPDOOR_ITEM;
+	public static Block COCONUT_LEAVES;
+	public static Item COCONUT_LEAVES_ITEM;
+	public static Block COCONUT_SAPLING;
+	public static Item COCONUT_SAPLING_ITEM;
+	public static Block COCONUT_FRUIT;
+	public static Item COCONUT_LEAF;
+	public static Item GREEN_COCONUT;
+	public static Item MEDIUM_COCONUT;
+	public static Item COCONUT;
+	public static Item HALVED_COCONUT;
+	public static Item COCONUT_SHELL;
+	public static Item GRATED_COCONUT;
+	public static Item COCONUT_PULP;
+	public static Block COCONUT_LEAF_BLOCK;
+	public static Item COCONUT_LEAF_BLOCK_ITEM;
+	public static Block COCONUT_LEAF_SLAB;
+	public static Item COCONUT_LEAF_SLAB_ITEM;
+	public static Block COCONUT_LEAF_STAIRS;
+	public static Item COCONUT_LEAF_STAIRS_ITEM;
+	public static Block COCONUT_LEAF_FENCE;
+	public static Item COCONUT_LEAF_FENCE_ITEM;
+	public static Block COCONUT_LEAF_FENCE_GATE;
+	public static Item COCONUT_LEAF_FENCE_GATE_ITEM;
+	public static Block COCONUT_LEAF_DOOR;
+	public static Item COCONUT_LEAF_DOOR_ITEM;
+	public static Block COCONUT_LEAF_TRAPDOOR;
+	public static Item COCONUT_LEAF_TRAPDOOR_ITEM;
+	public static Block COCONUT_GRATER;
+	public static Item COCONUT_GRATER_ITEM;
+	public static BlockEntityType<CoconutGraterBlockEntity> COCONUT_GRATER_BE;
+	public static Block COCONUT_MILK_PRESS;
+	public static Item COCONUT_MILK_PRESS_ITEM;
+	public static BlockEntityType<CoconutMilkPressBlockEntity> COCONUT_MILK_PRESS_BE;
+
+	// Cây Lá Dứa 3D & Bộ Nấu Bánh Tét (Chiếu Gói Bánh Tét & Nồi To Đế Dày)
+	public static Block PANDAN_PLANT;
+	public static Item PANDAN_PLANT_ITEM;
+	public static Item PANDAN_SHOOT;
+	public static Item PANDAN_LEAF;
+	public static Block BANH_TET_MAT;
+	public static Item BANH_TET_MAT_ITEM;
+	public static BlockEntityType<BanhTetMatBlockEntity> BANH_TET_MAT_BE;
+	public static Block BANH_TET_POT;
+	public static Item BANH_TET_POT_ITEM;
+	public static BlockEntityType<BanhTetPotBlockEntity> BANH_TET_POT_BE;
+	public static Item RAW_BANH_TET;
+	public static Block BANH_TET_BLOCK;
+	public static Item BANH_TET;
+	public static Item BANH_TET_SLICE;
+	public static Block BANH_CHUNG_MOLD;
+	public static Item BANH_CHUNG_MOLD_ITEM;
+	public static Item RAW_BANH_CHUNG;
+	public static Block BANH_CHUNG_BLOCK;
+	public static Item BANH_CHUNG;
+	public static Item BANH_CHUNG_PIECE;
 	// Dedicated Smoking Rack (Giàn Gác Bếp / Hun Khói)
 	public static Block SMOKING_RACK;
 	public static Item SMOKING_RACK_ITEM;
@@ -600,6 +696,13 @@ public final class SpiceFeature implements ModFeature {
 		ModRegistry.registerCompostable(RICE_PANICLE, 0.65f);
 		BROWN_RICE = ModRegistry.registerItem("brown_rice", Item::new);
 		WHITE_RICE = ModRegistry.registerItem("white_rice", Item::new);
+		GLUTINOUS_RICE_CROP = ModRegistry.registerBlock("glutinous_rice_crop",
+				props -> new RiceCropBlock(props, () -> GLUTINOUS_RICE_SEEDS, () -> GLUTINOUS_RICE_PANICLE, riceShapes), cropProperties());
+		GLUTINOUS_RICE_SEEDS = ModRegistry.registerCustomBlockItem("glutinous_rice_seeds", props -> new RiceSeedItem(GLUTINOUS_RICE_CROP, props));
+		GLUTINOUS_RICE_PANICLE = ModRegistry.registerItem("glutinous_rice_panicle", Item::new);
+		ModRegistry.registerCompostable(GLUTINOUS_RICE_SEEDS, 0.3f);
+		ModRegistry.registerCompostable(GLUTINOUS_RICE_PANICLE, 0.65f);
+		GLUTINOUS_RICE = ModRegistry.registerItem("glutinous_rice", Item::new);
 		BROKEN_RICE = ModRegistry.registerItem("broken_rice", Item::new);
 		COOKED_BROKEN_RICE = registerFood("cooked_broken_rice", 5, 0.55f, false);
 		ROASTED_RICE = ModRegistry.registerItem("roasted_rice", RoastedRiceItem::new);
@@ -839,6 +942,137 @@ public final class SpiceFeature implements ModFeature {
 		ModRegistry.registerCompostable(BANANA_HAND, 0.5f);
 		ModRegistry.registerCompostable(BANANA_SAPLING_ITEM, 0.3f);
 
+		// Cây Dừa 3D (Thân Dừa, Tán Lá Dừa 3D, Mầm Dừa, Trái Dừa, Dừa Chẻ Đôi & Bộ Xây Dựng Lá Dừa)
+		COCONUT_LOG = ModRegistry.registerBlock("coconut_log", CoconutLogBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD));
+		COCONUT_LOG_ITEM = ModRegistry.registerBlockItem("coconut_log", COCONUT_LOG, new Item.Properties());
+		STRIPPED_COCONUT_LOG = ModRegistry.registerBlock("stripped_coconut_log", RotatedPillarBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD));
+		STRIPPED_COCONUT_LOG_ITEM = ModRegistry.registerBlockItem("stripped_coconut_log", STRIPPED_COCONUT_LOG, new Item.Properties());
+		COCONUT_PLANKS = ModRegistry.registerBlock("coconut_planks", Block::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		COCONUT_PLANKS_ITEM = ModRegistry.registerBlockItem("coconut_planks", COCONUT_PLANKS, new Item.Properties());
+		COCONUT_SLAB = ModRegistry.registerBlock("coconut_slab", SlabBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		COCONUT_SLAB_ITEM = ModRegistry.registerBlockItem("coconut_slab", COCONUT_SLAB, new Item.Properties());
+		COCONUT_STAIRS = ModRegistry.registerBlock("coconut_stairs", props -> new StairBlock(COCONUT_PLANKS.defaultBlockState(), props),
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		COCONUT_STAIRS_ITEM = ModRegistry.registerBlockItem("coconut_stairs", COCONUT_STAIRS, new Item.Properties());
+		COCONUT_FENCE = ModRegistry.registerBlock("coconut_fence", FenceBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		COCONUT_FENCE_ITEM = ModRegistry.registerBlockItem("coconut_fence", COCONUT_FENCE, new Item.Properties());
+		COCONUT_FENCE_GATE = ModRegistry.registerBlock("coconut_fence_gate", props -> new FenceGateBlock(WoodType.OAK, props),
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD));
+		COCONUT_FENCE_GATE_ITEM = ModRegistry.registerBlockItem("coconut_fence_gate", COCONUT_FENCE_GATE, new Item.Properties());
+		COCONUT_DOOR = ModRegistry.registerBlock("coconut_door", props -> new DoorBlock(BlockSetType.OAK, props),
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0f).sound(SoundType.WOOD).noOcclusion());
+		COCONUT_DOOR_ITEM = ModRegistry.registerBlockItem("coconut_door", COCONUT_DOOR, new Item.Properties());
+		COCONUT_TRAPDOOR = ModRegistry.registerBlock("coconut_trapdoor", props -> new TrapDoorBlock(BlockSetType.OAK, props),
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0f).sound(SoundType.WOOD).noOcclusion());
+		COCONUT_TRAPDOOR_ITEM = ModRegistry.registerBlockItem("coconut_trapdoor", COCONUT_TRAPDOOR, new Item.Properties());
+		COCONUT_LEAVES = ModRegistry.registerBlock("coconut_leaves", CoconutLeavesBlock::new,
+				BlockBehaviour.Properties.of()
+						.mapColor(MapColor.PLANT)
+						.strength(0.2f)
+						.randomTicks()
+						.sound(SoundType.GRASS)
+						.noOcclusion()
+						.isValidSpawn((s, l, p, e) -> false)
+						.isSuffocating((s, l, p) -> false)
+						//? if >=26.3 {
+						.isViewBlocking((s, l, p, a) -> false)
+						//?} else {
+						/*.isViewBlocking((s, l, p) -> false)
+						*///?}
+						.ignitedByLava()
+						.isRedstoneConductor((s, l, p) -> false)
+						//? if >=26.3 {
+						.pushReaction(PushReaction.POPPED));
+						//?} else {
+						/*.pushReaction(PushReaction.DESTROY));
+						*///?}
+		COCONUT_LEAVES_ITEM = ModRegistry.registerBlockItem("coconut_leaves", COCONUT_LEAVES, new Item.Properties());
+		COCONUT_SAPLING = ModRegistry.registerBlock("coconut_sapling", CoconutSaplingBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).noOcclusion());
+		COCONUT_SAPLING_ITEM = ModRegistry.registerBlockItem("coconut_sapling", COCONUT_SAPLING, new Item.Properties());
+		COCONUT_FRUIT = ModRegistry.registerBlock("coconut_fruit", CoconutFruitBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.45f).randomTicks().sound(SoundType.WOOD).noOcclusion());
+
+		COCONUT_LEAF = ModRegistry.registerItem("coconut_leaf", Item::new);
+		GREEN_COCONUT = ModRegistry.registerItem("green_coconut", Item::new);
+		MEDIUM_COCONUT = ModRegistry.registerItem("medium_coconut", Item::new);
+		COCONUT = ModRegistry.registerItem("coconut", Item::new);
+		HALVED_COCONUT = registerFood("halved_coconut", 3, 0.45f, false);
+		COCONUT_SHELL = ModRegistry.registerItem("coconut_shell", Item::new);
+		GRATED_COCONUT = registerFood("grated_coconut", 2, 0.35f, false);
+		COCONUT_PULP = ModRegistry.registerItem("coconut_pulp", Item::new);
+		ModRegistry.registerCompostable(COCONUT_LEAF, 0.35f);
+		ModRegistry.registerCompostable(COCONUT_SAPLING_ITEM, 0.3f);
+		ModRegistry.registerCompostable(COCONUT_PULP, 0.5f);
+
+		// Bộ Xây Dựng Bằng Lá Dừa (Nhà Lá Miền Tây — giống bộ Gỗ Xoài)
+		COCONUT_LEAF_BLOCK = ModRegistry.registerBlock("coconut_leaf_block", Block::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.8f, 1.5f).sound(SoundType.GRASS));
+		COCONUT_LEAF_BLOCK_ITEM = ModRegistry.registerBlockItem("coconut_leaf_block", COCONUT_LEAF_BLOCK, new Item.Properties());
+		COCONUT_LEAF_SLAB = ModRegistry.registerBlock("coconut_leaf_slab", SlabBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.8f, 1.5f).sound(SoundType.GRASS));
+		COCONUT_LEAF_SLAB_ITEM = ModRegistry.registerBlockItem("coconut_leaf_slab", COCONUT_LEAF_SLAB, new Item.Properties());
+		COCONUT_LEAF_STAIRS = ModRegistry.registerBlock("coconut_leaf_stairs", props -> new StairBlock(COCONUT_LEAF_BLOCK.defaultBlockState(), props),
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.8f, 1.5f).sound(SoundType.GRASS));
+		COCONUT_LEAF_STAIRS_ITEM = ModRegistry.registerBlockItem("coconut_leaf_stairs", COCONUT_LEAF_STAIRS, new Item.Properties());
+		COCONUT_LEAF_FENCE = ModRegistry.registerBlock("coconut_leaf_fence", FenceBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.8f, 1.5f).sound(SoundType.GRASS));
+		COCONUT_LEAF_FENCE_ITEM = ModRegistry.registerBlockItem("coconut_leaf_fence", COCONUT_LEAF_FENCE, new Item.Properties());
+		COCONUT_LEAF_FENCE_GATE = ModRegistry.registerBlock("coconut_leaf_fence_gate", props -> new FenceGateBlock(WoodType.OAK, props),
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.8f, 1.5f).sound(SoundType.GRASS));
+		COCONUT_LEAF_FENCE_GATE_ITEM = ModRegistry.registerBlockItem("coconut_leaf_fence_gate", COCONUT_LEAF_FENCE_GATE, new Item.Properties());
+		COCONUT_LEAF_DOOR = ModRegistry.registerBlock("coconut_leaf_door", props -> new DoorBlock(BlockSetType.OAK, props),
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.0f).sound(SoundType.GRASS).noOcclusion());
+		COCONUT_LEAF_DOOR_ITEM = ModRegistry.registerBlockItem("coconut_leaf_door", COCONUT_LEAF_DOOR, new Item.Properties());
+		COCONUT_LEAF_TRAPDOOR = ModRegistry.registerBlock("coconut_leaf_trapdoor", props -> new TrapDoorBlock(BlockSetType.OAK, props),
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.0f).sound(SoundType.GRASS).noOcclusion());
+		COCONUT_LEAF_TRAPDOOR_ITEM = ModRegistry.registerBlockItem("coconut_leaf_trapdoor", COCONUT_LEAF_TRAPDOOR, new Item.Properties());
+
+		// Dụng Cụ Làm Nước Cốt Dừa 3D (Bàn Nạo Dừa & Thau Vắt Nước Cốt Dừa)
+		COCONUT_GRATER = ModRegistry.registerBlock("coconut_grater", CoconutGraterBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.2f).sound(SoundType.WOOD).noOcclusion());
+		COCONUT_GRATER_ITEM = ModRegistry.registerBlockItem("coconut_grater", COCONUT_GRATER, new Item.Properties());
+		COCONUT_GRATER_BE = ModRegistry.registerBlockEntity("coconut_grater", CoconutGraterBlockEntity::new, COCONUT_GRATER);
+		COCONUT_MILK_PRESS = ModRegistry.registerBlock("coconut_milk_press", CoconutMilkPressBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0f).sound(SoundType.WOOD).noOcclusion());
+		COCONUT_MILK_PRESS_ITEM = ModRegistry.registerBlockItem("coconut_milk_press", COCONUT_MILK_PRESS, new Item.Properties());
+		COCONUT_MILK_PRESS_BE = ModRegistry.registerBlockEntity("coconut_milk_press", CoconutMilkPressBlockEntity::new, COCONUT_MILK_PRESS);
+
+		// Cây Lá Dứa 3D (Pandan) & Hệ Nấu Bánh Tét
+		PANDAN_PLANT = ModRegistry.registerBlock("pandan_plant", PandanPlantBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).noOcclusion());
+		PANDAN_PLANT_ITEM = ModRegistry.registerBlockItem("pandan_plant", PANDAN_PLANT, new Item.Properties());
+		PANDAN_SHOOT = ModRegistry.registerCustomBlockItem("pandan_shoot", props -> new BlockItem(PANDAN_PLANT, props));
+		ModRegistry.registerCompostable(PANDAN_SHOOT, 0.3f);
+		PANDAN_LEAF = ModRegistry.registerItem("pandan_leaf", Item::new);
+		ModRegistry.registerCompostable(PANDAN_LEAF, 0.35f);
+		BANH_TET_MAT = ModRegistry.registerBlock("banh_tet_mat", BanhTetMatBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.6f).sound(SoundType.WOOL).noOcclusion());
+		BANH_TET_MAT_ITEM = ModRegistry.registerBlockItem("banh_tet_mat", BANH_TET_MAT, new Item.Properties());
+		BANH_TET_MAT_BE = ModRegistry.registerBlockEntity("banh_tet_mat", BanhTetMatBlockEntity::new, BANH_TET_MAT);
+		BANH_TET_POT = ModRegistry.registerBlock("banh_tet_pot", BanhTetPotBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.8f, 6.0f).sound(SoundType.METAL).noOcclusion());
+		BANH_TET_POT_ITEM = ModRegistry.registerBlockItem("banh_tet_pot", BANH_TET_POT, new Item.Properties());
+		BANH_TET_POT_BE = ModRegistry.registerBlockEntity("banh_tet_pot", BanhTetPotBlockEntity::new, BANH_TET_POT);
+		RAW_BANH_TET = ModRegistry.registerItem("raw_banh_tet", Item::new);
+		BANH_TET_BLOCK = ModRegistry.registerBlock("banh_tet", BanhTetBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5f).sound(SoundType.WOOL).noOcclusion());
+		BANH_TET = ModRegistry.registerBlockItem("banh_tet", BANH_TET_BLOCK, new Item.Properties());
+		BANH_TET_SLICE = registerFood("banh_tet_slice", 7, 0.85f, false);
+		BANH_CHUNG_MOLD = ModRegistry.registerBlock("banh_chung_mold", BanhChungMoldBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.2f).sound(SoundType.WOOD).noOcclusion());
+		BANH_CHUNG_MOLD_ITEM = ModRegistry.registerBlockItem("banh_chung_mold", BANH_CHUNG_MOLD, new Item.Properties());
+		RAW_BANH_CHUNG = ModRegistry.registerItem("raw_banh_chung", Item::new);
+		BANH_CHUNG_BLOCK = ModRegistry.registerBlock("banh_chung", BanhChungBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5f).sound(SoundType.WOOL).noOcclusion());
+		BANH_CHUNG = ModRegistry.registerBlockItem("banh_chung", BANH_CHUNG_BLOCK, new Item.Properties());
+		BANH_CHUNG_PIECE = registerFood("banh_chung_piece", 8, 0.85f, false);
+
 		// Giàn Gác Bếp / Giàn Hun Khói (Dedicated Smoking Rack above lit Campfire or Firewood Pile)
 		SMOKING_RACK = ModRegistry.registerBlock("smoking_rack", SmokingRackBlock::new,
 				BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).noOcclusion());
@@ -1026,7 +1260,8 @@ public final class SpiceFeature implements ModFeature {
 
 	@Override
 	public void appendCreativeTabItems(CreativeModeTab.Output output) {
-		// Tab 2: Cây Trồng & Gia Vị
+		// Tab 2: Cây Trồng & Gia Vị (Hạt giống, cây con, nông sản tươi, lá tươi, gia vị & nước chấm/cốt)
+		// --- Rau củ & Cây gia vị ---
 		output.accept(CHILI_SEEDS);
 		output.accept(CHILI_PEPPER);
 		output.accept(CUCUMBER_SEEDS);
@@ -1043,32 +1278,29 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(GALANGAL);
 		output.accept(TURMERIC);
 		output.accept(CHIVES);
+		// --- Cây ăn quả & Lá tươi ---
 		output.accept(LIME_SEEDS);
 		output.accept(LIME_SAPLING);
+		output.accept(LIME);
+		output.accept(LIME_LEAF);
 		output.accept(MANGO_SAPLING_ITEM);
 		output.accept(GREEN_MANGO);
 		output.accept(RIPE_MANGO);
-		output.accept(MANGO_LOG_ITEM);
-		output.accept(STRIPPED_MANGO_LOG_ITEM);
-		output.accept(MANGO_PLANKS_ITEM);
-		output.accept(MANGO_SLAB_ITEM);
-		output.accept(MANGO_STAIRS_ITEM);
-		output.accept(MANGO_FENCE_ITEM);
-		output.accept(MANGO_FENCE_GATE_ITEM);
-		output.accept(MANGO_DOOR_ITEM);
-		output.accept(MANGO_TRAPDOOR_ITEM);
-		output.accept(MANGO_LEAVES_ITEM);
-		output.accept(DONG_LEAF_PLANT_ITEM);
-		output.accept(DONG_LEAF);
 		output.accept(BANANA_SAPLING_ITEM);
-		output.accept(BANANA_TRUNK_ITEM);
-		output.accept(BANANA_LEAVES_ITEM);
 		output.accept(BANANA_LEAF);
 		output.accept(BANANA_BUNCH_ITEM);
 		output.accept(BANANA_HAND);
 		output.accept(BANANA);
-		output.accept(LIME);
-		output.accept(LIME_LEAF);
+		output.accept(COCONUT_SAPLING_ITEM);
+		output.accept(COCONUT_LEAF);
+		output.accept(GREEN_COCONUT);
+		output.accept(MEDIUM_COCONUT);
+		output.accept(COCONUT);
+		output.accept(DONG_LEAF);
+		output.accept(PANDAN_PLANT_ITEM);
+		output.accept(PANDAN_SHOOT);
+		output.accept(PANDAN_LEAF);
+		// --- Tiêu, Ngũ cốc, Đậu & Củ ---
 		output.accept(PEPPER_SEEDS);
 		output.accept(GREEN_PEPPERCORN);
 		output.accept(RED_PEPPERCORN);
@@ -1084,39 +1316,37 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(CORN);
 		output.accept(RICE_SEEDS);
 		output.accept(RICE_PANICLE);
+		output.accept(GLUTINOUS_RICE_SEEDS);
+		output.accept(GLUTINOUS_RICE_PANICLE);
 		output.accept(SOYBEAN);
 		output.accept(PEANUT);
-		output.accept(PEANUT_KERNEL);
 		output.accept(MUNG_BEAN);
 		output.accept(BLACK_BEAN);
 		output.accept(RED_BEAN);
 		output.accept(ARROWROOT);
 		output.accept(WOOD_EAR_MUSHROOM);
-		output.accept(SALT_ORE_ITEM);
-		output.accept(DEEPSLATE_SALT_ORE_ITEM);
+		// --- Muối, Gia vị & Hũ nước sốt/cốt ---
 		output.accept(RAW_SALT);
 		output.accept(COARSE_SALT);
 		output.accept(SALT);
 		output.accept(MSG);
 		output.accept(CHILI_SALT);
 		output.accept(SHRIMP_CHILI_SALT);
-		output.accept(KitchenJarItem.createChiliSaltJar(KitchenJarItem.CHILI_SALT_MAX_USES));
-		output.accept(KitchenJarItem.createShrimpChiliSaltJar(KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES));
 		output.accept(FISH_SAUCE_BOTTLE);
-		output.accept(KitchenJarItem.createShrimpPasteJar(KitchenJarItem.SHRIMP_PASTE_MAX_USES));
 		output.accept(KitchenJarItem.createOilJar(KitchenJarItem.OIL_MAX_USES));
 		output.accept(KitchenJarItem.createScallionOilJar(KitchenJarItem.SCALLION_OIL_MAX_USES));
+		output.accept(KitchenJarItem.createShrimpPasteJar(KitchenJarItem.SHRIMP_PASTE_MAX_USES));
 		output.accept(KitchenJarItem.createSoyMilkJar(KitchenJarItem.SOY_MILK_MAX_USES));
+		output.accept(KitchenJarItem.createCoconutMilkJar(KitchenJarItem.COCONUT_MILK_MAX_USES));
 		output.accept(KitchenJarItem.createChiliSauceJar(KitchenJarItem.CHILI_SAUCE_MAX_USES));
+		output.accept(KitchenJarItem.createChiliSaltJar(KitchenJarItem.CHILI_SALT_MAX_USES));
+		output.accept(KitchenJarItem.createShrimpChiliSaltJar(KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES));
 		output.accept(SqueezeBottleItem.createChiliSauceBottle(SqueezeBottleItem.CHILI_SAUCE_MAX_USES));
+		// --- Sinh vật & Nguyên liệu sống ---
 		output.accept(SHRIMP_SPAWN_EGG);
 		output.accept(WATER_BUFFALO_SPAWN_EGG);
 		output.accept(RAW_BUFFALO_MEAT);
-		output.accept(COOKED_BUFFALO_MEAT);
 		output.accept(BUFFALO_HIDE);
-		output.accept(MARINATED_BUFFALO_MEAT);
-		output.accept(SMOKING_RACK_ITEM);
-		output.accept(SMOKED_BUFFALO_JERKY);
 	}
 
 	public void appendPreppedTabItems(CreativeModeTab.Output output) {
@@ -1131,6 +1361,11 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(SLICED_RIPE_MANGO);
 		output.accept(SHREDDED_GREEN_MANGO);
 		output.accept(SHREDDED_RIPE_MANGO);
+		output.accept(HALVED_COCONUT);
+		output.accept(GRATED_COCONUT);
+		output.accept(COCONUT_SHELL);
+		output.accept(COCONUT_PULP);
+		output.accept(PEANUT_KERNEL);
 		output.accept(DRIED_CHILI);
 		output.accept(CHILI_POWDER);
 		output.accept(GROUND_CHILI);
@@ -1141,6 +1376,7 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(BOILED_PORK_SKIN);
 		output.accept(SHREDDED_PORK_SKIN);
 		output.accept(PORK_RIBS);
+		output.accept(MARINATED_BUFFALO_MEAT);
 		output.accept(RAW_SHRIMP);
 		output.accept(BOILED_SHRIMP);
 		output.accept(DRIED_SHRIMP);
@@ -1148,6 +1384,7 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(RAW_SHRIMP_CHILI_SALT);
 		output.accept(BROWN_RICE);
 		output.accept(WHITE_RICE);
+		output.accept(GLUTINOUS_RICE);
 		output.accept(BROKEN_RICE);
 		output.accept(RICE_FLOUR);
 		output.accept(WET_RICE_PAPER);
@@ -1164,11 +1401,17 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(GLASS_NOODLES);
 		output.accept(CHOPPED_GLASS_NOODLES);
 		output.accept(RAW_EGG_MEATLOAF);
+		output.accept(RAW_BANH_TET);
+		output.accept(RAW_BANH_CHUNG);
 	}
 
 	public void appendFoodTabItems(CreativeModeTab.Output output) {
 		// Tab 4: Món Ăn & Thức Uống
 		output.accept(COM_TAM_SUON_BI_CHA);
+		output.accept(BANH_TET);
+		output.accept(BANH_TET_SLICE);
+		output.accept(BANH_CHUNG);
+		output.accept(BANH_CHUNG_PIECE);
 		output.accept(COOKED_BROKEN_RICE);
 		output.accept(GRILLED_PORK_RIBS);
 		output.accept(BI_HEO);
@@ -1176,6 +1419,8 @@ public final class SpiceFeature implements ModFeature {
 		output.accept(TofuItem.createFried(1));
 		output.accept(COOKED_LEAN_PORK);
 		output.accept(PORK_CRACKLINGS);
+		output.accept(COOKED_BUFFALO_MEAT);
+		output.accept(SMOKED_BUFFALO_JERKY);
 		output.accept(BOILED_PEANUT);
 		output.accept(BOILED_PEANUT_KERNEL);
 		output.accept(ROASTED_PEANUT);
@@ -1198,46 +1443,80 @@ public final class SpiceFeature implements ModFeature {
 	}
 
 	public void appendKitchenwareTabItems(CreativeModeTab.Output output) {
-		// Tab 5: Dụng Cụ Chế Biến
+		// Tab 5: Dụng Cụ Chế Biến (Chỉ trạm nấu, dụng cụ, dao & vật chứa rỗng)
 		output.accept(COOKING_POT_ITEM);
 		output.accept(FRYING_PAN_ITEM);
 		output.accept(CHARCOAL_GRILL_ITEM);
 		output.accept(STEAMER_ITEM);
 		output.accept(STEAMER_CLOTH);
 		output.accept(RICE_PAPER_RACK_ITEM);
-		output.accept(PLASTIC_PLATE_ITEM);
-		output.accept(MEATLOAF_BOWL_ITEM);
-		output.accept(MANGO_PICKER);
-		output.accept(PEELER_KNIFE);
+		output.accept(SMOKING_RACK_ITEM);
 		output.accept(TOFU_PRESS_ITEM);
+		output.accept(COCONUT_GRATER_ITEM);
+		output.accept(COCONUT_MILK_PRESS_ITEM);
+		output.accept(BANH_TET_MAT_ITEM);
+		output.accept(BANH_CHUNG_MOLD_ITEM);
+		output.accept(BANH_TET_POT_ITEM);
 		output.accept(RICE_MORTAR_ITEM);
-		output.accept(GRINDING_MILL_ITEM);
 		output.accept(WOODEN_PESTLE);
+		output.accept(GRINDING_MILL_ITEM);
 		output.accept(FISH_SAUCE_JAR_ITEM);
 		output.accept(TeaSetFeature.DRYING_TRAY);
-		output.accept(GLASS_JAR_ITEM);
-		output.accept(KitchenJarItem.createOilJar(KitchenJarItem.OIL_MAX_USES));
-		output.accept(KitchenJarItem.createScallionOilJar(KitchenJarItem.SCALLION_OIL_MAX_USES));
-		output.accept(KitchenJarItem.createShrimpPasteJar(KitchenJarItem.SHRIMP_PASTE_MAX_USES));
-		output.accept(KitchenJarItem.createSoyMilkJar(KitchenJarItem.SOY_MILK_MAX_USES));
-		output.accept(KitchenJarItem.createChiliSauceJar(KitchenJarItem.CHILI_SAUCE_MAX_USES));
-		output.accept(KitchenJarItem.createChiliSaltJar(KitchenJarItem.CHILI_SALT_MAX_USES));
-		output.accept(KitchenJarItem.createShrimpChiliSaltJar(KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES));
-		output.accept(SQUEEZE_BOTTLE_ITEM);
-		output.accept(SqueezeBottleItem.createChiliSauceBottle(SqueezeBottleItem.CHILI_SAUCE_MAX_USES));
-		output.accept(TofuItem.createFried(1));
-		output.accept(RoastedRiceItem.createHot(1));
-		output.accept(RoastedRiceItem.createCooled(1));
-		output.accept(RoastedRiceItem.createBurnt(1));
-		output.accept(BASTING_BRUSH);
-		output.accept(RICE_SACK_ITEM);
-		output.accept(RiceSackItem.createWithRice(RiceSackBlock.SackContent.BROWN_RICE, RiceSackItem.MAX_CAPACITY));
-		output.accept(RiceSackItem.createWithRice(RiceSackBlock.SackContent.WHITE_RICE, RiceSackItem.MAX_CAPACITY));
+		output.accept(PLASTIC_PLATE_ITEM);
+		output.accept(MEATLOAF_BOWL_ITEM);
 		output.accept(WOODEN_CUTTING_BOARD_ITEM);
 		output.accept(ROUND_WOODEN_CUTTING_BOARD_ITEM);
 		output.accept(PLASTIC_CUTTING_BOARD_ITEM);
 		output.accept(SMALL_KITCHEN_KNIFE);
 		output.accept(SLICING_KNIFE);
 		output.accept(CLEAVER_KNIFE);
+		output.accept(PEELER_KNIFE);
+		output.accept(MANGO_PICKER);
+		output.accept(BASTING_BRUSH);
+		output.accept(GLASS_JAR_ITEM);
+		output.accept(SQUEEZE_BOTTLE_ITEM);
+		output.accept(RICE_SACK_ITEM);
+		output.accept(RiceSackItem.createWithRice(RiceSackBlock.SackContent.BROWN_RICE, RiceSackItem.MAX_CAPACITY));
+		output.accept(RiceSackItem.createWithRice(RiceSackBlock.SackContent.WHITE_RICE, RiceSackItem.MAX_CAPACITY));
+	}
+
+	public void appendBuildingTabItems(CreativeModeTab.Output output) {
+		// Tab 6: Xây Dựng & Vật Liệu (Bộ Gỗ Xoài, Bộ Lá Dừa Miền Tây, Thân/Tán Cây 3D & Quặng Muối)
+		// --- Bộ Gỗ Xoài ---
+		output.accept(MANGO_LOG_ITEM);
+		output.accept(STRIPPED_MANGO_LOG_ITEM);
+		output.accept(MANGO_PLANKS_ITEM);
+		output.accept(MANGO_SLAB_ITEM);
+		output.accept(MANGO_STAIRS_ITEM);
+		output.accept(MANGO_FENCE_ITEM);
+		output.accept(MANGO_FENCE_GATE_ITEM);
+		output.accept(MANGO_DOOR_ITEM);
+		output.accept(MANGO_TRAPDOOR_ITEM);
+		output.accept(MANGO_LEAVES_ITEM);
+		// --- Bộ Gỗ Dừa ---
+		output.accept(COCONUT_LOG_ITEM);
+		output.accept(STRIPPED_COCONUT_LOG_ITEM);
+		output.accept(COCONUT_PLANKS_ITEM);
+		output.accept(COCONUT_SLAB_ITEM);
+		output.accept(COCONUT_STAIRS_ITEM);
+		output.accept(COCONUT_FENCE_ITEM);
+		output.accept(COCONUT_FENCE_GATE_ITEM);
+		output.accept(COCONUT_DOOR_ITEM);
+		output.accept(COCONUT_TRAPDOOR_ITEM);
+		output.accept(COCONUT_LEAVES_ITEM);
+		// --- Bộ Nhà Lá Dừa Khô ---
+		output.accept(COCONUT_LEAF_BLOCK_ITEM);
+		output.accept(COCONUT_LEAF_SLAB_ITEM);
+		output.accept(COCONUT_LEAF_STAIRS_ITEM);
+		output.accept(COCONUT_LEAF_FENCE_ITEM);
+		output.accept(COCONUT_LEAF_FENCE_GATE_ITEM);
+		output.accept(COCONUT_LEAF_DOOR_ITEM);
+		output.accept(COCONUT_LEAF_TRAPDOOR_ITEM);
+		// --- Cây 3D Trang Trí & Quặng ---
+		output.accept(BANANA_TRUNK_ITEM);
+		output.accept(BANANA_LEAVES_ITEM);
+		output.accept(DONG_LEAF_PLANT_ITEM);
+		output.accept(SALT_ORE_ITEM);
+		output.accept(DEEPSLATE_SALT_ORE_ITEM);
 	}
 }

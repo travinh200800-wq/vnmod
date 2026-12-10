@@ -2,6 +2,7 @@ package com.condoi.vnmod.feature.spice.item;
 
 import com.condoi.vnmod.core.ModRegistry;
 import com.condoi.vnmod.feature.spice.SpiceFeature;
+import com.condoi.vnmod.feature.spice.block.CoconutFruitBlock;
 import com.condoi.vnmod.feature.spice.block.MangoFruitBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -46,6 +47,19 @@ public class MangoPickerItem extends Item {
 		if (!st.is(SpiceFeature.MANGO_FRUIT) && level.getBlockState(hitPos.below()).is(SpiceFeature.MANGO_FRUIT)) {
 			hitPos = hitPos.below();
 			st = level.getBlockState(hitPos);
+		}
+		if (st.is(SpiceFeature.COCONUT_FRUIT)) {
+			if (!level.isClientSide()) {
+				int count = st.getValue(CoconutFruitBlock.COUNT);
+				Containers.dropItemStack(level, hitPos.getX() + 0.5, hitPos.getY() + 0.1, hitPos.getZ() + 0.5,
+						new ItemStack(CoconutFruitBlock.getCoconutItemForAge(st.getValue(CoconutFruitBlock.AGE)), count));
+				level.removeBlock(hitPos, false);
+				if (level instanceof ServerLevel sl) {
+					sl.sendParticles(ParticleTypes.COMPOSTER, hitPos.getX() + 0.5, hitPos.getY() + 0.5, hitPos.getZ() + 0.5, 6, 0.25, 0.2, 0.25, 0.02);
+				}
+				level.playSound(null, player.blockPosition(), SoundEvents.BAMBOO_HIT, SoundSource.PLAYERS, 0.7f, 1.2f);
+			}
+			return true;
 		}
 		if (!st.is(SpiceFeature.MANGO_FRUIT) || st.getValue(MangoFruitBlock.AGE) <= 0) {
 			return false;

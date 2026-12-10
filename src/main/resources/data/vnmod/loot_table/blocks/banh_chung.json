@@ -1,0 +1,166 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_chung",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_chung",
+                  "properties": {
+                    "cuts": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_chung_piece",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_chung",
+                  "properties": {
+                    "cuts": "1"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 7
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_chung_piece",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_chung",
+                  "properties": {
+                    "cuts": "2"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_chung_piece",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_chung",
+                  "properties": {
+                    "cuts": "3"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_chung_piece",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_chung",
+                  "properties": {
+                    "cuts": "4"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_chung_piece",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_chung",
+                  "properties": {
+                    "cuts": "5"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_chung_piece",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_chung",
+                  "properties": {
+                    "cuts": "6"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_chung_piece",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_chung",
+                  "properties": {
+                    "cuts": "7"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

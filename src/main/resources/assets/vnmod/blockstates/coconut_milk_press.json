@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,stage=empty": {
+      "model": "vnmod:block/coconut_milk_press_empty"
+    },
+    "facing=east,stage=empty": {
+      "model": "vnmod:block/coconut_milk_press_empty",
+      "y": 90
+    },
+    "facing=south,stage=empty": {
+      "model": "vnmod:block/coconut_milk_press_empty",
+      "y": 180
+    },
+    "facing=west,stage=empty": {
+      "model": "vnmod:block/coconut_milk_press_empty",
+      "y": 270
+    },
+    "facing=north,stage=filled": {
+      "model": "vnmod:block/coconut_milk_press_filled"
+    },
+    "facing=east,stage=filled": {
+      "model": "vnmod:block/coconut_milk_press_filled",
+      "y": 90
+    },
+    "facing=south,stage=filled": {
+      "model": "vnmod:block/coconut_milk_press_filled",
+      "y": 180
+    },
+    "facing=west,stage=filled": {
+      "model": "vnmod:block/coconut_milk_press_filled",
+      "y": 270
+    },
+    "facing=north,stage=soaked": {
+      "model": "vnmod:block/coconut_milk_press_soaked"
+    },
+    "facing=east,stage=soaked": {
+      "model": "vnmod:block/coconut_milk_press_soaked",
+      "y": 90
+    },
+    "facing=south,stage=soaked": {
+      "model": "vnmod:block/coconut_milk_press_soaked",
+      "y": 180
+    },
+    "facing=west,stage=soaked": {
+      "model": "vnmod:block/coconut_milk_press_soaked",
+      "y": 270
+    },
+    "facing=north,stage=squeezed": {
+      "model": "vnmod:block/coconut_milk_press_squeezed"
+    },
+    "facing=east,stage=squeezed": {
+      "model": "vnmod:block/coconut_milk_press_squeezed",
+      "y": 90
+    },
+    "facing=south,stage=squeezed": {
+      "model": "vnmod:block/coconut_milk_press_squeezed",
+      "y": 180
+    },
+    "facing=west,stage=squeezed": {
+      "model": "vnmod:block/coconut_milk_press_squeezed",
+      "y": 270
+    }
+  }
+}

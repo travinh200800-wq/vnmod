@@ -1,0 +1,40 @@
+{
+  "recipes": [
+    {
+      "id": "boil_banh_tet",
+      "inputs": [
+        {
+          "item": "vnmod:raw_banh_tet"
+        },
+        {
+          "item": "minecraft:water_bucket"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:banh_tet",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.banh_tet_pot"
+    },
+    {
+      "id": "boil_banh_chung",
+      "inputs": [
+        {
+          "item": "vnmod:raw_banh_chung"
+        },
+        {
+          "item": "minecraft:water_bucket"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:banh_chung",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.banh_chung_pot"
+    }
+  ]
+}

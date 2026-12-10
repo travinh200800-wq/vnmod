@@ -1,0 +1,45 @@
+{
+  "recipes": [
+    {
+      "id": "wrap_banh_tet",
+      "inputs": [
+        {
+          "item": "vnmod:banana_leaf"
+        },
+        {
+          "item": "vnmod:glutinous_rice"
+        },
+        [
+          {
+            "item": "vnmod:pandan_leaf"
+          },
+          {
+            "item": "vnmod:glass_jar",
+            "variant": "coconut_milk"
+          }
+        ],
+        {
+          "item": "vnmod:mung_bean"
+        },
+        [
+          {
+            "item": "vnmod:pork_fat"
+          },
+          {
+            "item": "vnmod:lean_pork"
+          },
+          {
+            "item": "vnmod:banana"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:raw_banh_tet",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.banh_tet_mat"
+    }
+  ]
+}

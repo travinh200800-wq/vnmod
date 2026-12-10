@@ -94,8 +94,14 @@ public final class ForgeModEntrypoint implements VnModPlatform {
 		BusGroup modBus = context.getModBusGroup();
 		RegisterEvent.getBus(modBus).addListener(this::onRegister);
 		FMLCommonSetupEvent.getBus(modBus).addListener(this::onCommonSetup);
-		EntityAttributeCreationEvent.getBus(modBus).addListener(this::onEntityAttributes);
-		if (FMLEnvironment.dist == Dist.CLIENT) {
+*///?}
+//? if forge && >=1.21.11 {
+/*		EntityAttributeCreationEvent.BUS.addListener(this::onEntityAttributes);
+*///?} else if forge && >=1.21.6 && <1.21.11 {
+/*		EntityAttributeCreationEvent.getBus(modBus).addListener(this::onEntityAttributes);
+*///?}
+//? if forge && >=1.21.6 {
+/*		if (FMLEnvironment.dist == Dist.CLIENT) {
 			ForgeClientEvents.register(modBus);
 		}
 	}

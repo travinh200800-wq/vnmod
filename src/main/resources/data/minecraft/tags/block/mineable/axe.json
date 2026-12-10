@@ -15,6 +15,19 @@
     "vnmod:fruit_stand",
     "vnmod:artisan_workbench",
     "vnmod:sauce_barrel_rack",
-    "vnmod:smoking_rack"
+    "vnmod:smoking_rack",
+    "vnmod:coconut_log",
+    "vnmod:stripped_coconut_log",
+    "vnmod:coconut_planks",
+    "vnmod:coconut_slab",
+    "vnmod:coconut_stairs",
+    "vnmod:coconut_fence",
+    "vnmod:coconut_fence_gate",
+    "vnmod:coconut_door",
+    "vnmod:coconut_trapdoor",
+    "vnmod:coconut_grater",
+    "vnmod:coconut_milk_press",
+    "vnmod:banh_tet_mat",
+    "vnmod:banh_chung_mold"
   ]
 }

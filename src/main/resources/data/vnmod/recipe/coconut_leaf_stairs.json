@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": "vnmod:coconut_leaf_block"
+  },
+  "result": {
+    "id": "vnmod:coconut_leaf_stairs",
+    "count": 4
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "textures": {
+    "particle": "vnmod:block/banh_chung_rice",
+    "leaf": "vnmod:block/banh_chung_leaf_cooked",
+    "rice": "vnmod:block/banh_chung_rice",
+    "bean": "vnmod:block/banh_tet_bean",
+    "meat": "vnmod:block/banh_tet_meat"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        5.5,
+        4.5
+      ],
+      "to": [
+        10.5,
+        6.9,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rice"
+        },
+        "south": {
+          "texture": "#rice"
+        },
+        "east": {
+          "texture": "#rice"
+        },
+        "west": {
+          "texture": "#rice"
+        },
+        "up": {
+          "texture": "#rice"
+        },
+        "down": {
+          "texture": "#rice"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        8.7,
+        4.5
+      ],
+      "to": [
+        10.5,
+        10.1,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rice"
+        },
+        "south": {
+          "texture": "#rice"
+        },
+        "east": {
+          "texture": "#rice"
+        },
+        "west": {
+          "texture": "#rice"
+        },
+        "up": {
+          "texture": "#rice"
+        },
+        "down": {
+          "texture": "#rice"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        6.9,
+        4.5
+      ],
+      "to": [
+        10.5,
+        8.7,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bean"
+        },
+        "south": {
+          "texture": "#bean"
+        },
+        "east": {
+          "texture": "#bean"
+        },
+        "west": {
+          "texture": "#bean"
+        },
+        "up": {
+          "texture": "#bean"
+        },
+        "down": {
+          "texture": "#bean"
+        }
+      }
+    },
+    {
+      "from": [
+        6.3,
+        7.3,
+        5.6
+      ],
+      "to": [
+        9.7,
+        8.3,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#meat"
+        },
+        "south": {
+          "texture": "#meat"
+        },
+        "east": {
+          "texture": "#meat"
+        },
+        "west": {
+          "texture": "#meat"
+        },
+        "up": {
+          "texture": "#meat"
+        },
+        "down": {
+          "texture": "#meat"
+        }
+      }
+    },
+    {
+      "from": [
+        5.4,
+        5.45,
+        4.35
+      ],
+      "to": [
+        10.6,
+        10.15,
+        4.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        },
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        45,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        1
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ]
+    }
+  }
+}

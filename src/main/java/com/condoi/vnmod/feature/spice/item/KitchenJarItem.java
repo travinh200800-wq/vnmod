@@ -40,6 +40,7 @@ public class KitchenJarItem extends BlockItem {
 	public static final int CHILI_SAUCE_MAX_USES = 32;
 	public static final int CHILI_SALT_MAX_USES = 32;
 	public static final int SHRIMP_CHILI_SALT_MAX_USES = 32;
+	public static final int COCONUT_MILK_MAX_USES = 8;
 	public static final int SCALLION_OIL_PER_PAN = 20;      // 5 pans = 100 uses (1 full jar)
 	public static final int OIL_COST_PER_SCALLION_PAN = 4;  // 4/40 oil to fry scallion oil
 
@@ -68,6 +69,7 @@ public class KitchenJarItem extends BlockItem {
 			case CHILI_SAUCE -> CHILI_SAUCE_MAX_USES;
 			case CHILI_SALT -> CHILI_SALT_MAX_USES;
 			case SHRIMP_CHILI_SALT -> SHRIMP_CHILI_SALT_MAX_USES;
+			case COCONUT_MILK -> COCONUT_MILK_MAX_USES;
 			case EMPTY -> 0;
 		};
 	}
@@ -112,6 +114,7 @@ public class KitchenJarItem extends BlockItem {
 			case CHILI_SAUCE -> 5;
 			case CHILI_SALT -> 6;
 			case SHRIMP_CHILI_SALT -> 7;
+			case COCONUT_MILK -> 8;
 			default -> 0;
 		};
 		stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(cmd));
@@ -142,6 +145,12 @@ public class KitchenJarItem extends BlockItem {
 	public static ItemStack createSoyMilkJar(int uses) {
 		ItemStack stack = new ItemStack(SpiceFeature.GLASS_JAR_ITEM);
 		setState(stack, JarContents.SOY_MILK, uses);
+		return stack;
+	}
+
+	public static ItemStack createCoconutMilkJar(int uses) {
+		ItemStack stack = new ItemStack(SpiceFeature.GLASS_JAR_ITEM);
+		setState(stack, JarContents.COCONUT_MILK, uses);
 		return stack;
 	}
 
@@ -187,6 +196,7 @@ public class KitchenJarItem extends BlockItem {
 			case CHILI_SAUCE -> Component.translatable("item.vnmod.chili_sauce_jar");
 			case CHILI_SALT -> Component.translatable("item.vnmod.chili_salt_jar");
 			case SHRIMP_CHILI_SALT -> Component.translatable("item.vnmod.shrimp_chili_salt_jar");
+			case COCONUT_MILK -> Component.translatable("item.vnmod.coconut_milk_jar");
 			case EMPTY -> Component.translatable("item.vnmod.glass_jar");
 		};
 	}

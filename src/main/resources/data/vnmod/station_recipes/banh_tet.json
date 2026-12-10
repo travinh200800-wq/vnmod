@@ -1,0 +1,33 @@
+{
+  "recipes": [
+    {
+      "id": "slice_placed_banh_tet",
+      "inputs": [
+        {
+          "item": "vnmod:banh_tet"
+        },
+        [
+          {
+            "item": "vnmod:cleaver_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:small_kitchen_knife"
+          },
+          {
+            "item": "vnmod:peeler_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:banh_tet_slice",
+          "count": 10
+        }
+      ],
+      "note": "jei.vnmod.note.banh_tet"
+    }
+  ]
+}

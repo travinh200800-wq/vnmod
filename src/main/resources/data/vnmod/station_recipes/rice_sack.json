@@ -1,0 +1,33 @@
+{
+  "recipes": [
+    {
+      "id": "store_rice_in_sack",
+      "inputs": [
+        {
+          "item": "vnmod:rice_sack"
+        },
+        [
+          {
+            "item": "vnmod:white_rice"
+          },
+          {
+            "item": "vnmod:brown_rice"
+          },
+          {
+            "item": "vnmod:broken_rice"
+          },
+          {
+            "item": "vnmod:glutinous_rice"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:rice_sack",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.rice_sack"
+    }
+  ]
+}

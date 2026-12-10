@@ -1,0 +1,204 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet_slice",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "1"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 9
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet_slice",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "2"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet_slice",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "3"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 7
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet_slice",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "4"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet_slice",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "5"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet_slice",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "6"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet_slice",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "7"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet_slice",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "8"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "vnmod:banh_tet_slice",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "vnmod:banh_tet",
+                  "properties": {
+                    "cuts": "9"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

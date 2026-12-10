@@ -54,7 +54,8 @@ public class KitchenJarBlock extends Block implements EntityBlock {
 		SOY_MILK("soy_milk"),
 		CHILI_SAUCE("chili_sauce"),
 		CHILI_SALT("chili_salt"),
-		SHRIMP_CHILI_SALT("shrimp_chili_salt");
+		SHRIMP_CHILI_SALT("shrimp_chili_salt"),
+		COCONUT_MILK("coconut_milk");
 
 		private final String name;
 

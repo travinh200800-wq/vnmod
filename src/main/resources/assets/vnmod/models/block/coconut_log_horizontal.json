@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "vnmod:block/coconut_log_top",
+    "side": "vnmod:block/coconut_log"
+  }
+}

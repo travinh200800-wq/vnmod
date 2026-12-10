@@ -1,0 +1,99 @@
+{
+  "recipes": [
+    {
+      "id": "stall_spice",
+      "inputs": [
+        {
+          "item": "vnmod:spice_stall"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:emerald",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.stall_spice"
+    },
+    {
+      "id": "stall_com_tam",
+      "inputs": [
+        {
+          "item": "vnmod:com_tam_cabinet"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:com_tam_suon_bi_cha",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.stall_com_tam"
+    },
+    {
+      "id": "stall_fruit",
+      "inputs": [
+        {
+          "item": "vnmod:fruit_stand"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:ripe_mango",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.stall_fruit"
+    },
+    {
+      "id": "stall_artisan",
+      "inputs": [
+        {
+          "item": "vnmod:artisan_workbench"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:rice_mortar",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.stall_artisan"
+    },
+    {
+      "id": "stall_sauce",
+      "inputs": [
+        {
+          "item": "vnmod:sauce_barrel_rack"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:fish_sauce_bottle",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.stall_sauce"
+    },
+    {
+      "id": "stall_tea",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:tea_stall_counter"
+          },
+          {
+            "item": "vnmod:trading_counter"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_cup",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.stall_tea"
+    }
+  ]
+}

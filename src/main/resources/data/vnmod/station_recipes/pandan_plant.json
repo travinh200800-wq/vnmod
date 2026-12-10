@@ -1,0 +1,28 @@
+{
+  "recipes": [
+    {
+      "id": "harvest_pandan_leaf",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:pandan_shoot"
+          },
+          {
+            "item": "vnmod:pandan_plant"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:pandan_leaf",
+          "count": 3
+        },
+        {
+          "item": "vnmod:pandan_shoot",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.pandan_plant"
+    }
+  ]
+}

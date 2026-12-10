@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "vnmod:mango_slab"
+    "vnmod:mango_slab",
+    "vnmod:coconut_slab",
+    "vnmod:coconut_leaf_slab"
   ]
 }

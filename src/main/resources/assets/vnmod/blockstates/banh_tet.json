@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "facing=north,cuts=0": {
+      "model": "vnmod:block/banh_tet_0"
+    },
+    "facing=north,cuts=1": {
+      "model": "vnmod:block/banh_tet_1"
+    },
+    "facing=north,cuts=2": {
+      "model": "vnmod:block/banh_tet_2"
+    },
+    "facing=north,cuts=3": {
+      "model": "vnmod:block/banh_tet_3"
+    },
+    "facing=north,cuts=4": {
+      "model": "vnmod:block/banh_tet_4"
+    },
+    "facing=north,cuts=5": {
+      "model": "vnmod:block/banh_tet_5"
+    },
+    "facing=north,cuts=6": {
+      "model": "vnmod:block/banh_tet_6"
+    },
+    "facing=north,cuts=7": {
+      "model": "vnmod:block/banh_tet_7"
+    },
+    "facing=north,cuts=8": {
+      "model": "vnmod:block/banh_tet_8"
+    },
+    "facing=north,cuts=9": {
+      "model": "vnmod:block/banh_tet_9"
+    },
+    "facing=east,cuts=0": {
+      "model": "vnmod:block/banh_tet_0",
+      "y": 90
+    },
+    "facing=east,cuts=1": {
+      "model": "vnmod:block/banh_tet_1",
+      "y": 90
+    },
+    "facing=east,cuts=2": {
+      "model": "vnmod:block/banh_tet_2",
+      "y": 90
+    },
+    "facing=east,cuts=3": {
+      "model": "vnmod:block/banh_tet_3",
+      "y": 90
+    },
+    "facing=east,cuts=4": {
+      "model": "vnmod:block/banh_tet_4",
+      "y": 90
+    },
+    "facing=east,cuts=5": {
+      "model": "vnmod:block/banh_tet_5",
+      "y": 90
+    },
+    "facing=east,cuts=6": {
+      "model": "vnmod:block/banh_tet_6",
+      "y": 90
+    },
+    "facing=east,cuts=7": {
+      "model": "vnmod:block/banh_tet_7",
+      "y": 90
+    },
+    "facing=east,cuts=8": {
+      "model": "vnmod:block/banh_tet_8",
+      "y": 90
+    },
+    "facing=east,cuts=9": {
+      "model": "vnmod:block/banh_tet_9",
+      "y": 90
+    },
+    "facing=south,cuts=0": {
+      "model": "vnmod:block/banh_tet_0",
+      "y": 180
+    },
+    "facing=south,cuts=1": {
+      "model": "vnmod:block/banh_tet_1",
+      "y": 180
+    },
+    "facing=south,cuts=2": {
+      "model": "vnmod:block/banh_tet_2",
+      "y": 180
+    },
+    "facing=south,cuts=3": {
+      "model": "vnmod:block/banh_tet_3",
+      "y": 180
+    },
+    "facing=south,cuts=4": {
+      "model": "vnmod:block/banh_tet_4",
+      "y": 180
+    },
+    "facing=south,cuts=5": {
+      "model": "vnmod:block/banh_tet_5",
+      "y": 180
+    },
+    "facing=south,cuts=6": {
+      "model": "vnmod:block/banh_tet_6",
+      "y": 180
+    },
+    "facing=south,cuts=7": {
+      "model": "vnmod:block/banh_tet_7",
+      "y": 180
+    },
+    "facing=south,cuts=8": {
+      "model": "vnmod:block/banh_tet_8",
+      "y": 180
+    },
+    "facing=south,cuts=9": {
+      "model": "vnmod:block/banh_tet_9",
+      "y": 180
+    },
+    "facing=west,cuts=0": {
+      "model": "vnmod:block/banh_tet_0",
+      "y": 270
+    },
+    "facing=west,cuts=1": {
+      "model": "vnmod:block/banh_tet_1",
+      "y": 270
+    },
+    "facing=west,cuts=2": {
+      "model": "vnmod:block/banh_tet_2",
+      "y": 270
+    },
+    "facing=west,cuts=3": {
+      "model": "vnmod:block/banh_tet_3",
+      "y": 270
+    },
+    "facing=west,cuts=4": {
+      "model": "vnmod:block/banh_tet_4",
+      "y": 270
+    },
+    "facing=west,cuts=5": {
+      "model": "vnmod:block/banh_tet_5",
+      "y": 270
+    },
+    "facing=west,cuts=6": {
+      "model": "vnmod:block/banh_tet_6",
+      "y": 270
+    },
+    "facing=west,cuts=7": {
+      "model": "vnmod:block/banh_tet_7",
+      "y": 270
+    },
+    "facing=west,cuts=8": {
+      "model": "vnmod:block/banh_tet_8",
+      "y": 270
+    },
+    "facing=west,cuts=9": {
+      "model": "vnmod:block/banh_tet_9",
+      "y": 270
+    }
+  }
+}

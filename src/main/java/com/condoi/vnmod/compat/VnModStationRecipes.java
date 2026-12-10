@@ -7,6 +7,8 @@ import com.condoi.vnmod.feature.spice.item.RoastedRiceItem;
 import com.condoi.vnmod.feature.spice.item.SqueezeBottleItem;
 import com.condoi.vnmod.feature.spice.item.TofuItem;
 import com.condoi.vnmod.feature.teaset.TeaSetFeature;
+import com.condoi.vnmod.feature.tobacco.TobaccoFeature;
+import com.condoi.vnmod.feature.trader.TraderFeature;
 import com.condoi.vnmod.feature.teaset.block.GlassCupBlock.GlassLiquid;
 import com.condoi.vnmod.feature.teaset.item.GlassCupItem;
 import com.google.gson.JsonArray;
@@ -49,6 +51,23 @@ public final class VnModStationRecipes {
 		FIREWOOD_PILE("firewood_pile", "jei.vnmod.category.firewood_pile", () -> SpiceFeature.FIREWOOD_PILE),
 		FISH_SAUCE_JAR("fish_sauce_jar", "jei.vnmod.category.fish_sauce_jar", () -> SpiceFeature.FISH_SAUCE_JAR_ITEM),
 		TOFU_PRESS("tofu_press", "jei.vnmod.category.tofu_press", () -> SpiceFeature.TOFU_PRESS_ITEM),
+		COCONUT_GRATER("coconut_grater", "jei.vnmod.category.coconut_grater", () -> SpiceFeature.COCONUT_GRATER_ITEM),
+		COCONUT_MILK_PRESS("coconut_milk_press", "jei.vnmod.category.coconut_milk_press", () -> SpiceFeature.COCONUT_MILK_PRESS_ITEM),
+		BANH_TET_MAT("banh_tet_mat", "jei.vnmod.category.banh_tet_mat", () -> SpiceFeature.BANH_TET_MAT_ITEM),
+		BANH_TET_POT("banh_tet_pot", "jei.vnmod.category.banh_tet_pot", () -> SpiceFeature.BANH_TET_POT_ITEM),
+		BANH_TET("banh_tet", "jei.vnmod.category.banh_tet", () -> SpiceFeature.BANH_TET),
+		BANH_CHUNG_MOLD("banh_chung_mold", "jei.vnmod.category.banh_chung_mold", () -> SpiceFeature.BANH_CHUNG_MOLD_ITEM),
+		BANH_CHUNG("banh_chung", "jei.vnmod.category.banh_chung", () -> SpiceFeature.BANH_CHUNG),
+		PANDAN_PLANT("pandan_plant", "jei.vnmod.category.pandan_plant", () -> SpiceFeature.PANDAN_PLANT_ITEM),
+		COCONUT_TREE("coconut_tree", "jei.vnmod.category.coconut_tree", () -> SpiceFeature.COCONUT_SAPLING_ITEM),
+		DONG_LEAF_PLANT("dong_leaf_plant", "jei.vnmod.category.dong_leaf_plant", () -> SpiceFeature.DONG_LEAF_PLANT_ITEM),
+		BANANA_TREE("banana_tree", "jei.vnmod.category.banana_tree", () -> SpiceFeature.BANANA_SAPLING_ITEM),
+		MANGO_TREE("mango_tree", "jei.vnmod.category.mango_tree", () -> SpiceFeature.MANGO_SAPLING_ITEM),
+		LIME_TREE("lime_tree", "jei.vnmod.category.lime_tree", () -> SpiceFeature.LIME_SAPLING),
+		RICE_SACK("rice_sack", "jei.vnmod.category.rice_sack", () -> SpiceFeature.RICE_SACK_ITEM),
+		GLASS_JAR("glass_jar", "jei.vnmod.category.glass_jar", () -> SpiceFeature.GLASS_JAR_ITEM),
+		BAMBOO_PIPE("bamboo_pipe", "jei.vnmod.category.bamboo_pipe", () -> TobaccoFeature.BAMBOO_PIPE),
+		VILLAGER_STALLS("villager_stalls", "jei.vnmod.category.villager_stalls", () -> TraderFeature.TRADING_COUNTER),
 		CHARCOAL_GRILL("charcoal_grill", "jei.vnmod.category.charcoal_grill", () -> SpiceFeature.CHARCOAL_GRILL),
 		STEAMER("steamer", "jei.vnmod.category.steamer", () -> SpiceFeature.STEAMER_ITEM),
 		RICE_PAPER_STEAMER("rice_paper_steamer", "jei.vnmod.category.rice_paper_steamer", () -> SpiceFeature.STEAMER_CLOTH),
@@ -105,8 +124,33 @@ public final class VnModStationRecipes {
 			case DRYING_TRAY -> List.of(TeaSetFeature.DRYING_TRAY);
 			case COOKING_POT -> List.of(SpiceFeature.COOKING_POT);
 			case FIREWOOD_PILE -> List.of(SpiceFeature.FIREWOOD_PILE, TeaSetFeature.TEA_CART);
-			case FISH_SAUCE_JAR -> List.of(SpiceFeature.FISH_SAUCE_JAR_ITEM);
+			case FISH_SAUCE_JAR -> List.of(SpiceFeature.FISH_SAUCE_JAR_ITEM, SpiceFeature.FISH_SAUCE_BOTTLE);
 			case TOFU_PRESS -> List.of(SpiceFeature.TOFU_PRESS_ITEM);
+			case COCONUT_GRATER -> List.of(SpiceFeature.COCONUT_GRATER_ITEM);
+			case COCONUT_MILK_PRESS -> List.of(SpiceFeature.COCONUT_MILK_PRESS_ITEM);
+			case BANH_TET_MAT -> List.of(SpiceFeature.BANH_TET_MAT_ITEM);
+			case BANH_TET_POT -> List.of(SpiceFeature.BANH_TET_POT_ITEM);
+			case BANH_TET -> List.of(SpiceFeature.BANH_TET);
+			case BANH_CHUNG_MOLD -> List.of(SpiceFeature.BANH_CHUNG_MOLD_ITEM);
+			case BANH_CHUNG -> List.of(SpiceFeature.BANH_CHUNG);
+			case PANDAN_PLANT -> List.of(SpiceFeature.PANDAN_PLANT_ITEM, SpiceFeature.PANDAN_SHOOT);
+			case COCONUT_TREE -> List.of(SpiceFeature.COCONUT_SAPLING_ITEM, SpiceFeature.COCONUT_LOG_ITEM, SpiceFeature.COCONUT_LEAVES_ITEM);
+			case DONG_LEAF_PLANT -> List.of(SpiceFeature.DONG_LEAF_PLANT_ITEM);
+			case BANANA_TREE -> List.of(SpiceFeature.BANANA_SAPLING_ITEM);
+			case MANGO_TREE -> List.of(SpiceFeature.MANGO_SAPLING_ITEM);
+			case LIME_TREE -> List.of(SpiceFeature.LIME_SAPLING);
+			case RICE_SACK -> List.of(SpiceFeature.RICE_SACK_ITEM);
+			case GLASS_JAR -> List.of(SpiceFeature.GLASS_JAR_ITEM, SpiceFeature.SQUEEZE_BOTTLE_ITEM);
+			case BAMBOO_PIPE -> List.of(TobaccoFeature.BAMBOO_PIPE, TobaccoFeature.TOBACCO_JAR);
+			case VILLAGER_STALLS -> List.of(
+					TraderFeature.TRADING_COUNTER,
+					TraderFeature.SPICE_STALL,
+					TraderFeature.COM_TAM_CABINET,
+					TraderFeature.FRUIT_STAND,
+					TraderFeature.ARTISAN_WORKBENCH,
+					TraderFeature.SAUCE_BARREL_RACK,
+					TraderFeature.TEA_STALL_COUNTER
+			);
 			case CHARCOAL_GRILL -> List.of(SpiceFeature.CHARCOAL_GRILL);
 			case STEAMER -> List.of(SpiceFeature.STEAMER_ITEM, SpiceFeature.COOKING_POT);
 			case RICE_PAPER_STEAMER -> List.of(SpiceFeature.STEAMER_CLOTH, SpiceFeature.COOKING_POT);
@@ -125,6 +169,9 @@ public final class VnModStationRecipes {
 					TeaSetFeature.ALUMINUM_TEAPOT,
 					TeaSetFeature.WATER_JUG_20L,
 					TeaSetFeature.THERMOS_FLASK,
+					TeaSetFeature.TEACUP,
+					TeaSetFeature.TEA_TRAY,
+					TeaSetFeature.TEA_BOX,
 					TeaSetFeature.TEA_CART
 			);
 		};
@@ -290,6 +337,7 @@ public final class VnModStationRecipes {
 					case "chili_sauce" -> KitchenJarItem.createChiliSauceJar(KitchenJarItem.CHILI_SAUCE_MAX_USES);
 					case "chili_salt" -> KitchenJarItem.createChiliSaltJar(KitchenJarItem.CHILI_SALT_MAX_USES);
 					case "shrimp_chili_salt" -> KitchenJarItem.createShrimpChiliSaltJar(KitchenJarItem.SHRIMP_CHILI_SALT_MAX_USES);
+					case "coconut_milk" -> KitchenJarItem.createCoconutMilkJar(KitchenJarItem.COCONUT_MILK_MAX_USES);
 					default -> new ItemStack(item, count);
 				};
 				jar.setCount(count);

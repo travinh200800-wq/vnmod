@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vnmod:block/coconut_leaf_slab"
+    },
+    "type=double": {
+      "model": "vnmod:block/coconut_leaf_block"
+    },
+    "type=top": {
+      "model": "vnmod:block/coconut_leaf_slab_top"
+    }
+  }
+}

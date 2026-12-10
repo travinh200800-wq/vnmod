@@ -1,0 +1,23 @@
+{
+  "recipes": [
+    {
+      "id": "harvest_lime_tree",
+      "inputs": [
+        {
+          "item": "vnmod:lime_sapling"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:lime",
+          "count": 3
+        },
+        {
+          "item": "vnmod:lime_leaf",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.lime_tree"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "vnmod:coconut_leaf_block"
+    }
+  },
+  "result": {
+    "id": "vnmod:coconut_leaf_trapdoor",
+    "count": 2
+  }
+}

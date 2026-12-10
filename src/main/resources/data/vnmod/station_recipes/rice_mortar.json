@@ -254,6 +254,29 @@
         }
       ],
       "note": "jei.vnmod.note.mortar_peanut"
+    },
+    {
+      "id": "pound_glutinous_rice",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:glutinous_rice_panicle"
+          },
+          {
+            "item": "vnmod:glutinous_rice_seeds"
+          }
+        ],
+        {
+          "item": "vnmod:wooden_pestle"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glutinous_rice",
+          "count": 3
+        }
+      ],
+      "note": "jei.vnmod.note.rice_mortar_glutinous"
     }
   ]
 }

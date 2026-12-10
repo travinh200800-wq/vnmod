@@ -259,6 +259,115 @@
         }
       ],
       "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "chop_coconut_board",
+      "inputs": [
+        [
+          {
+            "item": "vnmod:coconut"
+          },
+          {
+            "item": "vnmod:medium_coconut"
+          }
+        ],
+        [
+          {
+            "item": "vnmod:cleaver_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:small_kitchen_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:halved_coconut",
+          "count": 2
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "chop_green_coconut_board",
+      "inputs": [
+        {
+          "item": "vnmod:green_coconut"
+        },
+        [
+          {
+            "item": "vnmod:cleaver_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:small_kitchen_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:halved_coconut",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "slice_banh_tet_board",
+      "inputs": [
+        {
+          "item": "vnmod:banh_tet"
+        },
+        [
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:cleaver_knife"
+          },
+          {
+            "item": "vnmod:small_kitchen_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:banh_tet_slice",
+          "count": 10
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board_knife"
+    },
+    {
+      "id": "slice_banh_chung_board",
+      "inputs": [
+        {
+          "item": "vnmod:banh_chung"
+        },
+        [
+          {
+            "item": "vnmod:cleaver_knife"
+          },
+          {
+            "item": "vnmod:slicing_knife"
+          },
+          {
+            "item": "vnmod:small_kitchen_knife"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:banh_chung_piece",
+          "count": 8
+        }
+      ],
+      "note": "jei.vnmod.note.cutting_board"
     }
   ]
 }

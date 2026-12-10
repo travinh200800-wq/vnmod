@@ -155,6 +155,53 @@ public final class VnModJeiPlugin implements IModPlugin {
 		addInfo(registration, "vnmod:fresh_rustic_tobacco_leaf", "jei.vnmod.info.tea_tobacco");
 		addInfo(registration, "vnmod:rustic_tobacco_seeds", "jei.vnmod.info.tea_tobacco");
 
+		// Coconut tree, wood, thatch & coconut processing
+		addInfo(registration, "vnmod:green_coconut", "jei.vnmod.info.coconut_tree");
+		addInfo(registration, "vnmod:medium_coconut", "jei.vnmod.info.coconut_tree");
+		addInfo(registration, "vnmod:coconut", "jei.vnmod.info.coconut_tree");
+		addInfo(registration, "vnmod:coconut_log", "jei.vnmod.info.coconut_tree");
+		addInfo(registration, "vnmod:stripped_coconut_log", "jei.vnmod.info.coconut_tree");
+		addInfo(registration, "vnmod:coconut_leaves", "jei.vnmod.info.coconut_tree");
+		addInfo(registration, "vnmod:coconut_sapling", "jei.vnmod.info.coconut_tree");
+		addInfo(registration, "vnmod:coconut_leaf_block", "jei.vnmod.info.coconut_thatch");
+		addInfo(registration, "vnmod:coconut_grater", "jei.vnmod.info.coconut_grater");
+		addInfo(registration, "vnmod:coconut_milk_press", "jei.vnmod.info.coconut_milk_press");
+		addInfo(registration, "vnmod:halved_coconut", "jei.vnmod.info.coconut_grater");
+		addInfo(registration, "vnmod:grated_coconut", "jei.vnmod.info.coconut_milk_press");
+		addInfo(registration, "vnmod:coconut_shell", "jei.vnmod.info.coconut_grater");
+		addInfo(registration, "vnmod:coconut_pulp", "jei.vnmod.info.coconut_milk_press");
+
+		// Pandan & Banh Tet
+		addInfo(registration, "vnmod:pandan_plant", "jei.vnmod.info.pandan_plant");
+		addInfo(registration, "vnmod:pandan_leaf", "jei.vnmod.info.pandan_plant");
+		addInfo(registration, "vnmod:banh_tet_mat", "jei.vnmod.info.banh_tet_mat");
+		addInfo(registration, "vnmod:banh_tet_pot", "jei.vnmod.info.banh_tet_pot");
+		addInfo(registration, "vnmod:raw_banh_tet", "jei.vnmod.info.banh_tet_pot");
+		addInfo(registration, "vnmod:banh_tet", "jei.vnmod.info.banh_tet");
+		addInfo(registration, "vnmod:banh_tet_slice", "jei.vnmod.info.banh_tet");
+		addInfo(registration, "vnmod:dong_leaf_plant", "jei.vnmod.info.dong_leaf");
+		addInfo(registration, "vnmod:dong_leaf", "jei.vnmod.info.dong_leaf");
+		addInfo(registration, "vnmod:banh_chung_mold", "jei.vnmod.info.banh_chung_mold");
+		addInfo(registration, "vnmod:raw_banh_chung", "jei.vnmod.info.banh_tet_pot");
+		addInfo(registration, "vnmod:banh_chung", "jei.vnmod.info.banh_chung");
+		addInfo(registration, "vnmod:banh_chung_piece", "jei.vnmod.info.banh_chung");
+		addInfo(registration, "vnmod:pandan_shoot", "jei.vnmod.info.pandan_plant");
+		addInfo(registration, "vnmod:glutinous_rice_seeds", "jei.vnmod.info.glutinous_rice");
+		addInfo(registration, "vnmod:glutinous_rice_panicle", "jei.vnmod.info.glutinous_rice");
+		addInfo(registration, "vnmod:glutinous_rice", "jei.vnmod.info.glutinous_rice");
+		addInfo(registration, "vnmod:rice_sack", "jei.vnmod.info.rice_sack");
+		addInfo(registration, "vnmod:glass_jar", "jei.vnmod.info.glass_jar");
+		addInfo(registration, "vnmod:squeeze_bottle", "jei.vnmod.info.glass_jar");
+		addInfo(registration, "vnmod:bamboo_pipe", "jei.vnmod.info.bamboo_pipe");
+		addInfo(registration, "vnmod:tobacco_jar", "jei.vnmod.info.bamboo_pipe");
+		addInfo(registration, "vnmod:trading_counter", "jei.vnmod.info.villager_stalls");
+		addInfo(registration, "vnmod:spice_stall", "jei.vnmod.info.villager_stalls");
+		addInfo(registration, "vnmod:com_tam_cabinet", "jei.vnmod.info.villager_stalls");
+		addInfo(registration, "vnmod:fruit_stand", "jei.vnmod.info.villager_stalls");
+		addInfo(registration, "vnmod:artisan_workbench", "jei.vnmod.info.villager_stalls");
+		addInfo(registration, "vnmod:sauce_barrel_rack", "jei.vnmod.info.villager_stalls");
+		addInfo(registration, "vnmod:tea_stall_counter", "jei.vnmod.info.villager_stalls");
+
 		// Burnt & butchered helpers
 		addInfo(registration, "vnmod:burnt_corn", "jei.vnmod.info.burnt_food");
 		addInfo(registration, "vnmod:burnt_sweet_potato", "jei.vnmod.info.burnt_food");

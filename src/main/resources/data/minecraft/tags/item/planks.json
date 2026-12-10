@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "vnmod:mango_planks"
+    "vnmod:mango_planks",
+    "vnmod:coconut_planks"
   ]
 }

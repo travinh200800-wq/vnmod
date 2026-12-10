@@ -74,6 +74,12 @@
     },
     "content=peanut_kernel": {
       "model": "vnmod:block/rice_mortar_paddy"
+    },
+    "content=glutinous_paddy": {
+      "model": "vnmod:block/rice_mortar_paddy"
+    },
+    "content=glutinous_rice": {
+      "model": "vnmod:block/rice_mortar_white_rice"
     }
   }
 }

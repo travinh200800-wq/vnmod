@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "vnmod:block/coconut_planks",
+    "top": "vnmod:block/coconut_planks",
+    "side": "vnmod:block/coconut_planks"
+  }
+}

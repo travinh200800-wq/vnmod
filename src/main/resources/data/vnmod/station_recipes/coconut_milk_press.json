@@ -1,0 +1,29 @@
+{
+  "recipes": [
+    {
+      "id": "press_coconut_milk",
+      "inputs": [
+        {
+          "item": "vnmod:grated_coconut"
+        },
+        {
+          "item": "minecraft:water_bucket"
+        },
+        {
+          "item": "vnmod:glass_jar"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_jar",
+          "variant": "coconut_milk"
+        },
+        {
+          "item": "vnmod:coconut_pulp",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.coconut_milk_press"
+    }
+  ]
+}

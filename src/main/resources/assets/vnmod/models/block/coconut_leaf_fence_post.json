@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "vnmod:block/coconut_leaf_block"
+  }
+}

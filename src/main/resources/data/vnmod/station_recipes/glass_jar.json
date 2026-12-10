@@ -1,0 +1,40 @@
+{
+  "recipes": [
+    {
+      "id": "jar_coconut_milk",
+      "inputs": [
+        {
+          "item": "vnmod:glass_jar"
+        },
+        {
+          "item": "vnmod:coconut_milk_press"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:glass_jar",
+          "variant": "coconut_milk"
+        }
+      ],
+      "note": "jei.vnmod.note.glass_jar"
+    },
+    {
+      "id": "squeeze_bottle_sauces",
+      "inputs": [
+        {
+          "item": "vnmod:squeeze_bottle"
+        },
+        {
+          "item": "vnmod:cooking_pot"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:squeeze_bottle",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.squeeze_bottle"
+    }
+  ]
+}

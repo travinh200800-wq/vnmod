@@ -143,6 +143,12 @@ public class RiceMortarBlockEntity extends BlockEntity {
 		} else if (stack.is(SpiceFeature.RICE_PANICLE)) {
 			addUnits = 3;
 			target = MortarContent.PADDY;
+		} else if (stack.is(SpiceFeature.GLUTINOUS_RICE_SEEDS)) {
+			addUnits = 1;
+			target = MortarContent.GLUTINOUS_PADDY;
+		} else if (stack.is(SpiceFeature.GLUTINOUS_RICE_PANICLE)) {
+			addUnits = 3;
+			target = MortarContent.GLUTINOUS_PADDY;
 		} else if (stack.is(SpiceFeature.BROWN_RICE)) {
 			addUnits = 1;
 			target = MortarContent.BROWN_RICE;
@@ -197,7 +203,7 @@ public class RiceMortarBlockEntity extends BlockEntity {
 	 */
 	public int poundOnce() {
 		MortarContent cur = getContent();
-		if (count <= 0 || (cur != MortarContent.PADDY && cur != MortarContent.BROWN_RICE && cur != MortarContent.WHITE_RICE && cur != MortarContent.BROKEN_RICE && cur != MortarContent.ROASTED_RICE && cur != MortarContent.PEPPER && cur != MortarContent.COARSE_SALT && cur != MortarContent.SOYBEAN && cur != MortarContent.DRIED_CHILI && cur != MortarContent.FRESH_CHILI && cur != MortarContent.CHILI_SALT_MIX && cur != MortarContent.SHRIMP_SALT_MIX && cur != MortarContent.PEANUT_SHELL)) {
+		if (count <= 0 || (cur != MortarContent.PADDY && cur != MortarContent.BROWN_RICE && cur != MortarContent.WHITE_RICE && cur != MortarContent.BROKEN_RICE && cur != MortarContent.ROASTED_RICE && cur != MortarContent.PEPPER && cur != MortarContent.COARSE_SALT && cur != MortarContent.SOYBEAN && cur != MortarContent.DRIED_CHILI && cur != MortarContent.FRESH_CHILI && cur != MortarContent.CHILI_SALT_MIX && cur != MortarContent.SHRIMP_SALT_MIX && cur != MortarContent.PEANUT_SHELL && cur != MortarContent.GLUTINOUS_PADDY)) {
 			return -1;
 		}
 		if (cur == MortarContent.SHRIMP_SALT_MIX && !isShrimpSaltReadyToPound()) {
@@ -221,6 +227,9 @@ public class RiceMortarBlockEntity extends BlockEntity {
 			if (cur == MortarContent.PADDY) {
 				updateBlockContent(MortarContent.BROWN_RICE);
 				return 1;
+			} else if (cur == MortarContent.GLUTINOUS_PADDY) {
+				updateBlockContent(MortarContent.GLUTINOUS_RICE);
+				return 2;
 			} else if (cur == MortarContent.BROWN_RICE) {
 				updateBlockContent(MortarContent.WHITE_RICE);
 				return 2;
@@ -304,6 +313,8 @@ public class RiceMortarBlockEntity extends BlockEntity {
 			case PADDY -> new ItemStack(SpiceFeature.RICE_SEEDS, take);
 			case BROWN_RICE -> new ItemStack(SpiceFeature.BROWN_RICE, take);
 			case WHITE_RICE -> new ItemStack(SpiceFeature.WHITE_RICE, take);
+			case GLUTINOUS_PADDY -> new ItemStack(SpiceFeature.GLUTINOUS_RICE_SEEDS, take);
+			case GLUTINOUS_RICE -> new ItemStack(SpiceFeature.GLUTINOUS_RICE, take);
 			case BROKEN_RICE -> new ItemStack(SpiceFeature.BROKEN_RICE, take);
 			case RICE_FLOUR -> new ItemStack(SpiceFeature.RICE_FLOUR, take);
 			case ROASTED_RICE -> RoastedRiceItem.createCooled(take);

@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "age=0,count=1,facing=north": {
+      "model": "vnmod:block/coconut_fruit_young_1"
+    },
+    "age=0,count=1,facing=east": {
+      "model": "vnmod:block/coconut_fruit_young_1",
+      "y": 90
+    },
+    "age=0,count=1,facing=south": {
+      "model": "vnmod:block/coconut_fruit_young_1",
+      "y": 180
+    },
+    "age=0,count=1,facing=west": {
+      "model": "vnmod:block/coconut_fruit_young_1",
+      "y": 270
+    },
+    "age=0,count=2,facing=north": {
+      "model": "vnmod:block/coconut_fruit_young_2"
+    },
+    "age=0,count=2,facing=east": {
+      "model": "vnmod:block/coconut_fruit_young_2",
+      "y": 90
+    },
+    "age=0,count=2,facing=south": {
+      "model": "vnmod:block/coconut_fruit_young_2",
+      "y": 180
+    },
+    "age=0,count=2,facing=west": {
+      "model": "vnmod:block/coconut_fruit_young_2",
+      "y": 270
+    },
+    "age=0,count=3,facing=north": {
+      "model": "vnmod:block/coconut_fruit_young_3"
+    },
+    "age=0,count=3,facing=east": {
+      "model": "vnmod:block/coconut_fruit_young_3",
+      "y": 90
+    },
+    "age=0,count=3,facing=south": {
+      "model": "vnmod:block/coconut_fruit_young_3",
+      "y": 180
+    },
+    "age=0,count=3,facing=west": {
+      "model": "vnmod:block/coconut_fruit_young_3",
+      "y": 270
+    },
+    "age=1,count=1,facing=north": {
+      "model": "vnmod:block/coconut_fruit_medium_1"
+    },
+    "age=1,count=1,facing=east": {
+      "model": "vnmod:block/coconut_fruit_medium_1",
+      "y": 90
+    },
+    "age=1,count=1,facing=south": {
+      "model": "vnmod:block/coconut_fruit_medium_1",
+      "y": 180
+    },
+    "age=1,count=1,facing=west": {
+      "model": "vnmod:block/coconut_fruit_medium_1",
+      "y": 270
+    },
+    "age=1,count=2,facing=north": {
+      "model": "vnmod:block/coconut_fruit_medium_2"
+    },
+    "age=1,count=2,facing=east": {
+      "model": "vnmod:block/coconut_fruit_medium_2",
+      "y": 90
+    },
+    "age=1,count=2,facing=south": {
+      "model": "vnmod:block/coconut_fruit_medium_2",
+      "y": 180
+    },
+    "age=1,count=2,facing=west": {
+      "model": "vnmod:block/coconut_fruit_medium_2",
+      "y": 270
+    },
+    "age=1,count=3,facing=north": {
+      "model": "vnmod:block/coconut_fruit_medium_3"
+    },
+    "age=1,count=3,facing=east": {
+      "model": "vnmod:block/coconut_fruit_medium_3",
+      "y": 90
+    },
+    "age=1,count=3,facing=south": {
+      "model": "vnmod:block/coconut_fruit_medium_3",
+      "y": 180
+    },
+    "age=1,count=3,facing=west": {
+      "model": "vnmod:block/coconut_fruit_medium_3",
+      "y": 270
+    },
+    "age=2,count=1,facing=north": {
+      "model": "vnmod:block/coconut_fruit_ripe_1"
+    },
+    "age=2,count=1,facing=east": {
+      "model": "vnmod:block/coconut_fruit_ripe_1",
+      "y": 90
+    },
+    "age=2,count=1,facing=south": {
+      "model": "vnmod:block/coconut_fruit_ripe_1",
+      "y": 180
+    },
+    "age=2,count=1,facing=west": {
+      "model": "vnmod:block/coconut_fruit_ripe_1",
+      "y": 270
+    },
+    "age=2,count=2,facing=north": {
+      "model": "vnmod:block/coconut_fruit_ripe_2"
+    },
+    "age=2,count=2,facing=east": {
+      "model": "vnmod:block/coconut_fruit_ripe_2",
+      "y": 90
+    },
+    "age=2,count=2,facing=south": {
+      "model": "vnmod:block/coconut_fruit_ripe_2",
+      "y": 180
+    },
+    "age=2,count=2,facing=west": {
+      "model": "vnmod:block/coconut_fruit_ripe_2",
+      "y": 270
+    },
+    "age=2,count=3,facing=north": {
+      "model": "vnmod:block/coconut_fruit_ripe_3"
+    },
+    "age=2,count=3,facing=east": {
+      "model": "vnmod:block/coconut_fruit_ripe_3",
+      "y": 90
+    },
+    "age=2,count=3,facing=south": {
+      "model": "vnmod:block/coconut_fruit_ripe_3",
+      "y": 180
+    },
+    "age=2,count=3,facing=west": {
+      "model": "vnmod:block/coconut_fruit_ripe_3",
+      "y": 270
+    }
+  }
+}

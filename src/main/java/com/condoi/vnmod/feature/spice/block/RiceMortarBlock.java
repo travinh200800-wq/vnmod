@@ -47,6 +47,8 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 		PADDY("paddy"),
 		BROWN_RICE("brown_rice"),
 		WHITE_RICE("white_rice"),
+		GLUTINOUS_PADDY("glutinous_paddy"),
+		GLUTINOUS_RICE("glutinous_rice"),
 		BROKEN_RICE("broken_rice"),
 		RICE_FLOUR("rice_flour"),
 		ROASTED_RICE("roasted_rice"),
@@ -125,7 +127,7 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 		// 1. Pound with Wooden Pestle!
 		if (stack.is(SpiceFeature.WOODEN_PESTLE)) {
 			MortarContent cur = be.getContent();
-			if (cur == MortarContent.PADDY || cur == MortarContent.BROWN_RICE || cur == MortarContent.WHITE_RICE || cur == MortarContent.BROKEN_RICE || cur == MortarContent.ROASTED_RICE || cur == MortarContent.PEPPER || cur == MortarContent.COARSE_SALT || cur == MortarContent.SOYBEAN || cur == MortarContent.DRIED_CHILI || cur == MortarContent.FRESH_CHILI || cur == MortarContent.CHILI_SALT_MIX || cur == MortarContent.SHRIMP_SALT_MIX || cur == MortarContent.PEANUT_SHELL) {
+			if (cur == MortarContent.PADDY || cur == MortarContent.BROWN_RICE || cur == MortarContent.WHITE_RICE || cur == MortarContent.BROKEN_RICE || cur == MortarContent.ROASTED_RICE || cur == MortarContent.PEPPER || cur == MortarContent.COARSE_SALT || cur == MortarContent.SOYBEAN || cur == MortarContent.DRIED_CHILI || cur == MortarContent.FRESH_CHILI || cur == MortarContent.CHILI_SALT_MIX || cur == MortarContent.SHRIMP_SALT_MIX || cur == MortarContent.PEANUT_SHELL || cur == MortarContent.GLUTINOUS_PADDY) {
 				if (!level.isClientSide()) {
 					int res = be.poundOnce();
 					level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.9f, 0.85f + level.getRandom().nextFloat() * 0.2f);
@@ -241,6 +243,7 @@ public class RiceMortarBlock extends Block implements EntityBlock {
 
 		// 2. Add Paddy (Rice Seeds / Panicle), Brown Rice, or Cooled Roasted Rice to pound!
 		if (stack.is(SpiceFeature.RICE_SEEDS) || stack.is(SpiceFeature.RICE_PANICLE)
+				|| stack.is(SpiceFeature.GLUTINOUS_RICE_SEEDS) || stack.is(SpiceFeature.GLUTINOUS_RICE_PANICLE)
 				|| stack.is(SpiceFeature.BROWN_RICE) || stack.is(SpiceFeature.WHITE_RICE) || stack.is(SpiceFeature.BROKEN_RICE)
 				|| RoastedRiceItem.isCooled(stack) || stack.is(SpiceFeature.BLACK_PEPPER) || stack.is(SpiceFeature.PINK_PEPPERCORN)
 				|| stack.is(SpiceFeature.COARSE_SALT) || stack.is(SpiceFeature.SOYBEAN) || stack.is(SpiceFeature.DRIED_CHILI) || stack.is(SpiceFeature.CHILI_PEPPER) || stack.is(SpiceFeature.SALT) || stack.is(SpiceFeature.DRIED_SHRIMP) || stack.is(SpiceFeature.PEANUT)) {

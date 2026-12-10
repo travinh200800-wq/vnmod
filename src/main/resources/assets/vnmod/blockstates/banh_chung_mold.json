@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,stage=empty": {
+      "model": "vnmod:block/banh_chung_mold_empty"
+    },
+    "facing=north,stage=leaf": {
+      "model": "vnmod:block/banh_chung_mold_leaf"
+    },
+    "facing=north,stage=rice": {
+      "model": "vnmod:block/banh_chung_mold_rice"
+    },
+    "facing=north,stage=bean": {
+      "model": "vnmod:block/banh_chung_mold_bean"
+    },
+    "facing=east,stage=empty": {
+      "model": "vnmod:block/banh_chung_mold_empty",
+      "y": 90
+    },
+    "facing=east,stage=leaf": {
+      "model": "vnmod:block/banh_chung_mold_leaf",
+      "y": 90
+    },
+    "facing=east,stage=rice": {
+      "model": "vnmod:block/banh_chung_mold_rice",
+      "y": 90
+    },
+    "facing=east,stage=bean": {
+      "model": "vnmod:block/banh_chung_mold_bean",
+      "y": 90
+    },
+    "facing=south,stage=empty": {
+      "model": "vnmod:block/banh_chung_mold_empty",
+      "y": 180
+    },
+    "facing=south,stage=leaf": {
+      "model": "vnmod:block/banh_chung_mold_leaf",
+      "y": 180
+    },
+    "facing=south,stage=rice": {
+      "model": "vnmod:block/banh_chung_mold_rice",
+      "y": 180
+    },
+    "facing=south,stage=bean": {
+      "model": "vnmod:block/banh_chung_mold_bean",
+      "y": 180
+    },
+    "facing=west,stage=empty": {
+      "model": "vnmod:block/banh_chung_mold_empty",
+      "y": 270
+    },
+    "facing=west,stage=leaf": {
+      "model": "vnmod:block/banh_chung_mold_leaf",
+      "y": 270
+    },
+    "facing=west,stage=rice": {
+      "model": "vnmod:block/banh_chung_mold_rice",
+      "y": 270
+    },
+    "facing=west,stage=bean": {
+      "model": "vnmod:block/banh_chung_mold_bean",
+      "y": 270
+    }
+  }
+}

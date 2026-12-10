@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "id": "harvest_green_coconut",
+      "inputs": [
+        {
+          "item": "vnmod:coconut_sapling"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:green_coconut",
+          "count": 3
+        }
+      ],
+      "note": "jei.vnmod.note.coconut_tree_green"
+    },
+    {
+      "id": "harvest_medium_coconut",
+      "inputs": [
+        {
+          "item": "vnmod:coconut_sapling"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:medium_coconut",
+          "count": 3
+        }
+      ],
+      "note": "jei.vnmod.note.coconut_tree_medium"
+    },
+    {
+      "id": "harvest_dry_coconut",
+      "inputs": [
+        {
+          "item": "vnmod:coconut_sapling"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:coconut",
+          "count": 3
+        }
+      ],
+      "note": "jei.vnmod.note.coconut_tree_dry"
+    }
+  ]
+}

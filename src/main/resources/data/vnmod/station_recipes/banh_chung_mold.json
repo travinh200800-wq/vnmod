@@ -1,0 +1,33 @@
+{
+  "recipes": [
+    {
+      "id": "wrap_banh_chung",
+      "inputs": [
+        {
+          "item": "vnmod:dong_leaf"
+        },
+        {
+          "item": "vnmod:glutinous_rice"
+        },
+        {
+          "item": "vnmod:mung_bean"
+        },
+        [
+          {
+            "item": "vnmod:pork_fat"
+          },
+          {
+            "item": "vnmod:lean_pork"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:raw_banh_chung",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.banh_chung_mold"
+    }
+  ]
+}

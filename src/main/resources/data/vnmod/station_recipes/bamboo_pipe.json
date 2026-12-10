@@ -1,0 +1,35 @@
+{
+  "recipes": [
+    {
+      "id": "use_bamboo_pipe",
+      "inputs": [
+        {
+          "item": "vnmod:bamboo_pipe"
+        },
+        [
+          {
+            "item": "vnmod:rustic_tobacco_pouch"
+          },
+          {
+            "item": "vnmod:tobacco_jar"
+          }
+        ],
+        [
+          {
+            "item": "vnmod:gas_lighter"
+          },
+          {
+            "item": "vnmod:matchbox"
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "vnmod:bamboo_pipe",
+          "count": 1
+        }
+      ],
+      "note": "jei.vnmod.note.bamboo_pipe"
+    }
+  ]
+}

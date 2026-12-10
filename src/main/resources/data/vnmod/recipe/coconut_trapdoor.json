@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": "vnmod:coconut_planks"
+  },
+  "result": {
+    "id": "vnmod:coconut_trapdoor",
+    "count": 2
+  }
+}
